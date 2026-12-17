@@ -3,13 +3,17 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+*.egg-info/
 
-# Local raw caches, logs and high-frequency snapshots (never committed)
-data/local/
-fixtures/demo/local/
+# 原始抓取缓存、失败日志与同步状态（不提交）
+data/cache/
+
+# 前端构建产物与构建期同步的数据副本
 web/node_modules/
 web/.next/
 web/out/
-web/content/
+web/public/data/
 web/next-env.d.ts
+
 *.tmp
+.DS_Store

@@ -1,105 +1,264 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://quantbee.local/schemas/company.schema.json",
-  "title": "Company master",
+  "$id": "https://raw.githubusercontent.com/AllenWen/QuantBee/main/schemas/company.schema.json",
+  "title": "QuantBee company file",
+  "description": "data/companies/{ticker}.json 的唯一校验规范：一公司一文件，数学字段由 engine/math_dcf.py 计算写入，研究字段由外部 Agent 调研后填入。",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema_version",
-    "company_id",
+    "ticker",
     "name",
-    "short_name",
-    "industry",
-    "industry_class",
-    "company_type",
-    "company_type_rationale",
-    "jurisdiction",
-    "functional_currency",
-    "description",
-    "tags",
-    "data_status",
-    "created_at"
+    "market",
+    "exchange",
+    "track",
+    "sector",
+    "currency",
+    "financial_currency",
+    "is_financial_or_reit",
+    "price",
+    "price_date",
+    "price_source",
+    "shares_outstanding",
+    "market_cap",
+    "marginal_trend",
+    "trend_signals",
+    "discount_rate",
+    "conservative_dcf",
+    "base_dcf",
+    "margin_of_safety",
+    "valuation_status",
+    "valuation_reason",
+    "valuation_inputs",
+    "research_status",
+    "updated_at",
+    "filing_period",
+    "one_sentence_thesis",
+    "business_moat",
+    "forensic_check",
+    "kill_switch",
+    "citations",
+    "financials",
+    "data_quality"
   ],
   "properties": {
     "schema_version": {
       "const": "1.0"
     },
-    "company_id": {
+    "ticker": {
       "type": "string",
-      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{2,63}$"
+      "pattern": "^[0-9]{5,6}\\.(SH|SZ|HK)$",
+      "description": "保留前导零的文本代码，如 00700.HK / 600519.SH / 002832.SZ"
     },
     "name": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
-    "short_name": {
-      "type": "string"
+    "name_en": {
+      "type": ["string", "null"]
     },
-    "industry": {
-      "type": "string"
+    "market": {
+      "enum": ["A_SHARE", "HK_CONNECT"],
+      "description": "A_SHARE = 沪深 A 股；HK_CONNECT = 港股通（南向）标的"
     },
-    "industry_class": {
-      "enum": [
-        "non_financial",
-        "bank",
-        "insurance",
-        "broker",
-        "diversified_financial",
-        "real_estate_development"
-      ]
+    "exchange": {
+      "enum": ["SSE", "SZSE", "HKEX"]
     },
-    "company_type": {
-      "enum": [
-        "GIANT",
-        "STONE",
-        "OTHER"
-      ]
+    "track": {
+      "enum": ["GIANT", "STONE", "OTHER"],
+      "description": "GIANT 阳光下的巨头 / STONE 石头下隐形冠军 / OTHER"
     },
-    "company_type_rationale": {
-      "type": "string"
+    "sector": {
+      "type": "string",
+      "minLength": 1
     },
-    "jurisdiction": {
-      "type": "string"
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "交易币种（price / market_cap / conservative_dcf / base_dcf 均以此币种计）"
     },
-    "functional_currency": {
-      "type": "string"
+    "financial_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "财报列报币种；与 currency 不同时，valuation_inputs.fx_rate 必须给出折算率"
     },
-    "description": {
-      "type": "string"
+    "is_financial_or_reit": {
+      "type": "boolean",
+      "description": "银行、保险、券商、地产开发、REIT 等为 true → valuation_status = VALUATION_NOT_APPLICABLE"
     },
-    "tags": {
-      "type": "array",
-      "items": {
-        "type": "string"
+
+    "price": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0
+    },
+    "price_date": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "price_source": {
+      "type": ["string", "null"]
+    },
+    "shares_outstanding": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0
+    },
+    "market_cap": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "当前总市值（交易币种）"
+    },
+
+    "marginal_trend": {
+      "enum": ["IMPROVING", "STABLE", "DETERIORATING", "INSUFFICIENT_DATA"],
+      "description": "经营动力学一阶导数（由 math_dcf.analyze_trend 计算）"
+    },
+    "trend_signals": {
+      "type": "object",
+      "required": ["method", "current_period", "previous_period", "flags", "summary"],
+      "additionalProperties": true,
+      "properties": {
+        "method": { "type": "string" },
+        "current_period": { "type": ["string", "null"] },
+        "previous_period": { "type": ["string", "null"] },
+        "ocf_capex_gap": {
+          "type": ["object", "null"],
+          "description": "OCF − CapEx 剪刀差：current / previous / delta / delta_pct_of_revenue"
+        },
+        "working_capital_to_revenue": {
+          "type": ["object", "null"],
+          "description": "营运资本（应收+存货−应付）占收入比：current / previous / delta"
+        },
+        "incremental_roic": {
+          "type": ["number", "null"],
+          "description": "增量 ROIC = ΔEBIT×(1−税率)/Δ投入资本；Δ投入资本≤0 时为 null"
+        },
+        "flags": {
+          "type": "object",
+          "description": "透明规则命中的布尔标记，如 gap_improving / wc_deteriorating / roic_weak"
+        },
+        "summary": { "type": "string" }
       }
     },
-    "data_status": {
-      "enum": [
-        "demo",
-        "real"
-      ]
+
+    "discount_rate": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "maximum": 1
     },
-    "created_at": {
-      "type": "string",
-      "format": "date-time"
+    "conservative_dcf": {
+      "type": ["number", "null"],
+      "description": "保守（零增长 EPV）股权价值，交易币种总额"
     },
-    "listing_status": {
-      "enum": [
-        "listed",
-        "delisted",
-        "suspended"
-      ]
+    "base_dcf": {
+      "type": ["number", "null"],
+      "description": "基准（温和永续增长）股权价值，交易币种总额"
     },
-    "research_coverage_note": {
-      "type": [
-        "string",
-        "null"
-      ]
+    "margin_of_safety": {
+      "type": ["number", "null"],
+      "description": "1 − market_cap / conservative_dcf；不适用 / 非正 / 缺市值时为 null"
     },
-    "website": {
-      "type": [
-        "string",
-        "null"
-      ]
+    "valuation_status": {
+      "enum": ["OK", "VALUATION_NOT_APPLICABLE", "INSUFFICIENT_DATA"]
+    },
+    "valuation_reason": {
+      "type": ["string", "null"],
+      "description": "非 OK 时的机器可读原因，如 financial_or_reit / non_positive_owner_earnings / missing_market_cap / fx_unavailable"
+    },
+    "valuation_inputs": {
+      "type": "object",
+      "required": ["formula", "method"],
+      "additionalProperties": true,
+      "properties": {
+        "formula": { "const": "qb-dcf-v1" },
+        "method": { "enum": ["ocf_minus_capex", "epv_ebit", "n_a"] },
+        "owner_earnings": { "type": ["number", "null"] },
+        "net_cash": { "type": ["number", "null"] },
+        "discount_rate": { "type": ["number", "null"] },
+        "base_growth_rate": { "type": ["number", "null"] },
+        "period": { "type": ["string", "null"], "description": "所依据的财年，如 FY2025" }
+      }
+    },
+
+    "research_status": {
+      "enum": ["UNRESEARCHED", "RESEARCHED", "OUTDATED"]
+    },
+    "updated_at": {
+      "type": ["string", "null"]
+    },
+    "filing_period": {
+      "type": ["string", "null"],
+      "description": "调研所依据的财报期间，如 FY2025 / 2026Q3"
+    },
+    "one_sentence_thesis": { "type": "string" },
+    "business_moat": { "type": "string" },
+    "forensic_check": { "type": "string" },
+    "kill_switch": { "type": "string" },
+    "citations": {
+      "type": "array",
+      "description": "一手证据来源：法定年报/季报附注、交易所问询函与回复、官方调研纪要、监管记录。严禁财经新闻、股吧、雪球与卖方目标价（engine/build_index.py 会拒绝禁用域名）。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url", "doc_type"],
+        "properties": {
+          "title": { "type": "string", "minLength": 2 },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "doc_type": {
+            "enum": [
+              "annual_report",
+              "interim_report",
+              "quarterly_report",
+              "prospectus",
+              "exchange_inquiry",
+              "exchange_reply",
+              "announcement",
+              "official_ir",
+              "regulatory_record"
+            ]
+          },
+          "publisher": { "type": ["string", "null"] },
+          "period": { "type": ["string", "null"] },
+          "note": { "type": ["string", "null"] }
+        }
+      }
+    },
+
+    "financials": {
+      "type": "array",
+      "description": "最近两个及以上财年的标准化财务摘要（财报币种），供趋势与估值复算",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["year", "period_end"],
+        "properties": {
+          "year": { "type": "integer" },
+          "period_end": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "revenue": { "type": ["number", "null"] },
+          "net_income": { "type": ["number", "null"] },
+          "ebit": { "type": ["number", "null"] },
+          "tax_rate": { "type": ["number", "null"] },
+          "ocf": { "type": ["number", "null"] },
+          "capex": { "type": ["number", "null"] },
+          "da": { "type": ["number", "null"] },
+          "working_capital": { "type": ["number", "null"] },
+          "invested_capital": { "type": ["number", "null"] },
+          "equity": { "type": ["number", "null"] },
+          "net_cash": { "type": ["number", "null"] },
+          "net_margin": { "type": ["number", "null"] }
+        }
+      }
+    },
+
+    "data_quality": {
+      "type": "object",
+      "required": ["sources"],
+      "additionalProperties": true,
+      "properties": {
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "gaps": { "type": "array", "items": { "type": "string" } },
+        "synced_at": { "type": ["string", "null"] }
+      }
     }
   }
 }
