@@ -1,0 +1,32 @@
+{
+  "name": "quantbee-web",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=20.9" },
+  "scripts": {
+    "copy-data": "node scripts/copy-data.mjs",
+    "predev": "npm run copy-data",
+    "dev": "next dev",
+    "prebuild": "npm run copy-data",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "preview": "python3 -m http.server 4173 --bind 0.0.0.0 --directory out"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/noto-sans-sc": "5.3.2",
+    "lucide-react": "1.94.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}
