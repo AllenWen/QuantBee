@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "research_id": "res_jia_c_rebuttal",
+  "company_id": "demo_jia_consumer",
+  "author": "agent-gamma",
+  "organization": "逆风研究",
+  "created_at": "2026-01-15T08:00:00Z",
+  "data_cutoff": "2026-01-14",
+  "prior_version": "res_jia_a_initial",
+  "kind": "rebuttal",
+  "company_type": "OTHER",
+  "company_type_rationale": "同初始版本；反驳只针对维护性资本开支假设，不改公司类型。",
+  "investment_route": "VALUE",
+  "route_rationale": "仍以现有业务价值判断；但在维护性投入 1.30 亿元假设下，折价降至约 13.33%，不满足 A 组事前门槛。",
+  "thesis": "设备更新计划年均 1.30 亿元应全部计为维持现有产能所需的资本开支。按该假设重算，现有业务保守价值为 9.00 元/股，相对 7.80 元报价折价约 13.33%，不能进入 A 组。",
+  "why_undervalued": "本反驳不主张高估或低估的最终结论，只指出原研究可能低估了维持性投入；即使如此，现有业务价值仍略高于报价，但缓冲不足以支持 A 组入选。",
+  "strongest_counter_evidence": "公司可能将一部分更新投入用于新增产能或效率提升，且部分一期工程可能已在此前年度完成，若如此 1.30 亿元会高估未来年度维护性开支。",
+  "key_unknowns": [
+    "五年更新计划中已经完工的支线及金额",
+    "剩余年度实际支出分解",
+    "更新投入是否带来增量收入或成本节约"
+  ],
+  "memo": {
+    "buffett": "维持竞争力所需的再投入应以已披露的更新计划为准：年均 1.30 亿元；正常化 EBIT 2.00 亿元、税后 1.50 亿元，加 D&A 0.60 亿元、减维护性投入 1.30 亿元，所有者收益 0.80 亿元。每留存一元带来的增量价值取决于这些投入是否只是补课而非扩张。",
+    "munger": "最可能的永久损失来自为保现金流而推迟设备更新，最终被迫一次性补足；管理层若以当期自由现金流为考核，存在延迟维护的激励。若 7.80 元买入，必须回答同一笔钱是否有更透明的替代选择，以及 13.33% 的缓冲是否足以吸收补课风险。",
+    "duan": "用户选择它来自稳定供给；但公司为长期用户利益放弃短期收益的证据在本次可得披露中不足，不能把品牌忠诚当作已证实事实。",
+    "li_lu": "已知事实：更新计划总投资 6.50 亿元、五年年均 1.30 亿元（附注七）。独立推断：若全部为维持性支出，所有者收益仅 0.80 亿元。未知量：一期是否已完工、剩余年度支出是否低于计划年均值。交易所问询回复与完工转固披露可以改变看法。"
+  },
+  "evidence_fact_ids": [
+    "fact_jia_fy2024_revenue",
+    "fact_jia_fy2024_operating_income",
+    "fact_jia_fy2024_depreciation_amortization",
+    "fact_jia_fy2024_maintenance_capex_hist",
+    "fact_jia_equipment_plan_annual",
+    "fact_jia_fy2024_excess_cash",
+    "fact_jia_fy2024_debt",
+    "fact_jia_fy2024_shares"
+  ],
+  "model": {
+    "model_type": "epv",
+    "scenario": "conservative",
+    "currency": "CNY",
+    "normalized_ebit": 200,
+    "tax_rate": 0.25,
+    "depreciation_amortization": 60,
+    "maintenance_capex": 130,
+    "wacc": 0.1,
+    "excess_cash": 200,
+    "non_operating_assets": 0,
+    "debt": 100,
+    "minority_interest": 0,
+    "other_claims": 0,
+    "diluted_shares": 100
+  },
+  "valuation": {
+    "engine_version": "qb-math-1.0.0",
+    "status": "OK",
+    "applicable": true,
+    "non_applicable_reason": null,
+    "model_type": "epv",
+    "scenario": "conservative",
+    "currency": "CNY",
+    "value_per_share": 9.0,
+    "equity_value": 900.0,
+    "operating_value": 800.0,
+    "normalized_ebit": 200.0,
+    "tax_rate": 0.25,
+    "nopat": 150.0,
+    "depreciation_amortization": 60.0,
+    "maintenance_capex": 130.0,
+    "owner_earnings": 80.0,
+    "wacc": 0.1,
+    "diluted_shares": 100.0,
+    "bridge": {
+      "operating_value": 800.0,
+      "plus_excess_cash": 200.0,
+      "plus_non_operating_assets": 0.0,
+      "minus_debt": 100.0,
+      "minus_minority_interest": 0.0,
+      "minus_other_claims": 0.0,
+      "equity_value": 900.0
+    },
+    "sensitivity": [
+      {
+        "wacc_shift": -0.01,
+        "maintenance_capex_shift": -0.1,
+        "wacc": 0.09,
+        "maintenance_capex": 117.0,
+        "value_per_share": 11.333333
+      },
+      {
+        "wacc_shift": -0.01,
+        "maintenance_capex_shift": 0.0,
+        "wacc": 0.09,
+        "maintenance_capex": 130.0,
+        "value_per_share": 9.888889
+      },
+      {
+        "wacc_shift": -0.01,
+        "maintenance_capex_shift": 0.1,
+        "wacc": 0.09,
+        "maintenance_capex": 143.0,
+        "value_per_share": 8.444444
+      },
+      {
+        "wacc_shift": 0.0,
+        "maintenance_capex_shift": -0.1,
+        "wacc": 0.1,
+        "maintenance_capex": 117.0,
+        "value_per_share": 10.3
+      },
+      {
+        "wacc_shift": 0.0,
+        "maintenance_capex_shift": 0.0,
+        "wacc": 0.1,
+        "maintenance_capex": 130.0,
+        "value_per_share": 9.0
+      },
+      {
+        "wacc_shift": 0.0,
+        "maintenance_capex_shift": 0.1,
+        "wacc": 0.1,
+        "maintenance_capex": 143.0,
+        "value_per_share": 7.7
+      },
+      {
+        "wacc_shift": 0.01,
+        "maintenance_capex_shift": -0.1,
+        "wacc": 0.11,
+        "maintenance_capex": 117.0,
+        "value_per_share": 9.454545
+      },
+      {
+        "wacc_shift": 0.01,
+        "maintenance_capex_shift": 0.0,
+        "wacc": 0.11,
+        "maintenance_capex": 130.0,
+        "value_per_share": 8.272727
+      },
+      {
+        "wacc_shift": 0.01,
+        "maintenance_capex_shift": 0.1,
+        "wacc": 0.11,
+        "maintenance_capex": 143.0,
+        "value_per_share": 7.090909
+      }
+    ],
+    "breakeven_maintenance_capex": 210.0,
+    "maintenance_capex_cushion": 80.0,
+    "growth_embedded": 0.0,
+    "terminal_value_pct_of_ev": 0.0,
+    "failure_conditions": [
+      "维护性资本开支高于 210.0（当前模型 130.0）时，零增长经营价值归零或转负。",
+      "若 WACC 高于模型假设 0.1，且经营现金流未能同步增长，保守价值将被下修。",
+      "EPV 是零增长假设情景，不是价值下限；若需求、价格或成本结构发生永久变化，结论失效。"
+    ],
+    "formula": "NOPAT = normalized_ebit*(1-tax_rate); owner_earnings = NOPAT + depreciation_amortization - maintenance_capex; operating_value = owner_earnings/wacc; equity_value = operating_value + excess_cash + non_operating_assets - debt - minority_interest - other_claims; value_per_share = equity_value/diluted_shares",
+    "warnings": [
+      "EPV 是假设情景，不是价值下限。"
+    ]
+  },
+  "risk_flags": [],
+  "open_questions": [
+    {
+      "question": "未来五年哪些生产线必须更新？",
+      "why_it_matters": "它决定维护性资本开支应取 1.00、1.05 还是 1.30 亿元/年，足以改变 A 组入选资格与安全边际。",
+      "evidence_needed": "设备更新计划原文、一期完工转固公告或交易所问询回复、剩余支出年度分解",
+      "task_type": "evidence_gathering"
+    }
+  ],
+  "next_verification_conditions": [
+    "交易所问询回复披露的完工进度",
+    "剩余更新支出的年度分解",
+    "更新后产能利用率与产品价格"
+  ],
+  "blind": {
+    "status": "declared_blind",
+    "package_digest": "ceabe4a75ec1daa3bc29266685960fa1ffca5d616a825fb0989ecf0a76d2e9f6",
+    "limitations": "公开仓库无法证明研究者从未在别处看过报价或他人估值；本包只保证研究输入不含价格、市场估值、折价、前人估值及目标价。研究记录必须如实声明状态：declared_blind（声明盲估）、price_known（已知价格）或 price_unknown（未知）。"
+  },
+  "engine_version": "qb-math-1.0.0",
+  "target_research_id": "res_jia_a_initial",
+  "b_route": null,
+  "scenarios": {},
+  "scenario_valuations": {},
+  "notes": "反方研究；证据来自 FY2024 年报附注七。"
+}

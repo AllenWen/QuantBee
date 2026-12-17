@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantbee.local/schemas/universe_snapshot.schema.json",
+  "title": "Full-market universe snapshot (source-scoped, date-scoped)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "as_of",
+    "scope",
+    "sources",
+    "instruments",
+    "coverage",
+    "gaps"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "snapshot_id": { "type": "string" },
+    "as_of": { "type": "string", "format": "date-time" },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["markets", "limit_per_source", "notes"],
+      "properties": {
+        "markets": { "type": "array", "items": { "type": "string" } },
+        "limit_per_source": { "type": "integer", "minimum": 1 },
+        "notes": { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "title", "publisher", "url", "retrieved_at", "content_sha256", "effective_date", "row_count", "included_count", "raw_cache_path", "license", "notes"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "title": { "type": "string" },
+          "publisher": { "type": "string" },
+          "url": { "type": "string" },
+          "retrieved_at": { "type": "string", "format": "date-time" },
+          "content_sha256": { "type": "string" },
+          "effective_date": { "type": ["string", "null"] },
+          "row_count": { "type": "integer", "minimum": 0 },
+          "included_count": { "type": "integer", "minimum": 0 },
+          "raw_cache_path": { "type": "string" },
+          "license": { "type": "string" },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "instrument_key", "market", "code", "name", "name_en", "currency", "board",
+          "instrument_type", "status", "listed_at", "stock_connect",
+          "stock_connect_effective_date", "stock_connect_effective_date_basis", "source_ids"
+        ],
+        "properties": {
+          "instrument_key": { "type": "string" },
+          "market": { "enum": ["SSE", "SZSE", "HKEX"] },
+          "code": { "type": "string" },
+          "name": { "type": "string" },
+          "name_en": { "type": ["string", "null"] },
+          "currency": { "type": "string" },
+          "board": { "type": "string" },
+          "instrument_type": { "enum": ["ordinary_share", "etf", "reit", "other"] },
+          "status": { "enum": ["listed", "delisted", "suspended"] },
+          "listed_at": { "type": ["string", "null"] },
+          "stock_connect": {
+            "type": "array",
+            "items": { "enum": ["northbound", "southbound"] }
+          },
+          "stock_connect_effective_date": { "type": ["string", "null"] },
+          "stock_connect_effective_date_basis": { "type": ["string", "null"] },
+          "source_ids": { "type": "array", "items": { "type": "string" } },
+          "share_count_total": { "type": ["number", "null"] },
+          "share_count_unit": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

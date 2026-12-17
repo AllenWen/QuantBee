@@ -1,0 +1,566 @@
+{
+  "schema_version": "1.0",
+  "research_id": "res_jia_a_initial",
+  "company_id": "demo_jia_consumer",
+  "author": "agent-alpha",
+  "organization": "蜂巢独立研究",
+  "created_at": "2026-01-10T09:00:00Z",
+  "data_cutoff": "2026-01-09",
+  "prior_version": null,
+  "kind": "valuation",
+  "company_type": "OTHER",
+  "company_type_rationale": "单一成熟品类、中等规模；既非巨头也缺少典型微型冷门细分证据，按 OTHER 处理。",
+  "investment_route": "VALUE",
+  "route_rationale": "零增长且维护性资本开支取历史年均 1.00 亿元时，现有业务保守价值已显著高于报价，不依赖任何新增变化。",
+  "thesis": "甲消费的现金流由复购稳定的既有品类产生。市场担忧设备更新义务吞噬现金，但即使把维护性投入按历史年均 1.00 亿元计入、完全不假设增长，现有业务仍可支撑明显更高的每股价值。",
+  "why_undervalued": "市场把 2024 年偏低的购建支出当作常态，或把未来更新计划一次性外推为永久性现金流出；研究只使用正常化经营利润、已披露的 D&A 与历史维护性投入。",
+  "strongest_counter_evidence": "五年设备更新计划年均 1.30 亿元，若全部属于维持现有产能所必需，保守价值将降至 9.00 元，相对 7.80 元报价的折价只剩 13.33%。",
+  "key_unknowns": [
+    "五年设备更新计划的年度实际支出节奏",
+    "更新投入中维持产能与扩张产能的划分",
+    "渠道结构变化是否提高营运资金占用"
+  ],
+  "memo": {
+    "buffett": "维持现有竞争力所需的再投入是维护性资本开支，本版取 0.60 亿元折旧加历史缺口后的 1.00 亿元/年；正常化 EBIT 2.00 亿元、税率 25%，每留存一元再投入的增量回报要用更新计划实际执行核对。最终归属于普通股股东的是扣除再投入后的 1.10 亿元所有者收益，再减去净债务 1.00 亿元并加回 2.00 亿元超额现金（合每股 +1.00 元）。",
+    "munger": "永久损失最可能的路径不是需求消失，而是设备更新欠账被一次性补足：若年均维护投入升至 1.30 亿元，所有者收益只剩 0.80 亿元，且不带来增量收入。管理层激励是否鼓励推迟更新以美化当期现金流，是需要核查的反向指标；同一笔钱按 7.80 元买入的预期回报必须能承受这种补课。",
+    "duan": "用户持续选择它，是因为成熟品类的稳定供给与经销网络，而不是低价促销；公司曾为长期用户利益放弃短期提价（演示假设，尚无一手证据，需要核查）。如果这种克制不存在，复购稳定性就只是叙事。",
+    "li_lu": "已知事实：FY2024 营业收入 10.00 亿元、营业利润 2.00 亿元、经营现金流 1.50 亿元、D&A 0.60 亿元、历史维护性投入 1.00 亿元、更新计划年均 1.30 亿元。独立推断：正常化经营利润可持续、维护投入中枢位于 1.00–1.30 亿元。未知量：一期是否已完工以及剩余年度支出。能改变看法的是交易所对更新计划进度与剩余支出的正式回复。"
+  },
+  "evidence_fact_ids": [
+    "fact_jia_fy2024_revenue",
+    "fact_jia_fy2024_operating_income",
+    "fact_jia_fy2024_depreciation_amortization",
+    "fact_jia_fy2024_maintenance_capex_hist",
+    "fact_jia_fy2024_excess_cash",
+    "fact_jia_fy2024_debt",
+    "fact_jia_fy2024_shares",
+    "fact_jia_fy2024_operating_cash_flow",
+    "fact_jia_fy2024_capex",
+    "fact_jia_fy2024_net_income"
+  ],
+  "model": {
+    "model_type": "epv",
+    "scenario": "conservative",
+    "currency": "CNY",
+    "normalized_ebit": 200,
+    "tax_rate": 0.25,
+    "depreciation_amortization": 60,
+    "maintenance_capex": 100,
+    "wacc": 0.1,
+    "excess_cash": 200,
+    "non_operating_assets": 0,
+    "debt": 100,
+    "minority_interest": 0,
+    "other_claims": 0,
+    "diluted_shares": 100
+  },
+  "valuation": {
+    "engine_version": "qb-math-1.0.0",
+    "status": "OK",
+    "applicable": true,
+    "non_applicable_reason": null,
+    "model_type": "epv",
+    "scenario": "conservative",
+    "currency": "CNY",
+    "value_per_share": 12.0,
+    "equity_value": 1200.0,
+    "operating_value": 1100.0,
+    "normalized_ebit": 200.0,
+    "tax_rate": 0.25,
+    "nopat": 150.0,
+    "depreciation_amortization": 60.0,
+    "maintenance_capex": 100.0,
+    "owner_earnings": 110.0,
+    "wacc": 0.1,
+    "diluted_shares": 100.0,
+    "bridge": {
+      "operating_value": 1100.0,
+      "plus_excess_cash": 200.0,
+      "plus_non_operating_assets": 0.0,
+      "minus_debt": 100.0,
+      "minus_minority_interest": 0.0,
+      "minus_other_claims": 0.0,
+      "equity_value": 1200.0
+    },
+    "sensitivity": [
+      {
+        "wacc_shift": -0.01,
+        "maintenance_capex_shift": -0.1,
+        "wacc": 0.09,
+        "maintenance_capex": 90.0,
+        "value_per_share": 14.333333
+      },
+      {
+        "wacc_shift": -0.01,
+        "maintenance_capex_shift": 0.0,
+        "wacc": 0.09,
+        "maintenance_capex": 100.0,
+        "value_per_share": 13.222222
+      },
+      {
+        "wacc_shift": -0.01,
+        "maintenance_capex_shift": 0.1,
+        "wacc": 0.09,
+        "maintenance_capex": 110.0,
+        "value_per_share": 12.111111
+      },
+      {
+        "wacc_shift": 0.0,
+        "maintenance_capex_shift": -0.1,
+        "wacc": 0.1,
+        "maintenance_capex": 90.0,
+        "value_per_share": 13.0
+      },
+      {
+        "wacc_shift": 0.0,
+        "maintenance_capex_shift": 0.0,
+        "wacc": 0.1,
+        "maintenance_capex": 100.0,
+        "value_per_share": 12.0
+      },
+      {
+        "wacc_shift": 0.0,
+        "maintenance_capex_shift": 0.1,
+        "wacc": 0.1,
+        "maintenance_capex": 110.0,
+        "value_per_share": 11.0
+      },
+      {
+        "wacc_shift": 0.01,
+        "maintenance_capex_shift": -0.1,
+        "wacc": 0.11,
+        "maintenance_capex": 90.0,
+        "value_per_share": 11.909091
+      },
+      {
+        "wacc_shift": 0.01,
+        "maintenance_capex_shift": 0.0,
+        "wacc": 0.11,
+        "maintenance_capex": 100.0,
+        "value_per_share": 11.0
+      },
+      {
+        "wacc_shift": 0.01,
+        "maintenance_capex_shift": 0.1,
+        "wacc": 0.11,
+        "maintenance_capex": 110.0,
+        "value_per_share": 10.090909
+      }
+    ],
+    "breakeven_maintenance_capex": 210.0,
+    "maintenance_capex_cushion": 110.0,
+    "growth_embedded": 0.0,
+    "terminal_value_pct_of_ev": 0.0,
+    "failure_conditions": [
+      "维护性资本开支高于 210.0（当前模型 100.0）时，零增长经营价值归零或转负。",
+      "若 WACC 高于模型假设 0.1，且经营现金流未能同步增长，保守价值将被下修。",
+      "EPV 是零增长假设情景，不是价值下限；若需求、价格或成本结构发生永久变化，结论失效。"
+    ],
+    "formula": "NOPAT = normalized_ebit*(1-tax_rate); owner_earnings = NOPAT + depreciation_amortization - maintenance_capex; operating_value = owner_earnings/wacc; equity_value = operating_value + excess_cash + non_operating_assets - debt - minority_interest - other_claims; value_per_share = equity_value/diluted_shares",
+    "warnings": [
+      "EPV 是假设情景，不是价值下限。"
+    ]
+  },
+  "risk_flags": [
+    {
+      "name": "设备更新欠投",
+      "description": "历史资本开支低于维护性投入估计，更新义务可能后置。",
+      "severity": "minor",
+      "resolved": false,
+      "resolution": null
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "维护性资本开支中枢应取历史年均 1.00 亿元，还是设备更新计划的 1.30 亿元？",
+      "why_it_matters": "该假设每变动 0.05 亿元，EPV 每股价值约变动 0.50 元，足以改变 A 组门槛。",
+      "evidence_needed": "设备更新计划原文、完工转固披露、交易所问询回复与剩余支出年度分解",
+      "task_type": "evidence_gathering"
+    }
+  ],
+  "next_verification_conditions": [
+    "年报附注披露的设备更新年度实际支出与完工进度",
+    "维护性资本开支与折旧、产能利用率的对应关系",
+    "经营现金流是否持续覆盖维护性开支与分红"
+  ],
+  "blind": {
+    "status": "declared_blind",
+    "package_digest": "5be994016f950886c4f93e54ae09e93bbde4d8476834a65ad90f9b6a18d62b66",
+    "limitations": "公开仓库无法证明研究者从未在别处看过报价或他人估值；本包只保证研究输入不含价格、市场估值、折价、前人估值及目标价。研究记录必须如实声明状态：declared_blind（声明盲估）、price_known（已知价格）或 price_unknown（未知）。"
+  },
+  "engine_version": "qb-math-1.0.0",
+  "target_research_id": null,
+  "b_route": null,
+  "scenarios": {
+    "base": {
+      "model_type": "dcf",
+      "scenario": "base",
+      "currency": "CNY",
+      "revenue_base": 1000,
+      "tax_rate": 0.25,
+      "wacc": 0.1,
+      "terminal_growth": 0.02,
+      "excess_cash": 200,
+      "non_operating_assets": 0,
+      "debt": 100,
+      "minority_interest": 0,
+      "other_claims": 0,
+      "diluted_shares": 100,
+      "projection_years": [
+        {
+          "year": "2026E-1",
+          "revenue_growth": 0.03,
+          "ebit_margin": 0.2,
+          "da_pct_revenue": 0.06,
+          "capex_pct_revenue": 0.1,
+          "nwc_change_pct_incremental_revenue": 0.01
+        },
+        {
+          "year": "2026E-2",
+          "revenue_growth": 0.03,
+          "ebit_margin": 0.2,
+          "da_pct_revenue": 0.06,
+          "capex_pct_revenue": 0.1,
+          "nwc_change_pct_incremental_revenue": 0.01
+        },
+        {
+          "year": "2026E-3",
+          "revenue_growth": 0.03,
+          "ebit_margin": 0.2,
+          "da_pct_revenue": 0.06,
+          "capex_pct_revenue": 0.1,
+          "nwc_change_pct_incremental_revenue": 0.01
+        },
+        {
+          "year": "2026E-4",
+          "revenue_growth": 0.03,
+          "ebit_margin": 0.2,
+          "da_pct_revenue": 0.06,
+          "capex_pct_revenue": 0.1,
+          "nwc_change_pct_incremental_revenue": 0.01
+        },
+        {
+          "year": "2026E-5",
+          "revenue_growth": 0.03,
+          "ebit_margin": 0.2,
+          "da_pct_revenue": 0.06,
+          "capex_pct_revenue": 0.1,
+          "nwc_change_pct_incremental_revenue": 0.01
+        }
+      ]
+    },
+    "stress": {
+      "model_type": "epv",
+      "scenario": "stress",
+      "currency": "CNY",
+      "normalized_ebit": 200,
+      "tax_rate": 0.25,
+      "depreciation_amortization": 60,
+      "maintenance_capex": 130,
+      "wacc": 0.11,
+      "excess_cash": 200,
+      "non_operating_assets": 0,
+      "debt": 100,
+      "minority_interest": 0,
+      "other_claims": 0,
+      "diluted_shares": 100
+    }
+  },
+  "scenario_valuations": {
+    "base": {
+      "engine_version": "qb-math-1.0.0",
+      "status": "OK",
+      "applicable": true,
+      "non_applicable_reason": null,
+      "model_type": "dcf",
+      "scenario": "base",
+      "currency": "CNY",
+      "projection_years": [
+        {
+          "year_index": 1,
+          "year": "2026E-1",
+          "revenue_growth": 0.03,
+          "ebit_margin": 0.2,
+          "tax_rate": 0.25,
+          "revenue": 1030.0,
+          "ebit": 206.0,
+          "nopat": 154.5,
+          "depreciation_amortization": 61.8,
+          "capex": 103.0,
+          "delta_nwc": 0.3,
+          "fcff": 113.0,
+          "discount_factor": 0.909091,
+          "pv_fcff": 102.727273
+        },
+        {
+          "year_index": 2,
+          "year": "2026E-2",
+          "revenue_growth": 0.03,
+          "ebit_margin": 0.2,
+          "tax_rate": 0.25,
+          "revenue": 1060.9,
+          "ebit": 212.18,
+          "nopat": 159.135,
+          "depreciation_amortization": 63.654,
+          "capex": 106.09,
+          "delta_nwc": 0.309,
+          "fcff": 116.39,
+          "discount_factor": 0.826446,
+          "pv_fcff": 96.190083
+        },
+        {
+          "year_index": 3,
+          "year": "2026E-3",
+          "revenue_growth": 0.03,
+          "ebit_margin": 0.2,
+          "tax_rate": 0.25,
+          "revenue": 1092.727,
+          "ebit": 218.5454,
+          "nopat": 163.90905,
+          "depreciation_amortization": 65.56362,
+          "capex": 109.2727,
+          "delta_nwc": 0.31827,
+          "fcff": 119.8817,
+          "discount_factor": 0.751315,
+          "pv_fcff": 90.068896
+        },
+        {
+          "year_index": 4,
+          "year": "2026E-4",
+          "revenue_growth": 0.03,
+          "ebit_margin": 0.2,
+          "tax_rate": 0.25,
+          "revenue": 1125.50881,
+          "ebit": 225.101762,
+          "nopat": 168.826322,
+          "depreciation_amortization": 67.530529,
+          "capex": 112.550881,
+          "delta_nwc": 0.327818,
+          "fcff": 123.478151,
+          "discount_factor": 0.683013,
+          "pv_fcff": 84.337239
+        },
+        {
+          "year_index": 5,
+          "year": "2026E-5",
+          "revenue_growth": 0.03,
+          "ebit_margin": 0.2,
+          "tax_rate": 0.25,
+          "revenue": 1159.274074,
+          "ebit": 231.854815,
+          "nopat": 173.891111,
+          "depreciation_amortization": 69.556444,
+          "capex": 115.927407,
+          "delta_nwc": 0.337653,
+          "fcff": 127.182496,
+          "discount_factor": 0.620921,
+          "pv_fcff": 78.970323
+        }
+      ],
+      "pv_explicit": 452.293813,
+      "terminal_fcff": 129.726146,
+      "terminal_value": 1621.576824,
+      "pv_terminal": 1006.871627,
+      "enterprise_value": 1459.16544,
+      "terminal_value_pct_of_ev": 0.690033,
+      "implied_exit_multiple": 12.75,
+      "bridge": {
+        "operating_value": 1459.16544,
+        "plus_excess_cash": 200.0,
+        "plus_non_operating_assets": 0.0,
+        "minus_debt": 100.0,
+        "minus_minority_interest": 0.0,
+        "minus_other_claims": 0.0,
+        "equity_value": 1559.16544
+      },
+      "equity_value": 1559.16544,
+      "value_per_share": 15.591654,
+      "wacc": 0.1,
+      "terminal_growth": 0.02,
+      "diluted_shares": 100.0,
+      "growth_embedded": 0.02,
+      "sensitivity": [
+        {
+          "wacc_shift": -0.01,
+          "terminal_growth_shift": -0.005,
+          "wacc": 0.09,
+          "terminal_growth": 0.015,
+          "value_per_share": 16.830024
+        },
+        {
+          "wacc_shift": -0.01,
+          "terminal_growth_shift": 0.0,
+          "wacc": 0.09,
+          "terminal_growth": 0.02,
+          "value_per_share": 17.688112
+        },
+        {
+          "wacc_shift": -0.01,
+          "terminal_growth_shift": 0.005,
+          "wacc": 0.09,
+          "terminal_growth": 0.025,
+          "value_per_share": 18.678214
+        },
+        {
+          "wacc_shift": 0.0,
+          "terminal_growth_shift": -0.005,
+          "wacc": 0.1,
+          "terminal_growth": 0.015,
+          "value_per_share": 14.952924
+        },
+        {
+          "wacc_shift": 0.0,
+          "terminal_growth_shift": 0.0,
+          "wacc": 0.1,
+          "terminal_growth": 0.02,
+          "value_per_share": 15.591654
+        },
+        {
+          "wacc_shift": 0.0,
+          "terminal_growth_shift": 0.005,
+          "wacc": 0.1,
+          "terminal_growth": 0.025,
+          "value_per_share": 16.315549
+        },
+        {
+          "wacc_shift": 0.01,
+          "terminal_growth_shift": -0.005,
+          "wacc": 0.11,
+          "terminal_growth": 0.015,
+          "value_per_share": 13.471466
+        },
+        {
+          "wacc_shift": 0.01,
+          "terminal_growth_shift": 0.0,
+          "wacc": 0.11,
+          "terminal_growth": 0.02,
+          "value_per_share": 13.961402
+        },
+        {
+          "wacc_shift": 0.01,
+          "terminal_growth_shift": 0.005,
+          "wacc": 0.11,
+          "terminal_growth": 0.025,
+          "value_per_share": 14.508978
+        }
+      ],
+      "failure_conditions": [
+        "永续增长率达到或超过 WACC（模型 WACC=0.1，g=0.02）时模型不成立。",
+        "终端价值占企业价值 69.0%；若终端期 FCFF 转负或资本成本上升，结论失效。",
+        "预测期收入增速、EBIT 利润率或再投入假设被原始披露证伪时，需要重算而非平滑调整。"
+      ],
+      "formula": "FCFF_t = EBIT_t*(1-tax_t) + D&A_t - capex_t - delta_NWC_t; EV = sum(FCFF_t/(1+wacc)^t) + TV/(1+wacc)^N; TV = FCFF_N*(1+g)/(wacc-g)",
+      "warnings": [
+        "DCF 对永续假设高度敏感；请与 EPV 和反向估值交叉阅读。"
+      ]
+    },
+    "stress": {
+      "engine_version": "qb-math-1.0.0",
+      "status": "OK",
+      "applicable": true,
+      "non_applicable_reason": null,
+      "model_type": "epv",
+      "scenario": "stress",
+      "currency": "CNY",
+      "value_per_share": 8.272727,
+      "equity_value": 827.272727,
+      "operating_value": 727.272727,
+      "normalized_ebit": 200.0,
+      "tax_rate": 0.25,
+      "nopat": 150.0,
+      "depreciation_amortization": 60.0,
+      "maintenance_capex": 130.0,
+      "owner_earnings": 80.0,
+      "wacc": 0.11,
+      "diluted_shares": 100.0,
+      "bridge": {
+        "operating_value": 727.272727,
+        "plus_excess_cash": 200.0,
+        "plus_non_operating_assets": 0.0,
+        "minus_debt": 100.0,
+        "minus_minority_interest": 0.0,
+        "minus_other_claims": 0.0,
+        "equity_value": 827.272727
+      },
+      "sensitivity": [
+        {
+          "wacc_shift": -0.01,
+          "maintenance_capex_shift": -0.1,
+          "wacc": 0.1,
+          "maintenance_capex": 117.0,
+          "value_per_share": 10.3
+        },
+        {
+          "wacc_shift": -0.01,
+          "maintenance_capex_shift": 0.0,
+          "wacc": 0.1,
+          "maintenance_capex": 130.0,
+          "value_per_share": 9.0
+        },
+        {
+          "wacc_shift": -0.01,
+          "maintenance_capex_shift": 0.1,
+          "wacc": 0.1,
+          "maintenance_capex": 143.0,
+          "value_per_share": 7.7
+        },
+        {
+          "wacc_shift": 0.0,
+          "maintenance_capex_shift": -0.1,
+          "wacc": 0.11,
+          "maintenance_capex": 117.0,
+          "value_per_share": 9.454545
+        },
+        {
+          "wacc_shift": 0.0,
+          "maintenance_capex_shift": 0.0,
+          "wacc": 0.11,
+          "maintenance_capex": 130.0,
+          "value_per_share": 8.272727
+        },
+        {
+          "wacc_shift": 0.0,
+          "maintenance_capex_shift": 0.1,
+          "wacc": 0.11,
+          "maintenance_capex": 143.0,
+          "value_per_share": 7.090909
+        },
+        {
+          "wacc_shift": 0.01,
+          "maintenance_capex_shift": -0.1,
+          "wacc": 0.12,
+          "maintenance_capex": 117.0,
+          "value_per_share": 8.75
+        },
+        {
+          "wacc_shift": 0.01,
+          "maintenance_capex_shift": 0.0,
+          "wacc": 0.12,
+          "maintenance_capex": 130.0,
+          "value_per_share": 7.666667
+        },
+        {
+          "wacc_shift": 0.01,
+          "maintenance_capex_shift": 0.1,
+          "wacc": 0.12,
+          "maintenance_capex": 143.0,
+          "value_per_share": 6.583333
+        }
+      ],
+      "breakeven_maintenance_capex": 210.0,
+      "maintenance_capex_cushion": 80.0,
+      "growth_embedded": 0.0,
+      "terminal_value_pct_of_ev": 0.0,
+      "failure_conditions": [
+        "维护性资本开支高于 210.0（当前模型 130.0）时，零增长经营价值归零或转负。",
+        "若 WACC 高于模型假设 0.11，且经营现金流未能同步增长，保守价值将被下修。",
+        "EPV 是零增长假设情景，不是价值下限；若需求、价格或成本结构发生永久变化，结论失效。"
+      ],
+      "formula": "NOPAT = normalized_ebit*(1-tax_rate); owner_earnings = NOPAT + depreciation_amortization - maintenance_capex; operating_value = owner_earnings/wacc; equity_value = operating_value + excess_cash + non_operating_assets - debt - minority_interest - other_claims; value_per_share = equity_value/diluted_shares",
+      "warnings": [
+        "EPV 是假设情景，不是价值下限。"
+      ]
+    }
+  },
+  "notes": "初始版本，声明盲估；由独立发布步骤关联报价。"
+}

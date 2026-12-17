@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantbee.local/schemas/security.schema.json",
+  "title": "Security master (codes are strings with leading zeros)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "security_id",
+    "company_id",
+    "code",
+    "name",
+    "market",
+    "board",
+    "currency",
+    "is_primary",
+    "share_ratio",
+    "listed_at",
+    "status",
+    "stock_connect",
+    "stock_connect_effective_date",
+    "source"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "security_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{2,63}$"
+    },
+    "company_id": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.]+$",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "market": {
+      "enum": [
+        "SSE",
+        "SZSE",
+        "HKEX",
+        "DEMO"
+      ]
+    },
+    "board": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "is_primary": {
+      "type": "boolean"
+    },
+    "share_ratio": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "listed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "listed",
+        "delisted",
+        "suspended"
+      ]
+    },
+    "stock_connect": {
+      "enum": [
+        "northbound",
+        "southbound",
+        null
+      ]
+    },
+    "stock_connect_effective_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source": {
+      "type": "string"
+    },
+    "security_type": {
+      "enum": [
+        "ordinary_share",
+        "etf",
+        "reit",
+        "other"
+      ]
+    },
+    "lot_size": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

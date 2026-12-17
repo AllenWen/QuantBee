@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantbee.local/schemas/evidence_fact.schema.json",
+  "title": "Evidence fact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fact_id",
+    "source_id",
+    "company_id",
+    "statement",
+    "value",
+    "unit",
+    "period",
+    "period_type",
+    "basis",
+    "published_at",
+    "locator",
+    "page",
+    "retrieved_at",
+    "evidence_class",
+    "quote"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "fact_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "company_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 4
+    },
+    "value": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "period": {
+      "type": "string"
+    },
+    "period_type": {
+      "enum": [
+        "annual",
+        "quarterly_cumulative",
+        "quarterly_single",
+        "point_in_time",
+        "event",
+        "industry_annual"
+      ]
+    },
+    "basis": {
+      "enum": [
+        "consolidated",
+        "parent",
+        "company",
+        "industry",
+        "not_applicable"
+      ]
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "locator": {
+      "type": "string"
+    },
+    "page": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ]
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_class": {
+      "enum": [
+        "company_statement",
+        "external",
+        "regulatory",
+        "market_structure"
+      ]
+    },
+    "quote": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

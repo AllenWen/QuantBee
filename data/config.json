@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "data_mode": "real",
+  "math_engine_version": "qb-math-1.0.0",
+  "a_group": {
+    "min_margin_of_safety": 0.30,
+    "threshold_status": "demonstration_only_unvalidated",
+    "threshold_note": "30% 折扣门槛仅用于演示流程，尚未经过历史有效性验证；正式使用前必须重新校准。"
+  },
+  "freshness": {
+    "max_price_age_days": 7,
+    "max_fx_age_days": 7,
+    "max_research_age_days": 400
+  },
+  "valuation_not_applicable_industry_classes": [
+    "bank",
+    "insurance",
+    "broker",
+    "diversified_financial",
+    "real_estate_development"
+  ],
+  "allowed_source_types": [
+    "statutory_filing",
+    "filing_notes",
+    "exchange_inquiry",
+    "exchange_reply",
+    "regulatory_record",
+    "company_ir_official",
+    "official_industry_statistics"
+  ],
+  "forbidden_source_types": [
+    "financial_news",
+    "self_media",
+    "forum",
+    "sell_side_research",
+    "target_price",
+    "other"
+  ],
+  "required_currencies": ["CNY", "HKD"],
+  "blind_claim_states": ["declared_blind", "price_known", "price_unknown"],
+  "task_auto_limit_uncovered": 250
+}

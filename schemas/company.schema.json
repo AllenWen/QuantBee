@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantbee.local/schemas/company.schema.json",
+  "title": "Company master",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "company_id",
+    "name",
+    "short_name",
+    "industry",
+    "industry_class",
+    "company_type",
+    "company_type_rationale",
+    "jurisdiction",
+    "functional_currency",
+    "description",
+    "tags",
+    "data_status",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "company_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{2,63}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "short_name": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "industry_class": {
+      "enum": [
+        "non_financial",
+        "bank",
+        "insurance",
+        "broker",
+        "diversified_financial",
+        "real_estate_development"
+      ]
+    },
+    "company_type": {
+      "enum": [
+        "GIANT",
+        "STONE",
+        "OTHER"
+      ]
+    },
+    "company_type_rationale": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "functional_currency": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_status": {
+      "enum": [
+        "demo",
+        "real"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "listing_status": {
+      "enum": [
+        "listed",
+        "delisted",
+        "suspended"
+      ]
+    },
+    "research_coverage_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "website": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

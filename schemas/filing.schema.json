@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantbee.local/schemas/filing.schema.json",
+  "title": "Fundamental filing (cumulative vs single quarter and period vs publication date are separate)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "filing_id",
+    "company_id",
+    "form",
+    "period",
+    "period_end",
+    "published_at",
+    "period_type",
+    "basis",
+    "currency",
+    "unit",
+    "values",
+    "source_fact_ids",
+    "corrections",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "filing_id": {
+      "type": "string"
+    },
+    "company_id": {
+      "type": "string"
+    },
+    "form": {
+      "enum": [
+        "annual_report",
+        "interim_report",
+        "quarterly_report",
+        "results_announcement",
+        "prospectus",
+        "other"
+      ]
+    },
+    "period": {
+      "type": "string"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "period_type": {
+      "enum": [
+        "annual",
+        "quarterly_cumulative",
+        "quarterly_single",
+        "interim"
+      ]
+    },
+    "basis": {
+      "enum": [
+        "consolidated",
+        "parent"
+      ]
+    },
+    "currency": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "source_fact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "title": "Correction",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "published_at",
+          "reason",
+          "fields",
+          "source_fact_id"
+        ],
+        "properties": {
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 5
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "source_fact_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "restatement_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

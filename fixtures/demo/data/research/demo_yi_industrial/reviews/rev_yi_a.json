@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "review_id": "rev_yi_a",
+  "company_id": "demo_yi_industrial",
+  "research_id": "res_yi_a_initial",
+  "reviewer": "reviewer-yi-independent",
+  "reviewer_organization": "海岬独立研究",
+  "created_at": "2026-01-14T09:00:00Z",
+  "verdict": "endorse",
+  "independence_attestation": "本人未参与该研究写作，与作者及所属组织无雇佣、合作或资助关系；独立从年报附注重算并核对 B 组前提。",
+  "reasoning": "独立复算现有业务：EBIT 0.80 亿元、税率 25% 得 NOPAT 0.60 亿元，加 D&A 0.20 亿元、减维护性资本开支 0.30 亿元，所有者收益 0.50 亿元，WACC 10% 得经营价值 5.00 亿元；净现金 0，每股 5.00 元，低于 7.20 元报价，符合 B 组‘现有业务低于价格’前提。B 路线已逐项列出市场隐含改善、追加投入 1.20 亿元、2027 年 6 月期限、失败情景与验证条件，表述完整；认可列入 B 组展示，不进入 A 组。",
+  "strongest_counter_evidence": "7.20 元中已有 2.20 元/股对应尚未证实的新业务；若客户认证延迟，现有业务价值只有 5.00 元。",
+  "issues": [],
+  "needs_evidence": false,
+  "recomputation": {
+    "model_type": "epv",
+    "scenario": "conservative",
+    "currency": "CNY",
+    "normalized_ebit": 80,
+    "tax_rate": 0.25,
+    "depreciation_amortization": 20,
+    "maintenance_capex": 30,
+    "wacc": 0.1,
+    "excess_cash": 0,
+    "non_operating_assets": 0,
+    "debt": 0,
+    "minority_interest": 0,
+    "other_claims": 0,
+    "diluted_shares": 100
+  },
+  "recomputation_valuation": {
+    "engine_version": "qb-math-1.0.0",
+    "status": "OK",
+    "applicable": true,
+    "non_applicable_reason": null,
+    "model_type": "epv",
+    "scenario": "conservative",
+    "currency": "CNY",
+    "value_per_share": 5.0,
+    "equity_value": 500.0,
+    "operating_value": 500.0,
+    "normalized_ebit": 80.0,
+    "tax_rate": 0.25,
+    "nopat": 60.0,
+    "depreciation_amortization": 20.0,
+    "maintenance_capex": 30.0,
+    "owner_earnings": 50.0,
+    "wacc": 0.1,
+    "diluted_shares": 100.0,
+    "bridge": {
+      "operating_value": 500.0,
+      "plus_excess_cash": 0.0,
+      "plus_non_operating_assets": 0.0,
+      "minus_debt": 0.0,
+      "minus_minority_interest": 0.0,
+      "minus_other_claims": 0.0,
+      "equity_value": 500.0
+    },
+    "sensitivity": [
+      {
+        "wacc_shift": -0.01,
+        "maintenance_capex_shift": -0.1,
+        "wacc": 0.09,
+        "maintenance_capex": 27.0,
+        "value_per_share": 5.888889
+      },
+      {
+        "wacc_shift": -0.01,
+        "maintenance_capex_shift": 0.0,
+        "wacc": 0.09,
+        "maintenance_capex": 30.0,
+        "value_per_share": 5.555556
+      },
+      {
+        "wacc_shift": -0.01,
+        "maintenance_capex_shift": 0.1,
+        "wacc": 0.09,
+        "maintenance_capex": 33.0,
+        "value_per_share": 5.222222
+      },
+      {
+        "wacc_shift": 0.0,
+        "maintenance_capex_shift": -0.1,
+        "wacc": 0.1,
+        "maintenance_capex": 27.0,
+        "value_per_share": 5.3
+      },
+      {
+        "wacc_shift": 0.0,
+        "maintenance_capex_shift": 0.0,
+        "wacc": 0.1,
+        "maintenance_capex": 30.0,
+        "value_per_share": 5.0
+      },
+      {
+        "wacc_shift": 0.0,
+        "maintenance_capex_shift": 0.1,
+        "wacc": 0.1,
+        "maintenance_capex": 33.0,
+        "value_per_share": 4.7
+      },
+      {
+        "wacc_shift": 0.01,
+        "maintenance_capex_shift": -0.1,
+        "wacc": 0.11,
+        "maintenance_capex": 27.0,
+        "value_per_share": 4.818182
+      },
+      {
+        "wacc_shift": 0.01,
+        "maintenance_capex_shift": 0.0,
+        "wacc": 0.11,
+        "maintenance_capex": 30.0,
+        "value_per_share": 4.545455
+      },
+      {
+        "wacc_shift": 0.01,
+        "maintenance_capex_shift": 0.1,
+        "wacc": 0.11,
+        "maintenance_capex": 33.0,
+        "value_per_share": 4.272727
+      }
+    ],
+    "breakeven_maintenance_capex": 80.0,
+    "maintenance_capex_cushion": 50.0,
+    "growth_embedded": 0.0,
+    "terminal_value_pct_of_ev": 0.0,
+    "failure_conditions": [
+      "维护性资本开支高于 80.0（当前模型 30.0）时，零增长经营价值归零或转负。",
+      "若 WACC 高于模型假设 0.1，且经营现金流未能同步增长，保守价值将被下修。",
+      "EPV 是零增长假设情景，不是价值下限；若需求、价格或成本结构发生永久变化，结论失效。"
+    ],
+    "formula": "NOPAT = normalized_ebit*(1-tax_rate); owner_earnings = NOPAT + depreciation_amortization - maintenance_capex; operating_value = owner_earnings/wacc; equity_value = operating_value + excess_cash + non_operating_assets - debt - minority_interest - other_claims; value_per_share = equity_value/diluted_shares",
+    "warnings": [
+      "EPV 是假设情景，不是价值下限。"
+    ]
+  },
+  "evidence_fact_ids": [
+    "fact_yi_fy2024_operating_income",
+    "fact_yi_fy2024_depreciation_amortization",
+    "fact_yi_fy2024_maintenance_capex",
+    "fact_yi_fy2024_cash_and_debt",
+    "fact_yi_fy2024_diluted_shares"
+  ],
+  "model_name": null,
+  "notes": "B 组独立复核；模型名称不计入独立性判断。"
+}

@@ -1,0 +1,342 @@
+{
+  "generated_at": "2026-12-17T08:43:26Z",
+  "as_of": "2026-12-17T00:00:00Z",
+  "companies": {
+    "gz_moutai": {
+      "company_id": "gz_moutai",
+      "source_id": "src_moutai_ar2025_summary",
+      "filing_id": "fin_moutai_fy2025",
+      "url": "http://static.cninfo.com.cn/finalpage/2026-04-17/1225114731.PDF",
+      "source_type": "statutory_filing",
+      "published_at": "2026-04-17T00:00:00Z",
+      "document_pages": 7,
+      "facts_extracted": 9,
+      "filing_values": {
+        "revenue": 168838.102515,
+        "profit_before_tax": 114755.261605,
+        "net_income": 82320.067102,
+        "net_income_deducted_nonrecurring": 82293.107655,
+        "operating_cash_flow": 61522.204989,
+        "total_assets": 303834.844021,
+        "equity_attributable": 244637.811032,
+        "basic_eps": 65.66,
+        "shares_outstanding": 1252.270215
+      },
+      "verification": {
+        "company_id": "gz_moutai",
+        "document_sha256": "62c95632c49ae215d8b013e61b67165ae0651c8bf03e64537ef1e16d851c02ea",
+        "document_sha256_matches_import": true,
+        "checks": [
+          {
+            "field": "revenue",
+            "status": "pass",
+            "unit": "CNY",
+            "pdf_page": 4,
+            "raw_value": 168838102514.79,
+            "stored_fact_value": 168838102514.79,
+            "filing_value_normalized": 168838.102515,
+            "expected_normalized": 168838.102515,
+            "snippet": ",668,571,607.43营业收入168,838,102,514.79170,899,152,276.34-1.2114"
+          },
+          {
+            "field": "profit_before_tax",
+            "status": "pass",
+            "unit": "CNY",
+            "pdf_page": 4,
+            "raw_value": 114755261605.08,
+            "stored_fact_value": 114755261605.08,
+            "filing_value_normalized": 114755.261605,
+            "expected_normalized": 114755.261605,
+            "snippet": ",693,604,994.14利润总额114,755,261,605.08119,638,578,194.46-4.0810"
+          },
+          {
+            "field": "net_income",
+            "status": "pass",
+            "unit": "CNY",
+            "pdf_page": 4,
+            "raw_value": 82320067101.68,
+            "stored_fact_value": 82320067101.68,
+            "filing_value_normalized": 82320.067102,
+            "expected_normalized": 82320.067102,
+            "snippet": ",662,553,689.81归属于上市公司股东的净利润82,320,067,101.6886,228,146,421.62-4.5374,"
+          },
+          {
+            "field": "net_income_deducted_nonrecurring",
+            "status": "pass",
+            "unit": "CNY",
+            "pdf_page": 4,
+            "raw_value": 82293107655.25,
+            "stored_fact_value": 82293107655.25,
+            "filing_value_normalized": 82293.107655,
+            "expected_normalized": 82293.107655,
+            "snippet": ",734,071,550.75归属于上市公司股东的扣除非经常性损益的净利润82,293,107,655.2586,240,905,977.42-4.5874,"
+          },
+          {
+            "field": "operating_cash_flow",
+            "status": "pass",
+            "unit": "CNY",
+            "pdf_page": 4,
+            "raw_value": 61522204989.35,
+            "stored_fact_value": 61522204989.35,
+            "filing_value_normalized": 61522.204989,
+            "expected_normalized": 61522.204989,
+            "snippet": ",752,564,425.52经营活动产生的现金流量净额61,522,204,989.3592,463,692,168.43-33.4666"
+          },
+          {
+            "field": "total_assets",
+            "status": "pass",
+            "unit": "CNY",
+            "pdf_page": 4,
+            "raw_value": 303834844021.44,
+            "stored_fact_value": 303834844021.44,
+            "filing_value_normalized": 303834.844021,
+            "expected_normalized": 303834.844021,
+            "snippet": "本年比上年增减(%)2023年总资产303,834,844,021.44298,944,579,918.701.64272"
+          },
+          {
+            "field": "equity_attributable",
+            "status": "pass",
+            "unit": "CNY",
+            "pdf_page": 4,
+            "raw_value": 244637811032.18,
+            "stored_fact_value": 244637811032.18,
+            "filing_value_normalized": 244637.811032,
+            "expected_normalized": 244637.811032,
+            "snippet": ",699,660,092.25归属于上市公司股东的净资产244,637,811,032.18233,105,984,399.474.95215"
+          },
+          {
+            "field": "basic_eps",
+            "status": "pass",
+            "unit": "CNY/share",
+            "pdf_page": 4,
+            "raw_value": 65.66,
+            "stored_fact_value": 65.66,
+            "filing_value_normalized": 65.66,
+            "expected_normalized": 65.66,
+            "snippet": "减少3.49个百分点34.19基本每股收益（元／股）65.6668.64-4.3459.49稀释每股收益（元／股）65.6"
+          },
+          {
+            "field": "shares_outstanding",
+            "status": "pass",
+            "unit": "shares",
+            "pdf_page": 2,
+            "raw_value": 1252270215,
+            "stored_fact_value": 1252270215,
+            "filing_value_normalized": 1252.270215,
+            "expected_normalized": 1252.270215,
+            "snippet": "截至2026年3月31日，公司总股本为1,252,270,215股，回购专用证券账户中的股份数为794,176股，总"
+          }
+        ],
+        "summary": {
+          "requested": 9,
+          "passed": 9,
+          "failed": 0,
+          "missing": 0,
+          "pass_ratio": 1.0
+        },
+        "method": "在验证时重新从原始 PDF 提取标签对应数值，与已写入的 evidence fact（原披露值）和 filing（归一化 CNY million / million shares）逐项比对；不是引用缓存值。"
+      }
+    },
+    "tencent_holdings": {
+      "company_id": "tencent_holdings",
+      "source_id": "src_tencent_ar2025",
+      "filing_id": "fin_tencent_fy2025",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901232_c.pdf",
+      "source_type": "statutory_filing",
+      "published_at": "2026-04-09T09:21:00Z",
+      "document_pages": 282,
+      "facts_extracted": 14,
+      "filing_values": {
+        "revenue": 751766.0,
+        "gross_profit": 422593.0,
+        "operating_income": 241562.0,
+        "profit_before_tax": 277249.0,
+        "net_income_total": 229801.0,
+        "net_income": 224842.0,
+        "basic_eps": 24.749,
+        "diluted_eps": 24.153,
+        "operating_cash_flow": 303052.0,
+        "total_assets": 2038986.0,
+        "equity_attributable": 1154152.0,
+        "total_equity": 1241065.0,
+        "total_liabilities": 797921.0,
+        "shares_outstanding": 9120.235999
+      },
+      "verification": {
+        "company_id": "tencent_holdings",
+        "document_sha256": "d19f183452e9b8d0c47bcb7543dcbf435b585b2610759b42c0cba7c13f7361c7",
+        "document_sha256_matches_import": true,
+        "checks": [
+          {
+            "field": "revenue",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 130,
+            "raw_value": 751766.0,
+            "stored_fact_value": 751766.0,
+            "filing_value_normalized": 751766.0,
+            "expected_normalized": 751766.0,
+            "snippet": "務229,435211,956其他8,0777,7596751,766660,257收入成本7(329,173)(311,011)毛利"
+          },
+          {
+            "field": "gross_profit",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 130,
+            "raw_value": 422593.0,
+            "stored_fact_value": 422593.0,
+            "filing_value_normalized": 422593.0,
+            "expected_normalized": 422593.0,
+            "snippet": "9,173)(311,011)毛利422,593349,246銷售及市場推廣開支7(41,727)(36,388"
+          },
+          {
+            "field": "operating_income",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 130,
+            "raw_value": 241562.0,
+            "stored_fact_value": 241562.0,
+            "filing_value_normalized": 241562.0,
+            "expected_normalized": 241562.0,
+            "snippet": "淨額8(3,177)8,002經營盈利241,562208,099投資收益╱（虧損）淨額及其他910,1684,18"
+          },
+          {
+            "field": "profit_before_tax",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 130,
+            "raw_value": 277249.0,
+            "stored_fact_value": 277249.0,
+            "filing_value_normalized": 277249.0,
+            "expected_normalized": 277249.0,
+            "snippet": "）淨額23,74025,176除稅前盈利277,249241,485所得稅開支12(a)(47,448)(45,018"
+          },
+          {
+            "field": "net_income_total",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 130,
+            "raw_value": 229801.0,
+            "stored_fact_value": 229801.0,
+            "filing_value_normalized": 229801.0,
+            "expected_normalized": 229801.0,
+            "snippet": "47,448)(45,018)年度盈利229,801196,467下列人士應佔：本公司權益持有人224,842194"
+          },
+          {
+            "field": "net_income",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 130,
+            "raw_value": 224842.0,
+            "stored_fact_value": 224842.0,
+            "filing_value_normalized": 224842.0,
+            "expected_normalized": 224842.0,
+            "snippet": "1196,467下列人士應佔：本公司權益持有人224,842194,073非控制性權益4,9592,394229,80119"
+          },
+          {
+            "field": "basic_eps",
+            "status": "pass",
+            "unit": "CNY/share",
+            "pdf_page": 130,
+            "raw_value": 24.749,
+            "stored_fact_value": 24.749,
+            "filing_value_normalized": 24.749,
+            "expected_normalized": 24.749,
+            "snippet": "應佔每股盈利（每股人民幣元）－基本13(a)24.74920.938－攤薄13(b)24.15320.486載於第14"
+          },
+          {
+            "field": "diluted_eps",
+            "status": "pass",
+            "unit": "CNY/share",
+            "pdf_page": 130,
+            "raw_value": 24.153,
+            "stored_fact_value": 24.153,
+            "filing_value_normalized": 24.153,
+            "expected_normalized": 24.153,
+            "snippet": "a)24.74920.938－攤薄13(b)24.15320.486載於第140頁至第272頁的附註乃此等綜合財務報表"
+          },
+          {
+            "field": "operating_cash_flow",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 139,
+            "raw_value": 303052.0,
+            "stored_fact_value": 303052.0,
+            "filing_value_normalized": 303052.0,
+            "expected_normalized": 303052.0,
+            "snippet": "44,699)(46,184)經營活動所得現金流量淨額303,052258,521投資活動現金流量業務合併產生的付款（扣除取得附屬公"
+          },
+          {
+            "field": "total_assets",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 132,
+            "raw_value": 2038986.0,
+            "stored_fact_value": 2038986.0,
+            "filing_value_normalized": 2038986.0,
+            "expected_normalized": 2038986.0,
+            "snippet": "9595,460496,180資產總額2,038,9861,780,995"
+          },
+          {
+            "field": "equity_attributable",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 133,
+            "raw_value": 1154152.0,
+            "stored_fact_value": 1154152.0,
+            "filing_value_normalized": 1154152.0,
+            "expected_normalized": 1154152.0,
+            "snippet": "0,49447,129保留盈利1,010,436892,0301,154,152973,548非控制性權益86,91380,348權益總額1,2"
+          },
+          {
+            "field": "total_equity",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 133,
+            "raw_value": 1241065.0,
+            "stored_fact_value": 1241065.0,
+            "filing_value_normalized": 1241065.0,
+            "expected_normalized": 1241065.0,
+            "snippet": "性權益86,91380,348權益總額1,241,0651,053,896負債非流動負債借款36208,369146,521"
+          },
+          {
+            "field": "total_liabilities",
+            "status": "pass",
+            "unit": "CNY million",
+            "pdf_page": 134,
+            "raw_value": 797921.0,
+            "stored_fact_value": 797921.0,
+            "filing_value_normalized": 797921.0,
+            "expected_normalized": 797921.0,
+            "snippet": "7412,751396,909負債總額797,921727,099權益及負債總額2,038,9861,780,995"
+          },
+          {
+            "field": "shares_outstanding",
+            "status": "pass",
+            "unit": "shares",
+            "pdf_page": 244,
+            "raw_value": 9120235999,
+            "stored_fact_value": 9120235999,
+            "filing_value_normalized": 9120.235999,
+            "expected_normalized": 9120.235999,
+            "snippet": ")其他––146–226372於二零二五年十二月三十一日9,120,235,999–63,796(3,450)(7,124)53,2"
+          }
+        ],
+        "summary": {
+          "requested": 14,
+          "passed": 14,
+          "failed": 0,
+          "missing": 0,
+          "pass_ratio": 1.0
+        },
+        "method": "在验证时重新从原始 PDF 提取标签对应数值，与已写入的 evidence fact（原披露值）和 filing（归一化 CNY million / million shares）逐项比对；不是引用缓存值。"
+      }
+    }
+  },
+  "all_passed": true,
+  "summary": {
+    "companies_requested": 2,
+    "companies_present": 2,
+    "failed_companies": 0
+  }
+}

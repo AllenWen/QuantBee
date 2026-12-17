@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-01-21T23:59:59Z",
+  "is_demo": true,
+  "alerts": [
+    {
+      "company_id": "demo_jia_consumer",
+      "company_name": "甲消费股份有限公司（虚构演示）",
+      "short_name": "甲消费",
+      "alert_id": "alert_9f84ceb1bc",
+      "type": "evidence_change",
+      "severity": "medium",
+      "date": "2026-01-20T12:00:00Z",
+      "title": "甲消费：新证据经独立裁决，采纳一套假设并重新计算",
+      "old_judgment": "争议假设：res_jia_c_rebuttal（9.0 CNY）；res_jia_a_initial（12.0 CNY）",
+      "new_fact": "裁决 adj_jia_f 采纳 res_jia_e_supplement：维护性资本开支取 1.05 亿元/年：仅计二期剩余支出；EBIT 2.00 亿元、税率 25%、D&A 0.60 亿元、WACC 10% 等其余假设不变。；重算保守价值 11.5 CNY。",
+      "link": "/company/demo_jia_consumer/",
+      "detail_ref": "adj_jia_f"
+    },
+    {
+      "company_id": "demo_yi_industrial",
+      "company_name": "乙工业设备股份有限公司（虚构演示）",
+      "short_name": "乙工业",
+      "alert_id": "alert_80d58572c8",
+      "type": "price_update",
+      "severity": "low",
+      "date": "2026-01-20T07:00:00Z",
+      "title": "乙工业：仅报价变化，折价随价格更新",
+      "old_judgment": "经营假设与保守每股价值维持 5.0 CNY（研究版本 res_yi_a_initial）",
+      "new_fact": "最新报价 7.2 CNY（2026-01-20T07:00:00Z），折价 -44.00%；未改写现金流假设。",
+      "link": "/company/demo_yi_industrial/",
+      "detail_ref": "DEMO_YI_A"
+    }
+  ]
+}

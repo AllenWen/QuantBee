@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantbee.local/schemas/task_claim.schema.json",
+  "title": "Task claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "claim_id",
+    "task_id",
+    "agent_id",
+    "claimed_at",
+    "expires_at",
+    "base_commit",
+    "renewal_of"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "claim_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "claimed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "base_commit": {
+      "type": "string"
+    },
+    "renewal_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

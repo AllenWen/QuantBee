@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantbee.local/schemas/review.schema.json",
+  "title": "QuantBee independent review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "review_id", "company_id", "research_id", "reviewer",
+    "reviewer_organization", "created_at", "verdict", "independence_attestation",
+    "reasoning", "strongest_counter_evidence", "issues", "needs_evidence",
+    "recomputation", "recomputation_valuation", "evidence_fact_ids", "model_name", "notes"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "review_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"},
+    "company_id": {"type": "string"},
+    "research_id": {"type": "string"},
+    "reviewer": {"type": "string", "minLength": 2},
+    "reviewer_organization": {"type": "string", "minLength": 2},
+    "created_at": {"type": "string", "format": "date-time"},
+    "verdict": {"enum": ["endorse", "reject"]},
+    "independence_attestation": {"type": "string", "minLength": 20},
+    "reasoning": {"type": "string", "minLength": 10},
+    "strongest_counter_evidence": {"type": "string", "minLength": 10},
+    "issues": {"type": "array", "items": {"type": "string"}},
+    "needs_evidence": {"type": "boolean"},
+    "recomputation": {"type": ["object", "null"]},
+    "recomputation_valuation": {"type": ["object", "null"]},
+    "evidence_fact_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "model_name": {"type": ["string", "null"]},
+    "notes": {"type": ["string", "null"]}
+  }
+}

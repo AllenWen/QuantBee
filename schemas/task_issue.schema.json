@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantbee.local/schemas/task_issue.schema.json",
+  "title": "Task issue (a question, not a person's assignment)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "question",
+    "company_id",
+    "task_type",
+    "materials",
+    "missing_evidence",
+    "acceptance_criteria",
+    "priority",
+    "blind",
+    "created_at",
+    "origin",
+    "context_refs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[a-zA-Z0-9_-]{3,80}$"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 6
+    },
+    "company_id": {
+      "type": "string"
+    },
+    "task_type": {
+      "enum": [
+        "discover_company",
+        "business_research",
+        "evidence_gathering",
+        "independent_valuation",
+        "financial_verification",
+        "bear_case",
+        "financial_update",
+        "industry_comparison"
+      ]
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "acceptance_criteria": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "integer"
+    },
+    "blind": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "origin": {
+      "enum": [
+        "manual",
+        "auto_gap",
+        "dispute",
+        "stale",
+        "evidence_gap"
+      ]
+    },
+    "context_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

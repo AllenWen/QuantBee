@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-01-21T23:59:59Z",
+  "is_demo": true,
+  "threshold": 0.3,
+  "threshold_status": "demonstration_only_unvalidated",
+  "threshold_note": "30% 折扣门槛仅用于演示流程，尚未经过历史有效性验证；正式使用前必须重新校准。",
+  "a_group": [
+    {
+      "company_id": "demo_jia_consumer",
+      "name": "甲消费股份有限公司（虚构演示）",
+      "short_name": "甲消费",
+      "security_id": "DEMO_JIA_A",
+      "ticker": "DEMO01",
+      "market": "DEMO",
+      "currency": "CNY",
+      "price": 7.8,
+      "price_date": "2026-01-20T07:00:00Z",
+      "conservative_value": 11.5,
+      "base_value": 14.9266,
+      "stress_value": 8.2727,
+      "margin_of_safety": 0.321739,
+      "company_type": "OTHER",
+      "company_type_label": "其他/待定",
+      "investment_route": "VALUE",
+      "investment_route_label": "A 组 · 价值",
+      "why_undervalued": "市场仍按‘全部 6.50 亿元都要在未来发生’定价，但一期已完成；剩余义务对应的所有者收益为 1.05 亿元/年，零增长 EPV 明显高于当前报价。",
+      "strongest_counter_evidence": "回复只给年均值，未给出二期逐年支出；若二期集中在前期投入，或同时带来更高营运资金占用，实际年度自由现金流可能低于平均值。",
+      "thesis": "交易所 2026-01-18 回复确认：设备更新一期（占计划 50%）已于 2025 年 12 月完工转固，剩余二期分五年实施，年均维护性资本开支 1.05 亿元。按 1.05 亿元计算，现有业务保守价值 11.50 元/股。",
+      "key_unknowns": [
+        "二期剩余支出在五年内的年度分布",
+        "二期是否包含提升产能的扩张部分",
+        "新设备投产后能耗与良率能否达到披露目标"
+      ],
+      "review_at": "2026-01-20T12:00:00Z",
+      "reviewed_by": "agent-zeta",
+      "review_status_label": "已独立复核",
+      "coverage": "adjudicated",
+      "coverage_label": "已裁决复核",
+      "trend": "IMPROVING",
+      "trend_label": "改善",
+      "listings_count": 1,
+      "b_route": null,
+      "basis_research_id": "res_jia_e_supplement"
+    }
+  ],
+  "b_group": [
+    {
+      "company_id": "demo_yi_industrial",
+      "name": "乙工业设备股份有限公司（虚构演示）",
+      "short_name": "乙工业",
+      "security_id": "DEMO_YI_A",
+      "ticker": "DEMO02",
+      "market": "DEMO",
+      "currency": "CNY",
+      "price": 7.2,
+      "price_date": "2026-01-20T07:00:00Z",
+      "conservative_value": 5.0,
+      "base_value": null,
+      "stress_value": null,
+      "margin_of_safety": -0.44,
+      "company_type": "STONE",
+      "company_type_label": "冷门细分",
+      "investment_route": "CHANGE",
+      "investment_route_label": "B 组 · 变化",
+      "why_undervalued": "本条目不是‘现有业务低估’。市场可能低估新产品线成功后的增量现金流，也可能高估其成功率；只有验证条件逐项达成，变化路线才成立。",
+      "strongest_counter_evidence": "报价已高于现有业务价值 44%；若新产品客户认证延迟或良率不达标，现有业务价值 5.00 元/股意味着下行空间。市场要求的改善并不低。",
+      "thesis": "乙工业现有设备业务在下行周期中仅值约 5.00 元/股；市场报价 7.20 元已经提前支付了新产品线的部分成功。若 1.20 亿元追加投入能在 2027 年 6 月前形成量产并达到披露的客户验证条件，增量每股现金流可能超过市场隐含要求。",
+      "key_unknowns": [
+        "新产品线的客户验证时点与订单可见度",
+        "1.20 亿元追加投入是否足够覆盖量产爬坡",
+        "现有业务客户集中度与应收账龄变化"
+      ],
+      "review_at": "2026-01-14T09:00:00Z",
+      "reviewed_by": "reviewer-yi-independent",
+      "review_status_label": "已独立复核",
+      "coverage": "reviewed",
+      "coverage_label": "已复核",
+      "trend": "IMPROVING",
+      "trend_label": "改善",
+      "listings_count": 1,
+      "b_route": {
+        "market_implied_improvement": "按 7.20 元报价、1.00 亿股计算，股权价值 7.20 亿元；扣除现有业务价值 5.00 亿元，市场已要求新增业务价值 2.20 亿元，按 10% 折现率相当于永续新增 FCFF 约 0.22 亿元/年（零增长）。",
+        "incremental_investment": "新增产线资本开支预算 1.20 亿元，分两年投入，拟由经营现金流与现有授信覆盖；不摊入现有业务维护性资本开支。",
+        "deadline": "2027 年 6 月前完成客户验证并实现量产",
+        "failure_scenario": "客户验证延迟超过 2027 年 6 月或量产良率低于 90%，新增业务价值低于 2.20 亿元，报价将向现有业务价值 5.00 元/股回归。",
+        "verification_conditions": [
+          "交易所公告/年报披露新产品订单与产能利用率",
+          "季度经营现金流与追加资本开支进度",
+          "现有业务客户集中度与应收账龄变化"
+        ]
+      },
+      "basis_research_id": "res_yi_a_initial",
+      "existing_value_gap": -0.44
+    }
+  ],
+  "a_group_note": "A 组按折价从高到低排序；须经独立复核、无关键未决争议、无重大未解决风险，资料与报价有效，且折价达到事前门槛。",
+  "b_group_note": "B 组变化路线独立展示，不参与 A 组排名；假设现有业务价值低于当前价格，新增变化可能带来超预期每股现金流。"
+}
