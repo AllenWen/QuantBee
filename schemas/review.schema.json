@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "复核者对指定研究内容的独立复核；金额用财报币种完整单位",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_id",
+    "report_id",
+    "report_sha256",
+    "reviewer",
+    "reviewed_on",
+    "evidence_ids",
+    "checks",
+    "recalculation",
+    "verdict",
+    "judgement"
+  ],
+  "properties": {
+    "review_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+    },
+    "report_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+    },
+    "report_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "reviewer": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+    },
+    "reviewed_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original",
+        "calculation",
+        "assumptions"
+      ],
+      "properties": {
+        "original": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "passed",
+            "note"
+          ],
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 6
+            }
+          }
+        },
+        "calculation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "passed",
+            "note"
+          ],
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 6
+            }
+          }
+        },
+        "assumptions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "passed",
+            "note"
+          ],
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 6
+            }
+          }
+        }
+      }
+    },
+    "recalculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formula",
+        "currency",
+        "unit",
+        "owner_earnings",
+        "conservative_dcf",
+        "base_dcf"
+      ],
+      "properties": {
+        "formula": {
+          "const": "qb-dcf-v1"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "unit": {
+          "const": "UNIT"
+        },
+        "owner_earnings": {
+          "type": "number"
+        },
+        "conservative_dcf": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "base_dcf": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "verdict": {
+      "enum": [
+        "APPROVE",
+        "NEEDS_WORK",
+        "MATERIAL_OBJECTION"
+      ]
+    },
+    "judgement": {
+      "type": "string",
+      "pattern": "\\S",
+      "minLength": 6
+    }
+  }
+}

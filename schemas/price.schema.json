@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "一证券一日一份价格与股本快照；市值仅由程序计算",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ticker",
+    "currency",
+    "price_date",
+    "price",
+    "shares_outstanding",
+    "price_source",
+    "price_unit",
+    "share_unit"
+  ],
+  "properties": {
+    "ticker": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "price_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "shares_outstanding": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "price_source": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "price_unit": {
+      "const": "PER_SHARE"
+    },
+    "share_unit": {
+      "const": "SHARE"
+    },
+    "shares_note": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "fx": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_currency",
+        "fx_rate",
+        "fx_date",
+        "fx_source"
+      ],
+      "properties": {
+        "from_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "fx_rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fx_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "fx_source": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    }
+  }
+}
