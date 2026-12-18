@@ -1,0 +1,81 @@
+import { Building2, ScanSearch, TrendingDown, TrendingUp } from 'lucide-react';
+import type { MarketIndex } from '@/lib/types';
+import { number, percent } from '@/lib/format';
+import { AsOf } from './Common';
+
+export function RadarBanner({ index }: { index: MarketIndex }) {
+  const { counts, as_of, thresholds } = index;
+  const stats = [
+    { label: '覆盖公司', value: counts.total, icon: Building2, color: '#f8fafc' },
+    { label: '深度低估', value: counts.deep_value, icon: ScanSearch, color: '#ffcb44',
+      note: `≥ ${percent(thresholds.deep_value, false, '%', 0)}` },
+    { label: '经营变好', value: counts.by_trend.IMPROVING, icon: TrendingUp, color: '#52d7b3' },
+    { label: '经营变差', value: counts.by_trend.DETERIORATING, icon: TrendingDown, color: '#ff8387' },
+  ];
+  return (
+    <section className="radar-banner" aria-label="市场概览">
+      <RadarArt />
+      <div className="banner-heading">
+        <h1 className="page-title">低估公司雷达</h1>
+        <AsOf date={as_of} />
+      </div>
+      <dl className="banner-stats">
+        {stats.map(({ label, value, icon: Icon, color, note }) => (
+          <div key={label}>
+            <dt><Icon size={17} color={color} />{label}{note && <small>{note}</small>}</dt>
+            <dd style={{ color }}>{number(value ?? 0, 0)}<span>家</span></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+// Decorative scope. The quantitative charts below use reported annual data only.
+function RadarArt() {
+  return (
+    <svg className="radar-art" viewBox="0 0 600 208" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+      <defs>
+        <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+          <path d="M26 0H0V26" stroke="#71829b" opacity=".34" />
+          <circle cx="0" cy="0" r="1.4" fill="#8593a9" opacity=".5" />
+        </pattern>
+        <linearGradient id="fade"><stop stopColor="#fff" stopOpacity="0" /><stop offset=".46" stopColor="#fff" /></linearGradient>
+        <mask id="art-edge"><rect width="600" height="208" fill="url(#fade)" /></mask>
+        <radialGradient id="glow"><stop stopColor="#ffcd45" stopOpacity=".62" /><stop offset="1" stopColor="#ffb537" stopOpacity="0" /></radialGradient>
+        <linearGradient id="ray"><stop stopColor="#ffdb67" /><stop offset=".75" stopColor="#ffd246" /><stop offset="1" stopColor="#ffce59" stopOpacity="0" /></linearGradient>
+      </defs>
+      <g mask="url(#art-edge)">
+        <rect width="600" height="208" fill="url(#grid)" />
+        <g transform="translate(364 125)">
+          <g stroke="#efbb49">
+            {[44, 92, 140, 188, 236, 284].map((r, i) => (
+              <circle key={r} r={r} opacity={0.48 - i * 0.075} strokeWidth=".9" />
+            ))}
+            {[70, 164, 212].map(r => <circle key={r} r={r} strokeDasharray="1.1 5.5" opacity=".45" />)}
+            {[0, 30, 60, 90, 120, 150].map(deg => (
+              <path key={deg} d="M-304 0H304" transform={`rotate(${deg})`} strokeDasharray="4 4" opacity=".28" strokeWidth=".8" />
+            ))}
+            <circle r="144" strokeDasharray=".85 5.43" strokeWidth="4" opacity=".38" />
+            <circle r="192" strokeDasharray=".9 7.48" strokeWidth="5" opacity=".25" />
+          </g>
+          <g transform="rotate(-32)">
+            {Array.from({ length: 36 }, (_, i) => (
+              <path key={i} d="M0 0L260 0A260 260 0 0 0 259.4 -18Z" fill="#ffba25"
+                transform={`rotate(${-i * 2})`} opacity={0.24 * (1 - i / 36) ** 2} />
+            ))}
+            <path d="M0 0H249" stroke="url(#ray)" strokeWidth="5" opacity=".17" />
+            <path d="M0 0H249" stroke="url(#ray)" strokeWidth="1.45" />
+          </g>
+          {[[0, 0, 4], [-65, -54, 3.4], [87, -75, 4], [137, 30, 2.6], [-157, 37, 3.2], [39, 46, 2.1], [214, -58, 2.3], [-194, -91, 1.9]].map(([x, y, r]) => (
+            <g key={x} transform={`translate(${x} ${y})`}>
+              <circle r={r * 5} fill="url(#glow)" />
+              {r > 3 && <circle r={r * 2.4} stroke="#ffd156" opacity=".48" />}
+              <circle r={r} fill="#ffda61" />
+            </g>
+          ))}
+        </g>
+      </g>
+    </svg>
+  );
+}
