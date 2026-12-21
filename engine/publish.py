@@ -1,0 +1,605 @@
+"""发布程序：合并任务、研究报告、独立复核与市场快照，生成全部公开结果。
+
+读取（只读输入层）::
+
+    data/issuers/  data/securities/  data/financials/  data/prices/
+    data/tasks/    data/reports/     data/reviews/
+
+生成（只写这些公开路径，任何 Agent 不得手工修改）::
+
+    data/public/companies/{issuer_id}.json   发行主体完整公开档案
+    data/companies/{ticker}.json             兼容的按证券轻量视图
+    data/index.json                          兼容总索引（含覆盖范围与被拒清单）
+    data/public/tasks.json                   公开研究任务列表
+
+发布规则（全部程序化，详见 README）
+--------------------------------
+1. 只有通过独立复核（APPROVE，且内容哈希仍与研究报告一致）的研究才生成主要研究结论；
+   没有已复核研究时公开状态保持 UNRESEARCHED。
+2. 存在有效 DISPUTED 复核，或两份已复核研究的长期结论方向冲突时，双方报告都保留，
+   公司标记为有争议并从主要推荐列表移除；不得平均两个估值。
+3. 研究估值数字冻结自研究文件（财报币种），发布时只按当前价格与汇率重算折价；
+   价格刷新不修改研究或复核文件。
+4. 同一发行主体的每只上市证券分别计算价格、市值与折价；不同币种不合并、不平均。
+5. 输出全部由输入推导（generated_at 取输入中的最晚日期），重复运行逐字节一致。
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from . import math_dcf, records
+from .records import Snapshot, encode, market_cap, require, save, validate
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data'
+
+DEEP_VALUE_THRESHOLD = 0.30
+DEFAULT_DISCOUNT_RATE = math_dcf.DEFAULT_DISCOUNT_RATE
+DEFAULT_BASE_GROWTH = math_dcf.DEFAULT_BASE_GROWTH
+
+COVERAGE = ('同步子集：仅覆盖已同步财务与行情的沪深 A 股与港股通发行人，不是全市场；'
+            '证据仅限法定披露、交易所文件与公司官方 IR。')
+
+TRACK_RANK = {'GIANT': 2, 'STONE': 1, 'OTHER': 0}
+
+
+# ---------------------------------------------------------------------------
+# 数学初筛（无研究介入；与已复核研究估值共用 math_dcf，不另写公式）
+# ---------------------------------------------------------------------------
+def _sorted_years(financials_doc: dict) -> list[dict]:
+    return sorted(financials_doc['financials'], key=lambda row: row['period_end'])
+
+
+def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, security: dict) -> dict:
+    """最新财年 + 引擎默认假设的零增长初筛；只作雷达排序，不是研究结论。"""
+    out = {'basis': 'SCREEN', 'status': None, 'reason': None, 'method': 'ocf_minus_capex',
+           'period': None, 'owner_earnings': None, 'net_cash': None, 'discount_rate': DEFAULT_DISCOUNT_RATE,
+           'base_growth_rate': DEFAULT_BASE_GROWTH, 'conservative_dcf': None, 'base_dcf': None,
+           'margin_of_safety': None}
+    currency = security['currency']
+    financial_currency = fin['currency'] if fin else currency
+    row = _sorted_years(fin)[-1] if fin and fin['financials'] else None
+    if issuer['is_financial_or_reit']:
+        out['status'], out['reason'] = 'VALUATION_NOT_APPLICABLE', 'financial_or_reit'
+        return out
+    if row is None or row.get('ocf') is None or row.get('capex') is None:
+        out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'missing_financials'
+        return out
+    out['period'] = f"FY{row['year']}"
+    fx = (quote or {}).get('fx')
+    if financial_currency != currency and not (fx and fx.get('fx_rate')):
+        out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'fx_unavailable'
+        out['owner_earnings'] = round(math_dcf.owner_earnings_from_ocf(row['ocf'], row['capex']), 2)
+        return out
+    result = math_dcf.value_company(
+        owner_earnings=math_dcf.owner_earnings_from_ocf(row['ocf'], row['capex']),
+        net_cash=row.get('net_cash') or 0.0,
+        market_cap=market_cap(quote),
+        discount_rate=DEFAULT_DISCOUNT_RATE, base_growth_rate=DEFAULT_BASE_GROWTH,
+        currency=currency, financial_currency=financial_currency,
+        fx_rate=(fx or {}).get('fx_rate'), fx_date=(fx or {}).get('fx_date'),
+        fx_source=(fx or {}).get('fx_source'), period=out['period'])
+    out.update(status=result['valuation_status'], reason=result['valuation_reason'],
+               owner_earnings=result['valuation_inputs'].get('owner_earnings'),
+               net_cash=result['valuation_inputs'].get('net_cash'),
+               conservative_dcf=result['conservative_dcf'], base_dcf=result['base_dcf'],
+               margin_of_safety=result['margin_of_safety'])
+    return out
+
+
+def screen_bucket(screen: dict) -> str:
+    if screen['status'] == 'VALUATION_NOT_APPLICABLE':
+        return 'NOT_APPLICABLE'
+    if screen['status'] != 'OK' or screen['margin_of_safety'] is None:
+        return 'INSUFFICIENT_DATA'
+    margin = screen['margin_of_safety']
+    if margin >= DEEP_VALUE_THRESHOLD:
+        return 'DEEP_VALUE'
+    if margin > 0:
+        return 'MODEST'
+    return 'NOT_CHEAP'
+
+
+def screening_reason(screen: dict) -> str:
+    if screen['status'] == 'VALUATION_NOT_APPLICABLE':
+        return 'financial_or_reit'
+    if screen['status'] != 'OK':
+        return screen['reason'] or 'missing_financials'
+    if screen['margin_of_safety'] is None:
+        return 'missing_market_cap'
+    if screen['margin_of_safety'] > 0:
+        return 'shallow_discount'
+    return 'rich_valuation'
+
+
+# ---------------------------------------------------------------------------
+# 已复核研究估值：数字冻结自研究文件，折价按当前价格重算
+# ---------------------------------------------------------------------------
+def research_valuation(report: dict, quote: dict | None, security: dict,
+                       financial_currency: str, *, is_financial_or_reit: bool = False) -> dict | None:
+    if is_financial_or_reit:
+        return {'research_id': report['research_id'], 'decision_as_of': report['decision_as_of'],
+                'method': None, 'period': None, 'currency': security['currency'],
+                'financial_currency': financial_currency, 'fx': None, 'owner_earnings': None,
+                'conservative_dcf': None, 'base_dcf': None, 'margin_of_safety': None,
+                'status': 'VALUATION_NOT_APPLICABLE', 'reason': 'financial_or_reit',
+                'net_cash_policy': None}
+    calc = report['calculation']
+    cons_fin, base_fin, oe = calc['conservative_dcf'], calc['base_dcf'], calc['owner_earnings']
+    mc = market_cap(quote)
+    fx = (quote or {}).get('fx')
+    convert = financial_currency != security['currency']
+    if convert:
+        rate = float(fx['fx_rate']) if fx and fx.get('fx_rate') else None
+        fx_out = dict(fx) if rate else None
+    else:
+        rate, fx_out = 1.0, None
+    reason = None
+    cons_sec = base_sec = None
+    if cons_fin is None or rate is None:
+        reason = 'missing_financials' if cons_fin is None else 'fx_unavailable'
+    else:
+        cons_sec = round(cons_fin * rate, 2)
+        base_sec = round(base_fin * rate, 2) if base_fin is not None else None
+        if mc is None:
+            reason = 'missing_market_cap'
+    margin = math_dcf.margin_of_safety(mc, cons_sec) if cons_sec is not None else None
+    return {
+        'research_id': report['research_id'],
+        'decision_as_of': report['decision_as_of'],
+        'method': report['assumptions']['method'],
+        'period': f"FY{report['period_end'][:4]}",
+        'currency': security['currency'],
+        'financial_currency': financial_currency,
+        'fx': fx_out,
+        'owner_earnings': oe,
+        'conservative_dcf': cons_sec,
+        'base_dcf': base_sec,
+        'margin_of_safety': margin,
+        'status': 'OK' if margin is not None else 'INSUFFICIENT_DATA',
+        'reason': reason,
+        'net_cash_policy': report['assumptions']['net_cash_policy'],
+    }
+
+
+# ---------------------------------------------------------------------------
+# 研究与复核聚合
+# ---------------------------------------------------------------------------
+def _order_key(report: dict) -> tuple:
+    return (report['decision_as_of'], report['created_on'], report['research_id'])
+
+
+def review_rows(reviews: dict, research_id: str) -> list[dict]:
+    rows = [review for review in reviews.values() if review['research_id'] == research_id]
+    return sorted(rows, key=lambda r: (r['reviewed_on'], r['review_id']))
+
+
+def review_state(reviews: dict, report: dict) -> str:
+    verdicts = [review['verdict'] for review in review_rows(reviews, report['research_id'])]
+    if 'DISPUTED' in verdicts:
+        return 'DISPUTED'
+    if 'APPROVE' in verdicts:
+        return 'APPROVED'
+    if 'NEEDS_WORK' in verdicts:
+        return 'NEEDS_WORK'
+    return 'UNREVIEWED'
+
+
+def assessment(report: dict, reviews: dict) -> dict:
+    return {
+        'research_id': report['research_id'],
+        'task_id': report['task_id'],
+        'parent_research_id': report['parent_research_id'],
+        'author_agent': report['author_agent'],
+        'created_on': report['created_on'],
+        'decision_as_of': report['decision_as_of'],
+        'research_lens': report['research_lens'],
+        'question': report['question'],
+        'conclusions': report['conclusions'],
+        'claims': report['claims'],
+        'counter_evidence': report['counter_evidence'],
+        'falsification_conditions': report['falsification_conditions'],
+        'knowledge_scope': report['knowledge_scope'],
+        'calculation': report.get('calculation'),
+        'evidence': report['evidence'],
+        'reviews': [{'review_id': review['review_id'], 'reviewer_agent': review['reviewer_agent'],
+                     'reviewed_on': review['reviewed_on'], 'verdict': review['verdict'],
+                     'judgement': review['judgement'], 'unresolved': review['unresolved']}
+                    for review in review_rows(reviews, report['research_id'])],
+        'review_state': review_state(reviews, report),
+    }
+
+
+def _disputed_pairs(issuer_reports: list[dict], reviews: dict) -> list[tuple[dict, dict]]:
+    pairs = []
+    for report in issuer_reports:
+        for review in review_rows(reviews, report['research_id']):
+            if review['verdict'] == 'DISPUTED':
+                pairs.append((report, review))
+    return pairs
+
+
+def _durability_conflict(issuer_reports: list[dict], reviews: dict) -> bool:
+    approved = [r for r in issuer_reports if review_state(reviews, r) == 'APPROVED'
+                and r['research_lens'] in ('DURABILITY', 'BOTH')]
+    statuses = {r['conclusions'].get('DURABILITY', {}).get('status') for r in approved}
+    return 'SUPPORTED' in statuses and bool(statuses & {'NOT_SUPPORTED', 'SUPERSEDED'})
+
+
+def issuer_dispute(issuer_reports: list[dict], reviews: dict) -> tuple[bool, str | None]:
+    """存在有效 DISPUTED 复核，或已复核研究的长期结论方向冲突 → 有争议。"""
+    pairs = _disputed_pairs(issuer_reports, reviews)
+    if pairs:
+        report, review = pairs[0]
+        note = '；'.join(item['note'] for item in review['unresolved']) or review['judgement']
+        return True, f"{review['reviewer_agent']} 在复核 {report['research_id']} 时提出实质分歧：{note}"
+    if _durability_conflict(issuer_reports, reviews):
+        return True, '已通过复核的长期结论方向冲突（同时存在支持与不支持/已推翻），双方报告都保留。'
+    return False, None
+
+
+def durability_dispute(issuer_reports: list[dict], reviews: dict) -> str | None:
+    for report, review in _disputed_pairs(issuer_reports, reviews):
+        if report['research_lens'] in ('DURABILITY', 'BOTH'):
+            note = '；'.join(item['note'] for item in review['unresolved']) or review['judgement']
+            return f"{review['reviewer_agent']} 在复核 {report['research_id']} 时提出实质分歧：{note}"
+    if _durability_conflict(issuer_reports, reviews):
+        return '已通过复核的长期结论方向冲突（同时存在支持与不支持/已推翻），双方报告都保留。'
+    return None
+
+
+def latest_approved(reports: list[dict], reviews: dict, lens: str | None = None) -> dict | None:
+    pool = [r for r in reports if review_state(reviews, r) == 'APPROVED'
+            and (lens is None or r['research_lens'] in (lens, 'BOTH'))]
+    return max(pool, key=_order_key) if pool else None
+
+
+def excellence_status(issuer_reports: list[dict], issuer_tasks: list[dict], reviews: dict,
+                      latest_available: str | None) -> tuple[str, dict | None, str | None]:
+    """长期卓越候选状态：完全由任务、研究与复核推导，不含任何永久标签或评分。"""
+    dur_reports = [r for r in issuer_reports if r['research_lens'] in ('DURABILITY', 'BOTH')]
+    dur_tasks = [t for t in issuer_tasks if t['research_lens'] in ('DURABILITY', 'BOTH')]
+    reason = durability_dispute(issuer_reports, reviews)
+    if reason:
+        return 'DISPUTED', None, reason
+    current = latest_approved(dur_reports, reviews)
+    if current is not None:
+        status = current['conclusions'].get('DURABILITY', {}).get('status')
+        if status == 'SUPPORTED':
+            if latest_available and latest_available > current['decision_as_of']:
+                return 'OUTDATED', current, '支持结论的判断基准日早于最新可得财年，等待覆盖新财年的研究。'
+            return 'EVIDENCE_SUPPORTED', current, None
+        if status in ('NOT_SUPPORTED', 'SUPERSEDED'):
+            return 'FALSIFIED', current, None
+        return 'INSUFFICIENT_DATA', current, None
+    if dur_reports or dur_tasks:
+        return 'CANDIDATE', None, None
+    return 'NOT_TRACKED', None, None
+
+
+# ---------------------------------------------------------------------------
+# 公开视图组装
+# ---------------------------------------------------------------------------
+def _published_counter(report: dict | None) -> str:
+    if not report:
+        return ''
+    if report.get('counter_evidence'):
+        return report['counter_evidence']['statement']
+    for claim in report.get('claims', []):
+        if claim.get('stance') == 'OPPOSE':
+            return claim['statement']
+    return ''
+
+
+def _published_thesis(report: dict | None) -> str:
+    if not report:
+        return ''
+    conclusion = report['conclusions'].get('VALUATION') or report['conclusions'].get('DURABILITY')
+    return conclusion['text'] if conclusion else ''
+
+
+def _trend_period(years: list[dict], index: int) -> dict | None:
+    if len(years) < 2:
+        return None
+    row = years[index]
+    keys = ('revenue', 'ocf', 'capex', 'ebit', 'tax_rate', 'working_capital', 'invested_capital')
+    return {'period': f"FY{row['year']}", **{k: row.get(k) for k in keys}}
+
+
+def build(s: Snapshot) -> tuple[list[dict], list[dict], dict, dict]:
+    public_issuers: list[dict] = []
+    compat_securities: list[dict] = []
+    index_entries: list[dict] = []
+
+    for issuer_id in sorted(s.issuers):
+        issuer = s.issuers[issuer_id]
+        fin = s.financials.get(issuer_id)
+        securities = sorted((sec for sec in s.securities.values() if sec['issuer_id'] == issuer_id),
+                            key=lambda sec: sec['ticker'])
+        require(securities, f'{issuer_id}: 发行主体没有关联证券')
+        years = _sorted_years(fin) if fin else []
+        latest_available = years[-1]['available_on'] if years else None
+
+        issuer_reports = sorted((report for report in s.reports.values() if report['issuer_id'] == issuer_id),
+                                key=_order_key)
+        issuer_tasks = [task for task in s.tasks.values() if task['issuer_id'] == issuer_id]
+
+        disputed, dispute_reason = issuer_dispute(issuer_reports, s.reviews)
+        approved = [r for r in issuer_reports if review_state(s.reviews, r) == 'APPROVED']
+        research_status = 'DISPUTED' if disputed else ('RESEARCHED' if approved else 'UNRESEARCHED')
+
+        trend = math_dcf.analyze_trend(_trend_period(years, -1), _trend_period(years, -2),
+                                       discount_rate=DEFAULT_DISCOUNT_RATE)
+
+        valuations = []
+        for security in securities:
+            quote = s.prices.get(security['ticker'])
+            screen = screen_valuation(issuer, fin, quote, security)
+            valued_research = latest_approved(issuer_reports, s.reviews, lens='VALUATION')
+            research = None
+            if valued_research and fin:
+                research = research_valuation(valued_research, quote, security, fin['currency'],
+                                              is_financial_or_reit=issuer['is_financial_or_reit'])
+            valuations.append({
+                'ticker': security['ticker'], 'exchange': security['exchange'], 'market': security['market'],
+                'currency': security['currency'],
+                'price': quote['price'] if quote else None,
+                'price_date': quote['price_date'] if quote else None,
+                'price_source': quote['price_source'] if quote else None,
+                'shares_outstanding': quote['shares_outstanding'] if quote else None,
+                'market_cap': market_cap(quote),
+                'fx': dict(quote['fx']) if quote and quote.get('fx') else None,
+                'screen': screen,
+                'research': research,
+            })
+
+        excellence, current_durability, excellence_reason = excellence_status(
+            issuer_reports, issuer_tasks, s.reviews, latest_available)
+        current_any = latest_approved(issuer_reports, s.reviews)
+        support_claim = counter = None
+        if current_durability is not None:
+            support_claim = next((c['statement'] for c in current_durability['claims']
+                                  if c.get('stance') == 'SUPPORT'), None)
+            counter = (current_durability['counter_evidence'] or {}).get('statement') or next(
+                (c['statement'] for c in current_durability['claims'] if c.get('stance') == 'OPPOSE'), None)
+
+        public_issuers.append({
+            'schema_version': '3.0',
+            'generated_at': None,  # filled after all inputs are seen
+            'issuer_id': issuer_id,
+            'name': issuer['name'],
+            'name_en': issuer.get('name_en'),
+            'sector': issuer['sector'],
+            'is_financial_or_reit': issuer['is_financial_or_reit'],
+            'financial_currency': fin['currency'] if fin else None,
+            'marginal_trend': trend['marginal_trend'],
+            'trend_signals': trend,
+            'financials': years,
+            'data_quality': fin['data_quality'] if fin else {'sources': [], 'synced_at': None},
+            'research_status': research_status,
+            'disputed': {'active': disputed, 'reason': dispute_reason},
+            'excellence': {'status': excellence,
+                           'research_id': current_durability['research_id'] if current_durability else None,
+                           'as_of': current_durability['decision_as_of'] if current_durability else None,
+                           'reason': excellence_reason},
+            'excellence_support': ({'research_id': current_durability['research_id'],
+                                    'statement': support_claim} if support_claim else None),
+            'excellence_counter': ({'research_id': current_durability['research_id'],
+                                    'statement': counter} if counter else None),
+            'assessments': [assessment(report, s.reviews) for report in issuer_reports],
+            'valuations': valuations,
+            'securities': [{'ticker': sec['ticker'], 'exchange': sec['exchange'], 'market': sec['market'],
+                            'currency': sec['currency'], 'track': sec['track']} for sec in securities],
+            'kill_switch': _published_counter(current_any),
+            'one_sentence_thesis': _published_thesis(current_any),
+        })
+
+        index_entries.append({
+            'issuer_id': issuer_id,
+            'name': issuer['name'],
+            'name_en': issuer.get('name_en'),
+            'sector': issuer['sector'],
+            'track': max((sec['track'] for sec in securities), key=lambda t: TRACK_RANK[t]),
+            'is_financial_or_reit': issuer['is_financial_or_reit'],
+            'marginal_trend': trend['marginal_trend'],
+            'trend_score': trend['score'],
+            'research_status': research_status,
+            'excellence_status': excellence,
+            'recommendable': not disputed,
+            'kill_switch': _published_counter(current_any),
+            'one_sentence_thesis': _published_thesis(current_any),
+            'excellence_support': support_claim,
+            'excellence_counter': counter,
+            'excellence_research_id': current_durability['research_id'] if current_durability else None,
+            'securities': [_security_row(v) for v in valuations],
+        })
+
+    for issuer_doc in public_issuers:
+        for valuation_row in issuer_doc['valuations']:
+            compat_securities.append(_compat_security(issuer_doc, valuation_row))
+
+    index = _index(s, index_entries)
+    for doc in public_issuers:
+        doc['generated_at'] = index['generated_at']
+    for doc in compat_securities:
+        doc['generated_at'] = index['generated_at']
+    tasks_public = _tasks(s)
+    tasks_public['generated_at'] = index['generated_at']
+    return public_issuers, compat_securities, index, tasks_public
+
+
+def _security_row(valuation: dict) -> dict:
+    screen = valuation['screen']
+    research = valuation['research']
+    return {
+        'ticker': valuation['ticker'], 'exchange': valuation['exchange'], 'market': valuation['market'],
+        'currency': valuation['currency'],
+        'price': valuation['price'], 'price_date': valuation['price_date'],
+        'market_cap': valuation['market_cap'],
+        'valuation_status': screen['status'], 'valuation_reason': screen['reason'],
+        'conservative_dcf': screen['conservative_dcf'], 'base_dcf': screen['base_dcf'],
+        'margin_of_safety': screen['margin_of_safety'], 'discount_rate': screen['discount_rate'],
+        'valuation_basis': 'SCREEN',
+        'research_margin_of_safety': research['margin_of_safety'] if research else None,
+        'screen_bucket': screen_bucket(screen), 'screening_reason': screening_reason(screen),
+    }
+
+
+def _compat_security(issuer_doc: dict, valuation: dict) -> dict:
+    screen = valuation['screen']
+    return {
+        'schema_version': '3.0',
+        'generated_at': None,
+        'issuer_id': issuer_doc['issuer_id'],
+        'issuer_name': issuer_doc['name'],
+        'ticker': valuation['ticker'],
+        'exchange': valuation['exchange'],
+        'market': valuation['market'],
+        'currency': valuation['currency'],
+        'track': next(sec['track'] for sec in issuer_doc['securities']
+                      if sec['ticker'] == valuation['ticker']),
+        'is_financial_or_reit': issuer_doc['is_financial_or_reit'],
+        'marginal_trend': issuer_doc['marginal_trend'],
+        'price': valuation['price'], 'price_date': valuation['price_date'],
+        'price_source': valuation['price_source'],
+        'shares_outstanding': valuation['shares_outstanding'], 'market_cap': valuation['market_cap'],
+        'valuation_status': screen['status'], 'valuation_reason': screen['reason'],
+        'conservative_dcf': screen['conservative_dcf'], 'base_dcf': screen['base_dcf'],
+        'margin_of_safety': screen['margin_of_safety'],
+        'valuation_basis': 'SCREEN',
+        'research_margin_of_safety': (valuation['research'] or {}).get('margin_of_safety'),
+        'research_status': issuer_doc['research_status'],
+        'excellence_status': issuer_doc['excellence']['status'],
+        'public_profile': issuer_doc['issuer_id'],
+    }
+
+
+def _index(s: Snapshot, entries: list[dict]) -> dict:
+    def best_margin(entry: dict) -> float | None:
+        margins = [row['margin_of_safety'] for row in entry['securities'] if row['margin_of_safety'] is not None]
+        return max(margins) if margins else None
+
+    entries.sort(key=lambda e: (best_margin(e) is None, -(best_margin(e) or 0.0), e['issuer_id']))
+    price_dates = [row['price_date'] for entry in entries for row in entry['securities'] if row['price_date']]
+    input_dates = price_dates[:]
+    for fin in s.financials.values():
+        input_dates.append(fin['data_quality']['synced_at'][:10])
+    input_dates += [report['created_on'] for report in s.reports.values()]
+    input_dates += [review['reviewed_on'] for review in s.reviews.values()]
+    input_dates += [task['created_on'] for task in s.tasks.values()]
+    open_deadlines = sorted(task['decision_as_of'] for task in s.tasks.values() if task['status'] == 'OPEN')
+
+    def count(key: str, rows) -> dict[str, int]:
+        out: dict[str, int] = {}
+        for row in rows:
+            out[str(row.get(key))] = out.get(str(row.get(key)), 0) + 1
+        return dict(sorted(out.items()))
+
+    security_rows = [row for entry in entries for row in entry['securities']]
+    return {
+        'schema_version': '3.0',
+        'generated_at': max(input_dates) if input_dates else None,
+        'as_of': max(price_dates) if price_dates else None,
+        'coverage': COVERAGE,
+        'research_deadline': open_deadlines[0] if open_deadlines else None,
+        'thresholds': {'deep_value': DEEP_VALUE_THRESHOLD},
+        'counts': {
+            'issuers': len(entries),
+            'securities': len(security_rows),
+            'recommended': sum(1 for entry in entries if entry['recommendable']),
+            'by_market': count('market', security_rows),
+            'by_trend': count('marginal_trend', entries),
+            'by_research_status': count('research_status', entries),
+            'by_excellence_status': count('excellence_status', entries),
+            'deep_value_securities': sum(1 for row in security_rows if row['screen_bucket'] == 'DEEP_VALUE'),
+            'open_tasks': sum(1 for task in s.tasks.values() if task['status'] == 'OPEN'),
+            'completed_tasks': sum(1 for task in s.tasks.values() if task['status'] == 'COMPLETED'),
+            'rejected_reports': sum(1 for key in s.rejected if key.startswith('reports/')),
+            'rejected_reviews': sum(1 for key in s.rejected if key.startswith('reviews/')),
+        },
+        'companies': entries,
+        'rejected': [{'path': path, 'reason': reason} for path, reason in sorted(s.rejected.items())],
+    }
+
+
+def _tasks(s: Snapshot) -> dict:
+    rows = []
+    for task_id, task in sorted(s.tasks.items()):
+        issuer_reports = [report for report in s.reports.values() if report['task_id'] == task_id]
+        approved = sum(1 for report in issuer_reports if review_state(s.reviews, report) == 'APPROVED')
+        require(not (task['status'] == 'COMPLETED' and approved == 0),
+                f"{task_id}: 任务标记 COMPLETED 但没有通过独立复核的研究")
+        rows.append({
+            'task_id': task_id,
+            'issuer_id': task['issuer_id'],
+            'issuer_name': s.issuers[task['issuer_id']]['name'],
+            'question': task['question'],
+            'research_lens': task['research_lens'],
+            'decision_as_of': task['decision_as_of'],
+            'status': task['status'],
+            'created_on': task['created_on'],
+            'reports_submitted': len(issuer_reports),
+            'reports_approved': approved,
+        })
+    rows.sort(key=lambda row: (row['decision_as_of'], row['task_id']))
+    return {'schema_version': '3.0', 'generated_at': None, 'tasks': rows}
+
+
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog='python -m engine.publish', description=__doc__)
+    parser.add_argument('--data-dir', type=Path, default=DATA)
+    parser.add_argument('--check', action='store_true', help='只校验并生成到内存，不写任何文件')
+    args = parser.parse_args(argv)
+    try:
+        s = records.collect(args.data_dir)
+        public_issuers, compat_securities, index, tasks_public = build(s)
+        for doc in public_issuers:
+            validate('public_issuer', doc)
+        for doc in compat_securities:
+            validate('public_security', doc)
+        validate('public_index', index)
+        validate('public_tasks', tasks_public)
+        if args.check:
+            print(f"校验通过：{len(public_issuers)} 家发行主体，{len(compat_securities)} 只证券，"
+                  f"{len(index['rejected'])} 份输入被拒绝（详见 index.rejected）")
+            return 0
+
+        data = args.data_dir
+        for doc in public_issuers:
+            save(data / 'public' / 'companies' / f"{doc['issuer_id']}.json", encode(doc))
+        for doc in compat_securities:
+            save(data / 'companies' / f"{doc['ticker']}.json", encode(doc))
+        save(data / 'public' / 'tasks.json', encode(tasks_public))
+        save(data / 'index.json', encode(index))
+
+        published = {f"{doc['issuer_id']}.json" for doc in public_issuers}
+        for stale in sorted((data / 'public' / 'companies').glob('*.json')):
+            if stale.name not in published:
+                stale.unlink()
+        tickers = {f"{doc['ticker']}.json" for doc in compat_securities}
+        for stale in sorted((data / 'companies').glob('*.json')):
+            if stale.name not in tickers:
+                stale.unlink()
+
+        counts = index['counts']
+        print(f"✓ 已发布 {counts['issuers']} 家发行主体 / {counts['securities']} 只证券 · 行情日期 {index['as_of']}")
+        print(f"  research: {counts['by_research_status']}")
+        print(f"  excellence: {counts['by_excellence_status']}")
+        print(f"  tasks: open={counts['open_tasks']} completed={counts['completed_tasks']} · "
+              f"最近研究截止 {index['research_deadline'] or '—'}")
+        for row in index['rejected']:
+            print(f"  拒绝 {row['path']}: {row['reason']}", file=sys.stderr)
+        return 0
+    except (OSError, ValueError, ArithmeticError) as exc:
+        print(f'发布失败: {exc}', file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

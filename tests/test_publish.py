@@ -1,0 +1,422 @@
+"""发布程序：只发布有独立复核的研究、按证券估值、结果可重复、允许诚实空榜。
+
+合成数据只存在于 tmp_path 夹具中，绝不写入真实 data/。
+"""
+
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+from engine import publish, records
+from tests.test_records import base_world, draft, evidence, review_for, valuation_task, write
+
+
+@pytest.fixture
+def world(tmp_path):
+    base_world(tmp_path)
+    return tmp_path
+
+
+def priced_world(world):
+    """已提交一份已批准的估值研究：OE=140−20=120 → 保守估值 120/0.10=1200。"""
+    report = draft(world, values={"ocf": 140.0, "capex": 20.0})
+    records.submit(world, "report", report, "agent-a")
+    records.submit(world, "review", review_for(world, report), "agent-b")
+    return report
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def run(world):
+    return publish.main(["--data-dir", str(world)])
+
+
+# ---------------------------------------------------------------------------
+# 2) 没有复核的研究不能进入主榜
+# ---------------------------------------------------------------------------
+def test_unreviewed_research_never_publishes_conclusions(world):
+    report = draft(world, values={"ocf": 140.0, "capex": 20.0})
+    records.submit(world, "report", report, "agent-a")
+    assert run(world) == 0
+
+    public = load(world / "public" / "companies" / "alpha.json")
+    assert public["research_status"] == "UNRESEARCHED"
+    assert public["valuations"][0]["research"] is None
+    assert public["kill_switch"] == ""
+    assert public["assessments"][0]["review_state"] == "UNREVIEWED"
+
+    index = load(world / "index.json")
+    entry = next(item for item in index["companies"] if item["issuer_id"] == "alpha")
+    assert entry["research_status"] == "UNRESEARCHED"
+    assert entry["one_sentence_thesis"] == ""
+    compat = load(world / "companies" / "000001.SZ.json")
+    assert compat["research_margin_of_safety"] is None
+    assert compat["valuation_basis"] == "SCREEN"  # 首页只显示数学初筛，不是研究结论
+
+
+# ---------------------------------------------------------------------------
+# 3) 研究者 ID 与复核者 ID 相同 → 拒绝发布
+# ---------------------------------------------------------------------------
+def test_self_review_is_excluded_from_publication(world):
+    report = draft(world, values={"ocf": 140.0, "capex": 20.0})
+    records.submit(world, "report", report, "agent-a")
+    review = review_for(world, report, reviewer="agent-a")  # 自审：提交层已拒绝
+    with pytest.raises(ValueError, match="研究者不得复核"):
+        records.submit(world, "review", review, "agent-a")
+    # 即使有人绕过 CLI 手工放入文件，发布也必须排除并如实展示
+    write(world / "reviews" / "v1.json", review)
+    snapshot = records.collect(world)
+    assert any("reviews/v1.json" in key for key in snapshot.rejected)
+    assert run(world) == 0
+    index = load(world / "index.json")
+    assert any(row["path"] == "reviews/v1.json" for row in index["rejected"])
+    public = load(world / "public" / "companies" / "alpha.json")
+    assert public["research_status"] == "UNRESEARCHED"
+
+
+# ---------------------------------------------------------------------------
+# 4) 研究报告改动一个数字后，旧复核哈希失效
+# ---------------------------------------------------------------------------
+def test_review_hash_invalidated_when_report_changes(world):
+    report = draft(world, values={"ocf": 140.0, "capex": 20.0})
+    records.submit(world, "report", report, "agent-a")
+    records.submit(world, "review", review_for(world, report), "agent-b")
+    assert run(world) == 0
+    before = load(world / "public" / "companies" / "alpha.json")
+    assert before["research_status"] == "RESEARCHED"
+
+    path = world / "reports" / "r1.json"
+    tampered = load(path)
+    tampered["assumptions"]["discount_rate"] = 0.12
+    tampered["calculation"] = None
+    write(path, tampered)  # git 可见的篡改：内容哈希不再匹配
+
+    assert run(world) == 0
+    public = load(world / "public" / "companies" / "alpha.json")
+    assert public["research_status"] == "UNRESEARCHED"
+    assert public["valuations"][0]["research"] is None
+    index = load(world / "index.json")
+    assert any(row["path"] == "reports/r1.json" for row in index["rejected"])
+    assert any(row["path"] == "reviews/v1.json" for row in index["rejected"])
+
+
+# ---------------------------------------------------------------------------
+# 5) 证据可得时间晚于研究截止时间 → 拒绝发布
+# ---------------------------------------------------------------------------
+def test_late_evidence_rejected_at_publication(world):
+    valuation_task(world, decision_as_of="2026-04-30")
+    report = draft(world, create_task=False,
+                   evid=[evidence({"ocf": 140.0, "capex": 20.0}, disclosed_on="2026-05-02")])
+    with pytest.raises(ValueError, match="判断基准日"):
+        records.submit(world, "report", report, "agent-a")
+    write(world / "reports" / "r1.json", report)  # 绕过提交入口
+    assert run(world) == 0
+    index = load(world / "index.json")
+    assert any(row["path"] == "reports/r1.json" for row in index["rejected"])
+    public = load(world / "public" / "companies" / "alpha.json")
+    assert public["assessments"] == []
+
+
+# ---------------------------------------------------------------------------
+# 6) 更新价格后重新发布：研究文件 hash 不变，折价按新价格重算
+# ---------------------------------------------------------------------------
+def test_price_refresh_recomputes_discount_only(world):
+    report = priced_world(world)
+    report_sha = records.digest(world / "reports" / "r1.json")
+    review_sha = records.digest(world / "reviews" / "v1.json")
+    assert run(world) == 0
+    first = load(world / "public" / "companies" / "alpha.json")
+    first_margin = first["valuations"][0]["research"]["margin_of_safety"]
+
+    write(world / "prices" / "000001.SZ" / "2026-12-19.json", {
+        "ticker": "000001.SZ", "currency": "CNY", "price_date": "2026-12-19",
+        "price": 6.0, "shares_outstanding": 100.0, "price_source": "test_qt",
+        "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    assert run(world) == 0
+
+    assert records.digest(world / "reports" / "r1.json") == report_sha
+    assert records.digest(world / "reviews" / "v1.json") == review_sha
+    after = load(world / "public" / "companies" / "alpha.json")
+    research = after["valuations"][0]["research"]
+    # 市值从 1200 变为 600；保守估值冻结在 1200（财报币种）→ 折价提高 0.5
+    assert research["conservative_dcf"] == 1200.0
+    assert research["margin_of_safety"] == pytest.approx(first_margin + 0.5)
+    assert after["assessments"] == first["assessments"]  # 研究与复核内容原样冻结
+    index = load(world / "index.json")
+    assert index["as_of"] == "2026-12-19"
+
+
+# ---------------------------------------------------------------------------
+# 7) 独立复核提出实质反驳：双方保留，公司移出主榜
+# ---------------------------------------------------------------------------
+def test_disputed_review_removes_company_from_main_list(world):
+    report = priced_world(world)
+    objection = review_for(world, report, review_id="v2", reviewer="agent-c", verdict="DISPUTED",
+                           unresolved=[{"topic": "维持性资本开支",
+                                        "note": "把全部 CapEx 视作维持性低估了再生能力。"}])
+    records.submit(world, "review", objection, "agent-c")
+    assert run(world) == 0
+
+    public = load(world / "public" / "companies" / "alpha.json")
+    assert public["research_status"] == "DISPUTED"
+    assert public["disputed"]["active"] is True
+    states = {row["review_id"]: row["verdict"] for row in public["assessments"][0]["reviews"]}
+    assert states == {"v1": "APPROVE", "v2": "DISPUTED"}  # 双方判断都保留
+
+    index = load(world / "index.json")
+    entry = next(item for item in index["companies"] if item["issuer_id"] == "alpha")
+    assert entry["recommendable"] is False
+    assert index["counts"]["recommended"] == index["counts"]["issuers"] - 1
+
+
+# ---------------------------------------------------------------------------
+# 1) 两名研究者同时提交同一家公司的研究报告，两个文件都保留
+# ---------------------------------------------------------------------------
+def test_both_reports_published_side_by_side(world):
+    first = draft(world, research_id="r1", author="agent-a", discount_rate=0.10)
+    second = draft(world, research_id="r2", author="agent-b", discount_rate=0.12)
+    records.submit(world, "report", first, "agent-a")
+    records.submit(world, "review", review_for(world, first, review_id="v1"), "agent-b")
+    records.submit(world, "report", second, "agent-b")
+    records.submit(world, "review", review_for(world, second, review_id="v2", reviewer="agent-c"), "agent-c")
+    assert run(world) == 0
+
+    public = load(world / "public" / "companies" / "alpha.json")
+    assert [row["research_id"] for row in public["assessments"]] == ["r1", "r2"]
+    calculations = {row["research_id"]: row["calculation"]["conservative_dcf"]
+                    for row in public["assessments"]}
+    assert calculations["r1"] != calculations["r2"]  # 不平均两个估值
+    research = public["valuations"][0]["research"]
+    assert research["research_id"] == "r2"  # 采用判断基准日更新的已复核研究
+    assert research["conservative_dcf"] == calculations["r2"]
+
+
+# ---------------------------------------------------------------------------
+# 8) 同一发行主体两个上市证券：公司只算一家，估值按证券分别计算
+# ---------------------------------------------------------------------------
+def test_two_listings_one_issuer_valuations_per_security(world):
+    priced_world(world)
+    write(world / "securities" / "07001.HK.json", {
+        "issuer_id": "alpha", "ticker": "07001.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "OTHER",
+    })
+    write(world / "prices" / "07001.HK" / "2026-12-18.json", {
+        "ticker": "07001.HK", "currency": "HKD", "price_date": "2026-12-18",
+        "price": 15.6, "shares_outstanding": 100.0, "price_source": "test_qt",
+        "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.2, "fx_date": "2026-12-17",
+               "fx_source": "test_fx"},
+    })
+    assert run(world) == 0
+
+    index = load(world / "index.json")
+    entries = [item for item in index["companies"] if item["issuer_id"] == "alpha"]
+    assert len(entries) == 1  # 公司只出现一次
+    assert [row["ticker"] for row in entries[0]["securities"]] == ["000001.SZ", "07001.HK"]
+
+    public = load(world / "public" / "companies" / "alpha.json")
+    by_ticker = {row["ticker"]: row for row in public["valuations"]}
+    assert by_ticker["000001.SZ"]["research"]["margin_of_safety"] == pytest.approx(0.0)  # 1200/1200
+    # 保守估值 1200 CNY × 1.2 = 1440 HKD；市值 15.6 × 100 = 1560 HKD
+    assert by_ticker["07001.HK"]["research"]["conservative_dcf"] == 1440.0
+    assert by_ticker["07001.HK"]["research"]["margin_of_safety"] == pytest.approx(1 - 1560 / 1440)
+    assert by_ticker["000001.SZ"]["currency"] == "CNY"
+    assert by_ticker["07001.HK"]["currency"] == "HKD"  # 不同币种不合并
+    assert len(list((world / "companies").glob("*.json"))) == 3
+
+
+# ---------------------------------------------------------------------------
+# 9) 财务数据不足 → INSUFFICIENT_DATA，不输出伪精确结论
+# ---------------------------------------------------------------------------
+def test_insufficient_financials_is_honest(world):
+    fin = load(world / "financials" / "alpha.json")
+    for row in fin["financials"]:
+        row["ocf"] = None
+    write(world / "financials" / "alpha.json", fin)
+    assert run(world) == 0
+
+    compat = load(world / "companies" / "000001.SZ.json")
+    assert compat["valuation_status"] == "INSUFFICIENT_DATA"
+    assert compat["conservative_dcf"] is None and compat["margin_of_safety"] is None
+    index = load(world / "index.json")
+    entry = next(item for item in index["companies"] if item["issuer_id"] == "alpha")
+    assert entry["securities"][0]["screen_bucket"] == "INSUFFICIENT_DATA"
+    assert entry["marginal_trend"] == "INSUFFICIENT_DATA"
+
+
+# ---------------------------------------------------------------------------
+# 10) 空数据或全部未复核时允许生成诚实空榜
+# ---------------------------------------------------------------------------
+def test_empty_and_unreviewed_worlds_publish_honest_empty_boards(tmp_path):
+    assert run(tmp_path) == 0  # 完全空仓库
+    index = load(tmp_path / "index.json")
+    assert index["companies"] == [] and index["as_of"] is None
+    assert index["counts"]["issuers"] == 0
+    assert load(tmp_path / "public" / "tasks.json")["tasks"] == []
+
+    base_world(tmp_path)
+    assert run(tmp_path) == 0  # 有公司但无研究、无复核
+    index = load(tmp_path / "index.json")
+    assert index["counts"]["issuers"] == 2
+    assert index["counts"]["by_research_status"] == {"UNRESEARCHED": 2}
+    entry = next(item for item in index["companies"] if item["issuer_id"] == "alpha")
+    assert entry["kill_switch"] == "" and entry["one_sentence_thesis"] == ""
+
+
+# ---------------------------------------------------------------------------
+# 11) 重复运行发布程序结果一致
+# ---------------------------------------------------------------------------
+def test_publish_is_byte_identical_across_runs(world):
+    priced_world(world)
+    assert run(world) == 0
+
+    def fingerprints():
+        files = sorted(p for p in world.rglob("*.json") if "sources" not in p.parts)
+        return {str(p.relative_to(world)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+
+    before = fingerprints()
+    assert run(world) == 0
+    assert fingerprints() == before
+
+
+# ---------------------------------------------------------------------------
+# 任务状态与派生状态必须一致；任务页数据可用
+# ---------------------------------------------------------------------------
+def test_completed_task_requires_approved_research(world):
+    report = draft(world, values={"ocf": 140.0, "capex": 20.0})
+    records.submit(world, "report", report, "agent-a")  # 未复核
+    task = load(world / "tasks" / "task-v1.json")
+    task["status"] = "COMPLETED"
+    write(world / "tasks" / "task-v1.json", task)
+    assert run(world) == 1  # 发布失败：任务状态与独立复核状态矛盾
+    task["status"] = "OPEN"
+    write(world / "tasks" / "task-v1.json", task)
+    assert run(world) == 0
+    tasks = load(world / "public" / "tasks.json")["tasks"]
+    row = next(item for item in tasks if item["task_id"] == "task-v1")
+    assert row["reports_submitted"] == 1 and row["reports_approved"] == 0
+
+
+# ---------------------------------------------------------------------------
+# 长期卓越候选状态推导
+# ---------------------------------------------------------------------------
+def durability_world(world, *, status="SUPPORTED", decision_as_of="2026-06-30"):
+    from tests.test_records import durability_claims
+    valuation_task(world, task_id="task-d1", lens="DURABILITY", decision_as_of=decision_as_of)
+    report = draft(world, research_id="d1", author="agent-a", task_id="task-d1", lens="DURABILITY",
+                   created_on="2026-07-01", decision_as_of=decision_as_of,
+                   conclusions={"DURABILITY": {"status": status, "text": "四类证据已核对。"},
+                                "VALUATION": None},
+                   claims=durability_claims(), evid=[evidence()], create_task=False)
+    records.submit(world, "report", report, "agent-a")
+    records.submit(world, "review", review_for(world, report, review_id="dv1"), "agent-b")
+    return report
+
+
+def test_excellence_supported_and_outdated(world):
+    durability_world(world)
+    assert run(world) == 0
+    entry = next(item for item in load(world / "index.json")["companies"]
+                 if item["issuer_id"] == "alpha")
+    assert entry["excellence_status"] == "EVIDENCE_SUPPORTED"
+    assert entry["excellence_support"] and entry["excellence_counter"]
+    public = load(world / "public" / "companies" / "alpha.json")
+    assert public["excellence"]["as_of"] == "2026-06-30"  # 保留原判断基准日
+
+    # 新财年（11 月结账）在研究判断基准日之后披露，未覆盖新数据的研究只能标为 OUTDATED
+    fin = load(world / "financials" / "alpha.json")
+    fin["financials"].append({"year": 2026, "period_end": "2026-11-30",
+                              "available_on": "2026-12-01"})
+    write(world / "financials" / "alpha.json", fin)
+    assert run(world) == 0
+    entry = next(item for item in load(world / "index.json")["companies"]
+                 if item["issuer_id"] == "alpha")
+    assert entry["excellence_status"] == "OUTDATED"
+
+
+def test_excellence_falsified_and_insufficient(world):
+    durability_world(world, status="NOT_SUPPORTED")
+    assert run(world) == 0
+    entry = next(item for item in load(world / "index.json")["companies"]
+                 if item["issuer_id"] == "alpha")
+    assert entry["excellence_status"] == "FALSIFIED"
+
+    from tests.test_records import durability_claims
+    valuation_task(world, task_id="task-d2", lens="DURABILITY")
+    report = draft(world, research_id="d2", author="agent-c", task_id="task-d2", lens="DURABILITY",
+                   conclusions={"DURABILITY": {"status": "INSUFFICIENT_EVIDENCE",
+                                               "text": "数据长度不够覆盖一个下行期，记录缺口。"},
+                                "VALUATION": None},
+                   claims=durability_claims(), evid=[evidence()], create_task=False)
+    records.submit(world, "report", report, "agent-c")
+    records.submit(world, "review", review_for(world, report, review_id="dv2", reviewer="agent-d"),
+                   "agent-d")
+    assert run(world) == 0
+    entry = next(item for item in load(world / "index.json")["companies"]
+                 if item["issuer_id"] == "alpha")
+    assert entry["excellence_status"] == "INSUFFICIENT_DATA"  # 以最新已复核结论为准
+
+
+def test_conflicting_approved_durability_conclusions_are_disputed(world):
+    from tests.test_records import durability_claims
+    durability_world(world, status="SUPPORTED")
+    valuation_task(world, task_id="task-d2", lens="DURABILITY")
+    counter = draft(world, research_id="d2", author="agent-c", task_id="task-d2", lens="DURABILITY",
+                    conclusions={"DURABILITY": {"status": "NOT_SUPPORTED", "text": "证据不支持长期优势。"},
+                                 "VALUATION": None},
+                    claims=durability_claims(), evid=[evidence()], create_task=False)
+    records.submit(world, "report", counter, "agent-c")
+    records.submit(world, "review", review_for(world, counter, review_id="dv2", reviewer="agent-d"), "agent-d")
+    assert run(world) == 0
+    public = load(world / "public" / "companies" / "alpha.json")
+    assert public["research_status"] == "DISPUTED"
+    assert {row["research_id"] for row in public["assessments"]} == {"d1", "d2"}  # 双方报告都保留
+    entry = next(item for item in load(world / "index.json")["companies"]
+                 if item["issuer_id"] == "alpha")
+    assert entry["recommendable"] is False
+    assert entry["excellence_status"] == "DISPUTED"
+
+
+def test_candidate_when_only_task_exists(world):
+    valuation_task(world, task_id="task-d1", lens="DURABILITY")
+    assert run(world) == 0
+    entry = next(item for item in load(world / "index.json")["companies"]
+                 if item["issuer_id"] == "alpha")
+    assert entry["excellence_status"] == "CANDIDATE"
+    untracked = next(item for item in load(world / "index.json")["companies"]
+                     if item["issuer_id"] == "beta")
+    assert untracked["excellence_status"] == "NOT_TRACKED"
+
+
+# ---------------------------------------------------------------------------
+# 同步器装配：纯函数、无网络
+# ---------------------------------------------------------------------------
+def test_sync_layer_documents_shape():
+    from engine.sync_universe import build_layer_documents
+    docs = build_layer_documents(
+        issuer_id="alpha",
+        meta={"ticker": "000001.SZ", "name": "甲公司", "name_en": None,
+              "market": "A_SHARE", "exchange": "SZSE"},
+        quote={"price": 12.0, "market_cap": 1200.0, "shares_outstanding": 100.0,
+               "price_date": "2026-12-18", "source": "test_qt"},
+        profile={"sector": "制造业", "name_en": None, "source": "test_profile"},
+        fin={"currency": "CNY", "years": [
+            {"year": 2025, "period_end": "2025-12-31", "revenue": 1100.0, "ocf": 140.0,
+             "capex": 20.0, "da": None, "net_income": 66.0, "other_cash_like_excluded": 5.0},
+        ]},
+        fx=None, synced_at="2026-12-18T08:00:00Z",
+    )
+    assert set(docs) == {"issuer", "security", "financials", "price"}
+    records.validate("issuer", docs["issuer"])
+    records.validate("security", docs["security"])
+    records.validate("financials", docs["financials"])
+    records.validate("price", docs["price"])
+    assert docs["financials"]["financials"][0]["available_on"] == "2026-12-18"
+    assert "other_cash_like_excluded" not in docs["financials"]["financials"][0]
+    assert docs["price"]["price_unit"] == "PER_SHARE"
+    assert docs["issuer"]["ir_hosts"] == []

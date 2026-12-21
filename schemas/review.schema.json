@@ -1,36 +1,39 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "复核者对指定研究内容的独立复核；金额用财报币种完整单位",
+  "title": "独立复核：绑定指定研究报告的内容哈希；APPROVE 只代表复核通过，不代表同意投资",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "review_id",
-    "report_id",
-    "report_sha256",
-    "reviewer",
+    "research_id",
+    "content_sha256",
+    "reviewer_agent",
     "reviewed_on",
     "evidence_ids",
     "checks",
     "recalculation",
     "verdict",
-    "judgement"
+    "judgement",
+    "unresolved"
   ],
   "properties": {
     "review_id": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
     },
-    "report_id": {
+    "research_id": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
     },
-    "report_sha256": {
+    "content_sha256": {
       "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "被复核研究文件的 SHA-256；研究报告内容变化后，旧哈希对应的复核自动失效"
     },
-    "reviewer": {
+    "reviewer_agent": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$",
+      "description": "复核者身份来自贡献记录（git 提交人），仅用于协作审计；不得与研究作者相同"
     },
     "reviewed_on": {
       "type": "string",
@@ -39,41 +42,23 @@
     },
     "evidence_ids": {
       "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
       "items": {
         "type": "string",
         "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
       },
-      "minItems": 1,
-      "uniqueItems": true
+      "description": "逐份核对过的证据编号，必须与研究报告的 evidence 清单一致"
     },
     "checks": {
       "type": "object",
       "additionalProperties": false,
       "required": [
         "original",
-        "calculation",
         "assumptions"
       ],
       "properties": {
         "original": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "passed",
-            "note"
-          ],
-          "properties": {
-            "passed": {
-              "type": "boolean"
-            },
-            "note": {
-              "type": "string",
-              "pattern": "\\S",
-              "minLength": 6
-            }
-          }
-        },
-        "calculation": {
           "type": "object",
           "additionalProperties": false,
           "required": [
@@ -108,11 +93,32 @@
               "minLength": 6
             }
           }
+        },
+        "calculation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "passed",
+            "note"
+          ],
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 6
+            }
+          }
         }
       }
     },
     "recalculation": {
-      "type": "object",
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
       "required": [
         "formula",
@@ -154,16 +160,41 @@
       }
     },
     "verdict": {
+      "description": "APPROVE = 复核通过（不代表同意投资）；NEEDS_WORK = 需要修改后重新提交；DISPUTED = 存在未解决的实质分歧",
       "enum": [
         "APPROVE",
         "NEEDS_WORK",
-        "MATERIAL_OBJECTION"
+        "DISPUTED"
       ]
     },
     "judgement": {
       "type": "string",
       "pattern": "\\S",
       "minLength": 6
+    },
+    "unresolved": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic",
+          "note"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 3
+          },
+          "note": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 6
+          }
+        }
+      }
     }
   }
 }

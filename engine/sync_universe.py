@@ -1,4 +1,4 @@
-"""引擎 · 全市场数据底座同步：拉取 A 股（沪深）与港股通名录、行情、核心财报 → 一公司一 JSON。
+"""引擎 · 全市场数据底座同步：拉取 A 股（沪深）与港股通名录、行情、核心财报 → 输入层 JSON。
 
 用法::
 
@@ -16,8 +16,11 @@
   东财港股三大报表 + 港股财务指标（币种）。
 * 断点缓存：``data/cache/``（不提交）。任何一家公司的原始财务快照 / 行情 / 简介
   都有磁盘缓存，失败写 ``data/cache/failures.jsonl``，重跑自动跳过成功项。
-* 合并原则：已调研（RESEARCHED / OUTDATED）的公司只刷新行情与安全边际，
-  **不覆盖** 研究后的估值与趋势字段；未调研的公司每次全量重算。
+* 只写输入层：``data/issuers``、``data/securities``、``data/financials``、``data/prices``。
+  估值初筛、趋势与研究结论一律由 ``python3 -m engine.publish`` 在发布时计算；
+  本程序不生成 ``data/index.json`` 或任何公开结果。
+* issuer_id 解析：优先查 ``data/issuer_map.json``（{ticker: issuer_id}，用于同一公司
+  多个上市地点的合并）；缺失时按 ticker 派生并显式警告需要人工归并。
 """
 
 from __future__ import annotations
@@ -29,21 +32,22 @@ import math
 import re
 import sys
 import time
-from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
-COMPANIES_DIR = DATA_DIR / "companies"
+ISSUERS_DIR = DATA_DIR / "issuers"
+SECURITIES_DIR = DATA_DIR / "securities"
+FINANCIALS_DIR = DATA_DIR / "financials"
+PRICES_DIR = DATA_DIR / "prices"
+ISSUER_MAP_PATH = DATA_DIR / "issuer_map.json"
 CACHE_DIR = DATA_DIR / "cache"
 
 DEFAULT_INCLUDE = ["600519.SH", "00700.HK"]
 DEFAULT_LIMIT = 30
 DEFAULT_MIN_NET_MARGIN = 0.10
-DEFAULT_DISCOUNT_RATE = 0.09
-DEFAULT_BASE_GROWTH = 0.03
 
 #: track 规则（金额为交易币种）
 GIANT_MARKET_CAP = 100_000_000_000      # ≥ 1000 亿 → GIANT 阳光巨头
@@ -76,13 +80,6 @@ CURRENCY_MAP = {
     "欧元": "EUR", "EUR": "EUR",
     "英镑": "GBP", "GBP": "GBP",
 }
-
-RESEARCH_FIELDS = (
-    "research_status", "updated_at", "filing_period",
-    "one_sentence_thesis", "business_moat", "forensic_check",
-    "kill_switch", "citations",
-)
-
 
 # ---------------------------------------------------------------------------
 # 基础工具
@@ -729,86 +726,46 @@ def _period_label(year: int) -> str:
     return f"FY{year}"
 
 
-def _fy_year_from_label(label: str | None) -> int | None:
-    m = re.search(r"FY(\d{4})", label or "")
-    return int(m.group(1)) if m else None
+def resolve_issuer_id(ticker: str, issuer_map: dict[str, str]) -> str:
+    """issuer_id 解析：先查人工归并表；缺失时按 ticker 派生并警告需要人工合并。"""
+    mapped = issuer_map.get(ticker)
+    if mapped:
+        return mapped
+    slug = re.sub(r"[^a-z0-9]+", "-", ticker.lower()).strip("-")
+    print(f"  ! {ticker}: data/issuer_map.json 未登记 issuer_id，暂用派生标识 '{slug}'；"
+          "同一公司多个上市地点时请在 issuer_map 中人工归并。")
+    return slug
 
 
-def build_company_document(
+def build_layer_documents(
     *,
+    issuer_id: str,
     meta: dict,
     quote: dict,
     profile: dict,
     fin: dict,
     fx: dict | None,
-    existing: dict | None,
-    discount_rate: float,
-    base_growth_rate: float,
     synced_at: str,
-) -> dict:
-    """把名录 / 行情 / 行业 / 财报拼成符合 schemas/company.schema.json 的公司档案。"""
-    from engine import math_dcf
+) -> dict[str, dict]:
+    """把名录 / 行情 / 行业 / 财报拆成四个输入层文档（不含任何估值或研究结论）。
 
+    返回 {"issuer", "security", "financials", "price"}；趋势、初筛估值与研究结论
+    由 engine.publish 在发布时统一计算，本函数不做任何数学。
+    """
     ticker = meta["ticker"]
     years: list[dict] = sorted(fin.get("years") or [], key=lambda r: r["year"])
     latest = years[-1] if years else {}
-    previous = years[-2] if len(years) >= 2 else None
-
     net_margin = latest.get("net_margin")
     market_cap = quote.get("market_cap")
     financial = is_financial_or_reit(profile.get("sector", ""))
     track = classify_track(market_cap, net_margin, financial)
-
     financial_currency = fin.get("currency") or "CNY"
     currency = "HKD" if meta["exchange"] == "HKEX" else "CNY"
 
-    # --- 趋势 -------------------------------------------------------------
-    cur_period = None
-    prev_period = None
-    if latest:
-        cur_period = {"period": _period_label(latest["year"]), **{k: latest.get(k) for k in
-                      ("revenue", "ocf", "capex", "ebit", "tax_rate", "working_capital", "invested_capital")}}
-    if previous:
-        prev_period = {"period": _period_label(previous["year"]), **{k: previous.get(k) for k in
-                       ("revenue", "ocf", "capex", "ebit", "tax_rate", "working_capital", "invested_capital")}}
-    trend = math_dcf.analyze_trend(cur_period, prev_period, discount_rate=discount_rate)
-    marginal_trend = trend.pop("marginal_trend")
-
-    # --- 估值 -------------------------------------------------------------
-    ocf, capex, net_cash = latest.get("ocf"), latest.get("capex"), latest.get("net_cash")
-    owner_earnings = math_dcf.owner_earnings_from_ocf(ocf, capex) if (ocf is not None and capex is not None) else None
-
-    fx_rate = None
-    fx_date = fx_source = None
-    if financial_currency != currency:
-        fx_rate = (fx or {}).get("rate")
-        fx_date = (fx or {}).get("date")
-        fx_source = (fx or {}).get("source")
-
-    valuation = math_dcf.value_company(
-        owner_earnings=owner_earnings,
-        net_cash=net_cash if net_cash is not None else 0.0,
-        market_cap=market_cap,
-        discount_rate=discount_rate,
-        base_growth_rate=base_growth_rate,
-        is_financial_or_reit=financial,
-        currency=currency,
-        financial_currency=financial_currency,
-        fx_rate=fx_rate,
-        fx_date=fx_date,
-        fx_source=fx_source,
-        period=_period_label(latest["year"]) if latest else None,
-    )
-    # 补充估值输入的可追溯字段
-    valuation["valuation_inputs"].update({
-        "ocf": ocf, "capex": capex, "revenue": latest.get("revenue"),
-        "net_income": latest.get("net_income"), "ebit": latest.get("ebit"),
-        "da": latest.get("da"), "working_capital": latest.get("working_capital"),
-        "invested_capital": latest.get("invested_capital"),
-        "owner_earnings_method": "OCF − CapEx（全部资本开支视作维持性，保守）",
-    })
-    if fx_rate is not None:
-        valuation["valuation_inputs"].update({"fx_rate": fx_rate, "fx_date": fx_date, "fx_source": fx_source})
+    financial_rows = []
+    for row in years:
+        financial_rows.append({k: v for k, v in row.items() if k != "other_cash_like_excluded"}
+                              | {"available_on": synced_at[:10]})
 
     warnings: list[str] = []
     gaps: list[str] = []
@@ -817,9 +774,7 @@ def build_company_document(
     else:
         warnings.append("港股：Capex 取现金流量表「购建无形资产及其他资产」；所有者收益 = 经营业务现金净额 − 该 Capex。")
     warnings.append("net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。")
-    warnings.append("shares_outstanding 由行情快照的 总市值 ÷ 最新价 反推（港股优先用行情接口总股本）。")
-    if fx_rate is not None:
-        warnings.append(f"财报币种 {financial_currency} → 交易币种 {currency}：按 1 {financial_currency} = {fx_rate} {currency} 折算（{fx_source}, {fx_date}）。")
+    warnings.append("未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。")
     excluded = latest.get("other_cash_like_excluded")
     if excluded:
         warnings.append(
@@ -833,47 +788,27 @@ def build_company_document(
     elif len(years) < 2:
         gaps.append("仅有 1 个年度财报，无法计算经营趋势一阶导数。")
 
-    doc = {
-        "schema_version": "1.0",
-        "ticker": ticker,
+    issuer_doc = {
+        "issuer_id": issuer_id,
         "name": meta["name"],
         "name_en": profile.get("name_en") or meta.get("name_en"),
-        "market": meta["market"],
-        "exchange": meta["exchange"],
-        "track": track,
         "sector": profile.get("sector") or "未分类",
-        "currency": currency,
-        "financial_currency": financial_currency,
         "is_financial_or_reit": financial,
-
-        "price": quote.get("price"),
-        "price_date": quote.get("price_date"),
-        "price_source": quote.get("source"),
-        "shares_outstanding": quote.get("shares_outstanding"),
-        "market_cap": market_cap,
-
-        "marginal_trend": marginal_trend,
-        "trend_signals": trend,
-
-        "discount_rate": valuation["discount_rate"],
-        "conservative_dcf": valuation["conservative_dcf"],
-        "base_dcf": valuation["base_dcf"],
-        "margin_of_safety": valuation["margin_of_safety"],
-        "valuation_status": valuation["valuation_status"],
-        "valuation_reason": valuation["valuation_reason"],
-        "valuation_inputs": valuation["valuation_inputs"],
-
-        "research_status": "UNRESEARCHED",
-        "updated_at": None,
-        "filing_period": None,
-        "one_sentence_thesis": "",
-        "business_moat": "",
-        "forensic_check": "",
-        "kill_switch": "",
-        "citations": [],
-
-        "financials": years,
-
+        "ir_hosts": [],
+    }
+    security_doc = {
+        "issuer_id": issuer_id,
+        "ticker": ticker,
+        "exchange": meta["exchange"],
+        "market": meta["market"],
+        "currency": currency,
+        "track": track,
+    }
+    financials_doc = {
+        "issuer_id": issuer_id,
+        "currency": financial_currency,
+        "unit": "UNIT",
+        "financials": financial_rows,
         "data_quality": {
             "sources": [
                 "akshare.stock_info_a_code_name" if meta["market"] == "A_SHARE" else "sse_query.hk_connect_list",
@@ -886,30 +821,30 @@ def build_company_document(
             "synced_at": synced_at,
         },
     }
-
-    # --- 与已有研究合并 ---------------------------------------------------
-    if existing and existing.get("research_status") in ("RESEARCHED", "OUTDATED"):
-        merged = deepcopy(existing)
-        merged["price"] = doc["price"]
-        merged["price_date"] = doc["price_date"]
-        merged["price_source"] = doc["price_source"]
-        merged["shares_outstanding"] = doc["shares_outstanding"]
-        merged["market_cap"] = doc["market_cap"]
-        # 用研究后的 conservative_dcf 重算安全边际（研究估值不被覆盖）
-        if merged.get("valuation_status") == "OK":
-            dc = merged.get("conservative_dcf")
-            if dc and dc > 0 and merged["market_cap"]:
-                merged["margin_of_safety"] = round(1.0 - merged["market_cap"] / dc, 6)
-        dq = merged.setdefault("data_quality", {"sources": [], "warnings": [], "gaps": []})
-        dq["synced_at"] = synced_at
-        # 新财年出现 → 标记 OUTDATED
-        latest_fy = latest.get("year") if latest else None
-        researched_fy = _fy_year_from_label(merged.get("filing_period"))
-        if latest_fy and researched_fy and latest_fy > researched_fy:
-            merged["research_status"] = "OUTDATED"
-        return merged
-
-    return doc
+    price_doc = None
+    if quote.get("price") and quote.get("price_date"):
+        price_doc = {
+            "ticker": ticker,
+            "currency": currency,
+            "price_date": quote["price_date"],
+            "price": quote["price"],
+            "shares_outstanding": quote["shares_outstanding"],
+            "price_source": quote["source"],
+            "price_unit": "PER_SHARE",
+            "share_unit": "SHARE",
+            "shares_note": "shares_outstanding 由行情快照的 总市值 ÷ 最新价 反推（港股优先用行情接口总股本）。",
+        }
+        if financial_currency != currency:
+            if fx and fx.get("rate"):
+                price_doc["fx"] = {
+                    "from_currency": financial_currency,
+                    "fx_rate": fx["rate"],
+                    "fx_date": fx["date"],
+                    "fx_source": fx["source"],
+                }
+            else:
+                print(f"  ! {ticker}: 缺少 {financial_currency} → {currency} 汇率，价格快照暂无 fx，发布时该证券不计算折价。")
+    return {"issuer": issuer_doc, "security": security_doc, "financials": financials_doc, "price": price_doc}
 
 
 # ---------------------------------------------------------------------------
@@ -1015,12 +950,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", default="20261217", help="确定性采样的种子")
     parser.add_argument("--refresh", action="store_true", help="忽略缓存，重抓财务 / 简介 / 行情")
     parser.add_argument("--refresh-universe", action="store_true", help="忽略缓存，重抓名录")
-    parser.add_argument("--no-index", action="store_true", help="写完后不自动跑 build_index")
     parser.add_argument("--sleep", type=float, default=0.25, help="每家公司之间的礼貌间隔（秒）")
     args = parser.parse_args(argv)
 
-    COMPANIES_DIR.mkdir(parents=True, exist_ok=True)
+    ISSUERS_DIR.mkdir(parents=True, exist_ok=True)
+    SECURITIES_DIR.mkdir(parents=True, exist_ok=True)
+    FINANCIALS_DIR.mkdir(parents=True, exist_ok=True)
+    PRICES_DIR.mkdir(parents=True, exist_ok=True)
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    issuer_map: dict[str, str] = _read_json(ISSUER_MAP_PATH, {}) or {}
 
     include: list[str] = []
     for item in args.include or []:
@@ -1087,23 +1025,26 @@ def main(argv: list[str] | None = None) -> int:
             if fin.get("currency") != ("HKD" if meta["exchange"] == "HKEX" else "CNY"):
                 fx = fetch_fx(fin["currency"], "HKD" if meta["exchange"] == "HKEX" else "CNY", refresh=args.refresh)
 
-            existing_path = COMPANIES_DIR / f"{ticker}.json"
-            existing = _read_json(existing_path)
-
-            doc = build_company_document(
-                meta=meta, quote=quote, profile=profile, fin=fin, fx=fx, existing=existing,
-                discount_rate=DEFAULT_DISCOUNT_RATE, base_growth_rate=DEFAULT_BASE_GROWTH,
+            issuer_id = resolve_issuer_id(ticker, issuer_map)
+            docs = build_layer_documents(
+                issuer_id=issuer_id, meta=meta, quote=quote, profile=profile, fin=fin, fx=fx,
                 synced_at=synced_at,
             )
-            _write_json(existing_path, doc)
+            _write_json(ISSUERS_DIR / f"{issuer_id}.json", docs["issuer"])
+            _write_json(SECURITIES_DIR / f"{ticker}.json", docs["security"])
+            _write_json(FINANCIALS_DIR / f"{issuer_id}.json", docs["financials"])
+            if docs["price"]:
+                price_path = PRICES_DIR / ticker / f"{docs['price']['price_date']}.json"
+                if not price_path.exists():  # 已观测的历史价格是记录，不覆盖
+                    _write_json(price_path, docs["price"])
             written.append(ticker)
-            if doc.get("is_financial_or_reit"):
+            if docs["issuer"]["is_financial_or_reit"]:
                 financial_written += 1
-            mos = doc.get("margin_of_safety")
-            print(f"  [{len(written):>2}/{target}] {ticker} {doc['name']}  "
-                  f"mcap={doc['market_cap'] / 1e8 if doc.get('market_cap') else None:,.0f}亿  "
-                  f"trend={doc['marginal_trend']}  MoS={'—' if mos is None else f'{mos * 100:.1f}%'}  "
-                  f"research={doc['research_status']}")
+            mcap = quote.get("market_cap")
+            print(f"  [{len(written):>2}/{target}] {ticker} {docs['issuer']['name']}  "
+                  f"mcap={mcap / 1e8 if mcap else None:,.0f}亿  "
+                  f"fin_years={len(docs['financials']['financials'])}"
+                  + ("  price=✓" if docs["price"] else "  price=✗(无日期)"))
         except Exception as exc:  # noqa: BLE001
             _log_failure("sync_company", ticker, "", exc)
             failed.append({"ticker": ticker, "error": f"{type(exc).__name__}: {exc}"[:200]})
@@ -1123,13 +1064,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"✓ 写入 {len(written)} 家 · 预筛跳过 {len(skipped)} · 失败 {len(failed)} · 耗时 {state['elapsed_seconds']}s")
     if skipped:
         print(f"  （预筛跳过示例：{skipped[:5]}）")
-
-    if not args.no_index:
-        from engine import build_index
-
-        rc = build_index.main([])
-        if rc != 0:
-            return rc
+    print("下一步：python3 -m engine.records check && python3 -m engine.publish 生成公开结果。")
     return 0
 
 

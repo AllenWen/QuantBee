@@ -1,59 +1,288 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "研究者的独立财报币种估值，不可包含价格、公开折价或复核状态",
+  "title": "独立研究报告：只含研究事实与假设，不含现价、公开折价或复核状态；提交后不原地修改",
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "report_id",
-    "company_id",
-    "author",
+    "research_id",
+    "task_id",
+    "issuer_id",
+    "author_agent",
+    "parent_research_id",
     "created_on",
-    "data_cutoff",
-    "period_end",
+    "decision_as_of",
+    "research_lens",
     "question",
-    "evidence",
-    "assumptions",
-    "calculation",
-    "business_moat",
-    "forensic_check",
-    "kill_switch",
-    "conclusion"
+    "conclusions",
+    "claims",
+    "counter_evidence",
+    "falsification_conditions",
+    "knowledge_scope",
+    "evidence"
   ],
   "properties": {
-    "report_id": {
+    "research_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$",
+      "description": "研究版本号；修改判断、证据或假设时必须新建 research_id，并用 parent_research_id 指向原版本"
+    },
+    "task_id": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
     },
-    "company_id": {
+    "issuer_id": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
     },
-    "author": {
+    "author_agent": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$",
+      "description": "作者身份来自贡献记录（git 提交人），仅用于协作审计，不是身份认证"
+    },
+    "parent_research_id": {
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "created_on": {
       "type": "string",
       "format": "date",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
     },
-    "data_cutoff": {
+    "decision_as_of": {
       "type": "string",
       "format": "date",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "判断基准日：所有证据的可得时间不得晚于该日，且不得晚于任务截止日"
     },
-    "period_end": {
-      "type": "string",
-      "format": "date",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    "research_lens": {
+      "enum": [
+        "DURABILITY",
+        "VALUATION",
+        "BOTH"
+      ]
     },
     "question": {
       "type": "string",
       "pattern": "\\S",
       "minLength": 6
     },
+    "conclusions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "DURABILITY": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "status",
+            "text"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "SUPPORTED",
+                "NOT_SUPPORTED",
+                "INSUFFICIENT_EVIDENCE",
+                "NOT_APPLICABLE",
+                "SUPERSEDED"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 6
+            }
+          }
+        },
+        "VALUATION": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "status",
+            "text"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "SUPPORTED",
+                "NOT_SUPPORTED",
+                "INSUFFICIENT_EVIDENCE",
+                "NOT_APPLICABLE",
+                "SUPERSEDED"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 6
+            }
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_id",
+          "kind",
+          "statement",
+          "evidence_ids"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+          },
+          "topic": {
+            "description": "长期卓越证据类别；DURABILITY 视角的判断必须归入其中一类",
+            "enum": [
+              "OPERATING_QUALITY",
+              "PER_SHARE_VALUE",
+              "ADAPTATION",
+              "CAPITAL_GOVERNANCE",
+              "GENERAL"
+            ]
+          },
+          "kind": {
+            "description": "HISTORICAL_FACT 历史事实 / CURRENT_JUDGEMENT 对当前经营的判断 / FUTURE_ASSUMPTION 对未来的假设",
+            "enum": [
+              "HISTORICAL_FACT",
+              "CURRENT_JUDGEMENT",
+              "FUTURE_ASSUMPTION"
+            ]
+          },
+          "stance": {
+            "description": "相对研究问题的立场；DURABILITY 视角的判断必须标明支持或相反",
+            "enum": [
+              "SUPPORT",
+              "OPPOSE"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 6
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+            }
+          },
+          "period": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "判断覆盖的报告期区间，如 2021-2025"
+          }
+        }
+      }
+    },
+    "counter_evidence": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "statement",
+        "evidence_ids"
+      ],
+      "properties": {
+        "statement": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+          }
+        }
+      }
+    },
+    "falsification_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "condition",
+          "next_check"
+        ],
+        "properties": {
+          "condition": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 6,
+            "description": "什么可观察事实或阈值一旦出现，就推翻或削弱本研究的判断"
+          },
+          "next_check": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 6,
+            "description": "未来查看什么数据或披露来检验该条件"
+          }
+        }
+      }
+    },
+    "knowledge_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "statement"
+      ],
+      "properties": {
+        "saw_price": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "作者声明是否看到过当前价格；程序无法保证隔离时必须写 null 并说明"
+        },
+        "saw_prior_research": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "saw_other_agents": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        }
+      }
+    },
     "evidence": {
       "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -108,11 +337,20 @@
           "disclosed_on": {
             "type": "string",
             "format": "date",
-            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "证据可得时间，不得晚于 decision_as_of"
+          },
+          "period": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "证据覆盖的报告期，如 FY2025"
           },
           "locator": {
             "type": "string",
-            "pattern": "\\S"
+            "pattern": "\\S",
+            "description": "页码、附注号、表名或段落"
           },
           "note": {
             "type": "string",
@@ -161,9 +399,13 @@
             }
           }
         }
-      },
-      "minItems": 1,
-      "uniqueItems": true
+      }
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "估值所依据的财年期末；VALUATION 视角必填"
     },
     "assumptions": {
       "type": "object",
@@ -201,7 +443,8 @@
         "rationale": {
           "type": "string",
           "pattern": "\\S",
-          "minLength": 6
+          "minLength": 6,
+          "description": "财务正常化、投入资本、增量回报、维持性资本开支与股东回报的计算依据"
         },
         "tax_rate": {
           "type": "number",
@@ -285,26 +528,27 @@
           ]
         }
       }
-    },
-    "business_moat": {
-      "type": "string",
-      "pattern": "\\S",
-      "minLength": 6
-    },
-    "forensic_check": {
-      "type": "string",
-      "pattern": "\\S",
-      "minLength": 6
-    },
-    "kill_switch": {
-      "type": "string",
-      "pattern": "\\S",
-      "minLength": 6
-    },
-    "conclusion": {
-      "type": "string",
-      "pattern": "\\S",
-      "minLength": 6
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "research_lens": {
+            "enum": [
+              "VALUATION",
+              "BOTH"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "period_end",
+          "assumptions",
+          "calculation"
+        ]
+      }
+    }
+  ]
 }
