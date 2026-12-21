@@ -49,6 +49,22 @@
       "type": "string",
       "pattern": "\\S"
     },
+    "total_shares": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "行情源直接返回的发行主体总股本（A股为总股本字段，港股为全公司总股本字段）"
+    },
+    "listing_shares": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "该上市地挂牌股本（如港股 H 股股本），仅用于展示本地上市场值，不用于全公司 DCF 分母"
+    },
     "fx": {
       "type": "object",
       "additionalProperties": false,

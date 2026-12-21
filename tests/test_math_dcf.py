@@ -115,6 +115,30 @@ def test_fx_applies_to_both_equity_values_before_comparing_market_cap():
     assert result["margin_of_safety"] == 0.5
 
 
+def test_value_company_uses_price_and_total_shares_over_local_market_cap():
+    # H 股本地挂牌市值只有 200（20 股 × 10 元），但发行主体总股本为 100 股
+    result = dcf.value_company(
+        owner_earnings=120, net_cash=0, discount_rate=0.10, base_growth_rate=0.0,
+        price=10.0, total_shares=100.0, market_cap=200.0,
+    )
+    assert result["valuation_status"] == "OK"
+    assert result["conservative_dcf"] == 1200.0
+    assert result["intrinsic_value_per_share"] == 12.0
+    assert result["valuation_market_cap"] == 1000.0
+    assert result["margin_of_safety"] == pytest.approx(1 - 1000.0 / 1200.0, abs=1e-6)
+
+
+def test_value_company_with_price_but_missing_total_shares_returns_insufficient_data():
+    result = dcf.value_company(
+        owner_earnings=120, net_cash=0, discount_rate=0.10, base_growth_rate=0.0,
+        price=10.0, total_shares=None, market_cap=200.0,
+    )
+    assert result["valuation_status"] == "INSUFFICIENT_DATA"
+    assert result["valuation_reason"] == "missing_total_shares"
+    assert result["margin_of_safety"] is None
+    assert result["conservative_dcf"] == 1200.0
+
+
 PREVIOUS = {"period": "FY2024", "revenue": 1000, "ocf": 100, "capex": 40}
 
 

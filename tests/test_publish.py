@@ -197,18 +197,24 @@ def test_both_reports_published_side_by_side(world):
 
 
 # ---------------------------------------------------------------------------
-# 8) 同一发行主体两个上市证券：公司只算一家，估值按证券分别计算
+# 8) 同一发行主体两个上市证券：公司只算一家，估值按统一总股本计算（不因单地股本虚高）
 # ---------------------------------------------------------------------------
 def test_two_listings_one_issuer_valuations_per_security(world):
     priced_world(world)
+    # 真实 A+H 结构：A 股报价含总股本 100，H 股报价的 shares_outstanding 仅含 H 股 20，但标注了 total_shares=100
+    write(world / "prices" / "000001.SZ" / "2026-12-18.json", {
+        "ticker": "000001.SZ", "currency": "CNY", "price_date": "2026-12-18",
+        "price": 10.0, "shares_outstanding": 100.0, "total_shares": 100.0, "price_source": "test_qt",
+        "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
     write(world / "securities" / "07001.HK.json", {
         "issuer_id": "alpha", "ticker": "07001.HK", "exchange": "HKEX",
         "market": "HK_CONNECT", "currency": "HKD", "track": "OTHER",
     })
     write(world / "prices" / "07001.HK" / "2026-12-18.json", {
         "ticker": "07001.HK", "currency": "HKD", "price_date": "2026-12-18",
-        "price": 15.6, "shares_outstanding": 100.0, "price_source": "test_qt",
-        "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "price": 12.0, "shares_outstanding": 20.0, "listing_shares": 20.0, "total_shares": 100.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
         "fx": {"from_currency": "CNY", "fx_rate": 1.2, "fx_date": "2026-12-17",
                "fx_source": "test_fx"},
     })
@@ -221,13 +227,144 @@ def test_two_listings_one_issuer_valuations_per_security(world):
 
     public = load(world / "public" / "companies" / "alpha.json")
     by_ticker = {row["ticker"]: row for row in public["valuations"]}
-    assert by_ticker["000001.SZ"]["research"]["margin_of_safety"] == pytest.approx(0.0)  # 1200/1200
-    # 保守估值 1200 CNY × 1.2 = 1440 HKD；市值 15.6 × 100 = 1560 HKD
+    # A 股：保守估值 1200 CNY / 100 股 = 12 CNY/股，现价 10 CNY → 安全边际 1 - 10/12 = 1/6
+    assert by_ticker["000001.SZ"]["market_cap"] == 1000.0
+    assert by_ticker["000001.SZ"]["research"]["margin_of_safety"] == pytest.approx(1 - 1000 / 1200, abs=1e-6)
+    assert by_ticker["000001.SZ"]["screen"]["margin_of_safety"] == pytest.approx(1 - 1000 / (120 / 0.09 + 50), abs=1e-5)
+    # H 股：本地挂牌市值 12*20=240 HKD 保留展示；但安全边际必须用全公司总股本 100 股（12*100=1200 HKD vs 1440 HKD）
+    assert by_ticker["07001.HK"]["market_cap"] == 240.0
     assert by_ticker["07001.HK"]["research"]["conservative_dcf"] == 1440.0
-    assert by_ticker["07001.HK"]["research"]["margin_of_safety"] == pytest.approx(1 - 1560 / 1440)
+    assert by_ticker["07001.HK"]["research"]["margin_of_safety"] == pytest.approx(1 - 1200 / 1440, abs=1e-6)
+    assert by_ticker["07001.HK"]["screen"]["margin_of_safety"] == pytest.approx(1 - 1200 / ((120 / 0.09 + 50) * 1.2), abs=1e-5)
     assert by_ticker["000001.SZ"]["currency"] == "CNY"
     assert by_ticker["07001.HK"]["currency"] == "HKD"  # 不同币种不合并
     assert len(list((world / "companies").glob("*.json"))) == 3
+
+
+def test_ah_seres_like_h_share_does_not_produce_99_percent_illusion(tmp_path):
+    """复现赛力斯 A+H 失真：H 股仅 1.086 亿股，总股本 17.42 亿股；修复后不再是 99.3%。"""
+    base_world(tmp_path)
+    write(tmp_path / "issuers" / "seres.json", {
+        "issuer_id": "seres", "name": "赛力斯样本", "name_en": None, "sector": "汽车",
+        "is_financial_or_reit": False, "ir_hosts": [],
+    })
+    write(tmp_path / "securities" / "601127.SH.json", {
+        "issuer_id": "seres", "ticker": "601127.SH", "exchange": "SSE",
+        "market": "A_SHARE", "currency": "CNY", "track": "OTHER",
+    })
+    write(tmp_path / "securities" / "09927.HK.json", {
+        "issuer_id": "seres", "ticker": "09927.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "OTHER",
+    })
+    write(tmp_path / "financials" / "seres.json", {
+        "issuer_id": "seres", "currency": "CNY", "unit": "UNIT",
+        "financials": [
+            {"year": 2023, "period_end": "2023-12-31", "available_on": "2024-04-20",
+             "revenue": 35.8e9, "ocf": 6.4e9, "capex": 3.5e9, "net_income": -2.4e9,
+             "deduct_net_income": -4.8e9, "roe": -0.22, "net_cash": 13.2e9},
+            {"year": 2024, "period_end": "2024-12-31", "available_on": "2025-04-20",
+             "revenue": 145.2e9, "ocf": 22.5e9, "capex": 7.1e9, "net_income": 5.95e9,
+             "deduct_net_income": 5.57e9, "roe": 0.45, "net_cash": 46.0e9},
+            {"year": 2025, "period_end": "2025-12-31", "available_on": "2026-04-20",
+             "revenue": 165.1e9, "ocf": 28.91e9, "capex": 4.17e9, "net_income": 5.96e9,
+             "deduct_net_income": 5.14e9, "roe": 0.235, "net_cash": 87.29e9},
+        ],
+        "data_quality": {"sources": ["test"], "synced_at": "2026-12-01T00:00:00Z"},
+    })
+    write(tmp_path / "prices" / "601127.SH" / "2026-12-21.json", {
+        "ticker": "601127.SH", "currency": "CNY", "price_date": "2026-12-21",
+        "price": 42.14, "shares_outstanding": 1741985086.0, "total_shares": 1741985086.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    write(tmp_path / "prices" / "09927.HK" / "2026-12-21.json", {
+        "ticker": "09927.HK", "currency": "HKD", "price_date": "2026-12-21",
+        "price": 27.3, "shares_outstanding": 108619000.0, "listing_shares": 108619000.0,
+        "total_shares": 1741985086.0, "price_source": "test_qt",
+        "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.1688, "fx_date": "2026-12-18", "fx_source": "test_fx"},
+    })
+    assert run(tmp_path) == 0
+    public = load(tmp_path / "public" / "companies" / "seres.json")
+    by_t = {v["ticker"]: v for v in public["valuations"]}
+    # 关键断言：09927.HK 不再是 99.3%，而是按总股本 17.42 亿股算得约 88.8%
+    assert by_t["09927.HK"]["screen"]["margin_of_safety"] < 0.90
+    assert by_t["09927.HK"]["screen"]["margin_of_safety"] == pytest.approx(0.8877, abs=0.002)
+    assert by_t["601127.SH"]["screen"]["margin_of_safety"] == pytest.approx(0.7973, abs=0.002)
+
+
+def test_pure_hk_single_listing_uses_total_shares_not_hk_tranche(tmp_path):
+    """纯 H 股（如中石化 H / 同股不同权）仅有一条证券记录时，也必须使用全公司总股本。"""
+    base_world(tmp_path)
+    write(tmp_path / "issuers" / "hkonly.json", {
+        "issuer_id": "hkonly", "name": "纯港股样本", "name_en": None, "sector": "制造业",
+        "is_financial_or_reit": False, "ir_hosts": [],
+    })
+    write(tmp_path / "securities" / "00386.HK.json", {
+        "issuer_id": "hkonly", "ticker": "00386.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "OTHER",
+    })
+    write(tmp_path / "financials" / "hkonly.json", {
+        "issuer_id": "hkonly", "currency": "CNY", "unit": "UNIT",
+        "financials": [
+            {"year": y, "period_end": f"{y}-12-31", "available_on": f"{y + 1}-04-20",
+             "revenue": 1000.0, "ocf": 100.0, "capex": 10.0, "net_income": 80.0,
+             "deduct_net_income": 80.0, "roic": 0.15, "net_cash": 0.0}
+            for y in (2023, 2024, 2025)
+        ],
+        "data_quality": {"sources": ["test"], "synced_at": "2026-12-01T00:00:00Z"},
+    })
+    # OE=90 CNY → 保守估值 1000 CNY = 1200 HKD；本地港股仅 20 股、总股本 100 股、现价 10 HKD
+    write(tmp_path / "prices" / "00386.HK" / "2026-12-21.json", {
+        "ticker": "00386.HK", "currency": "HKD", "price_date": "2026-12-21",
+        "price": 10.0, "shares_outstanding": 20.0, "listing_shares": 20.0, "total_shares": 100.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.2, "fx_date": "2026-12-18", "fx_source": "test_fx"},
+    })
+    assert run(tmp_path) == 0
+    public = load(tmp_path / "public" / "companies" / "hkonly.json")
+    screen = public["valuations"][0]["screen"]
+    assert screen["status"] == "OK"
+    assert screen["margin_of_safety"] == pytest.approx(1 - 1000 / 1200, abs=1e-6)
+
+
+def test_missing_or_ambiguous_total_shares_returns_insufficient_data(world):
+    """无法可靠确定发行主体总股本时，必须返回 INSUFFICIENT_DATA，绝不猜测。"""
+    # 1) 多地上市但未提供 total_shares，且两地 shares_outstanding 不同
+    write(world / "securities" / "07001.HK.json", {
+        "issuer_id": "alpha", "ticker": "07001.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "OTHER",
+    })
+    write(world / "prices" / "07001.HK" / "2026-12-18.json", {
+        "ticker": "07001.HK", "currency": "HKD", "price_date": "2026-12-18",
+        "price": 12.0, "shares_outstanding": 20.0, "price_source": "test_qt",
+        "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.2, "fx_date": "2026-12-17", "fx_source": "test_fx"},
+    })
+    assert run(world) == 0
+    public = load(world / "public" / "companies" / "alpha.json")
+    for val in public["valuations"]:
+        assert val["screen"]["status"] == "INSUFFICIENT_DATA"
+        assert val["screen"]["reason"] == "missing_total_shares"
+        assert val["screen"]["margin_of_safety"] is None
+
+    # 2) 两地 total_shares 冲突超过 5%（如母子公司误合并）→ ambiguous_total_shares
+    write(world / "prices" / "000001.SZ" / "2026-12-18.json", {
+        "ticker": "000001.SZ", "currency": "CNY", "price_date": "2026-12-18",
+        "price": 10.0, "shares_outstanding": 100.0, "total_shares": 100.0, "price_source": "test_qt",
+        "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    write(world / "prices" / "07001.HK" / "2026-12-18.json", {
+        "ticker": "07001.HK", "currency": "HKD", "price_date": "2026-12-18",
+        "price": 12.0, "shares_outstanding": 250.0, "total_shares": 250.0, "price_source": "test_qt",
+        "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.2, "fx_date": "2026-12-17", "fx_source": "test_fx"},
+    })
+    assert run(world) == 0
+    public = load(world / "public" / "companies" / "alpha.json")
+    for val in public["valuations"]:
+        assert val["screen"]["status"] == "INSUFFICIENT_DATA"
+        assert val["screen"]["reason"] == "ambiguous_total_shares"
+        assert val["screen"]["margin_of_safety"] is None
 
 
 # ---------------------------------------------------------------------------

@@ -275,23 +275,33 @@ def parse_tencent_quote(ticker: str, body: str) -> dict | None:
     pe = _to_float(parts[39])
 
     if ticker.endswith(".HK"):
-        shares = _to_float(parts[70]) if len(parts) > 70 else None
+        total_shares = _to_float(parts[69]) if len(parts) > 69 else None
+        listing_shares = _to_float(parts[70]) if len(parts) > 70 else None
+        shares = listing_shares if (listing_shares and listing_shares > 0) else total_shares
         pb = None
         stamp = parts[30] if len(parts) > 30 else ""
         m = re.match(r"(\d{4})/(\d{1,2})/(\d{1,2})", stamp)
         price_date = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else None
     else:
-        shares = None
+        total_shares = _to_float(parts[73]) if len(parts) > 73 else None
+        listing_shares = None
+        shares = total_shares
         pb = _to_float(parts[46])
         stamp = parts[30] if len(parts) > 30 else ""
         price_date = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}" if re.match(r"\d{8}", stamp or "") else None
 
     if shares is None or shares <= 0:
         shares = market_cap / price
+    if total_shares is not None and total_shares <= 0:
+        total_shares = None
+    if listing_shares is not None and listing_shares <= 0:
+        listing_shares = None
     return {
         "price": price,
         "market_cap": market_cap,
         "shares_outstanding": shares,
+        "total_shares": total_shares,
+        "listing_shares": listing_shares,
         "pe": pe,
         "pb": pb,
         "price_date": price_date,
@@ -798,6 +808,7 @@ def build_layer_documents(
         "sector": profile.get("sector") or "未分类",
         "is_financial_or_reit": financial,
         "ir_hosts": [],
+        "total_shares": quote.get("total_shares") if (quote.get("total_shares") or 0) > 0 else None,
     }
     security_doc = {
         "issuer_id": issuer_id,
@@ -832,11 +843,15 @@ def build_layer_documents(
             "price_date": quote["price_date"],
             "price": quote["price"],
             "shares_outstanding": quote["shares_outstanding"],
+            "total_shares": quote.get("total_shares") if (quote.get("total_shares") or 0) > 0 else None,
             "price_source": quote["source"],
             "price_unit": "PER_SHARE",
             "share_unit": "SHARE",
-            "shares_note": "shares_outstanding 由行情快照的 总市值 ÷ 最新价 反推（港股优先用行情接口总股本）。",
+            "shares_note": ("shares_outstanding 为本地挂牌股本（港股 H 股分额或 A 股总股本）；"
+                            "total_shares 为行情源返回的全公司总股本，全公司估值分母统一取 total_shares。"),
         }
+        if quote.get("listing_shares") and quote["listing_shares"] > 0:
+            price_doc["listing_shares"] = quote["listing_shares"]
         if financial_currency != currency:
             if fx and fx.get("rate"):
                 price_doc["fx"] = {
@@ -1282,6 +1297,79 @@ def sync_full_market(universe: dict[str, dict], quotes: dict[str, dict], *, refr
     return 0
 
 
+def refresh_total_shares_snapshot(*, refresh: bool = True) -> int:
+    """用腾讯批量行情的 total_shares / listing_shares 补全现有价格快照与发行主体档案。
+
+    仅补全总股本/挂牌股本口径字段，不改变现有 price / 财务历史 / 研究与复核文件。
+    """
+    securities = {}
+    for path in sorted(SECURITIES_DIR.glob("*.json")):
+        doc = _read_json(path)
+        if doc and "ticker" in doc:
+            securities[doc["ticker"]] = doc
+    if not securities:
+        print("! 未找到证券档案，请先执行同步")
+        return 1
+
+    print(f"→ 刷新 {len(securities)} 只证券的腾讯行情总股本口径…")
+    quotes = fetch_quotes(sorted(securities), refresh=refresh)
+    by_issuer: dict[str, list[tuple[str, dict, dict]]] = {}
+    updated_prices = 0
+    for ticker, sec in sorted(securities.items()):
+        q = quotes.get(ticker)
+        pdir = PRICES_DIR / ticker
+        files = sorted(pdir.glob("*.json")) if pdir.is_dir() else []
+        if not files or not q:
+            continue
+        latest_path = files[-1]
+        pdoc = _read_json(latest_path)
+        if not pdoc:
+            continue
+        ts = q.get("total_shares")
+        ls = q.get("listing_shares")
+        changed = False
+        if ts and ts > 0 and pdoc.get("total_shares") != ts:
+            pdoc["total_shares"] = ts
+            changed = True
+        if ls and ls > 0 and pdoc.get("listing_shares") != ls:
+            pdoc["listing_shares"] = ls
+            changed = True
+        if changed:
+            pdoc["shares_note"] = (
+                "shares_outstanding 为本地挂牌股本（港股 H 股分额或 A 股总股本）；"
+                "total_shares 为行情源返回的全公司总股本，全公司估值分母统一取 total_shares。"
+            )
+            _write_json(latest_path, pdoc)
+            updated_prices += 1
+        by_issuer.setdefault(sec["issuer_id"], []).append((ticker, sec, pdoc))
+
+    updated_issuers = 0
+    for issuer_id, items in sorted(by_issuer.items()):
+        ipath = ISSUERS_DIR / f"{issuer_id}.json"
+        idoc = _read_json(ipath)
+        if not idoc:
+            continue
+        explicit = [(sec, pdoc, float(pdoc["total_shares"]))
+                    for _, sec, pdoc in items if (pdoc.get("total_shares") or 0) > 0]
+        if not explicit:
+            continue
+        vals = [v for _, _, v in explicit]
+        if (max(vals) - min(vals)) / max(vals) > 0.05:
+            # 冲突时保留 null，让 publish 判为 ambiguous_total_shares
+            target_ts = None
+        else:
+            explicit.sort(key=lambda x: (x[1]["price_date"], x[0]["market"] == "A_SHARE", x[0]["ticker"]),
+                          reverse=True)
+            target_ts = explicit[0][2]
+        if idoc.get("total_shares") != target_ts:
+            idoc["total_shares"] = target_ts
+            _write_json(ipath, idoc)
+            updated_issuers += 1
+
+    print(f"✓ 补全完成：更新 {updated_prices} 份价格总股本，{updated_issuers} 家发行主体 total_shares")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m engine.sync_universe",
@@ -1300,9 +1388,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", default="20261217", help="确定性采样的种子")
     parser.add_argument("--refresh", action="store_true", help="忽略缓存，重抓财务 / 简介 / 行情")
     parser.add_argument("--refresh-universe", action="store_true", help="忽略缓存，重抓名录")
+    parser.add_argument("--refresh-shares", action="store_true",
+                        help="仅补全现有价格与发行主体的 total_shares/listing_shares（不改历史财务或研究）")
     parser.add_argument("--sleep", type=float, default=0.25, help="每家公司之间的礼貌间隔（秒）")
     parser.add_argument("--workers", type=int, default=8, help="全市场批量模式的行业补全并发数（默认 8）")
     args = parser.parse_args(argv)
+
+    if args.refresh_shares:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        return refresh_total_shares_snapshot(refresh=True)
 
     ISSUERS_DIR.mkdir(parents=True, exist_ok=True)
     SECURITIES_DIR.mkdir(parents=True, exist_ok=True)

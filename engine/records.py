@@ -258,13 +258,92 @@ def valuation(s: Snapshot, report: dict, *, quote=None, security=None) -> dict:
         inputs = {'ebit': values['ebit'], 'tax_rate': a['tax_rate'], 'da': values['da'],
                   'maintenance_capex': values['capex'] * a['maintenance_fraction']}
     fx = (quote or {}).get('fx', {})
+    total_shares = None
+    total_shares_reason = None
+    if quote is not None:
+        secs = [sec for sec in s.securities.values() if sec['issuer_id'] == cid]
+        total_shares, total_shares_reason = resolve_total_shares(s.issuers[cid], secs, s.prices)
     return math_dcf.value_company(
         **inputs, period=f"FY{row['year']}", financial_currency=f['currency'],
         currency=security['currency'] if security else f['currency'],
         net_cash=values['net_cash'] if a['net_cash_policy'] == 'REPORTED' else 0,
         discount_rate=a['discount_rate'], base_growth_rate=a['base_growth_rate'],
         is_financial_or_reit=s.issuers[cid]['is_financial_or_reit'],
-        market_cap=market_cap(quote), fx_rate=fx.get('fx_rate'), fx_date=fx.get('fx_date'), fx_source=fx.get('fx_source'))
+        price=quote['price'] if quote else None,
+        total_shares=total_shares,
+        total_shares_reason=total_shares_reason,
+        market_cap=market_cap(quote),
+        fx_rate=fx.get('fx_rate'), fx_date=fx.get('fx_date'), fx_source=fx.get('fx_source'))
+
+
+def _positive_num(value) -> float | None:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        out = float(value)
+    except (TypeError, ValueError):
+        return None
+    if out <= 0:
+        return None
+    return out
+
+
+def resolve_total_shares(issuer: dict, securities: list[dict], prices: dict[str, dict]) -> tuple[float | None, str | None]:
+    """确定性解析发行主体全公司总股本（跨上市地统一分母）。
+
+    优先级与护栏：
+    1. 报价文件显式携带的 ``total_shares``（A 股为总股本、港股为全公司总股本）：
+       若同主体多只证券均有 ``total_shares`` 且差异超过 5%，说明可能存在母子公司误合并或口径冲突，
+       返回 ``(None, "ambiguous_total_shares")``，绝不猜测或平均；
+       否则按最新价日期（同日期优先 A 股）确定性选取同一数值，使所有上市地共用同一总股本。
+    2. 发行主体档案显式记录的 ``issuer.total_shares``。
+    3. 仅当无显式 ``total_shares`` 时的兼容回退：
+       - 单只 A 股（且未标 ``listing_shares``）：沿用 ``shares_outstanding``；
+       - 多只上市地且各自 ``shares_outstanding`` 差异 ≤ 1%（如早期对称测试数据）：沿用；
+       - 单只港股通或跨地 ``shares_outstanding`` 不一致：无法区分 H 股股本与全公司总股本，
+         返回 ``(None, "missing_total_shares")``，严禁以单地股本充当全公司总股本。
+    """
+    quoted = [(sec, prices[sec['ticker']]) for sec in securities if sec['ticker'] in prices]
+    explicit: list[tuple[dict, dict, float]] = []
+    for sec, q in quoted:
+        ts = _positive_num(q.get('total_shares'))
+        if ts is not None:
+            explicit.append((sec, q, ts))
+    if explicit:
+        vals = [ts for _, _, ts in explicit]
+        hi, lo = max(vals), min(vals)
+        if (hi - lo) / hi > 0.05:
+            return None, 'ambiguous_total_shares'
+        explicit.sort(key=lambda item: (item[1]['price_date'], item[0]['market'] == 'A_SHARE', item[0]['ticker']),
+                      reverse=True)
+        return explicit[0][2], None
+
+    issuer_ts = _positive_num(issuer.get('total_shares'))
+    if issuer_ts is not None:
+        return issuer_ts, None
+
+    if not quoted:
+        return None, 'missing_market_cap'
+    if len(securities) == 1:
+        sec, q = quoted[0]
+        if sec['market'] == 'A_SHARE' and _positive_num(q.get('listing_shares')) is None:
+            sh = _positive_num(q.get('shares_outstanding'))
+            return (sh, None) if sh is not None else (None, 'missing_total_shares')
+        return None, 'missing_total_shares'
+
+    if len(quoted) == len(securities):
+        sh_vals = [_positive_num(q.get('shares_outstanding')) for _, q in quoted]
+        if all(v is not None for v in sh_vals):
+            hi, lo = max(sh_vals), min(sh_vals)  # type: ignore[type-var]
+            if (hi - lo) / hi <= 0.01:
+                return sh_vals[0], None
+    return None, 'missing_total_shares'
+
+
+def valuation_market_cap(quote: dict | None, total_shares: float | None) -> float | None:
+    if not quote or total_shares is None or total_shares <= 0:
+        return None
+    return float(round(Decimal(str(quote['price'])) * Decimal(str(total_shares)), 2))
 
 
 def market_cap(quote):

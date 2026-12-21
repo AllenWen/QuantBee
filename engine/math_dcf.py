@@ -438,6 +438,9 @@ def value_company(
     maintenance_capex: float | None = None,
     net_cash: float = 0.0,
     market_cap: float | None = None,
+    price: float | None = None,
+    total_shares: float | None = None,
+    total_shares_reason: str | None = None,
     discount_rate: float = DEFAULT_DISCOUNT_RATE,
     base_growth_rate: float = DEFAULT_BASE_GROWTH,
     is_financial_or_reit: bool = False,
@@ -456,7 +459,9 @@ def value_company(
     --------
     * 估值先在公司财报币种（financial_currency）下计算，再乘以 ``fx_rate``
       （1 单位财报币种 = fx_rate 单位交易币种）换算到交易币种（currency），
-      与 market_cap 同币种后才能算安全边际。
+      与统一总股本口径市值（price × total_shares）或显式传入的 market_cap 同币种后才能算安全边际。
+    * 当显式传入 ``price`` 时，必须有可靠的 ``total_shares``（发行主体总股本）；若缺失则返回
+      ``INSUFFICIENT_DATA / missing_total_shares``，绝不回退到本地单地市值。
     * 银行 / 保险 / 券商 / 地产 / REIT → VALUATION_NOT_APPLICABLE，不输出折现数字。
     """
     inputs: dict[str, Any] = {"formula": FORMULA_VERSION, "method": "n_a"}
@@ -468,6 +473,8 @@ def value_company(
         "conservative_dcf": None,
         "base_dcf": None,
         "margin_of_safety": None,
+        "intrinsic_value_per_share": None,
+        "valuation_market_cap": None,
     }
 
     if is_financial_or_reit:
@@ -543,22 +550,46 @@ def value_company(
     else:
         cons, base = cons_fin, base_fin
 
-    # --- 4) 安全边际 --------------------------------------------------------
-    mc = _num(market_cap)
-    mos = margin_of_safety(mc, cons)
-    if mc is None or mc <= 0:
-        status, reason = "INSUFFICIENT_DATA", "missing_market_cap"
-    elif mos is None:
-        status, reason = "INSUFFICIENT_DATA", "non_positive_conservative_dcf"
+    # --- 4) 安全边际（优先按 price × 发行主体总股本；禁止单地股本幻觉） ------
+    px = _num(price)
+    shares = _num(total_shares)
+    iv_per_share = (cons / shares) if (shares is not None and shares > 0) else None
+    if px is not None:
+        inputs["price"] = px
+        inputs["total_shares"] = shares
+        if px <= 0:
+            val_mc = None
+            mos = None
+            status, reason = "INSUFFICIENT_DATA", "missing_market_cap"
+        elif shares is None or shares <= 0:
+            val_mc = None
+            mos = None
+            status, reason = "INSUFFICIENT_DATA", (total_shares_reason or "missing_total_shares")
+        else:
+            val_mc = px * shares
+            mos = margin_of_safety(val_mc, cons)
+            if mos is None:
+                status, reason = "INSUFFICIENT_DATA", "non_positive_conservative_dcf"
+            else:
+                status, reason = "OK", None
     else:
-        status, reason = "OK", None
+        val_mc = _num(market_cap)
+        mos = margin_of_safety(val_mc, cons)
+        if val_mc is None or val_mc <= 0:
+            status, reason = "INSUFFICIENT_DATA", "missing_market_cap"
+        elif mos is None:
+            status, reason = "INSUFFICIENT_DATA", "non_positive_conservative_dcf"
+        else:
+            status, reason = "OK", None
 
-    inputs["market_cap"] = mc
+    inputs["market_cap"] = val_mc
     return {
         "discount_rate": r,
         "conservative_dcf": _round(cons, 2),
         "base_dcf": _round(base, 2),
         "margin_of_safety": _round(mos),
+        "intrinsic_value_per_share": _round(iv_per_share, 4),
+        "valuation_market_cap": _round(val_mc, 2),
         "valuation_status": status,
         "valuation_reason": reason,
         "valuation_inputs": inputs,
