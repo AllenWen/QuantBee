@@ -1,0 +1,76 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": true,
+  "issuer_id": "002188-sz",
+  "issuer_name": "中天服务",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 1511000000.0,
+  "price": 4.62,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "002188-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.104167,
+      "average_roe": 0.104167,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 89845824.23,
+      "cumulative_fcf": -15262000.29,
+      "cumulative_net_income": 59378568.73,
+      "cumulative_ocf": 25221215.35,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.424753,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "special_industry",
+        "code": "SPECIAL_INDUSTRY",
+        "detail": "特殊行业：房地产服务，不使用通用 DCF。"
+      },
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = 42.5%，低于 70%。",
+        "threshold": 0.7,
+        "value": 0.424753
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -15,262,000.29 元 ≤ 0。",
+        "threshold": 0,
+        "value": -15262000.29
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；累计经营现金流 / 净利润 = 42.5%，低于 70%。；近三年累计自由现金流 -15,262,000.29 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 327056277.05627704,
+  "ticker": "002188.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "SPECIAL_INDUSTRY",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

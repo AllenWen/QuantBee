@@ -1,0 +1,75 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": true,
+  "issuer_id": "600383-sh",
+  "issuer_name": "金地集团",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 7946000000.0,
+  "price": 1.76,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "600383-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.1129,
+      "average_roe": -0.1129,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -17792892053.67,
+      "cumulative_fcf": 14517745592.21,
+      "cumulative_net_income": -18508304677.9,
+      "cumulative_ocf": 15828342900.2,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "special_industry",
+        "code": "SPECIAL_INDUSTRY",
+        "detail": "特殊行业：房地产开发，不使用通用 DCF。"
+      },
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -17,792,892,053.67 元为负。",
+        "value": -17792892053.67
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -11.3%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.1129
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -17,792,892,053.67 元为负。；近三年平均 ROE = -11.3%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 4514772727.272727,
+  "ticker": "600383.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "SPECIAL_INDUSTRY",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

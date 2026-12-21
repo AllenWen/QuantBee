@@ -1,0 +1,70 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "000710-sz",
+  "issuer_name": "贝瑞基因",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 3281000000.0,
+  "price": 9.28,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "000710-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.1462,
+      "average_roe": -0.1462,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -815539027.41,
+      "cumulative_fcf": 82044806.17,
+      "cumulative_net_income": -816463900.06,
+      "cumulative_ocf": 269584568.33,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -815,539,027.41 元为负。",
+        "value": -815539027.41
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -14.6%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.1462
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -815,539,027.41 元为负。；近三年平均 ROE = -14.6%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 353556034.48275864,
+  "ticker": "000710.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

@@ -1,0 +1,211 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2026-07-22",
+      "capex": 43658339783.92,
+      "da": null,
+      "deduct_net_income": -16752003819.4,
+      "ebit": -17288651313.260002,
+      "equity": 65113382812.66,
+      "invested_capital": 33739835659.140003,
+      "net_cash": 31373547153.52,
+      "net_income": -16339777193.36,
+      "net_margin": -1.7981195706718782,
+      "ocf": -7271620729.31,
+      "period_end": "2023-12-31",
+      "revenue": 9087147184.13,
+      "roe": -0.38280000000000003,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 7475563990.870001,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-07-22",
+      "capex": 71229681134.8,
+      "da": null,
+      "deduct_net_income": -7870032340.22,
+      "ebit": -6844374092.7,
+      "equity": 104256877472.58,
+      "invested_capital": 61558193814.05,
+      "net_cash": 42698683658.53,
+      "net_income": -7144887248.88,
+      "net_margin": -0.29550888259968827,
+      "ocf": 6897458532.98,
+      "period_end": "2024-12-31",
+      "revenue": 24178248674.03,
+      "roe": -0.1754,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 15737141996.689999,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-31",
+      "capex": 49739203349.94,
+      "da": null,
+      "deduct_net_income": 5315886168.87,
+      "ebit": 10654870038.220001,
+      "equity": 154099939422.08,
+      "invested_capital": 102109719259.76999,
+      "net_cash": 51990220162.31,
+      "net_income": 1874859379.01,
+      "net_margin": 0.030337863460036283,
+      "ocf": 36519813259.82,
+      "period_end": "2025-12-31",
+      "revenue": 61799321546.81,
+      "roe": 0.0383,
+      "roic": 0.12078598535753339,
+      "tax_rate": 0.072312,
+      "working_capital": 23404708670.36,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "688825-sh",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "长鑫科技",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.1733,
+      "average_roe": -0.1733,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -19306149990.75,
+      "cumulative_fcf": -128481573205.17,
+      "cumulative_net_income": -21609805063.23,
+      "cumulative_ocf": 36145651063.49,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -19,306,149,990.75 元为负。",
+        "value": -19306149990.75
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -128,481,573,205.17 元 ≤ 0。",
+        "threshold": 0,
+        "value": -128481573205.17
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -17.3%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.1733
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -19,306,149,990.75 元为负。；近三年累计自由现金流 -128,481,573,205.17 元 ≤ 0。；近三年平均 ROE = -17.3%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "半导体",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "market": "A_SHARE",
+      "ticker": "688825.SH",
+      "track": "GIANT"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年扣非累计 -19,306,149,990.75 元为负。；近三年累计自由现金流 -128,481,573,205.17 元 ≤ 0。；近三年平均 ROE = -17.3%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 2749306000000.0,
+      "price": 40.5,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年扣非累计 -19,306,149,990.75 元为负。；近三年累计自由现金流 -128,481,573,205.17 元 ≤ 0。；近三年平均 ROE = -17.3%，低于 8%。",
+        "reason": "CUMULATIVE_DEDUCT_LOSS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 67884098765.4321,
+      "ticker": "688825.SH"
+    }
+  ]
+}

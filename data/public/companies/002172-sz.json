@@ -1,0 +1,205 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-04-15",
+      "capex": 63594707.01,
+      "da": null,
+      "deduct_net_income": 27294201.84,
+      "ebit": 102843643.62,
+      "equity": 74806220.32,
+      "invested_capital": -632566877.3499999,
+      "net_cash": 707373097.67,
+      "net_income": 49681623.57,
+      "net_margin": 0.022855076295362455,
+      "ocf": 54303048.16,
+      "period_end": "2023-12-31",
+      "revenue": 2173767566.03,
+      "roe": 0.7195999999999999,
+      "roic": null,
+      "tax_rate": 0.281382,
+      "working_capital": 27400353.160000026,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-03-31",
+      "capex": 28639622.56,
+      "da": null,
+      "deduct_net_income": 32576715.34,
+      "ebit": 96813790.08,
+      "equity": 115230497.0,
+      "invested_capital": -406259441.85,
+      "net_cash": 521489938.85,
+      "net_income": 40561915.31,
+      "net_margin": 0.02018231419278827,
+      "ocf": 438651.63,
+      "period_end": "2024-12-31",
+      "revenue": 2009775237.99,
+      "roe": 0.3553,
+      "roic": -0.11794114785148589,
+      "tax_rate": 0.367237,
+      "working_capital": 85281485.28999996,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-23",
+      "capex": 32581209.48,
+      "da": null,
+      "deduct_net_income": 24536832.61,
+      "ebit": 95045401.35,
+      "equity": 157337276.96,
+      "invested_capital": -248466761.65,
+      "net_cash": 405804038.61,
+      "net_income": 41291338.02,
+      "net_margin": 0.02285282493847108,
+      "ocf": 12620384.28,
+      "period_end": "2025-12-31",
+      "revenue": 1806837366.11,
+      "roe": 0.266,
+      "roic": -0.20369880737652374,
+      "tax_rate": 0.298404,
+      "working_capital": 74541662.20999998,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "002172-sz",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "澳洋健康",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.446967,
+      "average_roe": 0.446967,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 84407749.79,
+      "cumulative_fcf": -57453454.98,
+      "cumulative_net_income": 131534876.9,
+      "cumulative_ocf": 67362084.07,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.512123,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = 51.2%，低于 70%。",
+        "threshold": 0.7,
+        "value": 0.512123
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -57,453,454.98 元 ≤ 0。",
+        "threshold": 0,
+        "value": -57453454.98
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 51.2%，低于 70%。；近三年累计自由现金流 -57,453,454.98 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "医疗服务",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "market": "A_SHARE",
+      "ticker": "002172.SZ",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 51.2%，低于 70%。；近三年累计自由现金流 -57,453,454.98 元 ≤ 0。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 3752000000.0,
+      "price": 4.9,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 51.2%，低于 70%。；近三年累计自由现金流 -57,453,454.98 元 ≤ 0。",
+        "reason": "LOW_CASH_CONVERSION",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 765714285.7142857,
+      "ticker": "002172.SZ"
+    }
+  ]
+}

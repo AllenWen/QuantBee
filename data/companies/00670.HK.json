@@ -1,0 +1,72 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "HKD",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "HKEX",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "00670-hk",
+  "issuer_name": "中国东方航空股份",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "HK_CONNECT",
+  "market_cap": 12682243301.38,
+  "price": 2.505,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "00670-hk",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.017153,
+      "average_roe": null,
+      "average_roic": -0.017153,
+      "cumulative_deduct_net_income": -14049000000.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": -14049000000.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -14,049,000,000.00 元为负。",
+        "value": -14049000000.0
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = -1.7%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.017153
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -14,049,000,000.00 元为负。；近三年平均 ROIC = -1.7%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 5062771777.0,
+  "ticker": "00670.HK",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

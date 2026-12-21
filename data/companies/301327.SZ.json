@@ -1,0 +1,84 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "301327-sz",
+  "issuer_name": "华宝新能",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 7551000000.0,
+  "price": 43.3,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "301327-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.004833,
+      "average_roe": 0.004833,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -171885227.02,
+      "cumulative_fcf": -327702142.66,
+      "cumulative_net_income": 82973942.76,
+      "cumulative_ocf": -89652047.25,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -1.080484,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -171,885,227.02 元为负。",
+        "value": -171885227.02
+      },
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -108.0%，低于 70%。",
+        "threshold": 0.7,
+        "value": -1.080484
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -327,702,142.66 元 ≤ 0。",
+        "threshold": 0,
+        "value": -327702142.66
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 0.5%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.004833
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -171,885,227.02 元为负。；累计经营现金流 / 净利润 = -108.0%，低于 70%。；近三年累计自由现金流 -327,702,142.66 元 ≤ 0。；近三年平均 ROE = 0.5%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 174387990.76212475,
+  "ticker": "301327.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

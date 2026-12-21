@@ -1,0 +1,196 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-04-29",
+      "capex": 67983804.68,
+      "da": null,
+      "deduct_net_income": 139786843.59,
+      "ebit": 195590660.93,
+      "equity": 1220292733.06,
+      "invested_capital": 604474371.6999999,
+      "net_cash": 615818361.36,
+      "net_income": 160127514.06,
+      "net_margin": 0.05120950136643368,
+      "ocf": 226231372.3,
+      "period_end": "2023-12-31",
+      "revenue": 3126910237.11,
+      "roe": 0.13970000000000002,
+      "roic": null,
+      "tax_rate": 0.136258,
+      "working_capital": 429603287.69,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-04-18",
+      "capex": 38447307.45,
+      "da": null,
+      "deduct_net_income": 107930839.27,
+      "ebit": 147823942.19,
+      "equity": 1257537952.41,
+      "invested_capital": 657657045.1500001,
+      "net_cash": 599880907.26,
+      "net_income": 113774585.45,
+      "net_margin": 0.033589552441896306,
+      "ocf": 142323484.21,
+      "period_end": "2024-12-31",
+      "revenue": 3387201590.34,
+      "roe": 0.09449999999999999,
+      "roic": 0.20168418130564567,
+      "tax_rate": 0.139003,
+      "working_capital": 465205309.2300001,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-30",
+      "capex": 39904978.27,
+      "da": null,
+      "deduct_net_income": 91011436.59,
+      "ebit": 130224653.81,
+      "equity": 1269660925.22,
+      "invested_capital": 727201326.63,
+      "net_cash": 542459598.59,
+      "net_income": 94871987.9,
+      "net_margin": 0.031482987487952696,
+      "ocf": 120606369.43,
+      "period_end": "2025-12-31",
+      "revenue": 3013436635.78,
+      "roe": 0.0776,
+      "roic": 0.1623923634955469,
+      "tax_rate": 0.136529,
+      "working_capital": 489147043.64000005,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": true,
+  "issuer_id": "002968-sz",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "新大正",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.103933,
+      "average_roe": 0.103933,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 338729119.45,
+      "cumulative_fcf": 342825135.54,
+      "cumulative_net_income": 368774087.41,
+      "cumulative_ocf": 489161225.94,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 1.326452,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "special_industry",
+        "code": "SPECIAL_INDUSTRY",
+        "detail": "特殊行业：房地产服务，不使用通用 DCF。"
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "房地产服务",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "market": "A_SHARE",
+      "ticker": "002968.SZ",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 1953000000.0,
+      "price": 8.63,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。",
+        "reason": "SPECIAL_INDUSTRY",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 226303592.12050983,
+      "ticker": "002968.SZ"
+    }
+  ]
+}

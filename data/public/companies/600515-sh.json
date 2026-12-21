@@ -1,0 +1,218 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-04-15",
+      "capex": 1659606237.38,
+      "da": null,
+      "deduct_net_income": 467339519.38,
+      "ebit": 1983723000.1599998,
+      "equity": 24779054903.26,
+      "invested_capital": 18407886614.899998,
+      "net_cash": 6371168288.36,
+      "net_income": 952777304.64,
+      "net_margin": 0.1409091564556606,
+      "ocf": 546338659.16,
+      "period_end": "2023-12-31",
+      "revenue": 6761642242.46,
+      "roe": 0.041100000000000005,
+      "roic": null,
+      "tax_rate": 0.330684,
+      "working_capital": 9589785829.84,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-04-22",
+      "capex": 581496554.66,
+      "da": null,
+      "deduct_net_income": -260526248.92,
+      "ebit": 842800512.13,
+      "equity": 25677827236.87,
+      "invested_capital": 20689314717.87,
+      "net_cash": 4988512519.0,
+      "net_income": 458501533.62,
+      "net_margin": 0.10496420140935771,
+      "ocf": -781968753.13,
+      "period_end": "2024-12-31",
+      "revenue": 4368170552.09,
+      "roe": 0.0189,
+      "roic": 0.04311308653305535,
+      "tax_rate": 0.0,
+      "working_capital": 11489246230.099998,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-28",
+      "capex": 521482584.11,
+      "da": null,
+      "deduct_net_income": -302978217.79,
+      "ebit": 683160247.0,
+      "equity": 27110189892.5,
+      "invested_capital": 23244495240.75,
+      "net_cash": 3865694651.75,
+      "net_income": 218564398.53,
+      "net_margin": 0.049447799983553566,
+      "ocf": 110732369.68,
+      "period_end": "2025-12-31",
+      "revenue": 4420103596.17,
+      "roe": 0.009300000000000001,
+      "roic": 0.0310995221057973,
+      "tax_rate": 0.0,
+      "working_capital": 11822323082.78,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "600515-sh",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "海南机场",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.0231,
+      "average_roe": 0.0231,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -96164947.33,
+      "cumulative_fcf": -2887483100.44,
+      "cumulative_net_income": 1629843236.79,
+      "cumulative_ocf": -124897724.29,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -0.076632,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -96,164,947.33 元为负。",
+        "value": -96164947.33
+      },
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -7.7%，低于 70%。",
+        "threshold": 0.7,
+        "value": -0.076632
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -2,887,483,100.44 元 ≤ 0。",
+        "threshold": 0,
+        "value": -2887483100.44
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 2.3%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.0231
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -96,164,947.33 元为负。；累计经营现金流 / 净利润 = -7.7%，低于 70%。；近三年累计自由现金流 -2,887,483,100.44 元 ≤ 0。；近三年平均 ROE = 2.3%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "航空机场",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "market": "A_SHARE",
+      "ticker": "600515.SH",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年扣非累计 -96,164,947.33 元为负。；累计经营现金流 / 净利润 = -7.7%，低于 70%。；近三年累计自由现金流 -2,887,483,100.44 元 ≤ 0。；近三年平均 ROE = 2.3%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 26849000000.0,
+      "price": 2.35,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年扣非累计 -96,164,947.33 元为负。；累计经营现金流 / 净利润 = -7.7%，低于 70%。；近三年累计自由现金流 -2,887,483,100.44 元 ≤ 0。；近三年平均 ROE = 2.3%，低于 8%。",
+        "reason": "CUMULATIVE_DEDUCT_LOSS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 11425106382.978724,
+      "ticker": "600515.SH"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "issuer_id": "02335-hk",
+  "currency": "HKD",
+  "unit": "UNIT",
+  "financials": [
+    {
+      "year": 2023,
+      "period_end": "2023-12-31",
+      "revenue": null,
+      "net_income": -187332000.0,
+      "deduct_net_income": null,
+      "ebit": -94978000.0,
+      "tax_rate": -0.000189,
+      "ocf": -100646000.0,
+      "capex": null,
+      "da": null,
+      "working_capital": null,
+      "invested_capital": null,
+      "equity": -515696000.0,
+      "net_cash": 273035000.0,
+      "net_margin": null,
+      "roic": -1.38379033211204,
+      "roe": 0.36326052558096,
+      "available_on": "2026-12-21"
+    },
+    {
+      "year": 2024,
+      "period_end": "2024-12-31",
+      "revenue": null,
+      "net_income": -154632000.0,
+      "deduct_net_income": null,
+      "ebit": -119162000.0,
+      "tax_rate": -0.000153,
+      "ocf": -107742000.0,
+      "capex": null,
+      "da": null,
+      "working_capital": null,
+      "invested_capital": null,
+      "equity": 111811000.0,
+      "net_cash": 135799000.0,
+      "net_margin": null,
+      "roic": -1.2755732086071,
+      "roe": 0.7657229161766401,
+      "available_on": "2026-12-21"
+    },
+    {
+      "year": 2025,
+      "period_end": "2025-12-31",
+      "revenue": null,
+      "net_income": -182507000.0,
+      "deduct_net_income": null,
+      "ebit": -117911000.0,
+      "tax_rate": null,
+      "ocf": -137130000.0,
+      "capex": null,
+      "da": null,
+      "working_capital": null,
+      "invested_capital": null,
+      "equity": -972460000.0,
+      "net_cash": 187965000.0,
+      "net_margin": null,
+      "roic": -1.28027919538416,
+      "roe": 0.42411482497511005,
+      "available_on": "2026-12-21"
+    }
+  ],
+  "data_quality": {
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ],
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z"
+  }
+}

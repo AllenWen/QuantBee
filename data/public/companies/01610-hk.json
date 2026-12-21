@@ -1,0 +1,247 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 122010000.0,
+      "equity": 8459867000.0,
+      "invested_capital": null,
+      "net_cash": -4937026000.0,
+      "net_income": -459697000.0,
+      "net_margin": -0.034752849457415046,
+      "ocf": 3081599000.0,
+      "period_end": "2021-12-31",
+      "revenue": 13227606000.0,
+      "roe": -0.05145149682637,
+      "roic": -0.024975467840099998,
+      "tax_rate": -355.785398,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 653955000.0,
+      "equity": 8113545000.0,
+      "invested_capital": null,
+      "net_cash": -5760258000.0,
+      "net_income": 356674000.0,
+      "net_margin": 0.027647681316742584,
+      "ocf": -6128000.0,
+      "period_end": "2022-12-31",
+      "revenue": 12900684000.0,
+      "roe": 0.04304171042149,
+      "roic": 0.02095326567115,
+      "tax_rate": 0.251868,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 141277000.0,
+      "equity": 10481536000.0,
+      "invested_capital": null,
+      "net_cash": -2860914000.0,
+      "net_income": -9597000.0,
+      "net_margin": -0.0005567367026394262,
+      "ocf": 1872058000.0,
+      "period_end": "2023-12-31",
+      "revenue": 17237951000.0,
+      "roe": -0.01573464111493,
+      "roic": -0.00843974873523,
+      "tax_rate": -40.617788,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 737220000.0,
+      "equity": 9383243000.0,
+      "invested_capital": null,
+      "net_cash": -5048560000.0,
+      "net_income": 538216000.0,
+      "net_margin": 0.03296639555031817,
+      "ocf": 651923000.0,
+      "period_end": "2024-12-31",
+      "revenue": 16326201000.0,
+      "roe": 0.054187967558060005,
+      "roic": 0.03163187376636,
+      "tax_rate": 0.091012,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -525527000.0,
+      "equity": 8633996000.0,
+      "invested_capital": null,
+      "net_cash": -9070588000.0,
+      "net_income": -745879000.0,
+      "net_margin": -0.04014673050063505,
+      "ocf": -169092000.0,
+      "period_end": "2025-12-31",
+      "revenue": 18578823000.0,
+      "roe": -0.08279614873289001,
+      "roic": -0.03728937645798,
+      "tax_rate": -0.083761,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "01610-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "中粮家佳康",
+  "name_en": "COFCO Joycome Foods Limited",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.004699,
+      "average_roe": null,
+      "average_roic": -0.004699,
+      "cumulative_deduct_net_income": -217260000.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": -217260000.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -217,260,000.00 元为负。",
+        "value": -217260000.0
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = -0.5%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.004699
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -217,260,000.00 元为负。；近三年平均 ROIC = -0.5%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "农业产品",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "01610.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年扣非累计 -217,260,000.00 元为负。；近三年平均 ROIC = -0.5%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 3505228717.1,
+      "price": 0.765,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年扣非累计 -217,260,000.00 元为负。；近三年平均 ROIC = -0.5%，低于 8%。",
+        "reason": "CUMULATIVE_DEDUCT_LOSS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 4581998323.0,
+      "ticker": "01610.HK"
+    }
+  ]
+}

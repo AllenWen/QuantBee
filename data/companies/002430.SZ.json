@@ -1,0 +1,64 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "002430-sz",
+  "issuer_name": "杭氧股份",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 25056000000.0,
+  "price": 25.61,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "002430-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.1158,
+      "average_roe": 0.1158,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 2894749297.19,
+      "cumulative_fcf": -809185976.55,
+      "cumulative_net_income": 3087314371.79,
+      "cumulative_ocf": 6929758172.49,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 2.244591,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -809,185,976.55 元 ≤ 0。",
+        "threshold": 0,
+        "value": -809185976.55
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计自由现金流 -809,185,976.55 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 978367825.0683327,
+  "ticker": "002430.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "NON_POSITIVE_CUMULATIVE_FCF",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

@@ -1,0 +1,71 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "301130-sz",
+  "issuer_name": "西点药业",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 1609000000.0,
+  "price": 21.04,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "301130-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.04,
+      "average_roe": 0.04,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 80645354.34,
+      "cumulative_fcf": -166956662.07,
+      "cumulative_net_income": 112671236.57,
+      "cumulative_ocf": 157251149.14,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 1.395664,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -166,956,662.07 元 ≤ 0。",
+        "threshold": 0,
+        "value": -166956662.07
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 4.0%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.04
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计自由现金流 -166,956,662.07 元 ≤ 0。；近三年平均 ROE = 4.0%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 76473384.03041825,
+  "ticker": "301130.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "NON_POSITIVE_CUMULATIVE_FCF",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

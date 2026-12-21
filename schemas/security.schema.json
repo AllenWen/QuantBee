@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "证券与发行主体的关联",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issuer_id",
+    "ticker",
+    "exchange",
+    "market",
+    "currency",
+    "track"
+  ],
+  "properties": {
+    "issuer_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+    },
+    "ticker": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"
+    },
+    "exchange": {
+      "enum": [
+        "SSE",
+        "SZSE",
+        "HKEX"
+      ]
+    },
+    "market": {
+      "enum": [
+        "A_SHARE",
+        "HK_CONNECT"
+      ],
+      "description": "A_SHARE = 沪深 A 股；HK_CONNECT = 港股通（南向）标的"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "track": {
+      "enum": [
+        "GIANT",
+        "STONE",
+        "OTHER"
+      ],
+      "description": "GIANT 阳光下的巨头 / STONE 石头下隐形冠军 / OTHER"
+    }
+  }
+}

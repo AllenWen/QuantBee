@@ -1,0 +1,71 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "300926-sz",
+  "issuer_name": "博俊科技",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 6771000000.0,
+  "price": 15.59,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "300926-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.2624,
+      "average_roe": 0.2624,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 1759415794.12,
+      "cumulative_fcf": -1708230835.6,
+      "cumulative_net_income": 1765773680.54,
+      "cumulative_ocf": 562962182.86,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.318819,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = 31.9%，低于 70%。",
+        "threshold": 0.7,
+        "value": 0.318819
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -1,708,230,835.60 元 ≤ 0。",
+        "threshold": 0,
+        "value": -1708230835.6
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 31.9%，低于 70%。；近三年累计自由现金流 -1,708,230,835.60 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 434316869.7883258,
+  "ticker": "300926.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

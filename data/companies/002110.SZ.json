@@ -1,0 +1,77 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "002110-sz",
+  "issuer_name": "三钢闽光",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 6097000000.0,
+  "price": 2.51,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "002110-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.031667,
+      "average_roe": -0.031667,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -904065937.98,
+      "cumulative_fcf": -2487603446.14,
+      "cumulative_net_income": -1917185696.89,
+      "cumulative_ocf": 6055729180.91,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -904,065,937.98 元为负。",
+        "value": -904065937.98
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -2,487,603,446.14 元 ≤ 0。",
+        "threshold": 0,
+        "value": -2487603446.14
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -3.2%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.031667
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -904,065,937.98 元为负。；近三年累计自由现金流 -2,487,603,446.14 元 ≤ 0。；近三年平均 ROE = -3.2%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 2429083665.3386455,
+  "ticker": "002110.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

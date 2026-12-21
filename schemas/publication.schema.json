@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "程序唯一生成的逐证券公开结论。只有 PUBLISHED 可以提供公开估值和折价。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ticker",
+    "company_id",
+    "status",
+    "report_id",
+    "review_ids",
+    "price_date",
+    "currency",
+    "market_cap",
+    "conservative_dcf",
+    "base_dcf",
+    "margin_of_safety",
+    "valuation_status",
+    "valuation_reason",
+    "conclusion",
+    "assessments"
+  ],
+  "properties": {
+    "ticker": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"
+    },
+    "company_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+    },
+    "status": {
+      "enum": [
+        "UNRESEARCHED",
+        "PENDING_REVIEW",
+        "DISPUTED",
+        "PUBLISHED"
+      ]
+    },
+    "report_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "review_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+      },
+      "uniqueItems": true
+    },
+    "price_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "market_cap": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "conservative_dcf": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "base_dcf": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "margin_of_safety": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "valuation_status": {
+      "enum": [
+        "OK",
+        "INSUFFICIENT_DATA",
+        "VALUATION_NOT_APPLICABLE",
+        "WITHHELD"
+      ]
+    },
+    "valuation_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "conclusion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "report_id",
+          "author",
+          "created_on",
+          "data_cutoff",
+          "question",
+          "conclusion",
+          "reviews"
+        ],
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+          },
+          "author": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+          },
+          "created_on": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "data_cutoff": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "question": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "conclusion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "review_id",
+                "reviewer",
+                "reviewed_on",
+                "verdict",
+                "judgement"
+              ],
+              "properties": {
+                "review_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+                },
+                "reviewer": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+                },
+                "reviewed_on": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "verdict": {
+                  "enum": [
+                    "APPROVE",
+                    "NEEDS_WORK",
+                    "MATERIAL_OBJECTION"
+                  ]
+                },
+                "judgement": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "PUBLISHED"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "review_ids": {
+        "minItems": 1
+      },
+      "report_id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+      },
+      "conclusion": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "report_id": {
+        "type": "null"
+      },
+      "conclusion": {
+        "type": "null"
+      },
+      "conservative_dcf": {
+        "type": "null"
+      },
+      "base_dcf": {
+        "type": "null"
+      },
+      "margin_of_safety": {
+        "type": "null"
+      },
+      "review_ids": {
+        "maxItems": 0
+      }
+    }
+  }
+}

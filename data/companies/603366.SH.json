@@ -1,0 +1,71 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "603366-sh",
+  "issuer_name": "日出东方",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 6992000000.0,
+  "price": 8.6,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "603366-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.0487,
+      "average_roe": 0.0487,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 429120528.38,
+      "cumulative_fcf": -518596734.33,
+      "cumulative_net_income": 595681898.55,
+      "cumulative_ocf": 919327170.94,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 1.543319,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -518,596,734.33 元 ≤ 0。",
+        "threshold": 0,
+        "value": -518596734.33
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 4.9%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.0487
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计自由现金流 -518,596,734.33 元 ≤ 0。；近三年平均 ROE = 4.9%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 813023255.8139535,
+  "ticker": "603366.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "NON_POSITIVE_CUMULATIVE_FCF",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

@@ -1,0 +1,82 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": true,
+  "issuer_id": "000002-sz",
+  "issuer_name": "万科Ａ",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 35315000000.0,
+  "price": 2.96,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "000002-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.2411,
+      "average_roe": -0.2411,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -121517241217.08,
+      "cumulative_fcf": -9324810072.48,
+      "cumulative_net_income": -125872215338.74,
+      "cumulative_ocf": 6724046691.5,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "special_industry",
+        "code": "SPECIAL_INDUSTRY",
+        "detail": "特殊行业：房地产开发，不使用通用 DCF。"
+      },
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -121,517,241,217.08 元为负。",
+        "value": -121517241217.08
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -9,324,810,072.48 元 ≤ 0。",
+        "threshold": 0,
+        "value": -9324810072.48
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -24.1%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.2411
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -121,517,241,217.08 元为负。；近三年累计自由现金流 -9,324,810,072.48 元 ≤ 0。；近三年平均 ROE = -24.1%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 11930743243.243244,
+  "ticker": "000002.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "SPECIAL_INDUSTRY",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

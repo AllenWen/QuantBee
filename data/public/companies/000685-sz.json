@@ -1,0 +1,212 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-04-26",
+      "capex": 1460688995.02,
+      "da": null,
+      "deduct_net_income": 913104162.51,
+      "ebit": 1246702116.3700001,
+      "equity": 16666210661.89,
+      "invested_capital": 14487509418.119999,
+      "net_cash": 2178701243.77,
+      "net_income": 966647973.41,
+      "net_margin": 0.18592872166867394,
+      "ocf": 606163675.07,
+      "period_end": "2023-12-31",
+      "revenue": 5199024468.81,
+      "roe": 0.0604,
+      "roic": null,
+      "tax_rate": 0.077872,
+      "working_capital": -1204852378.1,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-04-25",
+      "capex": 810709070.12,
+      "da": null,
+      "deduct_net_income": 1187601869.78,
+      "ebit": 1452481451.28,
+      "equity": 17824050227.76,
+      "invested_capital": 16109504922.189999,
+      "net_cash": 1714545305.57,
+      "net_income": 1198820443.69,
+      "net_margin": 0.21112763565016265,
+      "ocf": -248671370.9,
+      "period_end": "2024-12-31",
+      "revenue": 5678178699.81,
+      "roe": 0.0708,
+      "roic": 0.08981920438118174,
+      "tax_rate": 0.053964,
+      "working_capital": -1577736848.8799999,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-30",
+      "capex": 1091948010.19,
+      "da": null,
+      "deduct_net_income": 1786345825.48,
+      "ebit": 2137475852.21,
+      "equity": 19273885469.3,
+      "invested_capital": 17557360993.809998,
+      "net_cash": 1716524475.49,
+      "net_income": 1879358032.92,
+      "net_margin": 0.4074960297325719,
+      "ocf": 297655046.67,
+      "period_end": "2025-12-31",
+      "revenue": 4611966487.51,
+      "roe": 0.1051,
+      "roic": 0.12189660591965513,
+      "tax_rate": 0.040018,
+      "working_capital": -900734299.3499999,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "000685-sz",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "中山公用",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.078767,
+      "average_roe": 0.078767,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 3887051857.77,
+      "cumulative_fcf": -2708198724.49,
+      "cumulative_net_income": 4044826450.02,
+      "cumulative_ocf": 655147350.84,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.161972,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = 16.2%，低于 70%。",
+        "threshold": 0.7,
+        "value": 0.161972
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -2,708,198,724.49 元 ≤ 0。",
+        "threshold": 0,
+        "value": -2708198724.49
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 7.9%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.078767
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 16.2%，低于 70%。；近三年累计自由现金流 -2,708,198,724.49 元 ≤ 0。；近三年平均 ROE = 7.9%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "环境治理",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "market": "A_SHARE",
+      "ticker": "000685.SZ",
+      "track": "STONE"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 16.2%，低于 70%。；近三年累计自由现金流 -2,708,198,724.49 元 ≤ 0。；近三年平均 ROE = 7.9%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 14751000000.0,
+      "price": 10.05,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 16.2%，低于 70%。；近三年累计自由现金流 -2,708,198,724.49 元 ≤ 0。；近三年平均 ROE = 7.9%，低于 8%。",
+        "reason": "LOW_CASH_CONVERSION",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 1467761194.0298507,
+      "ticker": "000685.SZ"
+    }
+  ]
+}

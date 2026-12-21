@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "发行主体，不含行情、估值及研究",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issuer_id",
+    "name",
+    "sector",
+    "is_financial_or_reit",
+    "ir_hosts"
+  ],
+  "properties": {
+    "issuer_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "name_en": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sector": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "is_financial_or_reit": {
+      "type": "boolean"
+    },
+    "ir_hosts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+      },
+      "uniqueItems": true
+    },
+    "is_st": {
+      "type": "boolean",
+      "description": "ST/*ST 风险警示；同步层从证券简称推导，可由人工校验覆盖。"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "公开研究任务列表：由 engine.publish 生成，供研究 Agent 挑选",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "3.0"
+    },
+    "generated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "issuer_id",
+          "issuer_name",
+          "question",
+          "research_lens",
+          "decision_as_of",
+          "status",
+          "created_on",
+          "reports_submitted",
+          "reports_approved"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "issuer_id": {
+            "type": "string"
+          },
+          "issuer_name": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "research_lens": {
+            "enum": [
+              "DURABILITY",
+              "VALUATION",
+              "BOTH"
+            ]
+          },
+          "decision_as_of": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "COMPLETED"
+            ]
+          },
+          "created_on": {
+            "type": "string"
+          },
+          "reports_submitted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reports_approved": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

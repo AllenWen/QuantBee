@@ -1,0 +1,83 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": true,
+  "issuer_id": "600390-sh",
+  "issuer_name": "五矿资本",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 19657000000.0,
+  "price": 4.37,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "600390-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.016167,
+      "average_roe": 0.016167,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 3317560160.55,
+      "cumulative_fcf": -2125695495.02,
+      "cumulative_net_income": 3247476415.09,
+      "cumulative_ocf": -1429886840.76,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -0.440307,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "special_industry",
+        "code": "SPECIAL_INDUSTRY",
+        "detail": "特殊行业：多元金融，不使用通用 DCF。"
+      },
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -44.0%，低于 70%。",
+        "threshold": 0.7,
+        "value": -0.440307
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -2,125,695,495.02 元 ≤ 0。",
+        "threshold": 0,
+        "value": -2125695495.02
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 1.6%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.016167
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：特殊行业：多元金融，不使用通用 DCF。；累计经营现金流 / 净利润 = -44.0%，低于 70%。；近三年累计自由现金流 -2,125,695,495.02 元 ≤ 0。；近三年平均 ROE = 1.6%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 4498169336.384439,
+  "ticker": "600390.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "SPECIAL_INDUSTRY",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

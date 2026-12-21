@@ -1,0 +1,216 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-04-29",
+      "capex": 1536719.97,
+      "da": null,
+      "deduct_net_income": -647073596.94,
+      "ebit": -719983472.02,
+      "equity": 786340625.6,
+      "invested_capital": 487471976.92,
+      "net_cash": 298868648.68,
+      "net_income": -684200932.37,
+      "net_margin": -0.12440323119209842,
+      "ocf": 700986815.69,
+      "period_end": "2023-12-31",
+      "revenue": 5499864640.28,
+      "roe": -0.5557,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 357802407.47,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-04-23",
+      "capex": 356473.5,
+      "da": null,
+      "deduct_net_income": -527786693.71,
+      "ebit": -531434841.7,
+      "equity": 200962784.89,
+      "invested_capital": -142824057.35000002,
+      "net_cash": 343786842.24,
+      "net_income": -546564694.24,
+      "net_margin": -0.2691190939132432,
+      "ocf": -413850451.15,
+      "period_end": "2024-12-31",
+      "revenue": 2030939857.49,
+      "roe": -0.7827,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 279537208.48,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-31",
+      "capex": 2093147.09,
+      "da": null,
+      "deduct_net_income": -655781524.92,
+      "ebit": -624487755.3799999,
+      "equity": -230645730.4,
+      "invested_capital": -605352699.91,
+      "net_cash": 374706969.51,
+      "net_income": -653096748.61,
+      "net_margin": -0.4694054486107604,
+      "ocf": -666019655.31,
+      "period_end": "2025-12-31",
+      "revenue": 1391327583.74,
+      "roe": -6.3938999999999995,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 472673526.6799999,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "603825-sh",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "ST华扬",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -2.577433,
+      "average_roe": -2.577433,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -1830641815.57,
+      "cumulative_fcf": -382869631.33,
+      "cumulative_net_income": -1883862375.22,
+      "cumulative_ocf": -378883290.77,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "ST_RISK",
+        "detail": "证券简称或主体标记包含 ST/*ST 风险警示。"
+      },
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -1,830,641,815.57 元为负。",
+        "value": -1830641815.57
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -382,869,631.33 元 ≤ 0。",
+        "threshold": 0,
+        "value": -382869631.33
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -257.7%，低于 8%。",
+        "threshold": 0.08,
+        "value": -2.577433
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -1,830,641,815.57 元为负。；近三年累计自由现金流 -382,869,631.33 元 ≤ 0。；近三年平均 ROE = -257.7%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "广告营销",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "market": "A_SHARE",
+      "ticker": "603825.SH",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -1,830,641,815.57 元为负。；近三年累计自由现金流 -382,869,631.33 元 ≤ 0。；近三年平均 ROE = -257.7%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 1725000000.0,
+      "price": 6.81,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -1,830,641,815.57 元为负。；近三年累计自由现金流 -382,869,631.33 元 ≤ 0。；近三年平均 ROE = -257.7%，低于 8%。",
+        "reason": "ST_RISK",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 253303964.75770926,
+      "ticker": "603825.SH"
+    }
+  ]
+}

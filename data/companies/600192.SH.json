@@ -1,0 +1,77 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "600192-sh",
+  "issuer_name": "长城电工",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 2708000000.0,
+  "price": 6.13,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "600192-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.197967,
+      "average_roe": -0.197967,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -783910976.19,
+      "cumulative_fcf": -121022544.14,
+      "cumulative_net_income": -682998337.84,
+      "cumulative_ocf": 79137433.94,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -783,910,976.19 元为负。",
+        "value": -783910976.19
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -121,022,544.14 元 ≤ 0。",
+        "threshold": 0,
+        "value": -121022544.14
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -19.8%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.197967
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -783,910,976.19 元为负。；近三年累计自由现金流 -121,022,544.14 元 ≤ 0。；近三年平均 ROE = -19.8%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 441761827.0799348,
+  "ticker": "600192.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

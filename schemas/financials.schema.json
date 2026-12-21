@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "发行主体财年快照，金额统一为财报币种完整单位，available_on 为可用日",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issuer_id",
+    "currency",
+    "unit",
+    "financials",
+    "data_quality"
+  ],
+  "properties": {
+    "issuer_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "unit": {
+      "const": "UNIT"
+    },
+    "financials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "year",
+          "period_end",
+          "available_on"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "revenue": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "net_income": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ebit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tax_rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ocf": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "capex": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "da": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "working_capital": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "invested_capital": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "equity": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "net_cash": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "net_margin": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "available_on": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "buyback": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "dividends_paid": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "deduct_net_income": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "扣非归母净利润；港股同步源缺失时必须留空，由质量闸门显式使用净利润代理。"
+          },
+          "roic": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "年度 ROIC，小数口径（0.15 = 15%）。"
+          },
+          "roe": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "年度 ROE，小数口径（0.15 = 15%）。"
+          }
+        }
+      },
+      "uniqueItems": true
+    },
+    "data_quality": {
+      "type": "object",
+      "required": [
+        "sources",
+        "synced_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "synced_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

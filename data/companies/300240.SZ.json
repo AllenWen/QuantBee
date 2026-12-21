@@ -1,0 +1,70 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "300240-sz",
+  "issuer_name": "飞力达",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 1854000000.0,
+  "price": 4.99,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "300240-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.004533,
+      "average_roe": 0.004533,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -94316086.85,
+      "cumulative_fcf": 305904755.33,
+      "cumulative_net_income": 19791502.92,
+      "cumulative_ocf": 873980494.18,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 44.15938,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -94,316,086.85 元为负。",
+        "value": -94316086.85
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 0.5%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.004533
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -94,316,086.85 元为负。；近三年平均 ROE = 0.5%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 371543086.1723447,
+  "ticker": "300240.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

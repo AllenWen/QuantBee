@@ -1,0 +1,84 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "002366-sz",
+  "issuer_name": "融发核电",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 10342000000.0,
+  "price": 4.97,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "002366-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.007267,
+      "average_roe": 0.007267,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -195906892.14,
+      "cumulative_fcf": -2239895883.54,
+      "cumulative_net_income": 110585494.18,
+      "cumulative_ocf": -1121868248.0,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -10.144805,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -195,906,892.14 元为负。",
+        "value": -195906892.14
+      },
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -1014.5%，低于 70%。",
+        "threshold": 0.7,
+        "value": -10.144805
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -2,239,895,883.54 元 ≤ 0。",
+        "threshold": 0,
+        "value": -2239895883.54
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 0.7%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.007267
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -195,906,892.14 元为负。；累计经营现金流 / 净利润 = -1014.5%，低于 70%。；近三年累计自由现金流 -2,239,895,883.54 元 ≤ 0。；近三年平均 ROE = 0.7%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 2080885311.8712275,
+  "ticker": "002366.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

@@ -1,0 +1,241 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 4109413000.0,
+      "equity": 20771141000.0,
+      "invested_capital": null,
+      "net_cash": -10137286000.0,
+      "net_income": 3044159000.0,
+      "net_margin": 0.09495908986778293,
+      "ocf": 5173171000.0,
+      "period_end": "2021-12-31",
+      "revenue": 32057584000.0,
+      "roe": 0.14991327251165,
+      "roic": 0.07216344583980999,
+      "tax_rate": 0.207154,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 3799024000.0,
+      "equity": 21842409000.0,
+      "invested_capital": null,
+      "net_cash": -12673912000.0,
+      "net_income": 2521245000.0,
+      "net_margin": 0.08194584162990919,
+      "ocf": 4572690000.0,
+      "period_end": "2022-12-31",
+      "revenue": 30767211000.0,
+      "roe": 0.11828021608351999,
+      "roic": 0.05212029697523,
+      "tax_rate": 0.209964,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 3449358000.0,
+      "equity": 23503483000.0,
+      "invested_capital": null,
+      "net_cash": -12791602000.0,
+      "net_income": 2368062000.0,
+      "net_margin": 0.07671503917823239,
+      "ocf": 6701468000.0,
+      "period_end": "2023-12-31",
+      "revenue": 30868289000.0,
+      "roe": 0.10444438936167,
+      "roic": 0.045774696790930006,
+      "tax_rate": 0.129055,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 2970741000.0,
+      "equity": 23844324000.0,
+      "invested_capital": null,
+      "net_cash": -12586268000.0,
+      "net_income": 1683900000.0,
+      "net_margin": 0.06230553801104028,
+      "ocf": 3753716000.0,
+      "period_end": "2024-12-31",
+      "revenue": 27026490000.0,
+      "roe": 0.07112895429349,
+      "roic": 0.03244941704552,
+      "tax_rate": 0.228812,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 2279599000.0,
+      "equity": 24637507000.0,
+      "invested_capital": null,
+      "net_cash": -11024188000.0,
+      "net_income": 1261640000.0,
+      "net_margin": 0.05188745746852181,
+      "ocf": 4335756000.0,
+      "period_end": "2025-12-31",
+      "revenue": 24314932000.0,
+      "roe": 0.052045889108440005,
+      "roic": 0.02487880324051,
+      "tax_rate": 0.285201,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "02128-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "中国联塑",
+  "name_en": "China Lesso Group Holdings Limited",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.034368,
+      "average_roe": null,
+      "average_roic": 0.034368,
+      "cumulative_deduct_net_income": 5313602000.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": 5313602000.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = 3.4%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.034368
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年平均 ROIC = 3.4%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "建筑",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "02128.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年平均 ROIC = 3.4%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 8547162692.0,
+      "price": 2.755,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年平均 ROIC = 3.4%，低于 8%。",
+        "reason": "LOW_AVERAGE_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 3102418400.0,
+      "ticker": "02128.HK"
+    }
+  ]
+}

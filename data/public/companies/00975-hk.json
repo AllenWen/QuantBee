@@ -1,0 +1,233 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -72223929.6,
+      "equity": 5290702501.1,
+      "invested_capital": null,
+      "net_cash": -2606252270.2999997,
+      "net_income": -352180916.6,
+      "net_margin": -0.30009398649419516,
+      "ocf": 541367062.7,
+      "period_end": "2021-12-31",
+      "revenue": 1173568723.3,
+      "roe": -0.06691330028734,
+      "roic": -0.03233954709529,
+      "tax_rate": 0.082927,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 502071049.4,
+      "equity": 6077003517.6,
+      "invested_capital": null,
+      "net_cash": -2152486240.6,
+      "net_income": 412144134.2,
+      "net_margin": 0.10833357742270909,
+      "ocf": 1628177223.4,
+      "period_end": "2022-12-31",
+      "revenue": 3804398820.8,
+      "roe": 0.06952270910297,
+      "roic": 0.03393431502022,
+      "tax_rate": -0.07646,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 2741033230.8,
+      "equity": 7896056019.9,
+      "invested_capital": null,
+      "net_cash": -270516643.79999995,
+      "net_income": 1697624032.2,
+      "net_margin": 0.23162073440720668,
+      "ocf": 3413004393.3,
+      "period_end": "2023-12-31",
+      "revenue": 7329326696.7,
+      "roe": 0.24120644482495,
+      "roic": 0.13779393228616998,
+      "tax_rate": 0.283111,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 2647660241.6,
+      "equity": 8953224084.0,
+      "invested_capital": null,
+      "net_cash": -687218228.4,
+      "net_income": 1739679060.8,
+      "net_margin": 0.23273696641445127,
+      "ocf": 1606542704.4,
+      "period_end": "2024-12-31",
+      "revenue": 7474872116.8,
+      "roe": 0.20506476378261,
+      "roic": 0.13308711604620999,
+      "tax_rate": 0.275581,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 553644518.4,
+      "equity": 8678599936.0,
+      "invested_capital": null,
+      "net_cash": -1195345843.1999998,
+      "net_income": 42875680.0,
+      "net_margin": 0.007408325014148687,
+      "ocf": 1646552630.4,
+      "period_end": "2025-12-31",
+      "revenue": 5787499862.4,
+      "roe": 0.004918898650529999,
+      "roic": 0.00319350242667,
+      "tax_rate": 0.45898,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "00975-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "MONGOLIAN MINING CORPORATION",
+  "name_en": "MONGOLIAN MINING CORPORATION",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.091358,
+      "average_roe": null,
+      "average_roic": 0.091358,
+      "cumulative_deduct_net_income": 3480178773.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": 3480178773.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [],
+    "skipped": false,
+    "status": "INSUFFICIENT_DATA",
+    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "煤炭",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "00975.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 7230604142.02,
+      "price": 7.07,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "INSUFFICIENT_DATA",
+        "quality_summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+        "reason": "quality_data_insufficient",
+        "status": "INSUFFICIENT_DATA"
+      },
+      "shares_outstanding": 1022716286.0,
+      "ticker": "00975.HK"
+    }
+  ]
+}

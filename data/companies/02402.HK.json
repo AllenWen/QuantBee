@@ -1,0 +1,77 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "HKD",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "HKEX",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "688339-sh",
+  "issuer_name": "亿华通",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "HK_CONNECT",
+  "market_cap": 314109633.24,
+  "price": 7.02,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "688339-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.180033,
+      "average_roe": -0.180033,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -1574453548.97,
+      "cumulative_fcf": -742649764.89,
+      "cumulative_net_income": -1370836188.31,
+      "cumulative_ocf": -583574253.3,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -1,574,453,548.97 元为负。",
+        "value": -1574453548.97
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -742,649,764.89 元 ≤ 0。",
+        "threshold": 0,
+        "value": -742649764.89
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -18.0%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.180033
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -1,574,453,548.97 元为负。；近三年累计自由现金流 -742,649,764.89 元 ≤ 0。；近三年平均 ROE = -18.0%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 44744962.0,
+  "ticker": "02402.HK",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

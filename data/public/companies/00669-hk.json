@@ -1,0 +1,233 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 7598559260.0,
+      "equity": 30109358012.6,
+      "invested_capital": null,
+      "net_cash": -8864224969.800001,
+      "net_income": 7006913427.1,
+      "net_margin": 0.08323787008277791,
+      "ocf": -643595036.5,
+      "period_end": "2021-12-31",
+      "revenue": 84179393587.7,
+      "roe": 0.25482582331528997,
+      "roic": 0.11574685904536,
+      "tax_rate": 0.069997,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 8363857786.0,
+      "equity": 36254092972.6,
+      "invested_capital": null,
+      "net_cash": -11899388223.800001,
+      "net_income": 7501918890.0,
+      "net_margin": 0.08127031427765845,
+      "ocf": 8588069153.8,
+      "period_end": "2022-12-31",
+      "revenue": 92308230338.2,
+      "roe": 0.21699236673976,
+      "roic": 0.09358460442683,
+      "tax_rate": 0.068932,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 8036661780.3,
+      "equity": 40708172385.0,
+      "invested_capital": null,
+      "net_cash": -6882741213.599999,
+      "net_income": 6915123318.0,
+      "net_margin": 0.07110267109476222,
+      "ocf": 14901115462.5,
+      "period_end": "2023-12-31",
+      "revenue": 97255464689.7,
+      "roe": 0.17827759275035,
+      "roic": 0.08367883471176,
+      "tax_rate": 0.075099,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 9131388578.0,
+      "equity": 45744080674.8,
+      "invested_capital": null,
+      "net_cash": -133574848.80000114,
+      "net_income": 8063084512.0,
+      "net_margin": 0.07671381877351997,
+      "ocf": 16300746506.4,
+      "period_end": "2024-12-31",
+      "revenue": 105106024454.4,
+      "roe": 0.18523101073745998,
+      "roic": 0.09708621477971001,
+      "tax_rate": 0.077865,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 9391130478.4,
+      "equity": 48909581475.2,
+      "invested_capital": null,
+      "net_cash": 5164375656.0,
+      "net_income": 8422568867.2,
+      "net_margin": 0.07852756699697166,
+      "ocf": 13911267412.8,
+      "period_end": "2025-12-31",
+      "revenue": 107256205550.4,
+      "roe": 0.17989632377177,
+      "roic": 0.10237709038205,
+      "tax_rate": 0.079992,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "00669-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "创科实业",
+  "name_en": "TECHTRONIC INDUSTRIES CO. LTD.",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.094381,
+      "average_roe": null,
+      "average_roic": 0.094381,
+      "cumulative_deduct_net_income": 23400776697.2,
+      "cumulative_fcf": null,
+      "cumulative_net_income": 23400776697.2,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [],
+    "skipped": false,
+    "status": "INSUFFICIENT_DATA",
+    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "家庭电器及用品",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "00669.HK",
+      "track": "GIANT"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 245391508562.7,
+      "price": 134.7,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "INSUFFICIENT_DATA",
+        "quality_summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+        "reason": "quality_data_insufficient",
+        "status": "INSUFFICIENT_DATA"
+      },
+      "shares_outstanding": 1821763241.0,
+      "ticker": "00669.HK"
+    }
+  ]
+}

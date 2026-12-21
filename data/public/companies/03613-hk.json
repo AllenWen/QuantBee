@@ -1,0 +1,233 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 636468896.0,
+      "equity": 2794698244.8,
+      "invested_capital": null,
+      "net_cash": 1859458686.4,
+      "net_income": 496968348.8,
+      "net_margin": 0.39060172553172623,
+      "ocf": 635414192.0,
+      "period_end": "2021-12-31",
+      "revenue": 1272314780.8,
+      "roe": 0.18889680657561,
+      "roic": 0.41979298966053,
+      "tax_rate": 0.162962,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 724955600.25,
+      "equity": 3219779209.22,
+      "invested_capital": null,
+      "net_cash": 2003971743.97,
+      "net_income": 576940761.25,
+      "net_margin": 0.373101996135394,
+      "ocf": 489015301.88,
+      "period_end": "2022-12-31",
+      "revenue": 1546335230.65,
+      "roe": 0.18394029953612,
+      "roic": 0.39321577599652996,
+      "tax_rate": 0.163045,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 565616306.78,
+      "equity": 3503911410.86,
+      "invested_capital": null,
+      "net_cash": 2155318305.42,
+      "net_income": 489714944.46,
+      "net_margin": 0.35436884608953106,
+      "ocf": 417614268.82,
+      "period_end": "2023-12-31",
+      "revenue": 1381935657.9,
+      "roe": 0.14466418748015,
+      "roic": 0.28831846905392,
+      "tax_rate": 0.141327,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 534254700.96,
+      "equity": 3773946374.4,
+      "invested_capital": null,
+      "net_cash": 1684966821.6000001,
+      "net_income": 463277439.12,
+      "net_margin": 0.31041470697002566,
+      "ocf": -201183116.04,
+      "period_end": "2024-12-31",
+      "revenue": 1492446809.76,
+      "roe": 0.12598489046602,
+      "roic": 0.22382436150991,
+      "tax_rate": 0.15975,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 426535709.58,
+      "equity": 3782586005.8,
+      "invested_capital": null,
+      "net_cash": 2058512444.04,
+      "net_income": 358773435.52,
+      "net_margin": 0.26247342827898507,
+      "ocf": 749239054.4,
+      "period_end": "2025-12-31",
+      "revenue": 1366894309.54,
+      "roe": 0.09614038060085,
+      "roic": 0.1665740942846,
+      "tax_rate": 0.174028,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "03613-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "同仁堂国药",
+  "name_en": "BEIJING TONG REN TANG CHINESE MEDICINE COMPANY LIMITED",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.226239,
+      "average_roe": null,
+      "average_roic": 0.226239,
+      "cumulative_deduct_net_income": 1311765819.1,
+      "cumulative_fcf": null,
+      "cumulative_net_income": 1311765819.1,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [],
+    "skipped": false,
+    "status": "INSUFFICIENT_DATA",
+    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "药品及生物科技",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "03613.HK",
+      "track": "STONE"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 4650090500.0,
+      "price": 5.555,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "INSUFFICIENT_DATA",
+        "quality_summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+        "reason": "quality_data_insufficient",
+        "status": "INSUFFICIENT_DATA"
+      },
+      "shares_outstanding": 837100000.0,
+      "ticker": "03613.HK"
+    }
+  ]
+}

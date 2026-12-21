@@ -1,0 +1,84 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "600178-sh",
+  "issuer_name": "东安动力",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 3844000000.0,
+  "price": 8.24,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "600178-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.002272,
+      "average_roe": 0.002272,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -218188523.71,
+      "cumulative_fcf": -576078607.29,
+      "cumulative_net_income": 22309042.1,
+      "cumulative_ocf": -41922284.04,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -1.879161,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -218,188,523.71 元为负。",
+        "value": -218188523.71
+      },
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -187.9%，低于 70%。",
+        "threshold": 0.7,
+        "value": -1.879161
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -576,078,607.29 元 ≤ 0。",
+        "threshold": 0,
+        "value": -576078607.29
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 0.2%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.002272
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -218,188,523.71 元为负。；累计经营现金流 / 净利润 = -187.9%，低于 70%。；近三年累计自由现金流 -576,078,607.29 元 ≤ 0。；近三年平均 ROE = 0.2%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 466504854.368932,
+  "ticker": "600178.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

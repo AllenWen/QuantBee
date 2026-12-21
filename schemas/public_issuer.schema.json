@@ -1,0 +1,525 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "公开发行的主体视图：由 engine.publish 生成，任何 Agent 不得手工修改",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "issuer_id",
+    "name",
+    "name_en",
+    "sector",
+    "is_financial_or_reit",
+    "financial_currency",
+    "marginal_trend",
+    "trend_signals",
+    "financials",
+    "data_quality",
+    "research_status",
+    "disputed",
+    "excellence",
+    "assessments",
+    "valuations",
+    "securities",
+    "kill_switch",
+    "one_sentence_thesis",
+    "quality_gate"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "3.0"
+    },
+    "generated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "由输入数据推导（全部输入中的最晚日期），保证重复发布结果一致，不是程序运行时刻"
+    },
+    "issuer_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name_en": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sector": {
+      "type": "string",
+      "minLength": 1
+    },
+    "is_financial_or_reit": {
+      "type": "boolean"
+    },
+    "financial_currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$"
+    },
+    "marginal_trend": {
+      "enum": [
+        "IMPROVING",
+        "STABLE",
+        "DETERIORATING",
+        "INSUFFICIENT_DATA",
+        "NOT_EVALUATED"
+      ]
+    },
+    "trend_signals": {
+      "type": "object",
+      "description": "math_dcf.analyze_trend 的完整输出（方法 qb-trend-v1）"
+    },
+    "financials": {
+      "type": "array",
+      "description": "财报层的财年事实（财报币种完整单位），原样转发"
+    },
+    "data_quality": {
+      "type": "object",
+      "description": "财报层的数据口径说明，原样转发"
+    },
+    "research_status": {
+      "description": "UNRESEARCHED = 没有通过独立复核的研究；RESEARCHED = 有已复核研究；DISPUTED = 存在未解决实质分歧",
+      "enum": [
+        "UNRESEARCHED",
+        "RESEARCHED",
+        "DISPUTED"
+      ]
+    },
+    "disputed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active",
+        "reason"
+      ],
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "excellence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "research_id",
+        "as_of"
+      ],
+      "properties": {
+        "status": {
+          "description": "CANDIDATE=待研究；EVIDENCE_SUPPORTED=已复核研究支持；DISPUTED=实质分歧未解决；FALSIFIED=复核结论为当前不支持或已被推翻；OUTDATED=支持结论早于最新可得财年；INSUFFICIENT_DATA=证据不足或不适用；NOT_APPLICABLE=不适用；NOT_TRACKED=未建立长期卓越研究任务",
+          "enum": [
+            "CANDIDATE",
+            "EVIDENCE_SUPPORTED",
+            "DISPUTED",
+            "FALSIFIED",
+            "OUTDATED",
+            "INSUFFICIENT_DATA",
+            "NOT_APPLICABLE",
+            "NOT_TRACKED"
+          ]
+        },
+        "research_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "as_of": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "当前长期卓越结论的判断基准日（保留原 decision_as_of，不随发布日期漂移）"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "research_id",
+          "task_id",
+          "parent_research_id",
+          "author_agent",
+          "created_on",
+          "decision_as_of",
+          "research_lens",
+          "question",
+          "conclusions",
+          "claims",
+          "counter_evidence",
+          "falsification_conditions",
+          "knowledge_scope",
+          "calculation",
+          "evidence",
+          "reviews",
+          "review_state"
+        ],
+        "properties": {
+          "research_id": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "parent_research_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "author_agent": {
+            "type": "string"
+          },
+          "created_on": {
+            "type": "string"
+          },
+          "decision_as_of": {
+            "type": "string"
+          },
+          "research_lens": {
+            "enum": [
+              "DURABILITY",
+              "VALUATION",
+              "BOTH"
+            ]
+          },
+          "question": {
+            "type": "string"
+          },
+          "conclusions": {
+            "type": "object"
+          },
+          "claims": {
+            "type": "array"
+          },
+          "counter_evidence": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "falsification_conditions": {
+            "type": "array"
+          },
+          "knowledge_scope": {
+            "type": "object"
+          },
+          "calculation": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "array"
+          },
+          "reviews": {
+            "type": "array"
+          },
+          "review_state": {
+            "description": "UNREVIEWED / NEEDS_WORK / APPROVED / DISPUTED，只统计内容哈希仍然有效的复核",
+            "enum": [
+              "UNREVIEWED",
+              "NEEDS_WORK",
+              "APPROVED",
+              "DISPUTED"
+            ]
+          }
+        }
+      }
+    },
+    "valuations": {
+      "type": "array",
+      "description": "按证券分别计算的估值；同一发行主体的每只上市证券一行，不同币种不合并",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticker",
+          "exchange",
+          "market",
+          "currency",
+          "price",
+          "price_date",
+          "price_source",
+          "shares_outstanding",
+          "market_cap",
+          "fx",
+          "screen",
+          "research"
+        ],
+        "properties": {
+          "ticker": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "market": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "price_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price_source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shares_outstanding": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "market_cap": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fx": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "screen": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "数学初筛（qb-dcf-v1，无研究介入）：status/reason/method/period/owner_earnings/conservative_dcf/base_dcf/margin_of_safety 等"
+          },
+          "research": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "已通过独立复核的研究估值（数字冻结自研究文件，折价按当前价格重算）；未复核时为 null"
+          }
+        }
+      }
+    },
+    "securities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticker",
+          "exchange",
+          "market",
+          "currency",
+          "track"
+        ],
+        "properties": {
+          "ticker": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "market": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "track": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "kill_switch": {
+      "type": "string",
+      "description": "兼容字段：最近一份已复核研究的最强反证陈述；无已复核研究时为空字符串"
+    },
+    "one_sentence_thesis": {
+      "type": "string",
+      "description": "兼容字段：最近一份已复核研究的估值结论摘录；无已复核研究时为空字符串"
+    },
+    "excellence_support": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "research_id",
+        "statement"
+      ],
+      "properties": {
+        "research_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "excellence_counter": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "research_id",
+        "statement"
+      ],
+      "properties": {
+        "research_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "quality_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "status",
+        "passed",
+        "skipped",
+        "window_years",
+        "periods",
+        "metrics",
+        "reasons",
+        "gaps",
+        "summary"
+      ],
+      "properties": {
+        "method": {
+          "const": "qb-quality-gate-v1"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INSUFFICIENT_DATA"
+          ]
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "skipped": {
+          "type": "boolean"
+        },
+        "window_years": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "periods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metrics": {
+          "type": "object"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "category",
+              "detail"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "threshold": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

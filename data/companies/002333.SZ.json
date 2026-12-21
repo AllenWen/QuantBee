@@ -1,0 +1,78 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "002333-sz",
+  "issuer_name": "罗普斯金",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 3091000000.0,
+  "price": 4.58,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "002333-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.027933,
+      "average_roe": 0.027933,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 126022064.27,
+      "cumulative_fcf": -387144993.61,
+      "cumulative_net_income": 156681447.82,
+      "cumulative_ocf": -161257844.33,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -1.029208,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -102.9%，低于 70%。",
+        "threshold": 0.7,
+        "value": -1.029208
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -387,144,993.61 元 ≤ 0。",
+        "threshold": 0,
+        "value": -387144993.61
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 2.8%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.027933
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = -102.9%，低于 70%。；近三年累计自由现金流 -387,144,993.61 元 ≤ 0。；近三年平均 ROE = 2.8%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 674890829.6943232,
+  "ticker": "002333.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

@@ -1,0 +1,212 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-03-29",
+      "capex": 323097014.43,
+      "da": null,
+      "deduct_net_income": 131936706.21,
+      "ebit": 196272355.54,
+      "equity": 8202298153.42,
+      "invested_capital": 6248841851.7,
+      "net_cash": 1953456301.72,
+      "net_income": 153466619.41,
+      "net_margin": 0.05354126741838998,
+      "ocf": 388328780.83,
+      "period_end": "2023-12-31",
+      "revenue": 2866323992.87,
+      "roe": 0.0194,
+      "roic": null,
+      "tax_rate": 0.198866,
+      "working_capital": 2240965252.1400003,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-03-27",
+      "capex": 267247590.57,
+      "da": null,
+      "deduct_net_income": -7235444.39,
+      "ebit": 128337683.31,
+      "equity": 8222068476.05,
+      "invested_capital": 6411654509.72,
+      "net_cash": 1810413966.33,
+      "net_income": 88176251.42,
+      "net_margin": 0.034350908125011265,
+      "ocf": -93704994.62,
+      "period_end": "2024-12-31",
+      "revenue": 2566926356.04,
+      "roe": 0.011000000000000001,
+      "roic": 0.014810986900246303,
+      "tax_rate": 0.269449,
+      "working_capital": 2596682031.6500006,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-29",
+      "capex": 223882832.44,
+      "da": null,
+      "deduct_net_income": -64783907.06,
+      "ebit": 89297265.54,
+      "equity": 8187193353.55,
+      "invested_capital": 6549857701.47,
+      "net_cash": 1637335652.08,
+      "net_income": 26934376.0,
+      "net_margin": 0.009191143279618017,
+      "ocf": -260876337.89,
+      "period_end": "2025-12-31",
+      "revenue": 2930470691.25,
+      "roe": 0.0034000000000000002,
+      "roic": 0.005646277005259424,
+      "tax_rate": 0.590221,
+      "working_capital": 3078177084.5599995,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "002389-sz",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "航天彩虹",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.011267,
+      "average_roe": 0.011267,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 59917354.76,
+      "cumulative_fcf": -780479989.12,
+      "cumulative_net_income": 268577246.83,
+      "cumulative_ocf": 33747448.32,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.125653,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = 12.6%，低于 70%。",
+        "threshold": 0.7,
+        "value": 0.125653
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -780,479,989.12 元 ≤ 0。",
+        "threshold": 0,
+        "value": -780479989.12
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 1.1%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.011267
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 12.6%，低于 70%。；近三年累计自由现金流 -780,479,989.12 元 ≤ 0。；近三年平均 ROE = 1.1%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "航空装备Ⅱ",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "market": "A_SHARE",
+      "ticker": "002389.SZ",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 12.6%，低于 70%。；近三年累计自由现金流 -780,479,989.12 元 ≤ 0。；近三年平均 ROE = 1.1%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 16911000000.0,
+      "price": 17.17,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 12.6%，低于 70%。；近三年累计自由现金流 -780,479,989.12 元 ≤ 0。；近三年平均 ROE = 1.1%，低于 8%。",
+        "reason": "LOW_CASH_CONVERSION",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 984915550.3785673,
+      "ticker": "002389.SZ"
+    }
+  ]
+}

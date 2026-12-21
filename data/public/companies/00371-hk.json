@@ -1,0 +1,241 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 7138554718.4,
+      "equity": 32728019452.8,
+      "invested_capital": null,
+      "net_cash": -37553319686.399994,
+      "net_income": 3430600544.0,
+      "net_margin": 0.15049920647835896,
+      "ocf": -1540669905.6,
+      "period_end": "2021-12-31",
+      "revenue": 22794808187.2,
+      "roe": 0.108459790788,
+      "roic": 0.02900905467054,
+      "tax_rate": 0.211222,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 5345680000.0,
+      "equity": 29846423000.0,
+      "invested_capital": null,
+      "net_cash": -44582096000.0,
+      "net_income": 1181430000.0,
+      "net_margin": 0.05498900620158214,
+      "ocf": 2333214000.0,
+      "period_end": "2022-12-31",
+      "revenue": 21484840000.0,
+      "roe": 0.03718475346931,
+      "roic": 0.00933021126081,
+      "tax_rate": 0.284887,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 6644264000.0,
+      "equity": 31382407000.0,
+      "invested_capital": null,
+      "net_cash": -50059571000.0,
+      "net_income": 1895681000.0,
+      "net_margin": 0.0773135969947683,
+      "ocf": 2622050000.0,
+      "period_end": "2023-12-31",
+      "revenue": 24519374000.0,
+      "roe": 0.06192118974019,
+      "roic": 0.013651481746480001,
+      "tax_rate": 0.239326,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 6236116000.0,
+      "equity": 31171095000.0,
+      "invested_capital": null,
+      "net_cash": -51922038000.0,
+      "net_income": 1677600000.0,
+      "net_margin": 0.06912095214853226,
+      "ocf": 2084720000.0,
+      "period_end": "2024-12-31",
+      "revenue": 24270499000.0,
+      "roe": 0.05363728476785,
+      "roic": 0.01264689782494,
+      "tax_rate": 0.218362,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 5150624000.0,
+      "equity": 31144829000.0,
+      "invested_capital": null,
+      "net_cash": -46923042000.0,
+      "net_income": 1561531000.0,
+      "net_margin": 0.07077872869241082,
+      "ocf": 5739194000.0,
+      "period_end": "2025-12-31",
+      "revenue": 22062151000.0,
+      "roe": 0.050116596200999994,
+      "roic": 0.01186029918896,
+      "tax_rate": 0.198537,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "00371-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "北控水务集团",
+  "name_en": "Beijing Enterprises Water Group Limited",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.01272,
+      "average_roe": null,
+      "average_roic": 0.01272,
+      "cumulative_deduct_net_income": 5134812000.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": 5134812000.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = 1.3%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.01272
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年平均 ROIC = 1.3%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "公用事业",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "00371.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年平均 ROIC = 1.3%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 15313302553.28,
+      "price": 1.525,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年平均 ROIC = 1.3%，低于 8%。",
+        "reason": "LOW_AVERAGE_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 10041509871.0,
+      "ticker": "00371.HK"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": true,
+  "issuer_id": "601838-sh",
+  "issuer_name": "成都银行",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 87100000000.0,
+  "price": 20.55,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "601838-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.173267,
+      "average_roe": 0.173267,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 37529725000.0,
+      "cumulative_fcf": -45084991000.0,
+      "cumulative_net_income": 37812990000.0,
+      "cumulative_ocf": -43119992000.0,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -1.140349,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "special_industry",
+        "code": "SPECIAL_INDUSTRY",
+        "detail": "特殊行业：银行Ⅱ，不使用通用 DCF。"
+      },
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -114.0%，低于 70%。",
+        "threshold": 0.7,
+        "value": -1.140349
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -45,084,991,000.00 元 ≤ 0。",
+        "threshold": 0,
+        "value": -45084991000.0
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：特殊行业：银行Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = -114.0%，低于 70%。；近三年累计自由现金流 -45,084,991,000.00 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 4238442822.384428,
+  "ticker": "601838.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "SPECIAL_INDUSTRY",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

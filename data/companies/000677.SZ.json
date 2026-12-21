@@ -1,0 +1,69 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "000677-sz",
+  "issuer_name": "ST海龙",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 1486000000.0,
+  "price": 1.72,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "000677-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.067833,
+      "average_roe": 0.067833,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 90076842.57,
+      "cumulative_fcf": 236801651.44,
+      "cumulative_net_income": 93727760.41,
+      "cumulative_ocf": 379211971.16,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 4.045887,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "ST_RISK",
+        "detail": "证券简称或主体标记包含 ST/*ST 风险警示。"
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 6.8%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.067833
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年平均 ROE = 6.8%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 863953488.3720931,
+  "ticker": "000677.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "ST_RISK",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

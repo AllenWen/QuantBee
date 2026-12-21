@@ -1,0 +1,19 @@
+{
+  "task_id": "task-0004",
+  "issuer_id": "tencent",
+  "question": "在把购建固定资产、在建工程、投资物业、无形资产及土地使用权付现全部计入 CapEx 后，腾讯 2025 年的零增长所有者收益与保守股权价值是多少？该基线应如何解释？",
+  "research_lens": "VALUATION",
+  "decision_as_of": "2026-12-17",
+  "required_evidence": [
+    "腾讯控股 2025 年年度报告：合并现金流量表、合并资产负债表、财务风险管理附注及股本附注",
+    "腾讯控股 2024 年年度报告：合并现金流量表比较数据"
+  ],
+  "acceptance_criteria": [
+    "CapEx 必须包含购建固定资产、在建工程、投资物业及无形资产付现，不得只取无形资产项目",
+    "每条金额注明人民币、完整单位、报告期及页码或附注",
+    "估值由 python3 -m engine.records calculate 复算，calculation 与 qb-dcf-v1 输出一致",
+    "复核者与作者来自不同贡献记录，逐份核对原文并独立重算"
+  ],
+  "status": "OPEN",
+  "created_on": "2026-12-21"
+}

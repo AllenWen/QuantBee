@@ -1,0 +1,198 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-04-22",
+      "capex": 25203668.35,
+      "da": null,
+      "deduct_net_income": 44534289.38,
+      "ebit": 76024863.86,
+      "equity": 830536842.48,
+      "invested_capital": 591359862.07,
+      "net_cash": 239176980.41,
+      "net_income": 67619162.57,
+      "net_margin": 0.13158563649327465,
+      "ocf": 161498442.13,
+      "period_end": "2023-12-31",
+      "revenue": 513879511.26,
+      "roe": 0.08470000000000001,
+      "roic": null,
+      "tax_rate": 0.141807,
+      "working_capital": 152263279.85000002,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-04-28",
+      "capex": 8722467.4,
+      "da": null,
+      "deduct_net_income": 4911553.11,
+      "ebit": 37471989.95,
+      "equity": 837512470.32,
+      "invested_capital": 627419977.58,
+      "net_cash": 210092492.74,
+      "net_income": 26761144.42,
+      "net_margin": 0.07163310306853099,
+      "ocf": 43971574.21,
+      "period_end": "2024-12-31",
+      "revenue": 373586278.88,
+      "roe": 0.0321,
+      "roic": 0.04626668234738108,
+      "tax_rate": 0.247586,
+      "working_capital": 171810957.05,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-27",
+      "capex": 11614228.11,
+      "da": null,
+      "deduct_net_income": 33595315.43,
+      "ebit": 74914384.21,
+      "equity": 1120148289.57,
+      "invested_capital": 934750769.75,
+      "net_cash": 185397519.82,
+      "net_income": 60850966.2,
+      "net_margin": 0.14545572751113153,
+      "ocf": 93035104.62,
+      "period_end": "2025-12-31",
+      "revenue": 418346992.87,
+      "roe": 0.0645,
+      "roic": 0.08429018715915403,
+      "tax_rate": 0.121159,
+      "working_capital": 183070791.52999997,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "300651-sz",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "金陵体育",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.060433,
+      "average_roe": 0.060433,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 83041157.92,
+      "cumulative_fcf": 252964757.1,
+      "cumulative_net_income": 155231273.19,
+      "cumulative_ocf": 298505120.96,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 1.92297,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 6.0%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.060433
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年平均 ROE = 6.0%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "文娱用品",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "market": "A_SHARE",
+      "ticker": "300651.SZ",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年平均 ROE = 6.0%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 1985000000.0,
+      "price": 14.06,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年平均 ROE = 6.0%，低于 8%。",
+        "reason": "LOW_AVERAGE_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 141180654.33854908,
+      "ticker": "300651.SZ"
+    }
+  ]
+}

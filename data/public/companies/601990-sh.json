@@ -1,0 +1,217 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-03-22",
+      "capex": 113342468.35,
+      "da": null,
+      "deduct_net_income": 674061085.05,
+      "ebit": 844084202.64,
+      "equity": 17519412599.22,
+      "invested_capital": 8086481642.500002,
+      "net_cash": 9432930956.72,
+      "net_income": 677014894.3,
+      "net_margin": 0.27342430129560824,
+      "ocf": -2619756364.96,
+      "period_end": "2023-12-31",
+      "revenue": 2476059703.15,
+      "roe": 0.0403,
+      "roic": null,
+      "tax_rate": 0.190686,
+      "working_capital": -80434788.95,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-04-25",
+      "capex": 128621576.61,
+      "da": null,
+      "deduct_net_income": 998754139.77,
+      "ebit": 1279380821.16,
+      "equity": 18223317326.36,
+      "invested_capital": 5124906745.740002,
+      "net_cash": 13098410580.619999,
+      "net_income": 1001644895.54,
+      "net_margin": 0.3670880657001715,
+      "ocf": 2991276698.77,
+      "period_end": "2024-12-31",
+      "revenue": 2728622881.35,
+      "roe": 0.057,
+      "roic": null,
+      "tax_rate": 0.211355,
+      "working_capital": -73762533.33999999,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-31",
+      "capex": 89167622.01,
+      "da": null,
+      "deduct_net_income": 1081587502.44,
+      "ebit": 1334032695.75,
+      "equity": 23389688107.79,
+      "invested_capital": 1317042505.6399994,
+      "net_cash": 22072645602.15,
+      "net_income": 1077653543.98,
+      "net_margin": 0.3840897558588793,
+      "ocf": -3318737384.3,
+      "period_end": "2025-12-31",
+      "revenue": 2805733627.47,
+      "roe": 0.059699999999999996,
+      "roic": null,
+      "tax_rate": 0.18869,
+      "working_capital": -110099627.43,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": true,
+  "issuer_id": "601990-sh",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "南京证券",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.052333,
+      "average_roe": 0.052333,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 2754402727.26,
+      "cumulative_fcf": -3278348717.46,
+      "cumulative_net_income": 2756313333.82,
+      "cumulative_ocf": -2947217050.49,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -1.069261,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "special_industry",
+        "code": "SPECIAL_INDUSTRY",
+        "detail": "特殊行业：证券Ⅱ，不使用通用 DCF。"
+      },
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -106.9%，低于 70%。",
+        "threshold": 0.7,
+        "value": -1.069261
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -3,278,348,717.46 元 ≤ 0。",
+        "threshold": 0,
+        "value": -3278348717.46
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 5.2%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.052333
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：特殊行业：证券Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = -106.9%，低于 70%。；近三年累计自由现金流 -3,278,348,717.46 元 ≤ 0。；近三年平均 ROE = 5.2%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "证券Ⅱ",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "market": "A_SHARE",
+      "ticker": "601990.SH",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：特殊行业：证券Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = -106.9%，低于 70%。；近三年累计自由现金流 -3,278,348,717.46 元 ≤ 0。；近三年平均 ROE = 5.2%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 27586000000.0,
+      "price": 6.27,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：特殊行业：证券Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = -106.9%，低于 70%。；近三年累计自由现金流 -3,278,348,717.46 元 ≤ 0。；近三年平均 ROE = 5.2%，低于 8%。",
+        "reason": "SPECIAL_INDUSTRY",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 4399681020.733653,
+      "ticker": "601990.SH"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "300805-sz",
+  "issuer_name": "电声股份",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 3081000000.0,
+  "price": 7.26,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "300805-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.017867,
+      "average_roe": 0.017867,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 43055429.36,
+      "cumulative_fcf": -83230346.79,
+      "cumulative_net_income": 81645977.14,
+      "cumulative_ocf": 21139257.01,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.258914,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = 25.9%，低于 70%。",
+        "threshold": 0.7,
+        "value": 0.258914
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -83,230,346.79 元 ≤ 0。",
+        "threshold": 0,
+        "value": -83230346.79
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 1.8%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.017867
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 25.9%，低于 70%。；近三年累计自由现金流 -83,230,346.79 元 ≤ 0。；近三年平均 ROE = 1.8%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 424380165.2892562,
+  "ticker": "300805.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

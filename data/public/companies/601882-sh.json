@@ -1,0 +1,212 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-03-25",
+      "capex": 79236399.27,
+      "da": null,
+      "deduct_net_income": 537209163.94,
+      "ebit": 696792431.22,
+      "equity": 2312336212.08,
+      "invested_capital": 1839004873.46,
+      "net_cash": 473331338.62,
+      "net_income": 609483749.95,
+      "net_margin": 0.1833882435282955,
+      "ocf": 569102705.98,
+      "period_end": "2023-12-31",
+      "revenue": 3323461407.47,
+      "roe": 0.2836,
+      "roic": null,
+      "tax_rate": 0.125301,
+      "working_capital": 1421345525.4,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-03-24",
+      "capex": 274433442.16,
+      "da": null,
+      "deduct_net_income": 471458174.41,
+      "ebit": 591658444.47,
+      "equity": 2704703442.92,
+      "invested_capital": 1934840259.0900002,
+      "net_cash": 769863183.83,
+      "net_income": 522992871.47,
+      "net_margin": 0.1560321032243762,
+      "ocf": 248563395.88,
+      "period_end": "2024-12-31",
+      "revenue": 3351828634.38,
+      "roe": 0.21050000000000002,
+      "roic": 0.2771671404995899,
+      "tax_rate": 0.116056,
+      "working_capital": 1503817045.9999998,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-31",
+      "capex": 226978607.0,
+      "da": null,
+      "deduct_net_income": 384671903.6,
+      "ebit": 472034118.94,
+      "equity": 2951568490.0,
+      "invested_capital": 2233265339.87,
+      "net_cash": 718303150.13,
+      "net_income": 428988729.04,
+      "net_margin": 0.12737500992499234,
+      "ocf": 592838065.75,
+      "period_end": "2025-12-31",
+      "revenue": 3367919101.97,
+      "roe": 0.1535,
+      "roic": 0.20623970917676035,
+      "tax_rate": 0.089442,
+      "working_capital": 1415494824.8600001,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "601882-sh",
+  "kill_switch": "",
+  "marginal_trend": "STABLE",
+  "name": "海天精工",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.215867,
+      "average_roe": 0.215867,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 1393339241.95,
+      "cumulative_fcf": 829855719.18,
+      "cumulative_net_income": 1561465350.46,
+      "cumulative_ocf": 1410504167.61,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.903321,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": true,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [],
+    "skipped": false,
+    "status": "PASS",
+    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "通用设备",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "market": "A_SHARE",
+      "ticker": "601882.SH",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": "FY2025",
+    "flags": {
+      "fcf_turned_negative": false,
+      "gap_improving": true,
+      "gap_worsening": false,
+      "roic_strong": false,
+      "roic_weak": true,
+      "wc_deteriorating": false,
+      "wc_improving": true
+    },
+    "incremental_roic": -0.364999,
+    "marginal_trend": "STABLE",
+    "method": "qb-trend-v1",
+    "negative_flags": [
+      "roic_weak"
+    ],
+    "ocf_capex_gap": {
+      "current": 365859458.75,
+      "delta": 391729505.03,
+      "delta_pct_of_revenue": 0.116312,
+      "previous": -25870046.28
+    },
+    "positive_flags": [
+      "gap_improving",
+      "wc_improving"
+    ],
+    "previous_period": "FY2024",
+    "score": 1,
+    "summary": "OCF−CapEx 剪刀差 3.7 亿（去年 -0.3 亿，变化 +11.63pp 收入），营运资本占收入 42.0%（-2.84pp），增量 ROIC -36.5%（折现率 9.0%），判定 STABLE。",
+    "working_capital_to_revenue": {
+      "current": 0.420288,
+      "delta": -0.028368,
+      "previous": 0.448656
+    }
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 10586000000.0,
+      "price": 20.28,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": 6998890525.34,
+        "base_growth_rate": 0.03,
+        "basis": "SCREEN",
+        "conservative_dcf": 4783408247.35,
+        "discount_rate": 0.09,
+        "margin_of_safety": -1.213066,
+        "method": "ocf_minus_capex",
+        "net_cash": 718303150.13,
+        "owner_earnings": 365859458.75,
+        "period": "FY2025",
+        "quality_gate_status": "PASS",
+        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+        "reason": null,
+        "status": "OK"
+      },
+      "shares_outstanding": 521992110.45364887,
+      "ticker": "601882.SH"
+    }
+  ]
+}
