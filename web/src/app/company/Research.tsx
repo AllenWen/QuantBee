@@ -64,9 +64,21 @@ function ResearchCard({ item }: { item: Assessment }) {
           <details className="calc-details">
             <summary>估值计算快照（{item.calculation.currency} · {item.calculation.unit}）<ChevronDown size={14} /></summary>
             <dl className="assumption-grid mt-3">
-              <div><dt>所有者收益</dt><dd>{amount(item.calculation.owner_earnings, item.calculation.currency)}</dd></div>
+              {item.calculation.formula === 'qb-build-v1' ? (
+                <>
+                  <div><dt>预测年数</dt><dd>{item.calculation.yearly_schedule?.length ?? 0} 年</dd></div>
+                  <div><dt>终局价值（未折现）</dt><dd>{amount(item.calculation.terminal_value, item.calculation.currency)}</dd></div>
+                  <div><dt>FCF 现值 + 终局现值</dt><dd>{amount((item.calculation.pv_cash_flows ?? 0) + (item.calculation.pv_terminal_value ?? 0), item.calculation.currency)}</dd></div>
+                  <div><dt>净现金</dt><dd>{amount(item.calculation.net_cash, item.calculation.currency)}</dd></div>
+                </>
+              ) : (
+                <div><dt>所有者收益</dt><dd>{amount(item.calculation.owner_earnings, item.calculation.currency)}</dd></div>
+              )}
               <div><dt>保守估值</dt><dd>{amount(item.calculation.conservative_dcf, item.calculation.currency)}</dd></div>
               <div><dt>基准估值</dt><dd>{amount(item.calculation.base_dcf, item.calculation.currency)}</dd></div>
+              {item.calculation.per_share_value != null && (
+                <div><dt>每股内在价值</dt><dd>{amount(item.calculation.per_share_value, item.calculation.currency)}</dd></div>
+              )}
             </dl>
             <p className="mt-2 text-xs text-muted">公式 {item.calculation.formula}。计算快照冻结自研究文件；它是否仍适用于当前价格由折价率重算体现，不覆盖原研究。</p>
           </details>

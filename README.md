@@ -32,8 +32,8 @@ quantbee/
 │   └── public_tasks.schema.json    # 发布：面向外部 Agent 的任务清单
 ├── engine/
 │   ├── sync_universe.py            # 纯输入层写入器：全市场名录、行情、批量财报（--limit 0、--workers、缓存、断点续跑、失败日志）
-│   ├── math_dcf.py                 # qb-quality-gate-v1 前置质量闸门；qb-dcf-v1 趋势、零增长 EPV、保守/基准 DCF、安全边际
-│   ├── records.py                  # 研究/复核提交与全量体检：作者≠审阅者、任务绑定、证据白名单、哈希绑定、flock+os.link 追加
+│   ├── math_dcf.py                 # qb-quality-gate-v2（兼容 v1）前置质量闸门；qb-dcf-v1（零增长 EPV/基准 DCF、营运资金归一化与畸变防护）；qb-build-v1（N年分部/存量预测+终局倍数）
+│   ├── records.py                  # 研究/复核提交与全量体检：作者≠审阅者、任务绑定、证据白名单、哈希绑定、flock+os.link 追加、统一总股本解析
 │   ├── citations.py                # 证据域名白名单与黑名单（新闻/自媒体/股吧/雪球/卖方研报一律拒绝）
 │   └── publish.py                  # 唯一发布写入者：校验→合并→生成 public_* 与 index；价格刷新只动市场层与折价
 ├── data/
@@ -106,15 +106,33 @@ cd web && python3 -m http.server 4173 -d out
 
 ## 商业质量前置闸门（数学初筛，不是研究结论）
 
-`engine/math_dcf.py` 的 `qb-quality-gate-v1` 在趋势与 DCF 之前运行，只使用最近三个连续财年的标准化财务字段：
+`engine/math_dcf.py` 默认使用 `qb-quality-gate-v2`（保留 `qb-quality-gate-v1` 接口与测试兼容性），在趋势与 DCF 之前运行，只使用最近三个连续财年的标准化财务字段：
 
 - 银行、保险、券商/证券、信托、期货、多元金融、房地产开发/REIT 等特殊行业直接 `FAIL`；
 - ST/*ST 风险警示，或三年累计扣非归母净利润为负，直接 `FAIL`；
-- 三年累计经营现金流低于累计净利润的 70%，或累计 `OCF−CapEx ≤ 0`，直接 `FAIL`；
+- 三年累计 `OCF−CapEx ≤ 0` 直接 `FAIL`；
+- 三年累计经营现金流低于累计净利润的 70% 时：
+  - `qb-quality-gate-v1` 直接 `FAIL (LOW_CASH_CONVERSION)`；
+  - `qb-quality-gate-v2` 仅在同时满足「三年累计 FCF > 0、3 年区间均有完整营收与营运资金、2 年营收增长 ≥ 20%、`WC/Revenue` 增幅 ≤ +5pp、且按期初 `WC/Revenue` 强度比例化回补成长性营运资金后 `(OCF + allowance) / NI ≥ 70%`」时，标记 `GROWTH_WORKING_CAPITAL` 放行；缺少数据、营收停滞或应收/存货占比恶化一律继续 `FAIL`，绝不放松底线；
 - 三年平均 ROIC（缺失时用三年平均 ROE）低于 8%，直接 `FAIL`；
 - 港股批量源不提供扣非净利润时显式使用归母净利润代理；字段缺失、年度不连续或 ROIC/ROE 不完整时为 `INSUFFICIENT_DATA`，绝不冒充通过。
 
-只有 `PASS` 的主体才计算 `IMPROVING/STABLE/DETERIORATING` 趋势、零增长 EPV、保守/基准 DCF 与安全边际。失败主体发布为 `SKIPPED_QUALITY_GATE`，趋势为 `NOT_EVALUATED`，不输出伪精确估值。发布索引同时给出质量漏斗与跳过原因分布。质量状态与估值、独立研究结论始终分开存储和展示。
+只有 `PASS` 的主体才计算 `IMPROVING/STABLE/DETERIORATING` 趋势与初筛估值。初筛估值同时执行两项护栏：
+1. **跨上市地统一总股本（P0）**：所有证券的估值市值与安全边际统一按 `price × issuer total_shares`（港股取全公司总股本字段 `parts[69]`，A 股取总股本字段 `parts[73]`）计算，本地挂牌股本与本地市值仅用于展示；无法确定或跨市场总股本冲突 > 5% 时返回 `INSUFFICIENT_DATA`（`missing_total_shares` / `ambiguous_total_shares`）。
+2. **营运资金畸变归一化与防护（P1）**：`normalize_owner_earnings` 保留原始 `OCF − CapEx` 与归一化值；营运资金大幅流入（`ΔWC < 0`）时全额剥离浮存金流入；当 `NI > 0`、`OCF ≥ 2 × NI` 且 `|ΔWC| ≥ 30% × OCF` 时标记 `WORKING_CAPITAL_DISTORTED` 并阻止初筛输出假性高安全边际。
+
+失败主体发布为 `SKIPPED_QUALITY_GATE`，趋势为 `NOT_EVALUATED`，不输出伪精确估值。
+
+---
+
+## 估值公式并存：`qb-dcf-v1` 与 `qb-build-v1`
+
+- **`qb-dcf-v1`（保留不变）**：零增长 EPV（`OE / r + 净现金`）与基准永续增长 DCF（`OE × (1+g) / (r−g) + 净现金`，要求 `0 ≤ g ≤ r − 0.5%`），用于全市场初筛与现金流稳态型研究。
+- **`qb-build-v1`（新增多年度分部/存量模型，`assumptions.method = "segmented_build"`）**：适用多业务拆分、装机量与存量维保年金、以及显式终局倍数（如 10 年预测 + 终局 PE）分析。
+  - **分部模式**：`unit_economics`（`market_units × market_share × unit_price`）、`installed_base`（期初在网数 + 新增 − 退役 × 付费比例 × 单台年费）、`revenue_growth`（基期收入 + 逐年增速）、`revenue_schedule`（逐年显式收入），配合各分部 `net_margin` 与 `fcf_conversion`。
+  - **终局估值**：`terminal.method` 显式二选一：`terminal_multiple`（`metric ∈ {net_profit, fcf}` × `multiple`）或 `perpetual_growth`（`metric × (1+g) / (r−g)`）。
+  - **边界护栏**：折现率 `<= 0` 或 `> 1`、任意预测年利润或终局指标 `<= 0`、异币种缺少 `fx_rate`、或有现价但缺失 `total_shares` 时，一律返回 `INSUFFICIENT_DATA`（不猜测、不跨币种比较）。
+  - **复算与审计**：研究报告草稿通过 `engine.records calculate` 生成 `calculation` 块，`audit_report` 与独立复核均会逐年、逐项校验与引擎复算完全一致，禁止手写估值数字。
 
 ---
 

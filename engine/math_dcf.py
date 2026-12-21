@@ -61,6 +61,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 FORMULA_VERSION = "qb-dcf-v1"
+BUILD_FORMULA_VERSION = "qb-build-v1"
 TREND_METHOD = "qb-trend-v1"
 
 DEFAULT_DISCOUNT_RATE = 0.09
@@ -755,10 +756,374 @@ def value_company(
 
 
 # ---------------------------------------------------------------------------
+# 3.5) 分部 / 存量预测 + 终局倍数估值（qb-build-v1，与 qb-dcf-v1 并存）
+# ---------------------------------------------------------------------------
+def _expand_series(spec: Any, horizon: int, field_name: str, *, allow_negative: bool = False) -> list[float]:
+    """把标量、等长数组或 {start, end} 线性插值规格展开为长度 horizon 的确定性序列。"""
+    if isinstance(spec, Mapping) and "start" in spec and "end" in spec:
+        start = _num(spec["start"])
+        end = _num(spec["end"])
+        if start is None or end is None:
+            raise ValueError(f"{field_name}.start / end 必须是有限数值")
+        if horizon == 1:
+            vals = [start]
+        else:
+            vals = [start + (end - start) * i / (horizon - 1) for i in range(horizon)]
+    elif isinstance(spec, (list, tuple)):
+        if len(spec) != horizon:
+            raise ValueError(f"{field_name} 序列长度必须等于 horizon_years ({horizon})")
+        vals = []
+        for idx, item in enumerate(spec):
+            v = _num(item)
+            if v is None:
+                raise ValueError(f"{field_name}[{idx}] 必须是有限数值")
+            vals.append(v)
+    else:
+        v = _num(spec)
+        if v is None:
+            raise ValueError(f"{field_name} 必须是有限数值、数组或 {{start, end}}")
+        vals = [v] * horizon
+
+    if not allow_negative and any(v < 0 for v in vals):
+        raise ValueError(f"{field_name} 不能为负")
+    return vals
+
+
+def _compute_segment_year_series(seg: Mapping[str, Any], horizon: int,
+                                 default_net_margin: float | None,
+                                 default_fcf_conv: float) -> list[dict[str, float]]:
+    name = str(seg.get("name") or "").strip()
+    if not name:
+        raise ValueError("每个分部必须提供非空 name")
+    mode = seg.get("mode")
+    if mode not in ("unit_economics", "installed_base", "revenue_growth", "revenue_schedule"):
+        raise ValueError(f"{name}: 不支持的分部 mode={mode}")
+
+    if mode == "unit_economics":
+        if "yearly" in seg:
+            yearly = seg["yearly"]
+            if not isinstance(yearly, list) or len(yearly) != horizon:
+                raise ValueError(f"{name}.yearly 必须为长度 {horizon} 的数组")
+            revs = []
+            for idx, row in enumerate(yearly):
+                u = _num(row.get("market_units"))
+                sh = _num(row.get("market_share"))
+                p = _num(row.get("unit_price"))
+                if None in (u, sh, p) or u < 0 or not (0 <= sh <= 1) or p < 0:
+                    raise ValueError(f"{name}.yearly[{idx}] 存在无效的台数/份额/单价")
+                revs.append(u * sh * p)
+        else:
+            units = _expand_series(seg["market_units"], horizon, f"{name}.market_units")
+            shares = _expand_series(seg["market_share"], horizon, f"{name}.market_share")
+            prices = _expand_series(seg["unit_price"], horizon, f"{name}.unit_price")
+            if any(sh > 1.0 for sh in shares):
+                raise ValueError(f"{name}.market_share 不能大于 1")
+            revs = [u * sh * p for u, sh, p in zip(units, shares, prices)]
+    elif mode == "installed_base":
+        init_u = _num(seg.get("initial_units"))
+        if init_u is None or init_u < 0:
+            raise ValueError(f"{name}.initial_units 必须 ≥ 0")
+        adds = _expand_series(seg["annual_additions"], horizon, f"{name}.annual_additions")
+        rets = _expand_series(seg.get("annual_retirements", 0.0), horizon, f"{name}.annual_retirements")
+        pay_ratios = _expand_series(seg.get("fee_paying_ratio", 1.0), horizon, f"{name}.fee_paying_ratio")
+        fees = _expand_series(seg["annual_fee_per_unit"], horizon, f"{name}.annual_fee_per_unit")
+        if any(r > 1.0 for r in pay_ratios):
+            raise ValueError(f"{name}.fee_paying_ratio 不能大于 1")
+        revs = []
+        installed = init_u
+        for idx in range(horizon):
+            installed = max(0.0, installed + adds[idx] - rets[idx])
+            revs.append(installed * pay_ratios[idx] * fees[idx])
+    elif mode == "revenue_growth":
+        base_rev = _num(seg.get("base_revenue"))
+        if base_rev is None or base_rev < 0:
+            raise ValueError(f"{name}.base_revenue 必须 ≥ 0")
+        if "growth_rates" in seg:
+            rates = _expand_series(seg["growth_rates"], horizon, f"{name}.growth_rates", allow_negative=True)
+        else:
+            rates = _expand_series(seg.get("growth_rate", 0.0), horizon, f"{name}.growth_rate", allow_negative=True)
+        revs = []
+        cur = base_rev
+        for g in rates:
+            cur = max(0.0, cur * (1.0 + g))
+            revs.append(cur)
+    else:  # revenue_schedule
+        revs = _expand_series(seg["revenues"], horizon, f"{name}.revenues")
+
+    margin_spec = seg.get("net_margin", default_net_margin)
+    if margin_spec is None:
+        raise ValueError(f"{name}: 缺少 net_margin")
+    margins = _expand_series(margin_spec, horizon, f"{name}.net_margin", allow_negative=True)
+    fcf_convs = _expand_series(seg.get("fcf_conversion", default_fcf_conv), horizon,
+                               f"{name}.fcf_conversion", allow_negative=True)
+
+    rows = []
+    for rev, m, conv in zip(revs, margins, fcf_convs):
+        profit = rev * m
+        fcf = profit * conv
+        rows.append({"revenue": rev, "net_profit": profit, "fcf": fcf})
+    return rows
+
+
+def _discount_build_scenario(
+    yearly_totals: list[dict[str, float]],
+    *,
+    discount_rate: float,
+    terminal_spec: Mapping[str, Any],
+    net_cash_bridge: float,
+    multiple_override: float | None = None,
+) -> tuple[float, float, float, float, float]:
+    r = discount_rate
+    horizon = len(yearly_totals)
+    pv_cf = sum(row["fcf"] / ((1.0 + r) ** (idx + 1)) for idx, row in enumerate(yearly_totals))
+
+    t_method = terminal_spec.get("method")
+    t_metric_name = terminal_spec.get("metric") or ("net_profit" if t_method == "terminal_multiple" else "fcf")
+    if t_metric_name not in ("net_profit", "fcf"):
+        raise ValueError(f"terminal.metric 不支持 {t_metric_name}")
+    terminal_metric = yearly_totals[-1][t_metric_name]
+
+    if t_method == "terminal_multiple":
+        mult = _num(multiple_override if multiple_override is not None else terminal_spec.get("multiple"))
+        if mult is None or mult <= 0:
+            raise ValueError("terminal.multiple 必须 > 0")
+        tv = terminal_metric * mult
+    elif t_method == "perpetual_growth":
+        g = _num(terminal_spec.get("growth_rate"))
+        if g is None or g < 0 or g > r - MIN_RATE_SPREAD + 1e-12:
+            raise ValueError("terminal.growth_rate 必须满足 0 <= g <= discount_rate - 0.5%")
+        tv = terminal_metric * (1.0 + g) / (r - g)
+    else:
+        raise ValueError(f"terminal.method 必须是 terminal_multiple 或 perpetual_growth，收到 {t_method}")
+
+    pv_tv = tv / ((1.0 + r) ** horizon)
+    op_ev = pv_cf + pv_tv
+    equity = op_ev + net_cash_bridge
+    return tv, pv_cf, pv_tv, op_ev, equity
+
+
+def value_build_company(payload: Mapping[str, Any]) -> dict[str, Any]:
+    """十年（或 N 年）分部/存量预测 + 终局倍数/永续增长估值模型（qb-build-v1）。
+
+    所有假设均须显式传入，输出逐年收入/利润/FCF、终局价值、折现现值、股权价值、
+    每股内在价值（财报币种与交易币种）及按统一总股本计算的安全边际。
+    """
+    fin_ccy = str(payload.get("financial_currency") or payload.get("currency") or "CNY")
+    sec_ccy = str(payload.get("currency") or fin_ccy)
+    base_out: dict[str, Any] = {
+        "formula": BUILD_FORMULA_VERSION,
+        "valuation_status": "INSUFFICIENT_DATA",
+        "valuation_reason": None,
+        "discount_rate": None,
+        "financial_currency": fin_ccy,
+        "currency": sec_ccy,
+        "yearly_schedule": [],
+        "terminal_value_financial_currency": None,
+        "pv_cash_flows_financial_currency": None,
+        "pv_terminal_value_financial_currency": None,
+        "operating_ev_financial_currency": None,
+        "net_cash": 0.0,
+        "equity_value_financial_currency": None,
+        "conservative_dcf_financial_currency": None,
+        "base_dcf_financial_currency": None,
+        "conservative_dcf": None,
+        "base_dcf": None,
+        "total_shares": _num(payload.get("total_shares")),
+        "per_share_financial_currency": None,
+        "intrinsic_value_per_share": None,
+        "valuation_market_cap": None,
+        "margin_of_safety": None,
+    }
+
+    if payload.get("is_financial_or_reit"):
+        return {**base_out, "valuation_status": "VALUATION_NOT_APPLICABLE",
+                "valuation_reason": "financial_or_reit"}
+
+    r = _num(payload.get("discount_rate"))
+    if r is None or r <= 0 or r > 1.0:
+        return {**base_out, "valuation_reason": "invalid_discount_rate"}
+
+    horizon_raw = payload.get("horizon_years")
+    if isinstance(horizon_raw, bool) or not isinstance(horizon_raw, int) or not (1 <= horizon_raw <= 30):
+        return {**base_out, "discount_rate": r, "valuation_reason": "invalid_horizon_years"}
+
+    segments = payload.get("segments")
+    terminal = payload.get("terminal")
+    if not isinstance(segments, list) or not segments or not isinstance(terminal, Mapping):
+        return {**base_out, "discount_rate": r, "valuation_reason": "missing_build_assumptions"}
+
+    default_margin = _num(payload.get("net_margin"))
+    default_fcf_conv = _num(payload.get("fcf_conversion"))
+    if default_fcf_conv is None:
+        default_fcf_conv = 1.0
+
+    per_seg: dict[str, list[dict[str, float]]] = {}
+    for seg in segments:
+        per_seg[str(seg["name"]).strip()] = _compute_segment_year_series(
+            seg, horizon_raw, default_margin, default_fcf_conv
+        )
+
+    base_year = payload.get("base_year")
+    if base_year is not None and not isinstance(base_year, int):
+        base_year = None
+
+    yearly_totals: list[dict[str, float]] = []
+    schedule: list[dict[str, Any]] = []
+    for idx in range(horizon_raw):
+        rev_sum = sum(rows[idx]["revenue"] for rows in per_seg.values())
+        ni_sum = sum(rows[idx]["net_profit"] for rows in per_seg.values())
+        fcf_sum = sum(rows[idx]["fcf"] for rows in per_seg.values())
+        pv_fcf_i = fcf_sum / ((1.0 + r) ** (idx + 1))
+        yearly_totals.append({"revenue": rev_sum, "net_profit": ni_sum, "fcf": fcf_sum})
+        schedule.append({
+            "year_index": idx + 1,
+            "year": (base_year + idx + 1) if base_year is not None else None,
+            "revenue": round(rev_sum, 2),
+            "net_profit": round(ni_sum, 2),
+            "fcf": round(fcf_sum, 2),
+            "pv_fcf": round(pv_fcf_i, 2),
+            "segments": {
+                seg_name: {k: round(v, 2) for k, v in rows[idx].items()}
+                for seg_name, rows in per_seg.items()
+            },
+        })
+
+    net_cash_policy = payload.get("net_cash_policy", "REPORTED")
+    raw_nc = _num(payload.get("net_cash")) or 0.0
+    net_cash_bridge = raw_nc if net_cash_policy == "REPORTED" else 0.0
+
+    base_out["yearly_schedule"] = schedule
+    base_out["discount_rate"] = r
+    base_out["net_cash"] = round(net_cash_bridge, 2)
+
+    t_metric_name = terminal.get("metric") or ("net_profit" if terminal.get("method") == "terminal_multiple" else "fcf")
+    if any(row["net_profit"] <= 0 for row in yearly_totals) or yearly_totals[-1].get(t_metric_name, 0.0) <= 0:
+        return {**base_out, "valuation_reason": "non_positive_profit"}
+
+    try:
+        tv_fin, pv_cf_fin, pv_tv_fin, op_ev_fin, eq_fin = _discount_build_scenario(
+            yearly_totals, discount_rate=r, terminal_spec=terminal, net_cash_bridge=net_cash_bridge,
+        )
+    except ValueError:
+        return {**base_out, "valuation_reason": "invalid_terminal_assumptions"}
+
+    if eq_fin <= 0 or tv_fin <= 0:
+        return {**base_out, "valuation_reason": "non_positive_equity_value"}
+
+    cons_r = _num(payload.get("conservative_discount_rate"))
+    cons_mult = _num(payload.get("conservative_terminal_multiple"))
+    if cons_r is not None or cons_mult is not None:
+        r_cons = cons_r if (cons_r is not None and 0 < cons_r <= 1.0) else r
+        try:
+            _, _, _, _, cons_fin = _discount_build_scenario(
+                yearly_totals, discount_rate=r_cons, terminal_spec=terminal,
+                net_cash_bridge=net_cash_bridge, multiple_override=cons_mult,
+            )
+        except ValueError:
+            return {**base_out, "valuation_reason": "invalid_conservative_assumptions"}
+    else:
+        cons_fin = eq_fin
+
+    base_out.update({
+        "terminal_value_financial_currency": round(tv_fin, 2),
+        "pv_cash_flows_financial_currency": round(pv_cf_fin, 2),
+        "pv_terminal_value_financial_currency": round(pv_tv_fin, 2),
+        "operating_ev_financial_currency": round(op_ev_fin, 2),
+        "equity_value_financial_currency": round(eq_fin, 2),
+        "conservative_dcf_financial_currency": round(cons_fin, 2),
+        "base_dcf_financial_currency": round(eq_fin, 2),
+    })
+
+    shares = _num(payload.get("total_shares"))
+    if shares is not None and shares > 0:
+        base_out["per_share_financial_currency"] = _round(cons_fin / shares, 4)
+
+    # 币种换算（金融财报币种 → 证券交易币种）
+    if fin_ccy != sec_ccy:
+        fx = _num(payload.get("fx_rate"))
+        if fx is None or fx <= 0:
+            return {**base_out, "valuation_reason": "fx_unavailable"}
+        cons_sec = cons_fin * fx
+        base_sec = eq_fin * fx
+    else:
+        fx = 1.0
+        cons_sec = cons_fin
+        base_sec = eq_fin
+
+    base_out["conservative_dcf"] = round(cons_sec, 2)
+    base_out["base_dcf"] = round(base_sec, 2)
+    if shares is not None and shares > 0:
+        base_out["intrinsic_value_per_share"] = _round(cons_sec / shares, 4)
+
+    px = _num(payload.get("price"))
+    if px is not None:
+        if px <= 0:
+            return {**base_out, "valuation_reason": "missing_market_cap"}
+        if shares is None or shares <= 0:
+            return {**base_out, "valuation_reason": "missing_total_shares"}
+        val_mc = px * shares
+        mos = margin_of_safety(val_mc, cons_sec)
+        base_out["valuation_market_cap"] = round(val_mc, 2)
+        base_out["margin_of_safety"] = _round(mos)
+        base_out["valuation_status"] = "OK" if mos is not None else "INSUFFICIENT_DATA"
+    else:
+        base_out["valuation_status"] = "OK"
+
+    if isinstance(payload.get("listings"), list):
+        listing_rows = []
+        for item in payload["listings"]:
+            l_ccy = str(item.get("currency") or fin_ccy)
+            l_px = _num(item.get("price"))
+            l_fx = 1.0 if l_ccy == fin_ccy else _num(item.get("fx_rate"))
+            if l_ccy != fin_ccy and (l_fx is None or l_fx <= 0):
+                listing_rows.append({
+                    "ticker": item.get("ticker"), "currency": l_ccy, "price": l_px, "fx_rate": l_fx,
+                    "conservative_dcf": None, "base_dcf": None, "intrinsic_value_per_share": None,
+                    "valuation_market_cap": None, "margin_of_safety": None,
+                    "valuation_status": "INSUFFICIENT_DATA", "valuation_reason": "fx_unavailable",
+                })
+                continue
+            assert l_fx is not None
+            l_cons = cons_fin * l_fx
+            l_base = eq_fin * l_fx
+            l_iv = (l_cons / shares) if (shares is not None and shares > 0) else None
+            if l_px is None or l_px <= 0:
+                l_mc, l_mos, l_st, l_rs = None, None, "INSUFFICIENT_DATA", "missing_market_cap"
+            elif shares is None or shares <= 0:
+                l_mc, l_mos, l_st, l_rs = None, None, "INSUFFICIENT_DATA", "missing_total_shares"
+            else:
+                l_mc = l_px * shares
+                l_mos = margin_of_safety(l_mc, l_cons)
+                l_st, l_rs = ("OK", None) if l_mos is not None else ("INSUFFICIENT_DATA", "non_positive_conservative_dcf")
+            listing_rows.append({
+                "ticker": item.get("ticker"),
+                "currency": l_ccy,
+                "price": l_px,
+                "fx_rate": l_fx if l_ccy != fin_ccy else None,
+                "conservative_dcf": round(l_cons, 2),
+                "base_dcf": round(l_base, 2),
+                "intrinsic_value_per_share": _round(l_iv, 4),
+                "valuation_market_cap": round(l_mc, 2) if l_mc is not None else None,
+                "margin_of_safety": _round(l_mos),
+                "valuation_status": l_st,
+                "valuation_reason": l_rs,
+            })
+        base_out["listings"] = listing_rows
+
+    return base_out
+
+
+# ---------------------------------------------------------------------------
 # 4. CLI：JSON 进，JSON 出
 # ---------------------------------------------------------------------------
 def run_assumptions(payload: Mapping[str, Any]) -> dict:
     """执行一份 assumptions JSON，返回 CLI 输出结构。"""
+    if payload.get("formula") == BUILD_FORMULA_VERSION or payload.get("method") == "segmented_build":
+        return {
+            "formula": BUILD_FORMULA_VERSION,
+            "ticker": payload.get("ticker"),
+            "valuation": value_build_company(payload),
+        }
     valuation = value_company(
         owner_earnings=payload.get("owner_earnings"),
         ebit=payload.get("ebit"),

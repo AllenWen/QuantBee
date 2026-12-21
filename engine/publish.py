@@ -216,9 +216,10 @@ def research_valuation(report: dict, quote: dict | None, security: dict,
         else:
             val_mc = valuation_market_cap(quote, total_shares)
     margin = math_dcf.margin_of_safety(val_mc, cons_sec) if (cons_sec is not None and val_mc is not None) else None
-    return {
+    out = {
         'research_id': report['research_id'],
         'decision_as_of': report['decision_as_of'],
+        'formula': calc.get('formula', math_dcf.FORMULA_VERSION),
         'method': report['assumptions']['method'],
         'period': f"FY{report['period_end'][:4]}",
         'currency': security['currency'],
@@ -235,6 +236,15 @@ def research_valuation(report: dict, quote: dict | None, security: dict,
         'reason': reason,
         'net_cash_policy': report['assumptions']['net_cash_policy'],
     }
+    if calc.get('formula') == math_dcf.BUILD_FORMULA_VERSION:
+        out.update({
+            'terminal_value': round(calc['terminal_value'] * rate, 2) if (calc.get('terminal_value') is not None and rate is not None) else None,
+            'pv_cash_flows': round(calc['pv_cash_flows'] * rate, 2) if (calc.get('pv_cash_flows') is not None and rate is not None) else None,
+            'pv_terminal_value': round(calc['pv_terminal_value'] * rate, 2) if (calc.get('pv_terminal_value') is not None and rate is not None) else None,
+            'net_cash': round(calc['net_cash'] * rate, 2) if (calc.get('net_cash') is not None and rate is not None) else None,
+            'yearly_schedule': calc.get('yearly_schedule', []),
+        })
+    return out
 
 
 # ---------------------------------------------------------------------------

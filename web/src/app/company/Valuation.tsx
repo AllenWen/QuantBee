@@ -24,8 +24,9 @@ function ScreenValuationPanel({ screen, security, issuer }: {
   const discount = screen.margin_of_safety;
   const convert = !!security.fx && security.fx.from_currency === issuer.financial_currency;
   const equity = (formula: string) => convert ? `(${formula}) × 汇率` : formula;
+  const valMarketCap = screen.valuation_market_cap ?? security.market_cap;
   const rows = [
-    { label: '当前市值', value: security.market_cap, fill: 'bg-[#8996aa]' },
+    { label: screen.total_shares ? '总股本对应市值' : '当前市值', value: valMarketCap, fill: 'bg-[#8996aa]' },
     { label: '保守估值', value: screen.conservative_dcf, fill: 'bg-gold' },
     { label: '基准估值', value: screen.base_dcf, fill: 'bg-[#33435c]' },
   ];
@@ -47,6 +48,18 @@ function ScreenValuationPanel({ screen, security, issuer }: {
           <CircleAlert size={16} />缺少必要数据，不作估值。
         </p>
       )}
+      {screen.reason === 'WORKING_CAPITAL_DISTORTED' && (
+        <div className="space-y-2 rounded-lg bg-canvas p-3 text-sm text-secondary">
+          <p className="flex items-center gap-2 font-medium text-ink">
+            <CircleAlert size={16} />营运资金变动畸变防护触发，未输出初筛估值与安全边际。
+          </p>
+          <p className="text-xs text-muted">
+            原始 OCF−CapEx：{amount(screen.raw_owner_earnings, issuer.financial_currency ?? security.currency)} ·
+            营运资金变动 ΔWC：{amount(screen.wc_delta, issuer.financial_currency ?? security.currency)} ·
+            归一化所有者收益：{amount(screen.normalized_owner_earnings, issuer.financial_currency ?? security.currency)}
+          </p>
+        </div>
+      )}
       {screen.status === 'OK' && (
         <>
           <dl className="value-bars">
@@ -63,7 +76,10 @@ function ScreenValuationPanel({ screen, security, issuer }: {
           <div className="bridge-note">
             <p>保守估值（零增长）= {equity('所有者收益 ÷ r + 净现金调整')}</p>
             <p>基准估值 = {equity('所有者收益 × (1 + g) ÷ (r − g) + 净现金调整')}</p>
-            <p>初筛折价率 = 1 − 当前市值 ÷ 保守估值</p>
+            <p>初筛折价率 = 1 − (现价 × 发行主体总股本) ÷ 保守估值</p>
+            {screen.intrinsic_value_per_share != null && (
+              <p>保守每股内在价值：{amount(screen.intrinsic_value_per_share, security.currency)}</p>
+            )}
           </div>
           <Assumptions screen={screen} security={security} issuer={issuer} />
         </>
@@ -137,9 +153,21 @@ function ResearchValuationPanel({ research, security }: {
           </dl>
           <dl className="assumption-grid mt-4">
             <div><dt>判断基准日</dt><dd>{research.decision_as_of}</dd></div>
-            <div><dt>所有者收益</dt><dd>{amount(research.owner_earnings, research.financial_currency)}</dd></div>
+            {research.formula === 'qb-build-v1' ? (
+              <>
+                <div><dt>估值公式</dt><dd>qb-build-v1（分部/存量预测）</dd></div>
+                <div><dt>预测期 FCF 现值</dt><dd>{amount(research.pv_cash_flows, research.currency)}</dd></div>
+                <div><dt>终局价值现值</dt><dd>{amount(research.pv_terminal_value, research.currency)}</dd></div>
+                <div><dt>净现金调整</dt><dd>{amount(research.net_cash, research.currency)}</dd></div>
+              </>
+            ) : (
+              <div><dt>所有者收益</dt><dd>{amount(research.owner_earnings, research.financial_currency)}</dd></div>
+            )}
             <div><dt>保守估值（财报币种）</dt><dd>{amount(research.conservative_dcf, research.financial_currency)}</dd></div>
             <div><dt>基准估值（财报币种）</dt><dd>{amount(research.base_dcf, research.financial_currency)}</dd></div>
+            {research.intrinsic_value_per_share != null && (
+              <div><dt>保守每股内在价值</dt><dd>{amount(research.intrinsic_value_per_share, research.currency)}</dd></div>
+            )}
           </dl>
           {research.fx && research.fx.fx_rate > 0 && (
             <p className="mt-3 text-xs leading-relaxed text-muted">

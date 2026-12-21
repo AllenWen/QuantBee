@@ -115,49 +115,141 @@
       }
     },
     "recalculation": {
-      "type": [
-        "object",
-        "null"
-      ],
-      "additionalProperties": false,
-      "required": [
-        "formula",
-        "currency",
-        "unit",
-        "owner_earnings",
-        "conservative_dcf",
-        "base_dcf"
-      ],
-      "properties": {
-        "formula": {
-          "const": "qb-dcf-v1"
+      "oneOf": [
+        {
+          "type": "null"
         },
-        "currency": {
-          "type": "string",
-          "pattern": "^[A-Z]{3}$"
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "formula",
+            "currency",
+            "unit",
+            "owner_earnings",
+            "conservative_dcf",
+            "base_dcf"
+          ],
+          "properties": {
+            "formula": {
+              "const": "qb-dcf-v1"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "unit": {
+              "const": "UNIT"
+            },
+            "owner_earnings": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "conservative_dcf": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "base_dcf": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
         },
-        "unit": {
-          "const": "UNIT"
-        },
-        "owner_earnings": {
-          "type": [
-            "number",
-            "null"
-          ]
-        },
-        "conservative_dcf": {
-          "type": [
-            "number",
-            "null"
-          ]
-        },
-        "base_dcf": {
-          "type": [
-            "number",
-            "null"
-          ]
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "formula",
+            "currency",
+            "unit",
+            "owner_earnings",
+            "conservative_dcf",
+            "base_dcf",
+            "yearly_schedule",
+            "terminal_value",
+            "pv_cash_flows",
+            "pv_terminal_value",
+            "net_cash",
+            "total_shares",
+            "per_share_value"
+          ],
+          "properties": {
+            "formula": {
+              "const": "qb-build-v1"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "unit": {
+              "const": "UNIT"
+            },
+            "owner_earnings": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "conservative_dcf": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "base_dcf": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "yearly_schedule": {
+              "type": "array"
+            },
+            "terminal_value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "pv_cash_flows": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "pv_terminal_value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "net_cash": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "total_shares": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "per_share_value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
         }
-      }
+      ]
     },
     "verdict": {
       "description": "APPROVE = 复核通过（不代表同意投资）；NEEDS_WORK = 需要修改后重新提交；DISPUTED = 存在未解决的实质分歧",

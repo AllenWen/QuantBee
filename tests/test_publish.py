@@ -685,3 +685,65 @@ def test_sync_layer_documents_shape():
     assert "other_cash_like_excluded" not in docs["financials"]["financials"][0]
     assert docs["price"]["price_unit"] == "PER_SHARE"
     assert docs["issuer"]["ir_hosts"] == []
+
+
+def test_publish_qb_build_v1_research_valuation_and_idempotency(world):
+    """P2: qb-build-v1 已复核研究进入 publish，A+H 均按总股本重算折价且发布幂等。"""
+    write(world / "prices" / "000001.SZ" / "2026-12-18.json", {
+        "ticker": "000001.SZ", "currency": "CNY", "price_date": "2026-12-18",
+        "price": 6.0, "shares_outstanding": 100.0, "total_shares": 100.0, "price_source": "test_qt",
+        "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    write(world / "securities" / "07001.HK.json", {
+        "issuer_id": "alpha", "ticker": "07001.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "OTHER",
+    })
+    write(world / "prices" / "07001.HK" / "2026-12-18.json", {
+        "ticker": "07001.HK", "currency": "HKD", "price_date": "2026-12-18",
+        "price": 7.2, "shares_outstanding": 20.0, "listing_shares": 20.0, "total_shares": 100.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.2, "fx_date": "2026-12-17", "fx_source": "test_fx"},
+    })
+    # 移除默认 qb-dcf-v1 报告，替换为 qb-build-v1 报告与复核
+    for p in (world / "reports").glob("*.json"):
+        p.unlink()
+    for p in (world / "reviews").glob("*.json"):
+        p.unlink()
+
+    build_assumptions = {
+        "method": "segmented_build",
+        "base_year": 2025,
+        "horizon_years": 3,
+        "discount_rate": 0.10,
+        "net_cash_policy": "REPORTED",
+        "total_shares": 100.0,
+        "segments": [
+            {"name": "设备", "mode": "unit_economics", "market_units": 100.0,
+             "market_share": 0.5, "unit_price": 4.0, "net_margin": 0.25, "fcf_conversion": 1.0}
+        ],
+        "terminal": {"method": "terminal_multiple", "metric": "net_profit", "multiple": 10.0},
+        "rationale": "分段预测 3 年并按 10x 终局 PE 折现。",
+    }
+    raw_report = draft(
+        world, research_id="r-build-pub", values={"net_cash": 50.0},
+        assumptions=build_assumptions, calc=None, create_task=True,
+    )
+    calc = records.calculate(records.collect(world), raw_report)
+    report = {**raw_report, "calculation": calc}
+    records.submit(world, "report", report, "agent-a")
+    records.submit(world, "review", review_for(world, report, review_id="rev-build-pub"), "agent-b")
+
+    assert run(world) == 0
+    first_bytes = (world / "public" / "companies" / "alpha.json").read_bytes()
+    assert run(world) == 0
+    second_bytes = (world / "public" / "companies" / "alpha.json").read_bytes()
+    assert first_bytes == second_bytes  # 幂等性
+
+    pub = json.loads(first_bytes.decode("utf-8"))
+    by_t = {v["ticker"]: v for v in pub["valuations"]}
+    assert by_t["000001.SZ"]["research"]["formula"] == "qb-build-v1"
+    assert by_t["07001.HK"]["research"]["formula"] == "qb-build-v1"
+    # 两地汇率后同等价格（6 CNY vs 7.2 HKD @ 1.2），安全边际应相等
+    assert by_t["000001.SZ"]["research"]["margin_of_safety"] == pytest.approx(
+        by_t["07001.HK"]["research"]["margin_of_safety"], abs=1e-6
+    )

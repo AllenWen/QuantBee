@@ -105,33 +105,39 @@ def evidence(values=None, *, disclosed_on="2026-04-25", eid="e1", source=0) -> d
     }
 
 
+_UNSET = object()
+
+
 def draft(root: Path, *, research_id="r1", author="agent-a", task_id="task-v1",
           lens="VALUATION", created_on="2026-07-01", decision_as_of="2026-06-30",
           values=None, evid=None, conclusions=None, claims=None,
           discount_rate=0.10, growth=0.0, method="ocf_minus_capex", period_end="2025-12-31",
-          parent=None, task_decision_as_of=None, issuer="alpha", create_task=True) -> dict:
+          parent=None, task_decision_as_of=None, issuer="alpha", create_task=True,
+          assumptions=None, calc=_UNSET) -> dict:
     if values is None and lens in ("VALUATION", "BOTH"):
         values = {"ocf": 140.0, "capex": 20.0} if method == "ocf_minus_capex" else \
             {"ebit": 110.0, "da": 30.0, "capex": 20.0}
     evid = [evidence(values)] if evid is None else evid
-    assumptions = {"method": method, "discount_rate": discount_rate, "base_growth_rate": growth,
-                   "net_cash_policy": "EXCLUDE",
-                   "rationale": "以最近年报经营现金净额扣全部购建付现；折现率为情景假设。"}
-    if method == "epv_ebit":
-        assumptions.update(tax_rate=0.25, maintenance_fraction=0.5)
-    calc = None
-    if lens in ("VALUATION", "BOTH"):
-        from engine import math_dcf
-        vals = values or {}
-        if method == "ocf_minus_capex":
-            oe = math_dcf.owner_earnings_from_ocf(vals["ocf"], vals["capex"])
-        else:
-            oe = math_dcf.owner_earnings_epv(vals["ebit"], 0.25, da=vals.get("da") or 0.0,
-                                             maintenance_capex=vals["capex"] * 0.5)
-        calc = {"formula": "qb-dcf-v1", "currency": "CNY", "unit": "UNIT",
-                "owner_earnings": round(oe, 2),
-                "conservative_dcf": round(math_dcf.conservative_dcf(oe, discount_rate), 2),
-                "base_dcf": round(math_dcf.base_dcf(oe, discount_rate, growth), 2)}
+    if assumptions is None:
+        assumptions = {"method": method, "discount_rate": discount_rate, "base_growth_rate": growth,
+                       "net_cash_policy": "EXCLUDE",
+                       "rationale": "以最近年报经营现金净额扣全部购建付现；折现率为情景假设。"}
+        if method == "epv_ebit":
+            assumptions.update(tax_rate=0.25, maintenance_fraction=0.5)
+    if calc is _UNSET:
+        calc = None
+        if lens in ("VALUATION", "BOTH"):
+            from engine import math_dcf
+            vals = values or {}
+            if method == "ocf_minus_capex":
+                oe = math_dcf.owner_earnings_from_ocf(vals["ocf"], vals["capex"])
+            else:
+                oe = math_dcf.owner_earnings_epv(vals["ebit"], 0.25, da=vals.get("da") or 0.0,
+                                                 maintenance_capex=vals["capex"] * 0.5)
+            calc = {"formula": "qb-dcf-v1", "currency": "CNY", "unit": "UNIT",
+                    "owner_earnings": round(oe, 2),
+                    "conservative_dcf": round(math_dcf.conservative_dcf(oe, discount_rate), 2),
+                    "base_dcf": round(math_dcf.base_dcf(oe, discount_rate, growth), 2)}
     if conclusions is None:
         conclusions = {}
         if lens in ("DURABILITY", "BOTH"):
@@ -389,3 +395,55 @@ def test_review_must_check_every_evidence(world):
     review = review_for(world, report, checked=["e1"])
     with pytest.raises(ValueError, match="未逐份复核原文"):
         records.submit(world, "review", review, "agent-b")
+
+
+def test_calculate_and_audit_qb_build_v1_report_and_legacy_compat(world):
+    # 1) 旧版 qb-dcf-v1 报告依然合法且正常复算
+    legacy = draft(world, research_id="r-legacy", values={"ocf": 140.0, "capex": 20.0})
+    records.submit(world, "report", legacy, "agent-a")
+    assert records.collect(world).reports["r-legacy"]["calculation"]["formula"] == "qb-dcf-v1"
+
+    # 2) 新版 qb-build-v1（segmented_build）报告可由 engine.records calculate 自动复算并入库
+    build_assumptions = {
+        "method": "segmented_build",
+        "base_year": 2025,
+        "horizon_years": 3,
+        "discount_rate": 0.10,
+        "net_cash_policy": "REPORTED",
+        "total_shares": 100.0,
+        "segments": [
+            {
+                "name": "主业设备",
+                "mode": "unit_economics",
+                "market_units": 100.0,
+                "market_share": 0.5,
+                "unit_price": 4.0,
+                "net_margin": 0.25,
+                "fcf_conversion": 1.0,
+            }
+        ],
+        "terminal": {"method": "terminal_multiple", "metric": "net_profit", "multiple": 10.0},
+        "rationale": "基于年报披露在手规模与净现金，测试10年/3年分部估值复算路径。",
+    }
+    raw_draft = draft(
+        world, research_id="r-build", values={"net_cash": 50.0, "revenue": 1100.0},
+        assumptions=build_assumptions, calc=None,
+    )
+    snap = records.collect(world)
+    calc = records.calculate(snap, raw_draft)
+    assert calc["formula"] == "qb-build-v1"
+    assert len(calc["yearly_schedule"]) == 3
+    assert calc["net_cash"] == 50.0
+    assert calc["conservative_dcf"] > 0
+
+    full_report = {**raw_draft, "calculation": calc}
+    records.submit(world, "report", full_report, "agent-a")
+    review = review_for(world, full_report, review_id="rev-build")
+    records.submit(world, "review", review, "agent-b")
+    assert "r-build" in records.collect(world).reports
+
+    # 禁止手写篡改：改动 calculation 中任何数字必须被 audit_report 拒绝
+    tampered = {**full_report, "research_id": "r-build-bad",
+                "calculation": {**calc, "conservative_dcf": calc["conservative_dcf"] + 1.0}}
+    with pytest.raises(ValueError, match="与引擎复算不符"):
+        records.submit(world, "report", tampered, "agent-a")
