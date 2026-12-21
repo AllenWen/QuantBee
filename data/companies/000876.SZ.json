@@ -1,0 +1,70 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "000876-sz",
+  "issuer_name": "新希望",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 33445000000.0,
+  "price": 6.74,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "000876-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.021367,
+      "average_roe": -0.021367,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -5467559582.29,
+      "cumulative_fcf": 24467986813.81,
+      "cumulative_net_income": -1061557800.21,
+      "cumulative_ocf": 32408510175.63,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -5,467,559,582.29 元为负。",
+        "value": -5467559582.29
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -2.1%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.021367
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -5,467,559,582.29 元为负。；近三年平均 ROE = -2.1%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 4962166172.106825,
+  "ticker": "000876.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

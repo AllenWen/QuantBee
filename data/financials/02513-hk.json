@@ -1,0 +1,107 @@
+{
+  "issuer_id": "02513-hk",
+  "currency": "HKD",
+  "unit": "UNIT",
+  "financials": [
+    {
+      "year": 2022,
+      "period_end": "2022-12-31",
+      "revenue": 57409000.0,
+      "net_income": -143374000.0,
+      "deduct_net_income": null,
+      "ebit": -98719000.0,
+      "tax_rate": null,
+      "ocf": -68246000.0,
+      "capex": null,
+      "da": null,
+      "working_capital": null,
+      "invested_capital": null,
+      "equity": -181353000.0,
+      "net_cash": 260900000.0,
+      "net_margin": -2.4974132975665837,
+      "roic": -1.0887400522447,
+      "roe": 0.79057969815774,
+      "available_on": "2026-12-21"
+    },
+    {
+      "year": 2023,
+      "period_end": "2023-12-31",
+      "revenue": 124538000.0,
+      "net_income": -787960000.0,
+      "deduct_net_income": null,
+      "ebit": -625723000.0,
+      "tax_rate": null,
+      "ocf": -648017000.0,
+      "capex": null,
+      "da": null,
+      "working_capital": null,
+      "invested_capital": null,
+      "equity": -982593000.0,
+      "net_cash": 1408295000.0,
+      "net_margin": -6.327064831617659,
+      "roic": -0.90442767367787,
+      "roe": 1.35394597343863,
+      "available_on": "2026-12-21"
+    },
+    {
+      "year": 2024,
+      "period_end": "2024-12-31",
+      "revenue": 312414000.0,
+      "net_income": -2956491000.0,
+      "deduct_net_income": null,
+      "ebit": -2538352000.0,
+      "tax_rate": null,
+      "ocf": -2244919000.0,
+      "capex": null,
+      "da": null,
+      "working_capital": null,
+      "invested_capital": null,
+      "equity": -3956629000.0,
+      "net_cash": 2174597000.0,
+      "net_margin": -9.463375520943364,
+      "roic": -1.5912972220166501,
+      "roe": 1.19714845779356,
+      "available_on": "2026-12-21"
+    },
+    {
+      "year": 2025,
+      "period_end": "2025-12-31",
+      "revenue": 724334000.0,
+      "net_income": -4698203000.0,
+      "deduct_net_income": null,
+      "ebit": -3786750000.0,
+      "tax_rate": null,
+      "ocf": -2246123000.0,
+      "capex": null,
+      "da": null,
+      "working_capital": null,
+      "invested_capital": null,
+      "equity": -8092502000.0,
+      "net_cash": 2055575000.0,
+      "net_margin": -6.486238392785649,
+      "roic": -2.03841451350901,
+      "roe": 0.7798409694441899,
+      "available_on": "2026-12-21"
+    }
+  ],
+  "data_quality": {
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ],
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z"
+  }
+}

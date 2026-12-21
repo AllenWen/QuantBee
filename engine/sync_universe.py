@@ -152,16 +152,18 @@ def _http():
     return _SESSION
 
 
-def _get_text(url: str, *, headers: dict | None = None, timeout: int = 20, encoding: str | None = None) -> str:
-    resp = _http().get(url, headers=headers or {}, timeout=timeout)
+def _get_text(url: str, *, headers: dict | None = None, timeout: int = 20, encoding: str | None = None,
+              params: dict | None = None) -> str:
+    resp = _http().get(url, params=params or {}, headers=headers or {}, timeout=timeout)
     resp.raise_for_status()
     if encoding:
         resp.encoding = encoding
     return resp.text
 
 
-def _get_json(url: str, *, headers: dict | None = None, timeout: int = 20) -> Any:
-    resp = _http().get(url, headers=headers or {}, timeout=timeout)
+def _get_json(url: str, *, headers: dict | None = None, timeout: int = 20,
+              params: dict | None = None) -> Any:
+    resp = _http().get(url, params=params or {}, headers=headers or {}, timeout=timeout)
     resp.raise_for_status()
     return resp.json()
 
@@ -765,14 +767,14 @@ def build_layer_documents(
     financial_rows = []
     for row in years:
         financial_rows.append({k: v for k, v in row.items() if k != "other_cash_like_excluded"}
-                              | {"available_on": synced_at[:10]})
+                              | {"available_on": row.get("available_on") or synced_at[:10]})
 
     warnings: list[str] = []
     gaps: list[str] = []
     if currency == "CNY":
         warnings.append("A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。")
     else:
-        warnings.append("港股：Capex 取现金流量表「购建无形资产及其他资产」；所有者收益 = 经营业务现金净额 − 该 Capex。")
+        warnings.append("港股：东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。")
     warnings.append("net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。")
     warnings.append("未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。")
     excluded = latest.get("other_cash_like_excluded")
@@ -788,9 +790,10 @@ def build_layer_documents(
     elif len(years) < 2:
         gaps.append("仅有 1 个年度财报，无法计算经营趋势一阶导数。")
 
+    issuer_name = str(meta.get("name") or "").strip() or str(profile.get("name_en") or "").strip() or ticker
     issuer_doc = {
         "issuer_id": issuer_id,
-        "name": meta["name"],
+        "name": issuer_name,
         "name_en": profile.get("name_en") or meta.get("name_en"),
         "sector": profile.get("sector") or "未分类",
         "is_financial_or_reit": financial,
@@ -932,6 +935,353 @@ def quick_net_margin(ticker: str) -> float | None:
     return net_margin
 
 
+# ---------------------------------------------------------------------------
+# 9. 全市场批量同步（批量报表 + 磁盘断点 + 输入层全量覆盖）
+# ---------------------------------------------------------------------------
+BULK_REPORT_YEARS = tuple(range(2021, 2026))
+A_REPORT_YEARS = (2023, 2024, 2025)
+EM_DATA_URL = "https://datacenter-web.eastmoney.com/api/data/v1/get"
+EM_HK_URL = "https://datacenter.eastmoney.com/securities/api/data/v1/get"
+HK_BALANCE_ITEMS = ("004002010", "004002011", "004002013", "004011010", "004020001", "004020018")
+
+
+def _bulk_rows(report: str, filter_sql: str, *, hk: bool = False, refresh: bool = False,
+               cache_name: str | None = None, sleep: float = 0.05,
+               sort_columns: str = "SECURITY_CODE") -> list[dict]:
+    """东财批量报表分页读取；每页原始响应落盘，失败重跑跳过已完成页。"""
+    cache_path = CACHE_DIR / "bulk" / f"{cache_name or report}.json"
+    if not refresh and _is_fresh(cache_path, FIN_TTL_SECONDS):
+        cached = _read_json(cache_path)
+        if isinstance(cached, list):
+            return cached
+    url = EM_HK_URL if hk else EM_DATA_URL
+    rows: list[dict] = []
+    page = 1
+    while True:
+        params = {
+            "reportName": report, "columns": "ALL", "filter": filter_sql,
+            "pageNumber": str(page), "pageSize": "500", "sortTypes": "1",
+            "sortColumns": sort_columns, "source": "F10" if hk else "WEB",
+            "client": "PC" if hk else "WEB",
+        }
+        payload = _retry(lambda: _get_json(url, params=params, timeout=60), attempts=4,
+                         delay=1.0, label=f"{report}:{page}")
+        result = payload.get("result") or {}
+        if not result:
+            raise ValueError(f"{report} 第 {page} 页无有效报表配置: {payload.get('message')}")
+        batch = result.get("data") or []
+        rows.extend(batch)
+        pages = int(result.get("pages") or 1)
+        if not batch or page >= pages:
+            break
+        page += 1
+        time.sleep(sleep)
+    _write_json(cache_path, rows)
+    return rows
+
+
+def _sum_available(*values: float | None) -> float | None:
+    vals = [v for v in values if v is not None]
+    return float(sum(vals)) if vals else None
+
+
+def _annual_roic(row: dict, previous: dict | None) -> float | None:
+    explicit = _to_float(row.get("roic"))
+    if explicit is not None:
+        return explicit
+    if not previous:
+        return None
+    ebit, tax = _to_float(row.get("ebit")), _to_float(row.get("tax_rate"))
+    ic, prior = _to_float(row.get("invested_capital")), _to_float(previous.get("invested_capital"))
+    if None in (ebit, tax, ic, prior) or ic is None or prior is None or ic <= prior:
+        return None
+    return ebit * (1.0 - tax) / ((ic + prior) / 2.0)
+
+
+def fetch_a_bulk_financials(universe: dict[str, dict], *, refresh: bool = False) -> tuple[dict, dict]:
+    """A 股 2023–2025 年报三表批次；返回 ticker→fin、ticker→行业。"""
+    codes = {meta["code"]: ticker for ticker, meta in universe.items() if meta["market"] == "A_SHARE"}
+    industries: dict[str, str] = {}
+    summaries: dict[tuple[str, int], dict] = {}
+    for year in A_REPORT_YEARS:
+        rows = _bulk_rows(
+            "RPT_LICO_FN_CPD", f"(REPORTDATE='{year}-12-31')",
+            refresh=refresh, cache_name=f"a-summary-{year}",
+            sort_columns="SECURITY_CODE",
+        )
+        for item in rows:
+            ticker = codes.get(str(item.get("SECURITY_CODE") or "").zfill(6))
+            if not ticker:
+                continue
+            summaries[(ticker, year)] = item
+            industry = str(item.get("PUBLISHNAME") or item.get("BOARD_NAME") or "").strip()
+            if industry:
+                industries[ticker] = industry
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    statements: dict[str, dict[int, dict]] = {}
+    jobs = [(report, year) for report in
+            ("RPT_DMSK_FN_INCOME", "RPT_DMSK_FN_CASHFLOW", "RPT_DMSK_FN_BALANCE")
+            for year in A_REPORT_YEARS]
+
+    def fetch_job(job):
+        report, year = job
+        rows = _bulk_rows(
+            report,
+            '(SECURITY_TYPE_CODE in ("058001001","058001008"))(TRADE_MARKET_CODE!="069001017")'
+            f"(REPORT_DATE='{year}-12-31')",
+            refresh=refresh, cache_name=f"a-{report}-{year}",
+        )
+        return report, year, rows
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for report, year, rows in pool.map(fetch_job, jobs):
+            for item in rows:
+                ticker = codes.get(str(item.get("SECURITY_CODE") or "").zfill(6))
+                if ticker:
+                    statements.setdefault(ticker, {}).setdefault(year, {})[report] = item
+
+    out: dict[str, dict] = {}
+    for ticker in codes.values():
+        by_year = statements.get(ticker, {})
+        years: list[dict] = []
+        for year in sorted(by_year):
+            parts = by_year[year]
+            inc = parts.get("RPT_DMSK_FN_INCOME") or {}
+            cash = parts.get("RPT_DMSK_FN_CASHFLOW") or {}
+            balance = parts.get("RPT_DMSK_FN_BALANCE") or {}
+            if not inc or not cash:
+                continue
+            revenue = _to_float(inc.get("TOTAL_OPERATE_INCOME"))
+            ni = _to_float(inc.get("PARENT_NETPROFIT"))
+            pbt = _to_float(inc.get("TOTAL_PROFIT"))
+            finance_exp = _to_float(inc.get("FINANCE_EXPENSE"))
+            ebit = (pbt + max(finance_exp or 0.0, 0.0)) if pbt is not None else _to_float(inc.get("OPERATE_PROFIT"))
+            tax_exp = _to_float(inc.get("INCOME_TAX"))
+            tax_rate = min(max(tax_exp / pbt, 0.0), 0.6) if tax_exp is not None and pbt and pbt > 0 else None
+            ocf = _to_float(cash.get("NETCASH_OPERATE"))
+            capex = _to_float(cash.get("CONSTRUCT_LONG_ASSET"))
+            equity = _to_float(balance.get("TOTAL_EQUITY"))
+            cash_like = _sum_available(_to_float(balance.get("MONETARYFUNDS")),
+                                       _to_float(balance.get("TRADE_FINASSET_NOTFVTPL")))
+            debt = _sum_available(*(_to_float(balance.get(k)) for k in
+                                    ("SHORT_LOAN", "LONG_LOAN", "BORROW_FUND", "BOND_PAYABLE",
+                                     "NONCURRENT_LIAB_1YEAR")))
+            net_cash = ((cash_like or 0.0) - (debt or 0.0)) if cash_like is not None or debt is not None else None
+            ic = ((equity or 0.0) + (debt or 0.0) - (cash_like or 0.0)) if equity is not None else None
+            ar = _to_float(balance.get("ACCOUNTS_RECE"))
+            inventory = _to_float(balance.get("INVENTORY"))
+            ap = _to_float(balance.get("ACCOUNTS_PAYABLE"))
+            wc = (ar or 0.0) + (inventory or 0.0) - (ap or 0.0) if any(v is not None for v in (ar, inventory, ap)) else None
+            notice = max(str(x.get("NOTICE_DATE") or "")[:10] for x in (inc, cash, balance) if x)
+            summary = summaries.get((ticker, year), {})
+            roe = _to_float(summary.get("WEIGHTAVG_ROE"))
+            years.append({
+                "year": year, "period_end": f"{year}-12-31", "available_on": notice or f"{year + 1}-04-30",
+                "revenue": revenue, "net_income": ni,
+                "deduct_net_income": _to_float(inc.get("DEDUCT_PARENT_NETPROFIT")),
+                "ebit": ebit, "tax_rate": round(tax_rate, 6) if tax_rate is not None else None,
+                "ocf": ocf, "capex": capex, "da": None, "working_capital": wc,
+                "invested_capital": ic, "equity": equity, "net_cash": net_cash,
+                "net_margin": ni / revenue if ni is not None and revenue else None,
+                "roe": roe / 100.0 if roe is not None else None,
+            })
+        for index, item in enumerate(years):
+            item["roic"] = _annual_roic(item, years[index - 1] if index else None)
+        if years:
+            out[ticker] = {"ticker": ticker, "currency": "CNY", "source": "eastmoney_bulk_annual_reports",
+                           "fetched_at": _now(), "years": years[-6:],
+                           "warnings": ["批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+                                        "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"]}
+    return out, industries
+
+
+def fetch_hk_bulk_financials(universe: dict[str, dict], *, refresh: bool = False) -> dict:
+    """港股通年度指标 + Capex + 净现金项目批次；保留币种与 ROIC/ROE。"""
+    codes = {meta["code"]: ticker for ticker, meta in universe.items() if meta["market"] == "HK_CONNECT"}
+    main_rows: dict[tuple[str, str], dict] = {}
+    for year in BULK_REPORT_YEARS:
+        rows = _bulk_rows(
+            "RPT_HKF10_FN_MAININDICATOR", f'(DATE_TYPE_CODE="001")(REPORT_TYPE="{year}年年报")',
+            hk=True, refresh=refresh, cache_name=f"hk-main-{year}",
+        )
+        for item in rows:
+            ticker = codes.get(str(item.get("SECURITY_CODE") or "").zfill(5))
+            if ticker:
+                main_rows[(ticker, str(item.get("REPORT_DATE") or "")[:10])] = item
+
+    def hk_code_batches(size: int = 100):
+        tickers = sorted(codes.values())
+        for index in range(0, len(tickers), size):
+            yield index // size, tickers[index:index + size]
+
+    # 东财港股标准化现金流只提供「购建无形资产及其他资产」（005007），
+    # 经核对腾讯 2025 年报，该字段遗漏「购建固定资产、在建工程及投资物业」，
+    # 不能冒充总 CapEx。宁缺毋滥：批量同步将 capex 留空，质量闸门判为证据不足；
+    # 已核对官方年报的个别主体可由研究流程按原件修正。
+
+    balance_rows: dict[tuple[str, str], dict[str, float]] = {}
+    item_sql = ",".join(f'"{code}"' for code in HK_BALANCE_ITEMS)
+    for batch_no, tickers in hk_code_batches():
+        code_sql = ",".join(f'"{t}"' for t in tickers)
+        rows = _bulk_rows(
+            "RPT_HKF10_FN_BALANCE_PC",
+            f'(SECUCODE in ({code_sql}))(DATE_TYPE_CODE="001")(STD_ITEM_CODE in ({item_sql}))',
+            hk=True, refresh=refresh, cache_name=f"hk-balance-net-cash-{batch_no}",
+        )
+        for item in rows:
+            ticker = codes.get(str(item.get("SECURITY_CODE") or "").zfill(5))
+            amount = _to_float(item.get("AMOUNT"))
+            if ticker and amount is not None:
+                balance_rows.setdefault((ticker, str(item.get("REPORT_DATE") or "")[:10]), {})[
+                    str(item.get("STD_ITEM_CODE"))] = amount
+
+    grouped: dict[str, list[dict]] = {}
+    for (ticker, period), item in sorted(main_rows.items()):
+        balance = balance_rows.get((ticker, period), {})
+        cash_like = _sum_available(*(balance.get(code) for code in HK_BALANCE_ITEMS[:3]))
+        debt = _sum_available(*(balance.get(code) for code in HK_BALANCE_ITEMS[3:]))
+        net_cash = ((cash_like or 0.0) - (debt or 0.0)) if cash_like is not None or debt is not None else None
+        roic, roe = _to_float(item.get("ROIC_YEARLY")), _to_float(item.get("ROE_AVG"))
+        tax = _to_float(item.get("TAX_EBT"))
+        revenue, ni = _to_float(item.get("OPERATE_INCOME")), _to_float(item.get("HOLDER_PROFIT"))
+        grouped.setdefault(ticker, []).append({
+            "year": int(period[:4]), "period_end": period,
+            "revenue": revenue, "net_income": ni,
+            "deduct_net_income": None,  # 数据源不提供扣非；闸门显式使用净利润代理。
+            "ebit": _to_float(item.get("OPERATE_PROFIT")),
+            "tax_rate": round(tax / 100.0, 6) if tax is not None else None,
+            "ocf": _to_float(item.get("NETCASH_OPERATE")),
+            "capex": None, "da": None,
+            "working_capital": None, "invested_capital": None,
+            "equity": _to_float(item.get("TOTAL_PARENT_EQUITY")), "net_cash": net_cash,
+            "net_margin": ni / revenue if ni is not None and revenue else None,
+            "roic": roic / 100.0 if roic is not None else None,
+            "roe": roe / 100.0 if roe is not None else None,
+        })
+    out: dict[str, dict] = {}
+    for ticker, years in grouped.items():
+        years = sorted(years, key=lambda r: r["period_end"])[-6:]
+        currency = str(main_rows[(ticker, years[-1]["period_end"])].get("CURRENCY") or "HKD")
+        currency = CURRENCY_MAP.get(currency, currency if re.fullmatch(r"[A-Z]{3}", currency) else "HKD")
+        out[ticker] = {"ticker": ticker, "currency": currency, "source": "eastmoney_bulk_hk_annual",
+                       "fetched_at": _now(), "years": years,
+                       "warnings": ["港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+                                    "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+                                    "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+                                    "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"]}
+    return out
+
+
+def _resolved_issuer_map(universe: dict[str, dict], existing: dict[str, str]) -> dict[str, str]:
+    """保留人工归并；仅对跨市场完全同名证券做确定性归并，避免同公司双主体。"""
+    resolved = dict(existing)
+    by_name: dict[str, list[str]] = {}
+    for ticker, meta in universe.items():
+        by_name.setdefault(_clean_name(meta.get("name")), []).append(ticker)
+    for tickers in by_name.values():
+        markets = {universe[t]["market"] for t in tickers}
+        if len(tickers) > 1 and markets == {"A_SHARE", "HK_CONNECT"}:
+            primary = next(t for t in tickers if universe[t]["market"] == "A_SHARE")
+            issuer_id = resolved.get(primary) or re.sub(r"[^a-z0-9]+", "-", primary.lower()).strip("-")
+            for ticker in tickers:
+                resolved.setdefault(ticker, issuer_id)
+    return resolved
+
+
+def sync_full_market(universe: dict[str, dict], quotes: dict[str, dict], *, refresh: bool = False,
+                     workers: int = 8) -> int:
+    """全市场输入层同步；批量原始响应可断点续跑，价格历史只追加不覆盖。"""
+    from concurrent.futures import ThreadPoolExecutor
+
+    print("→ 批量拉取 A 股年度三表与行业…")
+    a_fin, a_industries = fetch_a_bulk_financials(universe, refresh=refresh)
+    print(f"  A 股财务：{len(a_fin)} 家")
+    print("→ 批量拉取港股通年度指标、Capex 与净现金项目…")
+    hk_fin = fetch_hk_bulk_financials(universe, refresh=refresh)
+    print(f"  港股通财务：{len(hk_fin)} 家")
+    financials = a_fin | hk_fin
+
+    hk_tickers = [t for t, meta in universe.items() if meta["market"] == "HK_CONNECT"]
+    profiles: dict[str, dict] = {}
+
+    def profile_one(ticker: str) -> tuple[str, dict]:
+        try:
+            return ticker, fetch_profile(ticker, refresh=refresh)
+        except Exception as exc:  # noqa: BLE001
+            _log_failure("bulk_profile", ticker, "", exc)
+            return ticker, {"sector": "未分类", "name_en": None, "source": "profile_unavailable"}
+
+    print(f"→ 补充港股通行业（{workers} 并发，缓存断点）…")
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for ticker, profile in pool.map(profile_one, hk_tickers):
+            profiles[ticker] = profile
+
+    issuer_map = _resolved_issuer_map(universe, _read_json(ISSUER_MAP_PATH, {}) or {})
+    _write_json(ISSUER_MAP_PATH, issuer_map)
+    synced_at = _now()
+    written: list[str] = []
+    failed: list[dict] = []
+    financial_by_issuer: dict[str, dict] = {}
+    primary_by_issuer: dict[str, str] = {}
+    for ticker, meta in universe.items():
+        issuer_id = resolve_issuer_id(ticker, issuer_map)
+        if issuer_id not in primary_by_issuer or meta["market"] == "A_SHARE":
+            primary_by_issuer[issuer_id] = ticker
+            financial_by_issuer[issuer_id] = financials.get(ticker)
+
+    fx_cache: dict[tuple[str, str], dict | None] = {}
+    for ticker in sorted(universe):
+        meta = universe[ticker]
+        quote = quotes.get(ticker)
+        if not quote:
+            failed.append({"ticker": ticker, "error": "no_quote"})
+            continue
+        issuer_id = resolve_issuer_id(ticker, issuer_map)
+        primary = primary_by_issuer[issuer_id]
+        fin = financial_by_issuer.get(issuer_id)
+        if meta["market"] == "A_SHARE":
+            profile = {"sector": a_industries.get(ticker) or "未分类", "name_en": None,
+                       "source": "eastmoney_bulk_industry"}
+        else:
+            profile = profiles.get(ticker) or {"sector": "未分类", "name_en": None, "source": "profile"}
+        try:
+            financial_currency = (fin or {}).get("currency") or ("HKD" if meta["exchange"] == "HKEX" else "CNY")
+            currency = "HKD" if meta["exchange"] == "HKEX" else "CNY"
+            fx = None
+            if financial_currency != currency:
+                key = (financial_currency, currency)
+                if key not in fx_cache:
+                    fx_cache[key] = fetch_fx(*key, refresh=refresh)
+                fx = fx_cache[key]
+            docs = build_layer_documents(
+                issuer_id=issuer_id, meta=meta, quote=quote, profile=profile,
+                fin=fin or {"currency": financial_currency, "years": [], "source": "unavailable"},
+                fx=fx, synced_at=synced_at,
+            )
+            docs["issuer"]["is_st"] = docs["issuer"]["name"].upper().startswith(("ST", "*ST", "SST", "S*ST"))
+            _write_json(ISSUERS_DIR / f"{issuer_id}.json", docs["issuer"])
+            _write_json(SECURITIES_DIR / f"{ticker}.json", docs["security"])
+            if primary == ticker or not (FINANCIALS_DIR / f"{issuer_id}.json").exists():
+                _write_json(FINANCIALS_DIR / f"{issuer_id}.json", docs["financials"])
+            if docs["price"]:
+                price_path = PRICES_DIR / ticker / f"{docs['price']['price_date']}.json"
+                if not price_path.exists():
+                    _write_json(price_path, docs["price"])
+            written.append(ticker)
+        except Exception as exc:  # noqa: BLE001
+            _log_failure("bulk_sync_company", ticker, "", exc)
+            failed.append({"ticker": ticker, "error": f"{type(exc).__name__}: {exc}"[:200]})
+        if len(written) % 500 == 0:
+            print(f"  已写入 {len(written)}/{len(universe)} 只证券")
+    state = {"finished_at": _now(), "mode": "full_bulk", "universe": len(universe),
+             "written": written, "failed": failed, "issuer_map_entries": len(issuer_map)}
+    _write_json(CACHE_DIR / "sync_state.json", state)
+    print(f"✓ 全市场写入 {len(written)} 只证券 / {len(primary_by_issuer)} 家主体 · 失败 {len(failed)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m engine.sync_universe",
@@ -951,6 +1301,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--refresh", action="store_true", help="忽略缓存，重抓财务 / 简介 / 行情")
     parser.add_argument("--refresh-universe", action="store_true", help="忽略缓存，重抓名录")
     parser.add_argument("--sleep", type=float, default=0.25, help="每家公司之间的礼貌间隔（秒）")
+    parser.add_argument("--workers", type=int, default=8, help="全市场批量模式的行业补全并发数（默认 8）")
     args = parser.parse_args(argv)
 
     ISSUERS_DIR.mkdir(parents=True, exist_ok=True)
@@ -978,6 +1329,9 @@ def main(argv: list[str] | None = None) -> int:
     for t in include:
         if t not in universe:
             print(f"  ! include 中的 {t} 不在名录内（市场范围过滤？）")
+
+    if args.limit == 0:
+        return sync_full_market(universe, quotes, refresh=args.refresh, workers=args.workers)
 
     candidates = order_candidates(universe, quotes, include, args.seed)
     limit = args.limit if args.limit and args.limit > 0 else len(candidates)

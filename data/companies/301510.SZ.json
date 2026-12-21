@@ -1,0 +1,71 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "301510-sz",
+  "issuer_name": "固高科技",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 11558000000.0,
+  "price": 28.58,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "301510-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.046333,
+      "average_roe": 0.046333,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 120857785.19,
+      "cumulative_fcf": 29431006.92,
+      "cumulative_net_income": 164557227.13,
+      "cumulative_ocf": 72702390.11,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.441806,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = 44.2%，低于 70%。",
+        "threshold": 0.7,
+        "value": 0.441806
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 4.6%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.046333
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 44.2%，低于 70%。；近三年平均 ROE = 4.6%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 404408677.39678097,
+  "ticker": "301510.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

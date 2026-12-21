@@ -29,7 +29,8 @@
     "research_margin_of_safety",
     "research_status",
     "excellence_status",
-    "public_profile"
+    "public_profile",
+    "quality_gate"
   ],
   "properties": {
     "schema_version": {
@@ -82,7 +83,8 @@
         "IMPROVING",
         "STABLE",
         "DETERIORATING",
-        "INSUFFICIENT_DATA"
+        "INSUFFICIENT_DATA",
+        "NOT_EVALUATED"
       ]
     },
     "price": {
@@ -123,7 +125,8 @@
       "enum": [
         "OK",
         "INSUFFICIENT_DATA",
-        "VALUATION_NOT_APPLICABLE"
+        "VALUATION_NOT_APPLICABLE",
+        "SKIPPED_QUALITY_GATE"
       ]
     },
     "valuation_reason": {
@@ -184,6 +187,97 @@
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$",
       "description": "完整公开档案位于 data/public/companies/{public_profile}.json"
+    },
+    "quality_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "status",
+        "passed",
+        "skipped",
+        "window_years",
+        "periods",
+        "metrics",
+        "reasons",
+        "gaps",
+        "summary"
+      ],
+      "properties": {
+        "method": {
+          "const": "qb-quality-gate-v1"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INSUFFICIENT_DATA"
+          ]
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "skipped": {
+          "type": "boolean"
+        },
+        "window_years": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "periods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metrics": {
+          "type": "object"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "category",
+              "detail"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "threshold": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
     }
   }
 }

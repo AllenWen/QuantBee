@@ -53,18 +53,40 @@ def _sorted_years(financials_doc: dict) -> list[dict]:
     return sorted(financials_doc['financials'], key=lambda row: row['period_end'])
 
 
-def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, security: dict) -> dict:
-    """最新财年 + 引擎默认假设的零增长初筛；只作雷达排序，不是研究结论。"""
+def skipped_screen(quality: dict) -> dict:
+    """质量闸门未通过时不调用趋势或 DCF，也不输出伪精确估值数字。"""
+    failed = quality['status'] == 'FAIL'
+    primary = quality['reasons'][0]['code'] if failed and quality['reasons'] else 'quality_data_insufficient'
+    return {'basis': 'SCREEN', 'status': 'SKIPPED_QUALITY_GATE' if failed else 'INSUFFICIENT_DATA',
+            'reason': primary, 'method': 'not_evaluated', 'period': None,
+            'owner_earnings': None, 'net_cash': None, 'discount_rate': None,
+            'base_growth_rate': None, 'conservative_dcf': None, 'base_dcf': None,
+            'margin_of_safety': None, 'quality_gate_status': quality['status'],
+            'quality_summary': quality['summary']}
+
+
+def not_evaluated_trend(quality: dict) -> dict:
+    return {'method': math_dcf.QUALITY_METHOD, 'marginal_trend': 'NOT_EVALUATED',
+            'current_period': None, 'previous_period': None, 'ocf_capex_gap': None,
+            'working_capital_to_revenue': None, 'incremental_roic': None, 'flags': {},
+            'negative_flags': [], 'positive_flags': [], 'score': None,
+            'summary': quality['summary']}
+
+
+def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, security: dict,
+                     quality: dict | None = None) -> dict:
+    """仅对通过质量闸门者计算最新财年零增长初筛；不是研究结论。"""
+    quality = quality or math_dcf.assess_business_quality(issuer, fin)
+    if not quality['passed']:
+        return skipped_screen(quality)
     out = {'basis': 'SCREEN', 'status': None, 'reason': None, 'method': 'ocf_minus_capex',
            'period': None, 'owner_earnings': None, 'net_cash': None, 'discount_rate': DEFAULT_DISCOUNT_RATE,
            'base_growth_rate': DEFAULT_BASE_GROWTH, 'conservative_dcf': None, 'base_dcf': None,
-           'margin_of_safety': None}
+           'margin_of_safety': None, 'quality_gate_status': quality['status'],
+           'quality_summary': quality['summary']}
     currency = security['currency']
     financial_currency = fin['currency'] if fin else currency
     row = _sorted_years(fin)[-1] if fin and fin['financials'] else None
-    if issuer['is_financial_or_reit']:
-        out['status'], out['reason'] = 'VALUATION_NOT_APPLICABLE', 'financial_or_reit'
-        return out
     if row is None or row.get('ocf') is None or row.get('capex') is None:
         out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'missing_financials'
         return out
@@ -91,6 +113,8 @@ def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, securit
 
 
 def screen_bucket(screen: dict) -> str:
+    if screen['status'] == 'SKIPPED_QUALITY_GATE':
+        return 'SKIPPED_QUALITY_GATE'
     if screen['status'] == 'VALUATION_NOT_APPLICABLE':
         return 'NOT_APPLICABLE'
     if screen['status'] != 'OK' or screen['margin_of_safety'] is None:
@@ -104,6 +128,8 @@ def screen_bucket(screen: dict) -> str:
 
 
 def screening_reason(screen: dict) -> str:
+    if screen['status'] == 'SKIPPED_QUALITY_GATE':
+        return screen['reason'] or 'quality_gate_failed'
     if screen['status'] == 'VALUATION_NOT_APPLICABLE':
         return 'financial_or_reit'
     if screen['status'] != 'OK':
@@ -331,14 +357,16 @@ def build(s: Snapshot) -> tuple[list[dict], list[dict], dict, dict]:
         approved = [r for r in issuer_reports if review_state(s.reviews, r) == 'APPROVED']
         research_status = 'DISPUTED' if disputed else ('RESEARCHED' if approved else 'UNRESEARCHED')
 
-        trend = math_dcf.analyze_trend(_trend_period(years, -1), _trend_period(years, -2),
-                                       discount_rate=DEFAULT_DISCOUNT_RATE)
+        quality = math_dcf.assess_business_quality(issuer, fin)
+        trend = (math_dcf.analyze_trend(_trend_period(years, -1), _trend_period(years, -2),
+                                        discount_rate=DEFAULT_DISCOUNT_RATE)
+                 if quality['passed'] else not_evaluated_trend(quality))
 
         valuations = []
         for security in securities:
             quote = s.prices.get(security['ticker'])
-            screen = screen_valuation(issuer, fin, quote, security)
-            valued_research = latest_approved(issuer_reports, s.reviews, lens='VALUATION')
+            screen = screen_valuation(issuer, fin, quote, security, quality)
+            valued_research = latest_approved(issuer_reports, s.reviews, lens='VALUATION') if quality['passed'] else None
             research = None
             if valued_research and fin:
                 research = research_valuation(valued_research, quote, security, fin['currency'],
@@ -374,6 +402,7 @@ def build(s: Snapshot) -> tuple[list[dict], list[dict], dict, dict]:
             'name_en': issuer.get('name_en'),
             'sector': issuer['sector'],
             'is_financial_or_reit': issuer['is_financial_or_reit'],
+            'quality_gate': quality,
             'financial_currency': fin['currency'] if fin else None,
             'marginal_trend': trend['marginal_trend'],
             'trend_signals': trend,
@@ -404,6 +433,7 @@ def build(s: Snapshot) -> tuple[list[dict], list[dict], dict, dict]:
             'sector': issuer['sector'],
             'track': max((sec['track'] for sec in securities), key=lambda t: TRACK_RANK[t]),
             'is_financial_or_reit': issuer['is_financial_or_reit'],
+            'quality_gate': quality,
             'marginal_trend': trend['marginal_trend'],
             'trend_score': trend['score'],
             'research_status': research_status,
@@ -445,6 +475,7 @@ def _security_row(valuation: dict) -> dict:
         'valuation_basis': 'SCREEN',
         'research_margin_of_safety': research['margin_of_safety'] if research else None,
         'screen_bucket': screen_bucket(screen), 'screening_reason': screening_reason(screen),
+        'quality_reason': screen['reason'] if screen['status'] == 'SKIPPED_QUALITY_GATE' else None,
     }
 
 
@@ -462,6 +493,7 @@ def _compat_security(issuer_doc: dict, valuation: dict) -> dict:
         'track': next(sec['track'] for sec in issuer_doc['securities']
                       if sec['ticker'] == valuation['ticker']),
         'is_financial_or_reit': issuer_doc['is_financial_or_reit'],
+        'quality_gate': issuer_doc['quality_gate'],
         'marginal_trend': issuer_doc['marginal_trend'],
         'price': valuation['price'], 'price_date': valuation['price_date'],
         'price_source': valuation['price_source'],
@@ -499,6 +531,19 @@ def _index(s: Snapshot, entries: list[dict]) -> dict:
         return dict(sorted(out.items()))
 
     security_rows = [row for entry in entries for row in entry['securities']]
+    quality_counts = count('status', (entry['quality_gate'] for entry in entries))
+    skip_reasons: dict[str, int] = {}
+    primary_skip_reasons: dict[str, int] = {}
+    for entry in entries:
+        reasons = entry['quality_gate']['reasons']
+        for code in {item['code'] for item in reasons}:
+            skip_reasons[code] = skip_reasons.get(code, 0) + 1
+        if reasons:
+            primary = reasons[0]['code']
+            primary_skip_reasons[primary] = primary_skip_reasons.get(primary, 0) + 1
+    good_deep = [row for entry in entries
+                 if entry['quality_gate']['passed'] and entry['marginal_trend'] in ('IMPROVING', 'STABLE')
+                 for row in entry['securities'] if row['screen_bucket'] == 'DEEP_VALUE']
     return {
         'schema_version': '3.0',
         'generated_at': max(input_dates) if input_dates else None,
@@ -514,6 +559,22 @@ def _index(s: Snapshot, entries: list[dict]) -> dict:
             'by_trend': count('marginal_trend', entries),
             'by_research_status': count('research_status', entries),
             'by_excellence_status': count('excellence_status', entries),
+            'quality_pass': quality_counts.get('PASS', 0),
+            'quality_failed': quality_counts.get('FAIL', 0),
+            'quality_insufficient_data': quality_counts.get('INSUFFICIENT_DATA', 0),
+            'quality_skip_reasons': dict(sorted(skip_reasons.items())),
+            'quality_primary_skip_reasons': dict(sorted(primary_skip_reasons.items())),
+            'good_business_deep_value_securities': len(good_deep),
+            'improving_deep_value_securities': sum(
+                1 for entry in entries if entry['quality_gate']['passed']
+                and entry['marginal_trend'] == 'IMPROVING'
+                for row in entry['securities'] if row['screen_bucket'] == 'DEEP_VALUE'
+            ),
+            'stable_deep_value_securities': sum(
+                1 for entry in entries if entry['quality_gate']['passed']
+                and entry['marginal_trend'] == 'STABLE'
+                for row in entry['securities'] if row['screen_bucket'] == 'DEEP_VALUE'
+            ),
             'deep_value_securities': sum(1 for row in security_rows if row['screen_bucket'] == 'DEEP_VALUE'),
             'open_tasks': sum(1 for task in s.tasks.values() if task['status'] == 'OPEN'),
             'completed_tasks': sum(1 for task in s.tasks.values() if task['status'] == 'COMPLETED'),

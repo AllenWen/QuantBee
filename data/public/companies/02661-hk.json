@@ -1,0 +1,227 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -2105000.0,
+      "equity": -1240892000.0,
+      "invested_capital": null,
+      "net_cash": 395641000.0,
+      "net_income": -2061000.0,
+      "net_margin": -0.005236187364553984,
+      "ocf": 57201000.0,
+      "period_end": "2022-12-31",
+      "revenue": 393607000.0,
+      "roe": 0.00166090199631,
+      "roic": -0.00651028505004,
+      "tax_rate": 2.435242,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 95466000.0,
+      "equity": -1198045000.0,
+      "invested_capital": null,
+      "net_cash": 321638000.0,
+      "net_income": 73645000.0,
+      "net_margin": 0.150307881647723,
+      "ocf": 7834000.0,
+      "period_end": "2023-12-31",
+      "revenue": 489961000.0,
+      "roe": -0.06039106381182,
+      "roic": 0.21004191141134002,
+      "tax_rate": 0.070464,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -3488000.0,
+      "equity": -1218546000.0,
+      "invested_capital": null,
+      "net_cash": 362578000.0,
+      "net_income": 10398000.0,
+      "net_margin": 0.011003104742192113,
+      "ocf": 83791000.0,
+      "period_end": "2024-12-31",
+      "revenue": 945006000.0,
+      "roe": null,
+      "roic": 0.02923595139151,
+      "tax_rate": -0.218157,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -385587000.0,
+      "equity": 1002222000.0,
+      "invested_capital": null,
+      "net_cash": 957073000.0,
+      "net_income": -379721000.0,
+      "net_margin": -0.3023528390691201,
+      "ocf": 82089000.0,
+      "period_end": "2025-12-31",
+      "revenue": 1255887000.0,
+      "roe": null,
+      "roic": -1.35245856388028,
+      "tax_rate": -0.00223,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "02661-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "轻松健康",
+  "name_en": "QingSong Health Corporation",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.37106,
+      "average_roe": null,
+      "average_roic": -0.37106,
+      "cumulative_deduct_net_income": -295678000.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": -295678000.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -295,678,000.00 元为负。",
+        "value": -295678000.0
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = -37.1%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.37106
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -295,678,000.00 元为负。；近三年平均 ROIC = -37.1%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "媒体及娱乐",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "02661.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年扣非累计 -295,678,000.00 元为负。；近三年平均 ROIC = -37.1%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 568628384.5,
+      "price": 2.75,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年扣非累计 -295,678,000.00 元为负。；近三年平均 ROIC = -37.1%，低于 8%。",
+        "reason": "CUMULATIVE_DEDUCT_LOSS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 206773958.0,
+      "ticker": "02661.HK"
+    }
+  ]
+}

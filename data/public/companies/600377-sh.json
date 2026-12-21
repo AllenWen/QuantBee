@@ -1,0 +1,198 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-03-27",
+      "capex": 3804376752.41,
+      "da": null,
+      "deduct_net_income": 4174743637.63,
+      "ebit": 6798644807.12,
+      "equity": 40888507875.68,
+      "invested_capital": 40026346801.62,
+      "net_cash": 862161074.06,
+      "net_income": 4413271587.29,
+      "net_margin": 0.2904995139962052,
+      "ocf": 7392424081.75,
+      "period_end": "2023-12-31",
+      "revenue": 15192010226.04,
+      "roe": 0.13390000000000002,
+      "roic": null,
+      "tax_rate": 0.187341,
+      "working_capital": 1193656676.1299996,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-03-30",
+      "capex": 10802287566.02,
+      "da": null,
+      "deduct_net_income": 4880452360.42,
+      "ebit": 7273485551.76,
+      "equity": 49733988120.37,
+      "invested_capital": 48869518149.94,
+      "net_cash": 864469970.43,
+      "net_income": 4946691605.41,
+      "net_margin": 0.2132359693451541,
+      "ocf": 6316202433.54,
+      "period_end": "2024-12-31",
+      "revenue": 23198204414.58,
+      "roe": 0.1363,
+      "roic": 0.13394210756951097,
+      "tax_rate": 0.181486,
+      "working_capital": 1822372718.2599995,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-28",
+      "capex": 7626330153.97,
+      "da": null,
+      "deduct_net_income": 4468238805.23,
+      "ebit": 6937758964.57,
+      "equity": 54980962527.34,
+      "invested_capital": 54369703798.77,
+      "net_cash": 611258728.57,
+      "net_income": 4593870605.31,
+      "net_margin": 0.22641950693768734,
+      "ocf": 6761638748.35,
+      "period_end": "2025-12-31",
+      "revenue": 20289199757.75,
+      "roe": 0.1148,
+      "roic": 0.10613359354971913,
+      "tax_rate": 0.210325,
+      "working_capital": 212422938.6999998,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "600377-sh",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "宁沪高速",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.128333,
+      "average_roe": 0.128333,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 13523434803.28,
+      "cumulative_fcf": -1762729208.76,
+      "cumulative_net_income": 13953833798.01,
+      "cumulative_ocf": 20470265263.64,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 1.466999,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -1,762,729,208.76 元 ≤ 0。",
+        "threshold": 0,
+        "value": -1762729208.76
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计自由现金流 -1,762,729,208.76 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "铁路公路",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "market": "A_SHARE",
+      "ticker": "600377.SH",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年累计自由现金流 -1,762,729,208.76 元 ≤ 0。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 69722000000.0,
+      "price": 13.84,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计自由现金流 -1,762,729,208.76 元 ≤ 0。",
+        "reason": "NON_POSITIVE_CUMULATIVE_FCF",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 5037716763.00578,
+      "ticker": "600377.SH"
+    }
+  ]
+}

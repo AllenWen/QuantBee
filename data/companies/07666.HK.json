@@ -1,0 +1,72 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "HKD",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "HKEX",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "07666-hk",
+  "issuer_name": "剂泰科技－Ｐ",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "HK_CONNECT",
+  "market_cap": 8966105676.85,
+  "price": 8.35,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "07666-hk",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -1.297016,
+      "average_roe": null,
+      "average_roic": -1.297016,
+      "cumulative_deduct_net_income": -1472962000.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": -1472962000.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -1,472,962,000.00 元为负。",
+        "value": -1472962000.0
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = -129.7%，低于 8%。",
+        "threshold": 0.08,
+        "value": -1.297016
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -1,472,962,000.00 元为负。；近三年平均 ROIC = -129.7%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 1073785111.0,
+  "ticker": "07666.HK",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

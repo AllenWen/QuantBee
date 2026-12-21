@@ -1,0 +1,70 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "603818-sh",
+  "issuer_name": "曲美家居",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 1881000000.0,
+  "price": 2.74,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "603818-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.0978,
+      "average_roe": -0.0978,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -636350938.11,
+      "cumulative_fcf": 1750543899.82,
+      "cumulative_net_income": -615622432.14,
+      "cumulative_ocf": 1930740818.41,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -636,350,938.11 元为负。",
+        "value": -636350938.11
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -9.8%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.0978
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -636,350,938.11 元为负。；近三年平均 ROE = -9.8%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 686496350.3649634,
+  "ticker": "603818.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

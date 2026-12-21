@@ -1,0 +1,71 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "001396-sz",
+  "issuer_name": "誉帆科技",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 2673000000.0,
+  "price": 25.0,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "001396-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.1622,
+      "average_roe": 0.1622,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 338540351.05,
+      "cumulative_fcf": -89927760.14,
+      "cumulative_net_income": 352614022.77,
+      "cumulative_ocf": -53663282.77,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -0.152187,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -15.2%，低于 70%。",
+        "threshold": 0.7,
+        "value": -0.152187
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -89,927,760.14 元 ≤ 0。",
+        "threshold": 0,
+        "value": -89927760.14
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = -15.2%，低于 70%。；近三年累计自由现金流 -89,927,760.14 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 106920000.0,
+  "ticker": "001396.SZ",
+  "track": "STONE",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

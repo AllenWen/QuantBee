@@ -23,7 +23,8 @@
     "valuations",
     "securities",
     "kill_switch",
-    "one_sentence_thesis"
+    "one_sentence_thesis",
+    "quality_gate"
   ],
   "properties": {
     "schema_version": {
@@ -70,7 +71,8 @@
         "IMPROVING",
         "STABLE",
         "DETERIORATING",
-        "INSUFFICIENT_DATA"
+        "INSUFFICIENT_DATA",
+        "NOT_EVALUATED"
       ]
     },
     "trend_signals": {
@@ -425,6 +427,97 @@
             "string",
             "null"
           ]
+        }
+      }
+    },
+    "quality_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "status",
+        "passed",
+        "skipped",
+        "window_years",
+        "periods",
+        "metrics",
+        "reasons",
+        "gaps",
+        "summary"
+      ],
+      "properties": {
+        "method": {
+          "const": "qb-quality-gate-v1"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INSUFFICIENT_DATA"
+          ]
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "skipped": {
+          "type": "boolean"
+        },
+        "window_years": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "periods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metrics": {
+          "type": "object"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "category",
+              "detail"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "threshold": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string"
         }
       }
     }

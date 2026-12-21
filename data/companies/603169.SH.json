@@ -1,0 +1,70 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "603169-sh",
+  "issuer_name": "兰石重装",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 8465000000.0,
+  "price": 6.48,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "603169-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.034367,
+      "average_roe": -0.034367,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -453969536.49,
+      "cumulative_fcf": 423521570.4,
+      "cumulative_net_income": -286906068.54,
+      "cumulative_ocf": 808707737.1,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -453,969,536.49 元为负。",
+        "value": -453969536.49
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -3.4%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.034367
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -453,969,536.49 元为负。；近三年平均 ROE = -3.4%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 1306327160.493827,
+  "ticker": "603169.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

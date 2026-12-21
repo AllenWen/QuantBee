@@ -1,0 +1,241 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 5598247142.0,
+      "equity": 11675347608.2,
+      "invested_capital": null,
+      "net_cash": -819188190.1999998,
+      "net_income": 5386255117.0,
+      "net_margin": 0.28420724006682563,
+      "ocf": 5422035545.4,
+      "period_end": "2021-12-31",
+      "revenue": 18951857509.8,
+      "roe": 0.58348571260837,
+      "roic": 0.39844679279597,
+      "tax_rate": 0.001817,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 5000102242.6,
+      "equity": 13283964633.0,
+      "invested_capital": null,
+      "net_cash": 454210318.1999998,
+      "net_income": 4888146297.6,
+      "net_margin": 0.2138744634519595,
+      "ocf": 6514108778.2,
+      "period_end": "2022-12-31",
+      "revenue": 22855212439.6,
+      "roe": 0.37546652058629,
+      "roic": 0.31258743220872,
+      "tax_rate": 0.000912,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 832663460.1,
+      "equity": 12734191728.3,
+      "invested_capital": null,
+      "net_cash": -276232382.70000005,
+      "net_income": 774698643.3,
+      "net_margin": 0.047626035107213985,
+      "ocf": 2503026180.0,
+      "period_end": "2023-12-31",
+      "revenue": 16266284639.4,
+      "roe": 0.05903946903935,
+      "roic": 0.04999128183928,
+      "tax_rate": -0.002557,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 1022125784.4,
+      "equity": 13130647729.6,
+      "invested_capital": null,
+      "net_cash": 141748059.5999999,
+      "net_income": 946690714.8,
+      "net_margin": 0.051014660948142825,
+      "ocf": 2223623714.0,
+      "period_end": "2024-12-31",
+      "revenue": 18557228396.8,
+      "roe": 0.07266897369704,
+      "roic": 0.06121084502404,
+      "tax_rate": 0.005167,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 486765486.4,
+      "equity": 12827433481.6,
+      "invested_capital": null,
+      "net_cash": 942126294.4000001,
+      "net_income": 408879353.6,
+      "net_margin": 0.027953344459186014,
+      "ocf": 1904144092.8,
+      "period_end": "2025-12-31",
+      "revenue": 14627206923.2,
+      "roe": 0.03186087512796,
+      "roic": 0.02810332508347,
+      "tax_rate": 0.011101,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "02343-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "太平洋航运",
+  "name_en": "Pacific Basin Shipping Limited",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.046435,
+      "average_roe": null,
+      "average_roic": 0.046435,
+      "cumulative_deduct_net_income": 2130268711.7,
+      "cumulative_fcf": null,
+      "cumulative_net_income": 2130268711.7,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = 4.6%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.046435
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年平均 ROIC = 4.6%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "工用运输",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "02343.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年平均 ROIC = 4.6%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 17998791342.47,
+      "price": 3.49,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年平均 ROIC = 4.6%，低于 8%。",
+        "reason": "LOW_AVERAGE_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 5157246803.0,
+      "ticker": "02343.HK"
+    }
+  ]
+}

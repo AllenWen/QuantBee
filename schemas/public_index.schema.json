@@ -80,7 +80,8 @@
           "excellence_counter",
           "excellence_research_id",
           "securities",
-          "recommendable"
+          "recommendable",
+          "quality_gate"
         ],
         "properties": {
           "issuer_id": {
@@ -113,7 +114,8 @@
               "IMPROVING",
               "STABLE",
               "DETERIORATING",
-              "INSUFFICIENT_DATA"
+              "INSUFFICIENT_DATA",
+              "NOT_EVALUATED"
             ]
           },
           "trend_score": {
@@ -225,7 +227,8 @@
                   "enum": [
                     "OK",
                     "INSUFFICIENT_DATA",
-                    "VALUATION_NOT_APPLICABLE"
+                    "VALUATION_NOT_APPLICABLE",
+                    "SKIPPED_QUALITY_GATE"
                   ]
                 },
                 "valuation_reason": {
@@ -273,11 +276,18 @@
                     "MODEST",
                     "NOT_CHEAP",
                     "NOT_APPLICABLE",
-                    "INSUFFICIENT_DATA"
+                    "INSUFFICIENT_DATA",
+                    "SKIPPED_QUALITY_GATE"
                   ]
                 },
                 "screening_reason": {
                   "type": "string"
+                },
+                "quality_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -285,6 +295,97 @@
           "recommendable": {
             "type": "boolean",
             "description": "存在未解决实质分歧的公司为 false，已从主要推荐列表移除（双方报告仍保留在公开档案中）"
+          },
+          "quality_gate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "method",
+              "status",
+              "passed",
+              "skipped",
+              "window_years",
+              "periods",
+              "metrics",
+              "reasons",
+              "gaps",
+              "summary"
+            ],
+            "properties": {
+              "method": {
+                "const": "qb-quality-gate-v1"
+              },
+              "status": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "INSUFFICIENT_DATA"
+                ]
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "skipped": {
+                "type": "boolean"
+              },
+              "window_years": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "periods": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "metrics": {
+                "type": "object"
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code",
+                    "category",
+                    "detail"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "threshold": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "gaps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
           }
         }
       }

@@ -1,0 +1,209 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-03-22",
+      "capex": 1475412.0,
+      "da": null,
+      "deduct_net_income": -267984286.36,
+      "ebit": -430652044.53,
+      "equity": 3776142894.42,
+      "invested_capital": 2905123625.59,
+      "net_cash": 871019268.83,
+      "net_income": -250839542.09,
+      "net_margin": -0.4724907590040061,
+      "ocf": 1045037248.19,
+      "period_end": "2023-12-31",
+      "revenue": 530887720.68,
+      "roe": -0.0652,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 3547057124.01,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-03-20",
+      "capex": 1547315.83,
+      "da": null,
+      "deduct_net_income": -197979921.69,
+      "ebit": -380973503.91,
+      "equity": 3395387067.67,
+      "invested_capital": 2866144342.31,
+      "net_cash": 529242725.36,
+      "net_income": -176710947.65,
+      "net_margin": -0.4341555604740272,
+      "ocf": -127403949.79,
+      "period_end": "2024-12-31",
+      "revenue": 407022191.44,
+      "roe": -0.049100000000000005,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 3229024042.56,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-24",
+      "capex": 1905620.0,
+      "da": null,
+      "deduct_net_income": 234352924.49,
+      "ebit": 161235927.2,
+      "equity": 3469479199.2,
+      "invested_capital": 3184792674.16,
+      "net_cash": 284686525.04,
+      "net_income": 99956003.75,
+      "net_margin": 0.06740702068083712,
+      "ocf": -95319433.93,
+      "period_end": "2025-12-31",
+      "revenue": 1482872299.36,
+      "roe": 0.0281,
+      "roic": 0.03290499534588239,
+      "tax_rate": 0.382563,
+      "working_capital": 972519369.95,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": true,
+  "issuer_id": "000029-sz",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "深深房Ａ",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.028733,
+      "average_roe": -0.028733,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -231611283.56,
+      "cumulative_fcf": 817385516.64,
+      "cumulative_net_income": -327594485.99,
+      "cumulative_ocf": 822313864.47,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "special_industry",
+        "code": "SPECIAL_INDUSTRY",
+        "detail": "特殊行业：房地产开发，不使用通用 DCF。"
+      },
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -231,611,283.56 元为负。",
+        "value": -231611283.56
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -2.9%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.028733
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -231,611,283.56 元为负。；近三年平均 ROE = -2.9%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "房地产开发",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "market": "A_SHARE",
+      "ticker": "000029.SZ",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -231,611,283.56 元为负。；近三年平均 ROE = -2.9%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 16611000000.0,
+      "price": 16.42,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -231,611,283.56 元为负。；近三年平均 ROE = -2.9%，低于 8%。",
+        "reason": "SPECIAL_INDUSTRY",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 1011632155.9074299,
+      "ticker": "000029.SZ"
+    }
+  ]
+}

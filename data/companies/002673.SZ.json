@@ -1,0 +1,69 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": true,
+  "issuer_id": "002673-sz",
+  "issuer_name": "西部证券",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 26415000000.0,
+  "price": 5.91,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "002673-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.050467,
+      "average_roe": 0.050467,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 4277057404.33,
+      "cumulative_fcf": 13986463888.03,
+      "cumulative_net_income": 4322617795.21,
+      "cumulative_ocf": 14558859244.77,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 3.368065,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "special_industry",
+        "code": "SPECIAL_INDUSTRY",
+        "detail": "特殊行业：证券Ⅱ，不使用通用 DCF。"
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 5.0%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.050467
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：特殊行业：证券Ⅱ，不使用通用 DCF。；近三年平均 ROE = 5.0%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 4469543147.208121,
+  "ticker": "002673.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "SPECIAL_INDUSTRY",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

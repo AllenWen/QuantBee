@@ -31,8 +31,8 @@ quantbee/
 │   ├── public_security.schema.json # 发布：兼容的按证券轻量指针
 │   └── public_tasks.schema.json    # 发布：面向外部 Agent 的任务清单
 ├── engine/
-│   ├── sync_universe.py            # 纯输入层写入器：名录、行情、股本、财报（--limit、缓存、断点续跑、失败日志）
-│   ├── math_dcf.py                 # qb-dcf-v1：经营趋势一阶导数、零增长 EPV、保守/基准 DCF、安全边际；JSON 进出
+│   ├── sync_universe.py            # 纯输入层写入器：全市场名录、行情、批量财报（--limit 0、--workers、缓存、断点续跑、失败日志）
+│   ├── math_dcf.py                 # qb-quality-gate-v1 前置质量闸门；qb-dcf-v1 趋势、零增长 EPV、保守/基准 DCF、安全边际
 │   ├── records.py                  # 研究/复核提交与全量体检：作者≠审阅者、任务绑定、证据白名单、哈希绑定、flock+os.link 追加
 │   ├── citations.py                # 证据域名白名单与黑名单（新闻/自媒体/股吧/雪球/卖方研报一律拒绝）
 │   └── publish.py                  # 唯一发布写入者：校验→合并→生成 public_* 与 index；价格刷新只动市场层与折价
@@ -72,8 +72,10 @@ quantbee/
 # 1) Python 环境（Python 3.11+；当前验收用 3.13）
 python3 -m pip install -e ".[dev]"
 
-# 2) 小样本抓取真实数据，写入输入层（issuers/securities/financials/prices）
+# 2) 抓取真实数据，写入输入层（issuers/securities/financials/prices）
 python3 -m engine.sync_universe --limit 20
+# 全市场：沪深 A 股 + 港股通；批量响应落盘，可中断后续跑
+python3 -m engine.sync_universe --limit 0 --workers 8
 
 # 3) 研究与复核全量体检（不写文件）
 python3 -m engine.records check
@@ -99,6 +101,20 @@ cd web && python3 -m http.server 4173 -d out
 - 单公司一页纸：`/company/?id=600519.SH`（或 `/company/?id=00700.HK`）
 
 > 前端构建前自动复制 `data/index.json`、`data/public/**` 与 `data/companies/*.json` 到 `web/public/data/`。详情页只请求 `/data/companies/{ticker}.json` 指针 + `/data/public/companies/{issuer_id}.json` 完整档案，静态导出不生成每家公司 HTML。
+
+---
+
+## 商业质量前置闸门（数学初筛，不是研究结论）
+
+`engine/math_dcf.py` 的 `qb-quality-gate-v1` 在趋势与 DCF 之前运行，只使用最近三个连续财年的标准化财务字段：
+
+- 银行、保险、券商/证券、信托、期货、多元金融、房地产开发/REIT 等特殊行业直接 `FAIL`；
+- ST/*ST 风险警示，或三年累计扣非归母净利润为负，直接 `FAIL`；
+- 三年累计经营现金流低于累计净利润的 70%，或累计 `OCF−CapEx ≤ 0`，直接 `FAIL`；
+- 三年平均 ROIC（缺失时用三年平均 ROE）低于 8%，直接 `FAIL`；
+- 港股批量源不提供扣非净利润时显式使用归母净利润代理；字段缺失、年度不连续或 ROIC/ROE 不完整时为 `INSUFFICIENT_DATA`，绝不冒充通过。
+
+只有 `PASS` 的主体才计算 `IMPROVING/STABLE/DETERIORATING` 趋势、零增长 EPV、保守/基准 DCF 与安全边际。失败主体发布为 `SKIPPED_QUALITY_GATE`，趋势为 `NOT_EVALUATED`，不输出伪精确估值。发布索引同时给出质量漏斗与跳过原因分布。质量状态与估值、独立研究结论始终分开存储和展示。
 
 ---
 
@@ -140,7 +156,7 @@ python3 -m engine.records check
 python3 -c 'import json; [print(t["task_id"], t["issuer_name"], t["research_lens"], t["decision_as_of"]) for t in json.load(open("data/public/tasks.json"))["tasks"] if t["status"]=="OPEN"]'
 
 # 2) 复算估值（JSON 进、JSON 出；任务要求 VALUATION/BOTH 视角时必做）
-python3 -m engine.records calculate --input assumptions.json
+python3 -m engine.records calculate path/to/report-draft.json
 python3 -m engine.math_dcf --input assumptions.json --output result.json
 
 # 3) 提交研究报告（作者身份来自 git 贡献记录；文件不存在才允许写入）
@@ -158,8 +174,8 @@ python3 -m engine.records check && python3 -m engine.publish
 ## 前端页面
 
 - **`/` 低估雷达**：每只证券一行，按初筛折价率排序；标注「数学初筛 · 非研究结论」；有已复核研究时另示研究折价；有实质争议的公司默认移出（可展开查看）；顶部给出最近价格日、最近研究截止与覆盖说明。
-- **`/universe/` 全市场目录**：搜索、按市场/研究状态/行业/未入选原因筛选、分页。
-- **`/trends/` 经营边际雷达**：变好/变差两栏，客观信号来自财报。
+- **`/universe/` 全市场目录**：搜索、按市场/研究状态/行业/质量闸门/未入选原因筛选、分页。
+- **`/trends/` 经营边际雷达**：仅展示通过质量闸门的主体；变好/变差两栏，客观信号来自财报。
 - **`/excellence/` 长期卓越候选**：按证据状态分组（证据支持 / 候选待研 / 有争议·待更新·证据不足·已证伪 / 不适用·未纳入），展示最强支持与最强反证，无目标价。
 - **`/tasks/` 研究任务**：开放问题、研究视角、判断基准日、提交与复核计数；不派活、不聊天、不收费。
 - **`/company/?id=600519.SH` 公司一页纸**：估值桥（数学初筛）与已复核研究估值分开；完整研究报告（结论、证据与反证、推翻条件、知识边界）；每份研究的独立复核与未解决分歧；争议声明；长期卓越证据状态；经营边际与数据质量。
@@ -169,7 +185,7 @@ python3 -m engine.records check && python3 -m engine.publish
 ## 测试与校验
 
 ```bash
-python3 -m pytest -q            # 数学、records 校验链（24 例）、publish 验收（12 场景）等 81 例
+python3 -m pytest -q            # 数学公式、质量闸门、records 校验链与 publish 验收
 python3 -m engine.records check # 研究与复核逐文件体检
 python3 -m engine.publish --check # 发布预演：校验全部输入并生成内存结果，不写文件
 ```

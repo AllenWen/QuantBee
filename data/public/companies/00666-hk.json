@@ -1,0 +1,247 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -771550000.0,
+      "equity": 2028991000.0,
+      "invested_capital": null,
+      "net_cash": 1931000.0,
+      "net_income": -717227000.0,
+      "net_margin": -0.34005596583258424,
+      "ocf": -1957294000.0,
+      "period_end": "2021-12-31",
+      "revenue": 2109144000.0,
+      "roe": -0.63546124802478,
+      "roic": -0.13483916870232,
+      "tax_rate": null,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -260286000.0,
+      "equity": 10748947000.0,
+      "invested_capital": null,
+      "net_cash": 267074000.0,
+      "net_income": -354121000.0,
+      "net_margin": -0.024175748704001385,
+      "ocf": -2230473000.0,
+      "period_end": "2022-12-31",
+      "revenue": 14647778000.0,
+      "roe": -0.055426939776979996,
+      "roic": -0.02436504139713,
+      "tax_rate": -5.5e-05,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -1682371000.0,
+      "equity": 11311319000.0,
+      "invested_capital": null,
+      "net_cash": -683865000.0,
+      "net_income": -1471802000.0,
+      "net_margin": -0.10704860034763473,
+      "ocf": 1074606000.0,
+      "period_end": "2023-12-31",
+      "revenue": 13748914000.0,
+      "roe": -0.13343465577431998,
+      "roic": -0.06100999340925,
+      "tax_rate": -0.001256,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -1010698000.0,
+      "equity": 10271968000.0,
+      "invested_capital": null,
+      "net_cash": -5598071000.0,
+      "net_income": -1163089000.0,
+      "net_margin": -0.0653570814064397,
+      "ocf": 1156914000.0,
+      "period_end": "2024-12-31",
+      "revenue": 17795914000.0,
+      "roe": -0.10777681823904,
+      "roic": -0.03775423016681,
+      "tax_rate": -2.4e-05,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 1017497000.0,
+      "equity": 11747532000.0,
+      "invested_capital": null,
+      "net_cash": -3936989000.0,
+      "net_income": 622992000.0,
+      "net_margin": 0.025601726375754995,
+      "ocf": 3135850000.0,
+      "period_end": "2025-12-31",
+      "revenue": 24333984000.0,
+      "roe": 0.05658548105089,
+      "roic": 0.01648048876202,
+      "tax_rate": 0.049939,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "00666-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "瑞浦兰钧",
+  "name_en": "REPT BATTERO Energy Co., Ltd.",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.027428,
+      "average_roe": null,
+      "average_roic": -0.027428,
+      "cumulative_deduct_net_income": -2011899000.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": -2011899000.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -2,011,899,000.00 元为负。",
+        "value": -2011899000.0
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = -2.7%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.027428
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -2,011,899,000.00 元为负。；近三年平均 ROIC = -2.7%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "工业工程",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "00666.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年扣非累计 -2,011,899,000.00 元为负。；近三年平均 ROIC = -2.7%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 5816777721.9,
+      "price": 6.225,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年扣非累计 -2,011,899,000.00 元为负。；近三年平均 ROIC = -2.7%，低于 8%。",
+        "reason": "CUMULATIVE_DEDUCT_LOSS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 934422124.0,
+      "ticker": "00666.HK"
+    }
+  ]
+}

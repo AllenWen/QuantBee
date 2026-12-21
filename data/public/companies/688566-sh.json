@@ -1,0 +1,198 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-04-15",
+      "capex": 357373669.82,
+      "da": null,
+      "deduct_net_income": 209137599.61,
+      "ebit": 247478938.81,
+      "equity": 1910418880.33,
+      "invested_capital": 1215544114.59,
+      "net_cash": 694874765.74,
+      "net_income": 219087891.18,
+      "net_margin": 0.2544772112191349,
+      "ocf": 159500018.77,
+      "period_end": "2023-12-31",
+      "revenue": 860933244.79,
+      "roe": 0.1222,
+      "roic": null,
+      "tax_rate": 0.116015,
+      "working_capital": 167139398.98000002,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-04-28",
+      "capex": 174530205.0,
+      "da": null,
+      "deduct_net_income": 215090754.66,
+      "ebit": 253361570.76,
+      "equity": 2253865276.82,
+      "invested_capital": 1406384902.0400002,
+      "net_cash": 847480374.78,
+      "net_income": 219327779.08,
+      "net_margin": 0.2446395431135381,
+      "ocf": 215293605.06,
+      "period_end": "2024-12-31",
+      "revenue": 896534453.46,
+      "roe": 0.1051,
+      "roic": 0.16703395885177377,
+      "tax_rate": 0.135719,
+      "working_capital": 203860554.82000002,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-30",
+      "capex": 114596506.6,
+      "da": null,
+      "deduct_net_income": 217528474.16,
+      "ebit": 301133654.95,
+      "equity": 2449656647.2,
+      "invested_capital": 1668334757.6299996,
+      "net_cash": 781321889.57,
+      "net_income": 261606151.89,
+      "net_margin": 0.2707954998284026,
+      "ocf": 248303431.96,
+      "period_end": "2025-12-31",
+      "revenue": 966065359.49,
+      "roe": 0.1116,
+      "roic": 0.16976966009187403,
+      "tax_rate": 0.133285,
+      "working_capital": 183951549.78000003,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "688566-sh",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "吉贝尔",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.112967,
+      "average_roe": 0.112967,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 641756828.43,
+      "cumulative_fcf": -23403325.63,
+      "cumulative_net_income": 700021822.15,
+      "cumulative_ocf": 623097055.79,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.890111,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -23,403,325.63 元 ≤ 0。",
+        "threshold": 0,
+        "value": -23403325.63
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计自由现金流 -23,403,325.63 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "化学制药",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "market": "A_SHARE",
+      "ticker": "688566.SH",
+      "track": "STONE"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年累计自由现金流 -23,403,325.63 元 ≤ 0。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 4899000000.0,
+      "price": 24.36,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计自由现金流 -23,403,325.63 元 ≤ 0。",
+        "reason": "NON_POSITIVE_CUMULATIVE_FCF",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 201108374.38423645,
+      "ticker": "688566.SH"
+    }
+  ]
+}

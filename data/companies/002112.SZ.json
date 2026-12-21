@@ -1,0 +1,71 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "002112-sz",
+  "issuer_name": "三变科技",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 3509000000.0,
+  "price": 11.93,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "002112-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.107533,
+      "average_roe": 0.107533,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 208738745.92,
+      "cumulative_fcf": -119576965.1,
+      "cumulative_net_income": 224095821.01,
+      "cumulative_ocf": -38217784.73,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -0.170542,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -17.1%，低于 70%。",
+        "threshold": 0.7,
+        "value": -0.170542
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -119,576,965.10 元 ≤ 0。",
+        "threshold": 0,
+        "value": -119576965.1
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = -17.1%，低于 70%。；近三年累计自由现金流 -119,576,965.10 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 294132439.2288349,
+  "ticker": "002112.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

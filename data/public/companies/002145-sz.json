@@ -1,0 +1,212 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-03-11",
+      "capex": 1304956698.34,
+      "da": null,
+      "deduct_net_income": 322259103.03,
+      "ebit": 492197790.39,
+      "equity": 12023264989.84,
+      "invested_capital": 4458245157.940001,
+      "net_cash": 7565019831.9,
+      "net_income": 419080729.65,
+      "net_margin": 0.08472166140003054,
+      "ocf": -337129504.91,
+      "period_end": "2023-12-31",
+      "revenue": 4946559389.0,
+      "roe": 0.0369,
+      "roic": null,
+      "tax_rate": 0.147405,
+      "working_capital": 879430742.9100002,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-04-29",
+      "capex": 641776815.7,
+      "da": null,
+      "deduct_net_income": 437196618.1,
+      "ebit": 670509569.05,
+      "equity": 12109049680.28,
+      "invested_capital": 4564644466.410001,
+      "net_cash": 7544405213.87,
+      "net_income": 565074907.04,
+      "net_margin": 0.08219751677157033,
+      "ocf": 342866340.68,
+      "period_end": "2024-12-31",
+      "revenue": 6874598275.4,
+      "roe": 0.047400000000000005,
+      "roic": 0.1252662147486359,
+      "tax_rate": 0.157161,
+      "working_capital": 1103570639.0200002,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-21",
+      "capex": 606131112.38,
+      "da": null,
+      "deduct_net_income": 309573285.26,
+      "ebit": 459081266.92,
+      "equity": 12111418709.79,
+      "invested_capital": 5446957803.600001,
+      "net_cash": 6664460906.19,
+      "net_income": 356817071.6,
+      "net_margin": 0.04584228432484987,
+      "ocf": 422196787.48,
+      "period_end": "2025-12-31",
+      "revenue": 7783579654.79,
+      "roe": 0.0296,
+      "roic": 0.07231844350889756,
+      "tax_rate": 0.211443,
+      "working_capital": 1827977229.0800002,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "002145-sz",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "钛能化学",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.037967,
+      "average_roe": 0.037967,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 1069029006.39,
+      "cumulative_fcf": -2124931003.17,
+      "cumulative_net_income": 1340972708.29,
+      "cumulative_ocf": 427933623.25,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.319122,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = 31.9%，低于 70%。",
+        "threshold": 0.7,
+        "value": 0.319122
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -2,124,931,003.17 元 ≤ 0。",
+        "threshold": 0,
+        "value": -2124931003.17
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 3.8%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.037967
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 31.9%，低于 70%。；近三年累计自由现金流 -2,124,931,003.17 元 ≤ 0。；近三年平均 ROE = 3.8%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "化学原料",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "market": "A_SHARE",
+      "ticker": "002145.SZ",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 31.9%，低于 70%。；近三年累计自由现金流 -2,124,931,003.17 元 ≤ 0。；近三年平均 ROE = 3.8%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 15836000000.0,
+      "price": 4.16,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 31.9%，低于 70%。；近三年累计自由现金流 -2,124,931,003.17 元 ≤ 0。；近三年平均 ROE = 3.8%，低于 8%。",
+        "reason": "LOW_CASH_CONVERSION",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 3806730769.2307696,
+      "ticker": "002145.SZ"
+    }
+  ]
+}

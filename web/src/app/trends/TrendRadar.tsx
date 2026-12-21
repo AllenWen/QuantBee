@@ -25,7 +25,7 @@ export function TrendRadar() {
       </div>
       <p className="mt-5 flex items-start gap-2 text-[13px] leading-relaxed text-muted">
         <Info className="mt-0.5" size={15} />
-        <span>仅列出经营变好或变差的公司。另有 {number(counts.STABLE ?? 0, 0)} 家走平、{number(counts.INSUFFICIENT_DATA ?? 0, 0)} 家数据不足。pp 表示百分点。判断只来自财报，不是研究结论。</span>
+        <span>仅列出通过质量闸门且经营变好或变差的公司。另有 {number(counts.STABLE ?? 0, 0)} 家走平、{number(counts.INSUFFICIENT_DATA ?? 0, 0)} 家数据不足、{number(counts.NOT_EVALUATED ?? 0, 0)} 家被质量闸门跳过。pp 表示百分点。判断只来自财报，不是研究结论。</span>
       </p>
     </>
   );

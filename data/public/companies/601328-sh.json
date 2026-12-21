@@ -1,0 +1,237 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-03-22",
+      "capex": 47591000000.0,
+      "da": null,
+      "deduct_net_income": 91826000000.0,
+      "ebit": 99698000000.0,
+      "equity": 1099450000000.0,
+      "invested_capital": 201428000000.0,
+      "net_cash": 898022000000.0,
+      "net_income": 92728000000.0,
+      "net_margin": 0.3599759312098449,
+      "ocf": 137323000000.0,
+      "period_end": "2023-12-31",
+      "revenue": 257595000000.0,
+      "roe": 0.0968,
+      "roic": null,
+      "tax_rate": 0.064655,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-03-28",
+      "capex": 42175000000.0,
+      "da": null,
+      "deduct_net_income": 92726000000.0,
+      "ebit": 103475000000.0,
+      "equity": 1155597000000.0,
+      "invested_capital": 438243000000.0,
+      "net_cash": 717354000000.0,
+      "net_income": 93586000000.0,
+      "net_margin": 0.3601872022045523,
+      "ocf": -57348000000.0,
+      "period_end": "2024-12-31",
+      "revenue": 259826000000.0,
+      "roe": 0.0908,
+      "roic": 0.2946170496239473,
+      "tax_rate": 0.089355,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-31",
+      "capex": 43197000000.0,
+      "da": null,
+      "deduct_net_income": 95282000000.0,
+      "ebit": 103763000000.0,
+      "equity": 1280282000000.0,
+      "invested_capital": 578435000000.0,
+      "net_cash": 701847000000.0,
+      "net_income": 95622000000.0,
+      "net_margin": 0.3607410844641624,
+      "ocf": 132441000000.0,
+      "period_end": "2025-12-31",
+      "revenue": 265071000000.0,
+      "roe": 0.08380000000000001,
+      "roic": 0.18986151575425061,
+      "tax_rate": 0.069861,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": true,
+  "issuer_id": "601328-sh",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "交通银行",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.090467,
+      "average_roe": 0.090467,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 279834000000.0,
+      "cumulative_fcf": 79453000000.0,
+      "cumulative_net_income": 281936000000.0,
+      "cumulative_ocf": 212416000000.0,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.753419,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "special_industry",
+        "code": "SPECIAL_INDUSTRY",
+        "detail": "特殊行业：银行Ⅱ，不使用通用 DCF。"
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：特殊行业：银行Ⅱ，不使用通用 DCF。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "银行Ⅱ",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "03328.HK",
+      "track": "GIANT"
+    },
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "market": "A_SHARE",
+      "ticker": "601328.SH",
+      "track": "GIANT"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：特殊行业：银行Ⅱ，不使用通用 DCF。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": {
+        "from_currency": "CNY",
+        "fx_date": "2026-12-18",
+        "fx_rate": 1.1688,
+        "fx_source": "frankfurter.app (ECB)"
+      },
+      "market": "HK_CONNECT",
+      "market_cap": 294974942657.75,
+      "price": 8.425,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：特殊行业：银行Ⅱ，不使用通用 DCF。",
+        "reason": "SPECIAL_INDUSTRY",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 35011862630.0,
+      "ticker": "03328.HK"
+    },
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 752859000000.0,
+      "price": 8.52,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：特殊行业：银行Ⅱ，不使用通用 DCF。",
+        "reason": "SPECIAL_INDUSTRY",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 88363732394.3662,
+      "ticker": "601328.SH"
+    }
+  ]
+}

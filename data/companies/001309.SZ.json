@@ -1,0 +1,71 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "001309-sz",
+  "issuer_name": "德明利",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 53642000000.0,
+  "price": 168.91,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "001309-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.177667,
+      "average_roe": 0.177667,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 985886847.9,
+      "cumulative_fcf": -5239177383.12,
+      "cumulative_net_income": 1063881237.05,
+      "cumulative_ocf": -4519673419.98,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -4.248288,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -424.8%，低于 70%。",
+        "threshold": 0.7,
+        "value": -4.248288
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -5,239,177,383.12 元 ≤ 0。",
+        "threshold": 0,
+        "value": -5239177383.12
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = -424.8%，低于 70%。；近三年累计自由现金流 -5,239,177,383.12 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 317577408.08714694,
+  "ticker": "001309.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

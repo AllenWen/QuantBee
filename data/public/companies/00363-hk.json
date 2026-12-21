@@ -1,0 +1,241 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 8490601033.6,
+      "equity": 38786497590.4,
+      "invested_capital": null,
+      "net_cash": -20798722000.0,
+      "net_income": 3062324888.0,
+      "net_margin": 0.09666330485449412,
+      "ocf": 7815810408.0,
+      "period_end": "2021-12-31",
+      "revenue": 31680324737.6,
+      "roe": 0.0822119878988,
+      "roic": 0.02848607758031,
+      "tax_rate": 0.617257,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 6204647167.11,
+      "equity": 40665242238.67,
+      "invested_capital": null,
+      "net_cash": -25077839740.73,
+      "net_income": 2066958891.48,
+      "net_margin": 0.0738126930868219,
+      "ocf": 470021701.87,
+      "period_end": "2022-12-31",
+      "revenue": 28002756775.84,
+      "roe": 0.04978135767838,
+      "roic": 0.01733399943324,
+      "tax_rate": 0.395804,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 9330304280.78,
+      "equity": 42232606908.8,
+      "invested_capital": null,
+      "net_cash": -28143171395.639996,
+      "net_income": 3102620882.9,
+      "net_margin": 0.10470670107656581,
+      "ocf": 3946522852.16,
+      "period_end": "2023-12-31",
+      "revenue": 29631540780.1,
+      "roe": 0.07432550138553,
+      "roic": 0.02708042953103,
+      "tax_rate": 0.482223,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 5942741314.8,
+      "equity": 44052190450.2,
+      "invested_capital": null,
+      "net_cash": -30426142483.44,
+      "net_income": 2599998984.12,
+      "net_margin": 0.09709116877460884,
+      "ocf": 4457275920.6,
+      "period_end": "2024-12-31",
+      "revenue": 26778944129.88,
+      "roe": 0.059627212716690005,
+      "roic": 0.02420247482702,
+      "tax_rate": 0.387577,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 3784687798.74,
+      "equity": 45301489548.46,
+      "invested_capital": null,
+      "net_cash": -23122105034.359993,
+      "net_income": 1824385174.96,
+      "net_margin": 0.09696213150902042,
+      "ocf": 7936602268.98,
+      "period_end": "2025-12-31",
+      "revenue": 18815440075.08,
+      "roe": 0.041337351531910003,
+      "roic": 0.01883001306268,
+      "tax_rate": 0.371884,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "00363-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "上海实业控股",
+  "name_en": "Shanghai Industrial Holdings Ltd.",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.023371,
+      "average_roe": null,
+      "average_roic": 0.023371,
+      "cumulative_deduct_net_income": 7527005041.98,
+      "cumulative_fcf": null,
+      "cumulative_net_income": 7527005041.98,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = 2.3%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.023371
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年平均 ROIC = 2.3%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "综合企业",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "00363.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年平均 ROIC = 2.3%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 14112006568.0,
+      "price": 12.98,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年平均 ROIC = 2.3%，低于 8%。",
+        "reason": "LOW_AVERAGE_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 1087211600.0,
+      "ticker": "00363.HK"
+    }
+  ]
+}

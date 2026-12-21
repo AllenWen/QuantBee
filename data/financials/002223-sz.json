@@ -1,0 +1,86 @@
+{
+  "issuer_id": "002223-sz",
+  "currency": "CNY",
+  "unit": "UNIT",
+  "financials": [
+    {
+      "year": 2023,
+      "period_end": "2023-12-31",
+      "available_on": "2025-04-26",
+      "revenue": 7971734452.47,
+      "net_income": 2395853276.49,
+      "deduct_net_income": 1835621624.25,
+      "ebit": 2848834514.78,
+      "tax_rate": 0.165809,
+      "ocf": 2126977841.98,
+      "capex": 132574470.81,
+      "da": null,
+      "working_capital": 724689075.6499999,
+      "invested_capital": 4700078314.780001,
+      "equity": 11915497637.61,
+      "net_cash": 7215419322.83,
+      "net_margin": 0.3005435380185873,
+      "roe": 0.2245,
+      "roic": null
+    },
+    {
+      "year": 2024,
+      "period_end": "2024-12-31",
+      "available_on": "2026-04-25",
+      "revenue": 7565819017.28,
+      "net_income": 1805700655.26,
+      "deduct_net_income": 1392839113.19,
+      "ebit": 1932828551.12,
+      "tax_rate": 0.066515,
+      "ocf": 1816269732.77,
+      "capex": 128430788.07,
+      "da": null,
+      "working_capital": 929761341.3700001,
+      "invested_capital": 6035530211.4800005,
+      "equity": 12654178849.17,
+      "net_cash": 6618648637.69,
+      "net_margin": 0.2386655894273784,
+      "roe": 0.1482,
+      "roic": 0.33612746881164657
+    },
+    {
+      "year": 2025,
+      "period_end": "2025-12-31",
+      "available_on": "2026-10-24",
+      "revenue": 7955022614.76,
+      "net_income": 1481794880.13,
+      "deduct_net_income": 1168613796.79,
+      "ebit": 1684492195.65,
+      "tax_rate": 0.118941,
+      "ocf": 1502921715.79,
+      "capex": 128981496.52,
+      "da": null,
+      "working_capital": 1134915050.25,
+      "invested_capital": 12776355339.24,
+      "equity": 13355205506.86,
+      "net_cash": 578850167.62,
+      "net_margin": 0.1862716112686633,
+      "roe": 0.1142,
+      "roic": 0.1577871612503394
+    }
+  ],
+  "data_quality": {
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ],
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z"
+  }
+}

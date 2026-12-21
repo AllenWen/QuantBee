@@ -56,6 +56,7 @@ export function TrendBadge({ trend }: { trend: Trend }) {
     DETERIORATING: [TrendingDown, 'bg-loss-soft text-loss'],
     STABLE: [Minus, 'bg-[#eef3fc] text-[#536a98]'],
     INSUFFICIENT_DATA: [CircleAlert, 'bg-canvas text-muted'],
+    NOT_EVALUATED: [ShieldAlert, 'bg-[#fff0f0] text-loss'],
   } as const satisfies Record<Trend, readonly [LucideIcon, string]>;
   const [Symbol, style] = badges[trend];
   return <span className={`badge ${style}`}><Symbol size={15} strokeWidth={2.2} />{trends[trend]}</span>;

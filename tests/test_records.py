@@ -52,12 +52,18 @@ def base_world(root: Path) -> None:
     write(root / "financials" / "alpha.json", {
         "issuer_id": "alpha", "currency": "CNY", "unit": "UNIT",
         "financials": [
+            {"year": 2023, "period_end": "2023-12-31", "available_on": "2024-04-20",
+             "revenue": 900.0, "ocf": 100.0, "capex": 20.0, "ebit": 90.0, "tax_rate": 0.25,
+             "da": 30.0, "net_cash": 30.0, "net_income": 54.0, "deduct_net_income": 54.0,
+             "roic": 0.20, "roe": 0.18},
             {"year": 2024, "period_end": "2024-12-31", "available_on": "2025-04-20",
              "revenue": 1000.0, "ocf": 120.0, "capex": 20.0, "ebit": 100.0, "tax_rate": 0.25,
-             "da": 30.0, "net_cash": 40.0, "net_income": 60.0},
+             "da": 30.0, "net_cash": 40.0, "net_income": 60.0, "deduct_net_income": 60.0,
+             "roic": 0.20, "roe": 0.18},
             {"year": 2025, "period_end": "2025-12-31", "available_on": "2026-04-20",
              "revenue": 1100.0, "ocf": 140.0, "capex": 20.0, "ebit": 110.0, "tax_rate": 0.25,
-             "da": 30.0, "net_cash": 50.0, "net_income": 66.0},
+             "da": 30.0, "net_cash": 50.0, "net_income": 66.0, "deduct_net_income": 66.0,
+             "roic": 0.20, "roe": 0.18},
         ],
         "data_quality": {"sources": ["test"], "synced_at": "2026-12-01T00:00:00Z"},
     })

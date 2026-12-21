@@ -1,0 +1,247 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -691447000.0,
+      "equity": -681281000.0,
+      "invested_capital": null,
+      "net_cash": 323740000.0,
+      "net_income": -697837000.0,
+      "net_margin": -303.5393649412788,
+      "ocf": -49206000.0,
+      "period_end": "2021-12-31",
+      "revenue": 2299000.0,
+      "roe": 1.02430127950141,
+      "roic": -14.6730797535693,
+      "tax_rate": null,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -483238000.0,
+      "equity": -1094233000.0,
+      "invested_capital": null,
+      "net_cash": 280255000.0,
+      "net_income": -502452000.0,
+      "net_margin": -44.50022141528651,
+      "ocf": -100680000.0,
+      "period_end": "2022-12-31",
+      "revenue": 11291000.0,
+      "roe": 0.5659792037686,
+      "roic": -2.46768133665336,
+      "tax_rate": null,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -338900000.0,
+      "equity": -332138000.0,
+      "invested_capital": null,
+      "net_cash": 35494000.0,
+      "net_income": -359083000.0,
+      "net_margin": -5.343497023809523,
+      "ocf": -136872000.0,
+      "period_end": "2023-12-31",
+      "revenue": 67200000.0,
+      "roe": 0.50349172830911,
+      "roic": -1.0303865064915099,
+      "tax_rate": null,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -176533000.0,
+      "equity": -463653000.0,
+      "invested_capital": null,
+      "net_cash": 322621000.0,
+      "net_income": -198282000.0,
+      "net_margin": -1.6211297430321068,
+      "ocf": -146041000.0,
+      "period_end": "2024-12-31",
+      "revenue": 122311000.0,
+      "roe": 0.49832682199220996,
+      "roic": -0.66839933659642,
+      "tax_rate": -0.000262,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -292278000.0,
+      "equity": 97345000.0,
+      "invested_capital": null,
+      "net_cash": 84269000.0,
+      "net_income": -314861000.0,
+      "net_margin": -1.4308676703825056,
+      "ocf": -178030000.0,
+      "period_end": "2025-12-31",
+      "revenue": 220049000.0,
+      "roe": 1.71910523384693,
+      "roic": -1.1237249905422702,
+      "tax_rate": -0.000316,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "06681-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "脑动极光－Ｂ",
+  "name_en": "BrainAurora Medical Technology Limited",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.940837,
+      "average_roe": null,
+      "average_roic": -0.940837,
+      "cumulative_deduct_net_income": -872226000.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": -872226000.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -872,226,000.00 元为负。",
+        "value": -872226000.0
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = -94.1%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.940837
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -872,226,000.00 元为负。；近三年平均 ROIC = -94.1%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "其他医疗保健",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "06681.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年扣非累计 -872,226,000.00 元为负。；近三年平均 ROIC = -94.1%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 1595976650.0,
+      "price": 1.175,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年扣非累计 -872,226,000.00 元为负。；近三年平均 ROIC = -94.1%，低于 8%。",
+        "reason": "CUMULATIVE_DEDUCT_LOSS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 1358278000.0,
+      "ticker": "06681.HK"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 895290000.0,
+      "equity": 15219151000.0,
+      "invested_capital": null,
+      "net_cash": 5275692000.0,
+      "net_income": 723404000.0,
+      "net_margin": 0.09597328364790922,
+      "ocf": 1837680000.0,
+      "period_end": "2021-12-31",
+      "revenue": 7537556000.0,
+      "roe": 0.0494924689627,
+      "roic": 0.039392811684779996,
+      "tax_rate": 0.184449,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": -24190000.0,
+      "equity": 15731912000.0,
+      "invested_capital": null,
+      "net_cash": 3914976000.0,
+      "net_income": -146009000.0,
+      "net_margin": -0.02217409356829944,
+      "ocf": 302315000.0,
+      "period_end": "2022-12-31",
+      "revenue": 6584666000.0,
+      "roe": -0.00943482942734,
+      "roic": -0.00718358969747,
+      "tax_rate": -0.397079,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 1869365000.0,
+      "equity": 17702711000.0,
+      "invested_capital": null,
+      "net_cash": 4273076000.0,
+      "net_income": 1554131000.0,
+      "net_margin": 0.13064047778441665,
+      "ocf": 4003442000.0,
+      "period_end": "2023-12-31",
+      "revenue": 11896244000.0,
+      "roe": 0.09296536706874,
+      "roic": 0.06626011370155,
+      "tax_rate": 0.155434,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 2423498000.0,
+      "equity": 20001471000.0,
+      "invested_capital": null,
+      "net_cash": 6599250000.0,
+      "net_income": 1974356000.0,
+      "net_margin": 0.1138568566433877,
+      "ocf": 2969875000.0,
+      "period_end": "2024-12-31",
+      "revenue": 17340686000.0,
+      "roe": 0.10472875396156,
+      "roic": 0.07248398086313,
+      "tax_rate": 0.170805,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 3137381000.0,
+      "equity": 22555015000.0,
+      "invested_capital": null,
+      "net_cash": 5851055000.0,
+      "net_income": 2371234000.0,
+      "net_margin": 0.12225402208779675,
+      "ocf": 4310911000.0,
+      "period_end": "2025-12-31",
+      "revenue": 19395959000.0,
+      "roe": 0.11143937025252,
+      "roic": 0.07501813457991,
+      "tax_rate": 0.202548,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "00780-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "同程旅行",
+  "name_en": "Tongcheng Travel Holdings Limited",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.071254,
+      "average_roe": null,
+      "average_roic": 0.071254,
+      "cumulative_deduct_net_income": 5899721000.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": 5899721000.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = 7.1%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.071254
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年平均 ROIC = 7.1%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "旅游及消闲设施",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "00780.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年平均 ROIC = 7.1%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 20306144222.25,
+      "price": 8.625,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年平均 ROIC = 7.1%，低于 8%。",
+        "reason": "LOW_AVERAGE_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 2354335562.0,
+      "ticker": "00780.HK"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "600596-sh",
+  "issuer_name": "新安股份",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 10716000000.0,
+  "price": 7.94,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "600596-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.009267,
+      "average_roe": 0.009267,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -151566120.27,
+      "cumulative_fcf": -2796338741.77,
+      "cumulative_net_income": 332396388.75,
+      "cumulative_ocf": 1745723130.01,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 5.251932,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -151,566,120.27 元为负。",
+        "value": -151566120.27
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -2,796,338,741.77 元 ≤ 0。",
+        "threshold": 0,
+        "value": -2796338741.77
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 0.9%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.009267
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -151,566,120.27 元为负。；近三年累计自由现金流 -2,796,338,741.77 元 ≤ 0。；近三年平均 ROE = 0.9%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 1349622166.2468512,
+  "ticker": "600596.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

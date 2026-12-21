@@ -1,0 +1,70 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "600429-sh",
+  "issuer_name": "三元股份",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 6095000000.0,
+  "price": 4.07,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "600429-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.004037,
+      "average_roe": 0.004037,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -212540892.9,
+      "cumulative_fcf": 536658723.6,
+      "cumulative_net_income": 72154029.43,
+      "cumulative_ocf": 931158564.39,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 12.90515,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -212,540,892.90 元为负。",
+        "value": -212540892.9
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 0.4%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.004037
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -212,540,892.90 元为负。；近三年平均 ROE = 0.4%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 1497542997.5429974,
+  "ticker": "600429.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

@@ -1,0 +1,77 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "688081-sh",
+  "issuer_name": "兴图新科",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 2218000000.0,
+  "price": 21.53,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "688081-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.152733,
+      "average_roe": -0.152733,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -222253460.47,
+      "cumulative_fcf": -95960243.27,
+      "cumulative_net_income": -216253265.23,
+      "cumulative_ocf": -80909477.18,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -222,253,460.47 元为负。",
+        "value": -222253460.47
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -95,960,243.27 元 ≤ 0。",
+        "threshold": 0,
+        "value": -95960243.27
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -15.3%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.152733
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -222,253,460.47 元为负。；近三年累计自由现金流 -95,960,243.27 元 ≤ 0。；近三年平均 ROE = -15.3%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 103019043.1955411,
+  "ticker": "688081.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

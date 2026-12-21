@@ -1,0 +1,78 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "HKD",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "HKEX",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "603083-sh",
+  "issuer_name": "剑桥科技",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "HK_CONNECT",
+  "market_cap": 6649813800.0,
+  "price": 59.85,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "603083-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.067667,
+      "average_roe": 0.067667,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 496546708.95,
+      "cumulative_fcf": -1233046512.86,
+      "cumulative_net_income": 525184612.41,
+      "cumulative_ocf": 234263261.06,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.446059,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = 44.6%，低于 70%。",
+        "threshold": 0.7,
+        "value": 0.446059
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -1,233,046,512.86 元 ≤ 0。",
+        "threshold": 0,
+        "value": -1233046512.86
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 6.8%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.067667
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 44.6%，低于 70%。；近三年累计自由现金流 -1,233,046,512.86 元 ≤ 0。；近三年平均 ROE = 6.8%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 111108000.0,
+  "ticker": "06166.HK",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

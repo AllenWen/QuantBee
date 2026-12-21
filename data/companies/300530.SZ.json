@@ -1,0 +1,77 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "300530-sz",
+  "issuer_name": "领湃科技",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 3386000000.0,
+  "price": 19.69,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "300530-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -18.226,
+      "average_roe": -18.226,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -770592071.59,
+      "cumulative_fcf": -470248689.53,
+      "cumulative_net_income": -725272216.71,
+      "cumulative_ocf": -207479315.46,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -770,592,071.59 元为负。",
+        "value": -770592071.59
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -470,248,689.53 元 ≤ 0。",
+        "threshold": 0,
+        "value": -470248689.53
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -1822.6%，低于 8%。",
+        "threshold": 0.08,
+        "value": -18.226
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -770,592,071.59 元为负。；近三年累计自由现金流 -470,248,689.53 元 ≤ 0。；近三年平均 ROE = -1822.6%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 171965464.70289487,
+  "ticker": "300530.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

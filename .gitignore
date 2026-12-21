@@ -8,6 +8,9 @@ __pycache__/
 # 原始抓取缓存、失败日志与同步状态（不提交）
 data/cache/
 
+# 证据原文只在本地归档；Git 仅保留 SHA-256 与报告摘要引用，防止仓库体积膨胀
+data/sources/*.pdf
+
 # 前端构建产物与构建期同步的数据副本
 web/node_modules/
 web/.next/

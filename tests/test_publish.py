@@ -246,7 +246,7 @@ def test_insufficient_financials_is_honest(world):
     index = load(world / "index.json")
     entry = next(item for item in index["companies"] if item["issuer_id"] == "alpha")
     assert entry["securities"][0]["screen_bucket"] == "INSUFFICIENT_DATA"
-    assert entry["marginal_trend"] == "INSUFFICIENT_DATA"
+    assert entry["marginal_trend"] == "NOT_EVALUATED"
 
 
 # ---------------------------------------------------------------------------
@@ -391,6 +391,42 @@ def test_candidate_when_only_task_exists(world):
     untracked = next(item for item in load(world / "index.json")["companies"]
                      if item["issuer_id"] == "beta")
     assert untracked["excellence_status"] == "NOT_TRACKED"
+
+
+# ---------------------------------------------------------------------------
+# 商业质量闸门：差生意不计算趋势 / DCF，原因进入全市场目录
+# ---------------------------------------------------------------------------
+def test_quality_gate_skip_is_published_without_valuation(world):
+    assert run(world) == 0
+    index = load(world / "index.json")
+    alpha = next(item for item in index["companies"] if item["issuer_id"] == "alpha")
+    beta = next(item for item in index["companies"] if item["issuer_id"] == "beta")
+    assert alpha["quality_gate"]["status"] == "PASS"
+    assert alpha["securities"][0]["valuation_status"] == "OK"
+    assert beta["quality_gate"]["status"] == "FAIL"
+    assert beta["marginal_trend"] == "NOT_EVALUATED"
+    assert beta["securities"][0]["screen_bucket"] == "SKIPPED_QUALITY_GATE"
+    assert beta["securities"][0]["quality_reason"] == "SPECIAL_INDUSTRY"
+    assert beta["securities"][0]["conservative_dcf"] is None
+    assert index["counts"]["quality_pass"] == 1
+    assert index["counts"]["quality_failed"] == 1
+    assert index["counts"]["quality_skip_reasons"] == {"SPECIAL_INDUSTRY": 1}
+
+
+def test_quality_failure_never_calls_trend_or_dcf(world, monkeypatch):
+    issuer = load(world / "issuers" / "alpha.json")
+    issuer["sector"] = "房地产开发"
+    write(world / "issuers" / "alpha.json", issuer)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("差生意不应进入精细计算")
+
+    monkeypatch.setattr(publish.math_dcf, "analyze_trend", forbidden)
+    monkeypatch.setattr(publish.math_dcf, "value_company", forbidden)
+    assert run(world) == 0
+    public = load(world / "public" / "companies" / "alpha.json")
+    assert public["marginal_trend"] == "NOT_EVALUATED"
+    assert public["valuations"][0]["screen"]["conservative_dcf"] is None
 
 
 # ---------------------------------------------------------------------------

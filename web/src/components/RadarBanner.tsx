@@ -1,4 +1,4 @@
-import { Building2, CalendarClock, CalendarDays, Info, ScanSearch, TrendingDown, TrendingUp } from 'lucide-react';
+import { Building2, CalendarClock, CalendarDays, Info, ScanSearch, ShieldAlert, ShieldCheck } from 'lucide-react';
 import type { MarketIndex } from '@/lib/types';
 import { number, percent } from '@/lib/format';
 import { AsOf } from './Common';
@@ -7,10 +7,10 @@ export function RadarBanner({ index }: { index: MarketIndex }) {
   const { counts, as_of, thresholds, research_deadline: deadline, coverage } = index;
   const stats = [
     { label: '覆盖发行主体', value: counts.issuers, icon: Building2, color: '#f8fafc' },
-    { label: '深度低估证券', value: counts.deep_value_securities ?? 0, icon: ScanSearch, color: '#ffcb44',
-      note: `≥ ${percent(thresholds.deep_value, false, '%', 0)}` },
-    { label: '经营变好', value: counts.by_trend?.IMPROVING ?? 0, icon: TrendingUp, color: '#52d7b3' },
-    { label: '经营变差', value: counts.by_trend?.DETERIORATING ?? 0, icon: TrendingDown, color: '#ff8387' },
+    { label: '通过质量闸门', value: counts.quality_pass ?? 0, icon: ShieldCheck, color: '#52d7b3' },
+    { label: '差生意极速跳过', value: counts.quality_failed ?? 0, icon: ShieldAlert, color: '#ff8387' },
+    { label: '变好/走平深折证券', value: counts.good_business_deep_value_securities ?? 0,
+      icon: ScanSearch, color: '#ffcb44', note: `≥ ${percent(thresholds.deep_value, false, '%', 0)}` },
   ];
   return (
     <section className="radar-banner" aria-label="市场概览">
@@ -30,6 +30,7 @@ export function RadarBanner({ index }: { index: MarketIndex }) {
       <div className="banner-meta">
         <span><CalendarDays size={14} />最近价格日 {as_of ?? '—'}</span>
         <span><CalendarClock size={14} />最近研究截止 {deadline ?? '—'}</span>
+        <span>质量证据不足 {number(counts.quality_insufficient_data ?? 0, 0)} 家（不冒充好生意）</span>
         <span>{coverage}</span>
         <span className="banner-basis">
           <Info size={14} />未标注「已复核研究」的估值均为数学初筛（qb-dcf-v1），不是研究结论

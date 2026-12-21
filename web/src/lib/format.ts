@@ -6,7 +6,8 @@ import type {
 export const markets: Record<Market, string> = { A_SHARE: '沪深 A 股', HK_CONNECT: '港股通' };
 export const tracks: Record<Track, string> = { GIANT: '阳光巨头', STONE: '石头下金子', OTHER: '其他' };
 export const trends: Record<Trend, string> = {
-  IMPROVING: '经营变好', STABLE: '经营走平', DETERIORATING: '经营变差', INSUFFICIENT_DATA: '数据不足',
+  IMPROVING: '经营变好', STABLE: '经营走平', DETERIORATING: '经营变差',
+  INSUFFICIENT_DATA: '数据不足', NOT_EVALUATED: '质量闸门未评估',
 };
 export const research: Record<Research, string> = {
   UNRESEARCHED: '未研究', RESEARCHED: '已复核研究', DISPUTED: '有实质争议',
@@ -35,6 +36,13 @@ export const claimKinds: Record<ClaimKind, string> = {
 };
 export const stances: Record<'SUPPORT' | 'OPPOSE', string> = { SUPPORT: '支持', OPPOSE: '相反' };
 const reasons: Record<string, string> = {
+  SPECIAL_INDUSTRY: '特殊行业：银行 / 保险 / 券商 / 多元金融 / 房地产开发等',
+  ST_RISK: 'ST/*ST 风险警示',
+  CUMULATIVE_DEDUCT_LOSS: '近三年扣非净利润累计为负',
+  LOW_CASH_CONVERSION: '累计经营现金流低于净利润的 70%',
+  NON_POSITIVE_CUMULATIVE_FCF: '累计自由现金流不为正',
+  LOW_AVERAGE_RETURNS: '近三年平均 ROIC / ROE 低于 8%',
+  quality_data_insufficient: '商业质量证据不足，未进入精细估值',
   financial_or_reit: '金融、地产或 REIT 行业不适用现金流折现估值',
   non_positive_owner_earnings: '所有者收益非正',
   non_positive_conservative_dcf: '保守估值非正',
@@ -78,6 +86,7 @@ export function tone(n: Metric | undefined) {
 
 type Priceable = Pick<Entry, 'is_financial_or_reit' | 'valuation_status' | 'valuation_reason' | 'margin_of_safety'>;
 export const notApplicable = (c: Priceable) => c.is_financial_or_reit || c.valuation_status === 'VALUATION_NOT_APPLICABLE';
+export const qualitySkipped = (c: Priceable) => c.valuation_status === 'SKIPPED_QUALITY_GATE';
 export const margin = (c: Priceable) => !notApplicable(c) && c.valuation_status === 'OK' ? c.margin_of_safety : null;
 
 export function valuationIssue(c: Priceable) {

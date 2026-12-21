@@ -1,15 +1,28 @@
 // Views of the published JSON documents (engine.publish output, schema 3.0).
 // Nullable measurements stay nullable. 初筛（SCREEN）与研究结论（RESEARCH）分开建模，
 // 两者不合成任何综合分。
-export type Trend = 'IMPROVING' | 'STABLE' | 'DETERIORATING' | 'INSUFFICIENT_DATA';
+export type Trend = 'IMPROVING' | 'STABLE' | 'DETERIORATING' | 'INSUFFICIENT_DATA' | 'NOT_EVALUATED';
 export type Track = 'GIANT' | 'STONE' | 'OTHER';
 export type Market = 'A_SHARE' | 'HK_CONNECT';
 export type Research = 'UNRESEARCHED' | 'RESEARCHED' | 'DISPUTED';
 export type Excellence =
   | 'CANDIDATE' | 'EVIDENCE_SUPPORTED' | 'DISPUTED' | 'FALSIFIED'
   | 'OUTDATED' | 'INSUFFICIENT_DATA' | 'NOT_APPLICABLE' | 'NOT_TRACKED';
-export type ValuationStatus = 'OK' | 'INSUFFICIENT_DATA' | 'VALUATION_NOT_APPLICABLE';
+export type ValuationStatus = 'OK' | 'INSUFFICIENT_DATA' | 'VALUATION_NOT_APPLICABLE' | 'SKIPPED_QUALITY_GATE';
 export type Metric = number | null;
+
+export interface QualityGate {
+  method: 'qb-quality-gate-v1';
+  status: 'PASS' | 'FAIL' | 'INSUFFICIENT_DATA';
+  passed: boolean;
+  skipped: boolean;
+  window_years: number;
+  periods: string[];
+  metrics: Record<string, number | string | null>;
+  reasons: { code: string; category: string; detail: string; value?: Metric; threshold?: Metric }[];
+  gaps: string[];
+  summary: string;
+}
 
 /** 索引里的证券行：价格与初筛估值按证券分别计算，不同币种不合并。 */
 export interface Quote {
@@ -30,8 +43,9 @@ export interface Quote {
   valuation_basis: 'SCREEN';
   /** 已通过独立复核的研究估值相对当前价格的折价；无已复核研究时为 null。 */
   research_margin_of_safety: Metric;
-  screen_bucket: 'DEEP_VALUE' | 'MODEST' | 'NOT_CHEAP' | 'NOT_APPLICABLE' | 'INSUFFICIENT_DATA';
+  screen_bucket: 'DEEP_VALUE' | 'MODEST' | 'NOT_CHEAP' | 'NOT_APPLICABLE' | 'INSUFFICIENT_DATA' | 'SKIPPED_QUALITY_GATE';
   screening_reason: string;
+  quality_reason: string | null;
 }
 
 /** 索引里的发行主体条目：同一公司多个上市地点只出现一次。 */
@@ -42,6 +56,7 @@ export interface IssuerEntry {
   sector: string;
   track: Track;
   is_financial_or_reit: boolean;
+  quality_gate: QualityGate;
   marginal_trend: Trend;
   trend_score: Metric;
   research_status: Research;
@@ -74,6 +89,14 @@ export interface MarketIndex {
     by_trend?: Partial<Record<Trend, number>>;
     by_research_status?: Partial<Record<Research, number>>;
     by_excellence_status?: Partial<Record<Excellence, number>>;
+    quality_pass?: number;
+    quality_failed?: number;
+    quality_insufficient_data?: number;
+    quality_skip_reasons?: Record<string, number>;
+    quality_primary_skip_reasons?: Record<string, number>;
+    good_business_deep_value_securities?: number;
+    improving_deep_value_securities?: number;
+    stable_deep_value_securities?: number;
   };
   companies: IssuerEntry[];
   rejected: { path: string; reason: string }[];
@@ -128,11 +151,13 @@ export interface ScreenValuation {
   period: string | null;
   owner_earnings: Metric;
   net_cash: Metric;
-  discount_rate: number;
-  base_growth_rate: number;
+  discount_rate: Metric;
+  base_growth_rate: Metric;
   conservative_dcf: Metric;
   base_dcf: Metric;
   margin_of_safety: Metric;
+  quality_gate_status?: QualityGate['status'];
+  quality_summary?: string;
 }
 
 /** 已复核研究估值：数字冻结自研究文件，折价按当前价格重算。 */
@@ -259,6 +284,7 @@ export interface PublicIssuer {
   name_en: string | null;
   sector: string;
   is_financial_or_reit: boolean;
+  quality_gate: QualityGate;
   financial_currency: string | null;
   marginal_trend: Trend;
   trend_signals: Signals;
@@ -288,6 +314,7 @@ export interface SecurityPointer {
   currency: string;
   track: Track;
   is_financial_or_reit: boolean;
+  quality_gate: QualityGate;
   marginal_trend: Trend;
   price: Metric;
   price_date: string | null;

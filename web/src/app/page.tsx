@@ -7,7 +7,7 @@ import {
   LayoutGrid, List, ShieldAlert,
 } from 'lucide-react';
 import { flatten, useCompany, useIndex } from '@/lib/data';
-import { companyUrl, margin, notApplicable, number, percent, tone, tracks, trends, valuationIssue } from '@/lib/format';
+import { companyUrl, margin, notApplicable, number, percent, qualitySkipped, tone, tracks, trends, valuationIssue } from '@/lib/format';
 import type { Entry, MarketIndex, Track } from '@/lib/types';
 import { CashFlowChart } from '@/components/CashFlowChart';
 import {
@@ -27,13 +27,15 @@ export default function RadarPage() {
 
 function Radar({ index }: { index: MarketIndex }) {
   const [track, setTrack] = useState<Track | ''>('');
+  const [quality, setQuality] = useState('PASS');
   const [trend, setTrend] = useState('');
   const [sort, setSort] = useState('desc');
   const [table, setTable] = useState(false);
   const [page, setPage] = useState(1);
   const pageSize = table ? 20 : 10;
   const results = useMemo(() => flatten(index)
-    .filter(c => (!track || c.track === track) && (!trend || c.marginal_trend === trend))
+    .filter(c => (!quality || c.quality_gate.status === quality)
+      && (!track || c.track === track) && (!trend || c.marginal_trend === trend))
     .sort((a, b) => {
       const byTicker = a.ticker.localeCompare(b.ticker);
       if (sort === 'ticker') return byTicker;
@@ -42,7 +44,7 @@ function Radar({ index }: { index: MarketIndex }) {
       // A missing valuation is never a 0% discount, in either sort direction.
       if (left == null || right == null) return Number(left == null) - Number(right == null) || byTicker;
       return (sort === 'desc' ? right - left : left - right) || byTicker;
-    }), [index, track, trend, sort]);
+    }), [index, quality, track, trend, sort]);
   const excluded = index.companies.filter(i => !i.recommendable).length;
   const visible = results.slice((page - 1) * pageSize, page * pageSize);
 
@@ -58,6 +60,13 @@ function Radar({ index }: { index: MarketIndex }) {
             </button>
           ))}
         </div>
+        <Select label="商业质量" value={quality} icon={ShieldAlert}
+          onChange={v => { setQuality(v); setPage(1); }} className="quality-select">
+          <option value="PASS">仅看好生意</option>
+          <option value="FAIL">差生意 · 已跳过</option>
+          <option value="INSUFFICIENT_DATA">质量证据不足</option>
+          <option value="">全部质量状态</option>
+        </Select>
         <Select label="经营趋势" value={trend} icon={Activity}
           onChange={v => { setTrend(v); setPage(1); }} className="trend-select">
           <option value="">全部趋势</option>
@@ -78,7 +87,7 @@ function Radar({ index }: { index: MarketIndex }) {
       {visible.length === 0 ? (
         <div className="panel">
           <Empty title="没有符合条件的公司">
-            <button className="btn" onClick={() => { setTrack(''); setTrend(''); setPage(1); }}>清空筛选</button>
+            <button className="btn" onClick={() => { setTrack(''); setQuality('PASS'); setTrend(''); setPage(1); }}>清空筛选</button>
           </Empty>
         </div>
       ) : table ? (
@@ -113,7 +122,7 @@ function RadarCard({ company: c }: { company: Entry }) {
   const { data, error, retry } = useCompany(c.ticker);
   const discount = margin(c);
   const issue = valuationIssue(c);
-  const excluded = notApplicable(c);
+  const excluded = notApplicable(c) || qualitySkipped(c);
   // 未有已复核研究时，卡片展示的是数学初筛，不是研究结论。
   const screenOnly = c.research_status === 'UNRESEARCHED' || c.research_margin_of_safety == null;
   return (
@@ -143,7 +152,9 @@ function RadarCard({ company: c }: { company: Entry }) {
             </span>
           </div>
           {discount == null ? (
-            <p className="mt-2 text-lg font-semibold text-secondary">{excluded ? '估值不适用' : '数据不足'}</p>
+            <p className="mt-2 text-lg font-semibold text-secondary">
+              {qualitySkipped(c) ? '差生意 · 已跳过' : excluded ? '估值不适用' : '数据不足'}
+            </p>
           ) : <p className={`discount ${tone(discount)}`}>{percent(discount, true)}</p>}
           <p className="mt-1 text-xs text-muted">
             {screenOnly ? '数学初筛 · 非研究结论' : `已复核研究折价 ${percent(c.research_margin_of_safety, true)}`}

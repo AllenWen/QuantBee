@@ -1,0 +1,72 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "300013-sz",
+  "issuer_name": "新宁物流",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 1854000000.0,
+  "price": 3.32,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "300013-sz",
+  "quality_gate": {
+    "gaps": [
+      "近三年 ROIC 与 ROE 均不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": null,
+      "average_roe": null,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -229826178.06,
+      "cumulative_fcf": -254544210.69,
+      "cumulative_net_income": -255969322.9,
+      "cumulative_ocf": -221322778.03,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": null,
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -229,826,178.06 元为负。",
+        "value": -229826178.06
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -254,544,210.69 元 ≤ 0。",
+        "threshold": 0,
+        "value": -254544210.69
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -229,826,178.06 元为负。；近三年累计自由现金流 -254,544,210.69 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 558433734.939759,
+  "ticker": "300013.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "CUMULATIVE_DEDUCT_LOSS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

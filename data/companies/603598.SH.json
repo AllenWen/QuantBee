@@ -1,0 +1,71 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "603598-sh",
+  "issuer_name": "引力传媒",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 5026000000.0,
+  "price": 18.6,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "603598-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.091133,
+      "average_roe": 0.091133,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 33964105.65,
+      "cumulative_fcf": -255772171.51,
+      "cumulative_net_income": 47060386.89,
+      "cumulative_ocf": -251876906.28,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": -5.352206,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "LOW_CASH_CONVERSION",
+        "detail": "累计经营现金流 / 净利润 = -535.2%，低于 70%。",
+        "threshold": 0.7,
+        "value": -5.352206
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -255,772,171.51 元 ≤ 0。",
+        "threshold": 0,
+        "value": -255772171.51
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = -535.2%，低于 70%。；近三年累计自由现金流 -255,772,171.51 元 ≤ 0。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 270215053.76344085,
+  "ticker": "603598.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

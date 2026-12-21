@@ -1,0 +1,211 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-04-12",
+      "capex": 210688027.73,
+      "da": null,
+      "deduct_net_income": -410186284.63,
+      "ebit": 37017579.510000005,
+      "equity": 2200363517.24,
+      "invested_capital": 1833388153.2899997,
+      "net_cash": 366975363.95,
+      "net_income": -106488625.88,
+      "net_margin": -0.07202084163425204,
+      "ocf": 103548849.1,
+      "period_end": "2023-12-31",
+      "revenue": 1478580692.25,
+      "roe": -0.0504,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 291025996.48999995,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-04-11",
+      "capex": 175581383.77,
+      "da": null,
+      "deduct_net_income": -1194655379.91,
+      "ebit": -1385435213.1699998,
+      "equity": 590376967.75,
+      "invested_capital": 260752568.02999997,
+      "net_cash": 329624399.72,
+      "net_income": -1525200923.81,
+      "net_margin": -1.5395161788427048,
+      "ocf": -17552031.29,
+      "period_end": "2024-12-31",
+      "revenue": 990701458.53,
+      "roe": -1.1787999999999998,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 313856223.9,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-27",
+      "capex": 143248350.62,
+      "da": null,
+      "deduct_net_income": -470241853.58,
+      "ebit": -215984757.46000004,
+      "equity": 119911254.41,
+      "invested_capital": -226251025.13000003,
+      "net_cash": 346162279.54,
+      "net_income": -429990843.42,
+      "net_margin": -0.5173244767068341,
+      "ocf": 79804333.83,
+      "period_end": "2025-12-31",
+      "revenue": 831182097.08,
+      "roe": -1.4165999999999999,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 206291925.01999998,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "000566-sz",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "海南海药",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.881933,
+      "average_roe": -0.881933,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -2075083518.12,
+      "cumulative_fcf": -363716610.48,
+      "cumulative_net_income": -2061680393.11,
+      "cumulative_ocf": 165801151.64,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -2,075,083,518.12 元为负。",
+        "value": -2075083518.12
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -363,716,610.48 元 ≤ 0。",
+        "threshold": 0,
+        "value": -363716610.48
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -88.2%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.881933
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年扣非累计 -2,075,083,518.12 元为负。；近三年累计自由现金流 -363,716,610.48 元 ≤ 0。；近三年平均 ROE = -88.2%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "化学制药",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "market": "A_SHARE",
+      "ticker": "000566.SZ",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年扣非累计 -2,075,083,518.12 元为负。；近三年累计自由现金流 -363,716,610.48 元 ≤ 0。；近三年平均 ROE = -88.2%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 4878000000.0,
+      "price": 3.76,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年扣非累计 -2,075,083,518.12 元为负。；近三年累计自由现金流 -363,716,610.48 元 ≤ 0。；近三年平均 ROE = -88.2%，低于 8%。",
+        "reason": "CUMULATIVE_DEDUCT_LOSS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 1297340425.531915,
+      "ticker": "000566.SZ"
+    }
+  ]
+}

@@ -70,6 +70,16 @@ MIN_RATE_SPREAD = 0.005  # 基准增长率必须 ≤ 折现率 − 0.5 个百分
 GAP_MATERIALITY = 0.005   # Δ(OCF−CapEx) / 营业收入 的实质性阈值
 WC_MATERIALITY = 0.02     # Δ(营运资本/营业收入) 的实质性阈值
 
+# 商业质量前置闸门（qb-quality-gate-v1）：只做数学初筛，不含模型判断。
+QUALITY_METHOD = "qb-quality-gate-v1"
+QUALITY_WINDOW_YEARS = 3
+MIN_OCF_TO_NET_INCOME = 0.70
+MIN_AVERAGE_RETURNS = 0.08
+SPECIAL_INDUSTRY_KEYWORDS = (
+    "银行", "保险", "证券", "券商", "信托", "期货", "多元金融", "资本市场服务",
+    "货币金融服务", "房地产开发", "房地产", "REIT",
+)
+
 
 # ---------------------------------------------------------------------------
 # 小工具
@@ -138,6 +148,151 @@ def margin_of_safety(market_cap: float | None, conservative_value: float | None)
     if mc is None or cv is None or mc <= 0 or cv <= 0:
         return None
     return 1.0 - mc / cv
+
+
+# ---------------------------------------------------------------------------
+# 1.5) 商业质量前置闸门（差生意极速跳过）
+# ---------------------------------------------------------------------------
+def _annual_roic(row: Mapping[str, Any], previous: Mapping[str, Any] | None) -> float | None:
+    """优先用同步层显式 ROIC；缺失时用 NOPAT / 平均投入资本复算。"""
+    explicit = _num(row.get("roic"))
+    if explicit is not None:
+        return explicit
+    if not previous:
+        return None
+    ebit, tax = _num(row.get("ebit")), _num(row.get("tax_rate"))
+    ic, prior_ic = _num(row.get("invested_capital")), _num(previous.get("invested_capital"))
+    if None in (ebit, tax, ic, prior_ic) or ic is None or prior_ic is None or ic <= prior_ic:
+        return None
+    return ebit * (1.0 - tax) / ((ic + prior_ic) / 2.0)
+
+
+def assess_business_quality(issuer: Mapping[str, Any], financials_doc: Mapping[str, Any] | None,
+                            *, as_of: str | None = None) -> dict:
+    """纯数学商业质量初筛；FAIL 直接跳过，INSUFFICIENT_DATA 绝不冒充通过。
+
+    规则固定为最近三个连续财年：特殊行业 / ST / 三年扣非累计为负 /
+    累计 OCF < 70% 累计净利润 / 累计 FCF ≤ 0 / 三年平均 ROIC（或 ROE）< 8%。
+    港股同步源未提供扣非口径时，显式使用 reported_net_income_proxy，绝不静默冒充。
+    """
+    rows = sorted((financials_doc or {}).get("financials") or [], key=lambda r: r["period_end"])
+    if as_of:
+        rows = [r for r in rows if r["period_end"] <= as_of and r.get("available_on", as_of) <= as_of]
+    recent = rows[-QUALITY_WINDOW_YEARS:]
+    periods = [f"FY{r['year']}" for r in recent]
+    reasons: list[dict] = []
+    gaps: list[str] = []
+
+    sector = str(issuer.get("sector") or "")
+    name = str(issuer.get("name") or "")
+    special = bool(issuer.get("is_financial_or_reit")) or any(k in sector for k in SPECIAL_INDUSTRY_KEYWORDS)
+    st_risk = bool(issuer.get("is_st")) or name.upper().startswith(("ST", "*ST", "SST", "S*ST"))
+    if special:
+        reasons.append({"code": "SPECIAL_INDUSTRY", "category": "special_industry",
+                        "detail": f"特殊行业：{sector or '金融/地产/REIT'}，不使用通用 DCF。"})
+    if st_risk:
+        reasons.append({"code": "ST_RISK", "category": "survival_loss",
+                        "detail": "证券简称或主体标记包含 ST/*ST 风险警示。"})
+
+    metrics: dict[str, Any] = {
+        "window_years": QUALITY_WINDOW_YEARS,
+        "deduct_net_income_basis": None,
+        "cumulative_net_income": None,
+        "cumulative_deduct_net_income": None,
+        "cumulative_ocf": None,
+        "ocf_to_net_income": None,
+        "cumulative_fcf": None,
+        "average_roic": None,
+        "average_roe": None,
+        "return_metric": None,
+        "average_returns": None,
+    }
+
+    if len(recent) < QUALITY_WINDOW_YEARS:
+        gaps.append(f"仅 {len(recent)} 个年度，不足 {QUALITY_WINDOW_YEARS} 年。")
+    elif any(b["year"] - a["year"] != 1 for a, b in zip(recent, recent[1:])):
+        gaps.append("最近年度不连续，不能把缺失年份当作零。")
+
+    if not gaps:
+        ni_vals = [_num(r.get("net_income")) for r in recent]
+        deduct_vals = [_num(r.get("deduct_net_income")) for r in recent]
+        ocf_vals = [_num(r.get("ocf")) for r in recent]
+        capex_vals = [_num(r.get("capex")) for r in recent]
+        if any(v is None for v in ni_vals):
+            gaps.append("净利润序列不完整。")
+        if any(v is None for v in ocf_vals):
+            gaps.append("经营现金流序列不完整。")
+        if any(v is None for v in capex_vals):
+            gaps.append("资本开支序列不完整。")
+        if all(v is not None for v in deduct_vals):
+            metrics["deduct_net_income_basis"] = "reported_deduct_net_income"
+        elif all(v is not None for v in ni_vals):
+            metrics["deduct_net_income_basis"] = "reported_net_income_proxy"
+            deduct_vals = ni_vals
+        else:
+            gaps.append("扣非净利润不可得，且无净利润代理可显式标注。")
+
+        if not any("净利润序列" in gap or "扣非净利润" in gap for gap in gaps):
+            metrics["cumulative_net_income"] = round(sum(ni_vals), 2)
+            metrics["cumulative_deduct_net_income"] = round(sum(deduct_vals), 2)
+            if sum(deduct_vals) < 0:
+                reasons.append({"code": "CUMULATIVE_DEDUCT_LOSS", "category": "survival_loss",
+                                "detail": f"近三年扣非累计 {sum(deduct_vals):,.2f} 元为负。",
+                                "value": round(sum(deduct_vals), 2)})
+
+        if not any("现金流序列" in gap or "资本开支序列" in gap for gap in gaps):
+            ocf_sum, fcf_sum = sum(ocf_vals), sum(v - c for v, c in zip(ocf_vals, capex_vals))
+            metrics["cumulative_ocf"] = round(ocf_sum, 2)
+            metrics["cumulative_fcf"] = round(fcf_sum, 2)
+            if all(v is not None for v in ni_vals) and sum(ni_vals) > 0:
+                ratio = ocf_sum / sum(ni_vals)
+                metrics["ocf_to_net_income"] = _round(ratio)
+                if ratio < MIN_OCF_TO_NET_INCOME:
+                    reasons.append({"code": "LOW_CASH_CONVERSION", "category": "cash_quality",
+                                    "detail": f"累计经营现金流 / 净利润 = {ratio:.1%}，低于 70%。",
+                                    "value": _round(ratio), "threshold": MIN_OCF_TO_NET_INCOME})
+            if fcf_sum <= 0:
+                reasons.append({"code": "NON_POSITIVE_CUMULATIVE_FCF", "category": "cash_quality",
+                                "detail": f"近三年累计自由现金流 {fcf_sum:,.2f} 元 ≤ 0。",
+                                "value": round(fcf_sum, 2), "threshold": 0})
+
+        by_year = {r["year"]: r for r in rows}
+        roic_vals = [_annual_roic(r, by_year.get(r["year"] - 1)) for r in recent]
+        roe_vals = [_num(r.get("roe")) for r in recent]
+        if all(v is not None for v in roic_vals):
+            metrics["return_metric"] = "ROIC"
+            metrics["average_roic"] = _round(sum(roic_vals) / len(roic_vals))
+            metrics["average_returns"] = metrics["average_roic"]
+        elif all(v is not None for v in roe_vals):
+            metrics["return_metric"] = "ROE"
+            metrics["average_roe"] = _round(sum(roe_vals) / len(roe_vals))
+            metrics["average_returns"] = metrics["average_roe"]
+        else:
+            gaps.append("近三年 ROIC 与 ROE 均不完整。")
+        if metrics["average_returns"] is not None and metrics["average_returns"] < MIN_AVERAGE_RETURNS:
+            reasons.append({"code": "LOW_AVERAGE_RETURNS", "category": "returns",
+                            "detail": f"近三年平均 {metrics['return_metric']} = {metrics['average_returns']:.1%}，低于 8%。",
+                            "value": metrics["average_returns"], "threshold": MIN_AVERAGE_RETURNS})
+
+    status = "FAIL" if reasons else ("INSUFFICIENT_DATA" if gaps else "PASS")
+    if status == "PASS":
+        summary = "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。"
+    elif status == "FAIL":
+        summary = "极速跳过：" + "；".join(item["detail"] for item in reasons)
+    else:
+        summary = "质量证据不足，不进入精细估值：" + "；".join(gaps)
+    return {
+        "method": QUALITY_METHOD,
+        "status": status,
+        "passed": status == "PASS",
+        "skipped": status == "FAIL",
+        "window_years": QUALITY_WINDOW_YEARS,
+        "periods": periods,
+        "metrics": metrics,
+        "reasons": reasons,
+        "gaps": gaps,
+        "summary": summary,
+    }
 
 
 # ---------------------------------------------------------------------------

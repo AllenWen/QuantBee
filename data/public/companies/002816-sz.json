@@ -1,0 +1,216 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "akshare.stock_info_a_code_name",
+      "tencent_qt_quote",
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "CNY",
+  "financials": [
+    {
+      "available_on": "2025-04-29",
+      "capex": 11243418.19,
+      "da": null,
+      "deduct_net_income": -79842966.04,
+      "ebit": -57731027.4,
+      "equity": 277237434.52,
+      "invested_capital": 187616914.29999998,
+      "net_cash": 89620520.22,
+      "net_income": -62580095.29,
+      "net_margin": -0.4344616457822986,
+      "ocf": -48448801.36,
+      "period_end": "2023-12-31",
+      "revenue": 144040552.02,
+      "roe": -0.204,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 124431432.67000002,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-05-30",
+      "capex": 4492813.65,
+      "da": null,
+      "deduct_net_income": -63240797.87,
+      "ebit": -60461402.26,
+      "equity": 231875432.71,
+      "invested_capital": 189926337.75,
+      "net_cash": 41949094.96,
+      "net_income": -52784096.15,
+      "net_margin": -2.146167507038488,
+      "ocf": -24178911.97,
+      "period_end": "2024-12-31",
+      "revenue": 24594583.59,
+      "roe": -0.2112,
+      "roic": null,
+      "tax_rate": null,
+      "working_capital": 142239892.13,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-10-30",
+      "capex": 19900405.23,
+      "da": null,
+      "deduct_net_income": 9094936.03,
+      "ebit": 20115255.8,
+      "equity": 256982112.89,
+      "invested_capital": 186479642.52999997,
+      "net_cash": 70502470.36,
+      "net_income": 17701947.05,
+      "net_margin": 0.06621144330216168,
+      "ocf": 21362095.17,
+      "period_end": "2025-12-31",
+      "revenue": 267354798.01,
+      "roe": 0.0758,
+      "roic": null,
+      "tax_rate": 0.025255,
+      "working_capital": 180202531.57,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "002816-sz",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "*ST和科",
+  "name_en": null,
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.113133,
+      "average_roe": -0.113133,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -133988827.88,
+      "cumulative_fcf": -86902255.23,
+      "cumulative_net_income": -97662244.39,
+      "cumulative_ocf": -51265618.16,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "ST_RISK",
+        "detail": "证券简称或主体标记包含 ST/*ST 风险警示。"
+      },
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -133,988,827.88 元为负。",
+        "value": -133988827.88
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -86,902,255.23 元 ≤ 0。",
+        "threshold": 0,
+        "value": -86902255.23
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -11.3%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.113133
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -133,988,827.88 元为负。；近三年累计自由现金流 -86,902,255.23 元 ≤ 0。；近三年平均 ROE = -11.3%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "专用设备",
+  "securities": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "market": "A_SHARE",
+      "ticker": "002816.SZ",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -133,988,827.88 元为负。；近三年累计自由现金流 -86,902,255.23 元 ≤ 0。；近三年平均 ROE = -11.3%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "CNY",
+      "exchange": "SZSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 1489000000.0,
+      "price": 14.89,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -133,988,827.88 元为负。；近三年累计自由现金流 -86,902,255.23 元 ≤ 0。；近三年平均 ROE = -11.3%，低于 8%。",
+        "reason": "ST_RISK",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 100000000.0,
+      "ticker": "002816.SZ"
+    }
+  ]
+}

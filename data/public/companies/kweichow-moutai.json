@@ -131,15 +131,17 @@
     "sources": [
       "akshare.stock_info_a_code_name",
       "tencent_qt_quote",
-      "akshare.stock_profile_cninfo",
-      "sina_statements"
+      "eastmoney_bulk_industry",
+      "eastmoney_bulk_annual_reports",
+      "kweichow_moutai_official_annual_reports_2023_2025"
     ],
-    "synced_at": "2026-12-17T12:41:42Z",
+    "synced_at": "2026-12-21T10:27:22Z",
     "warnings": [
       "A股：所有者收益 = 经营现金流净额 − 购建固定资产等支付的现金；未单独拆分 D&A 与维持性资本开支。",
       "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
-      "未核实披露日的历史行以原快照采集日作为可用日；数据源仅供核对，不是研究引文。",
-      "FY2025 的收入、归母净利润、经营现金流及购建长期资产付现已对照年报；净现金等代理口径不是披露结论。"
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "批量报表字段为标准化代理口径；研究引文仍须核对法定年报原文。",
+      "净现金仅计入货币资金/交易性金融资产与标准化有息负债字段。"
     ]
   },
   "disputed": {
@@ -157,95 +159,51 @@
   "financial_currency": "CNY",
   "financials": [
     {
-      "available_on": "2026-12-17",
-      "capex": 2089769498.78,
-      "da": null,
-      "ebit": 66196941991.11,
-      "equity": 167720683101.28,
-      "invested_capital": 131629593040.38,
-      "net_cash": 36091090060.9,
-      "net_income": 46697285429.81,
-      "net_margin": 0.4919886005702575,
-      "ocf": 51669068693.03,
-      "period_end": "2020-12-31",
-      "revenue": 94915380916.72,
-      "tax_rate": 0.251879,
-      "working_capital": 29059548989.610004,
-      "year": 2020
-    },
-    {
-      "available_on": "2026-12-17",
-      "capex": 3408784532.01,
-      "da": null,
-      "ebit": 74541561762.51999,
-      "equity": 196957506705.34,
-      "invested_capital": 145147263098.22998,
-      "net_cash": 51810243607.11,
-      "net_income": 52460144378.16,
-      "net_margin": 0.4940207918082972,
-      "ocf": 64028676147.37,
-      "period_end": "2021-12-31",
-      "revenue": 106190154843.76,
-      "tax_rate": 0.252355,
-      "working_capital": 31384532589.27,
-      "year": 2021
-    },
-    {
-      "available_on": "2026-12-17",
-      "capex": 5306546416.54,
-      "da": null,
-      "ebit": 87713512952.95,
-      "equity": 204938081263.86,
-      "invested_capital": 146663762530.62997,
-      "net_cash": 58274318733.23,
-      "net_income": 62717467870.12,
-      "net_margin": 0.5053791041457836,
-      "ocf": 36698595830.03,
-      "period_end": "2022-12-31",
-      "revenue": 124099843771.99,
-      "tax_rate": 0.254562,
-      "working_capital": 36542393538.549995,
-      "year": 2022
-    },
-    {
-      "available_on": "2026-12-17",
+      "available_on": "2024-04-03",
       "capex": 2619755888.79,
       "da": null,
-      "ebit": 103675178318.16,
+      "deduct_net_income": 74752564425.52,
+      "ebit": 103662553689.81,
       "equity": 223656469294.82,
-      "invested_capital": 154185620858.77002,
-      "net_cash": 69470848436.04999,
+      "invested_capital": 154586332918.7,
+      "net_cash": 69070136376.12,
       "net_income": 74734071550.75,
       "net_margin": 0.5060074981155426,
       "ocf": 66593247721.09,
       "period_end": "2023-12-31",
       "revenue": 147693604994.14,
+      "roe": 0.3419,
+      "roic": null,
       "tax_rate": 0.252175,
-      "working_capital": 43416400808.270004,
+      "working_capital": 43402467368.270004,
       "year": 2023
     },
     {
-      "available_on": "2026-12-17",
+      "available_on": "2025-04-03",
       "capex": 4678712053.56,
       "da": null,
-      "ebit": 119653052778.55,
+      "deduct_net_income": 86240905977.42,
+      "ebit": 119638578194.46,
       "equity": 242011315120.6,
-      "invested_capital": 182466978883.71002,
-      "net_cash": 59544336236.89,
+      "invested_capital": 182715492163.71002,
+      "net_cash": 59295822956.89,
       "net_income": 86228146421.62,
       "net_margin": 0.5045557293472765,
       "ocf": 92463692168.43,
       "period_end": "2024-12-31",
       "revenue": 170899152276.34,
+      "roe": 0.3602,
+      "roic": 0.5297019932155296,
       "tax_rate": 0.253295,
-      "working_capital": 52831698087.41,
+      "working_capital": 50847290119.91,
       "year": 2024
     },
     {
       "available_on": "2026-04-17",
       "capex": 3127594916.41,
       "da": null,
-      "ebit": 114783996553.37,
+      "deduct_net_income": 82293107655.25,
+      "ebit": 114755261605.08,
       "equity": 253959253909.07,
       "invested_capital": 202268642962.57,
       "net_cash": 51690610946.5,
@@ -254,6 +212,8 @@
       "ocf": 61522204989.35,
       "period_end": "2025-12-31",
       "revenue": 168838102514.79,
+      "roe": 0.32530000000000003,
+      "roic": 0.4431887758549385,
       "tax_rate": 0.256589,
       "working_capital": 57422721794.799995,
       "year": 2025
@@ -265,11 +225,39 @@
   "kill_switch": "",
   "marginal_trend": "DETERIORATING",
   "name": "贵州茅台",
-  "name_en": "Kweichow Moutai Co., Ltd.",
+  "name_en": null,
   "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.342467,
+      "average_roe": 0.342467,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 243286578058.19,
+      "cumulative_fcf": 210153082020.11,
+      "cumulative_net_income": 243282285074.05,
+      "cumulative_ocf": 220579144878.87,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.90668,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": true,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [],
+    "skipped": false,
+    "status": "PASS",
+    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "window_years": 3
+  },
   "research_status": "UNRESEARCHED",
   "schema_version": "3.0",
-  "sector": "酒、饮料和精制茶制造业",
+  "sector": "白酒Ⅱ",
   "securities": [
     {
       "currency": "CNY",
@@ -290,7 +278,7 @@
       "wc_deteriorating": true,
       "wc_improving": false
     },
-    "incremental_roic": -0.182798,
+    "incremental_roic": -0.185664,
     "marginal_trend": "DETERIORATING",
     "method": "qb-trend-v1",
     "negative_flags": [
@@ -307,11 +295,11 @@
     "positive_flags": [],
     "previous_period": "FY2024",
     "score": -3,
-    "summary": "OCF−CapEx 剪刀差 583.9 亿（去年 877.8 亿，变化 -17.41pp 收入），营运资本占收入 34.0%（+3.10pp），增量 ROIC -18.3%（折现率 9.0%），判定 DETERIORATING。",
+    "summary": "OCF−CapEx 剪刀差 583.9 亿（去年 877.8 亿，变化 -17.41pp 收入），营运资本占收入 34.0%（+4.26pp），增量 ROIC -18.6%（折现率 9.0%），判定 DETERIORATING。",
     "working_capital_to_revenue": {
       "current": 0.340105,
-      "delta": 0.030966,
-      "previous": 0.30914
+      "delta": 0.042577,
+      "previous": 0.297528
     }
   },
   "valuations": [
@@ -320,9 +308,9 @@
       "exchange": "SSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 1890123000000.0,
-      "price": 1512.0,
-      "price_date": "2026-12-17",
+      "market_cap": 1876285000000.0,
+      "price": 1500.93,
+      "price_date": "2026-12-21",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -331,15 +319,17 @@
         "basis": "SCREEN",
         "conservative_dcf": 700519611756.94,
         "discount_rate": 0.09,
-        "margin_of_safety": -1.698173,
+        "margin_of_safety": -1.678419,
         "method": "ocf_minus_capex",
         "net_cash": 51690610946.5,
         "owner_earnings": 58394610072.94,
         "period": "FY2025",
+        "quality_gate_status": "PASS",
+        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "reason": null,
         "status": "OK"
       },
-      "shares_outstanding": 1250081349.2063491,
+      "shares_outstanding": 1250081616.0647063,
       "ticker": "600519.SH"
     }
   ]

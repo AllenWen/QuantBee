@@ -1,0 +1,71 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SZSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "301106-sz",
+  "issuer_name": "骏成科技",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 2419000000.0,
+  "price": 16.92,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "301106-sz",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.0718,
+      "average_roe": 0.0718,
+      "average_roic": null,
+      "cumulative_deduct_net_income": 228294962.43,
+      "cumulative_fcf": -41288207.74,
+      "cumulative_net_income": 257433228.12,
+      "cumulative_ocf": 246744228.29,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": 0.958479,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -41,288,207.74 元 ≤ 0。",
+        "threshold": 0,
+        "value": -41288207.74
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = 7.2%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.0718
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计自由现金流 -41,288,207.74 元 ≤ 0。；近三年平均 ROE = 7.2%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 142966903.07328603,
+  "ticker": "301106.SZ",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "NON_POSITIVE_CUMULATIVE_FCF",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

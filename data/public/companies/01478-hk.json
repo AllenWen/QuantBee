@@ -1,0 +1,241 @@
+{
+  "assessments": [],
+  "data_quality": {
+    "gaps": [
+      "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
+    ],
+    "sources": [
+      "sse_query.hk_connect_list",
+      "tencent_qt_quote",
+      "akshare.stock_hk_company_profile_em",
+      "eastmoney_bulk_hk_annual"
+    ],
+    "synced_at": "2026-12-21T10:27:22Z",
+    "warnings": [
+      "net_cash = 货币资金/现金 + 交易性金融资产/短期存款 − 有息负债；未计入长期股权投资等投资资产。",
+      "未核实披露日的历史行以本次同步日期作为 available_on；数据源仅供核对，不是研究引文。",
+      "港股年度指标未提供扣非净利润，质量闸门显式使用归母净利润代理并标注。",
+      "港股历史行以本次同步日作为 available_on；研究引文仍须核对原件披露日。",
+      "东财标准化现金流 005007 遗漏购建固定资产等付现，不能作为总 CapEx；批量 capex 留空，质量闸门不冒充通过。",
+      "净现金按现金/短期存款/流动金融资产减标准化有息负债，未含长期股权投资。"
+    ]
+  },
+  "disputed": {
+    "active": false,
+    "reason": null
+  },
+  "excellence": {
+    "as_of": null,
+    "reason": null,
+    "research_id": null,
+    "status": "NOT_TRACKED"
+  },
+  "excellence_counter": null,
+  "excellence_support": null,
+  "financial_currency": "HKD",
+  "financials": [
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 1039029000.0,
+      "equity": 4699359000.0,
+      "invested_capital": null,
+      "net_cash": -14600000.0,
+      "net_income": 862976000.0,
+      "net_margin": 0.04624086663902497,
+      "ocf": 1596214000.0,
+      "period_end": "2021-12-31",
+      "revenue": 18662626000.0,
+      "roe": 0.20340770413373,
+      "roic": 0.08330428542483,
+      "tax_rate": 0.098664,
+      "working_capital": null,
+      "year": 2021
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 203598000.0,
+      "equity": 4762456000.0,
+      "invested_capital": null,
+      "net_cash": 427211000.0,
+      "net_income": 171151000.0,
+      "net_margin": 0.012439049739192116,
+      "ocf": 1048352000.0,
+      "period_end": "2022-12-31",
+      "revenue": 13759170000.0,
+      "roe": 0.03617720278826,
+      "roic": 0.01576755870698,
+      "tax_rate": -0.589687,
+      "working_capital": null,
+      "year": 2022
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 289038000.0,
+      "equity": 4831751000.0,
+      "invested_capital": null,
+      "net_cash": -670116000.0,
+      "net_income": 81917000.0,
+      "net_margin": 0.00653725273224796,
+      "ocf": -378783000.0,
+      "period_end": "2023-12-31",
+      "revenue": 12530799000.0,
+      "roe": 0.01707634617431,
+      "roic": 0.00739216392002,
+      "tax_rate": -0.225999,
+      "working_capital": null,
+      "year": 2023
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 648854000.0,
+      "equity": 5091366000.0,
+      "invested_capital": null,
+      "net_cash": 303997000.0,
+      "net_income": 279068000.0,
+      "net_margin": 0.017278322982074053,
+      "ocf": 965443000.0,
+      "period_end": "2024-12-31",
+      "revenue": 16151336000.0,
+      "roe": 0.05624603640167,
+      "roic": 0.02343857643412,
+      "tax_rate": 0.393636,
+      "working_capital": null,
+      "year": 2024
+    },
+    {
+      "available_on": "2026-12-21",
+      "capex": null,
+      "da": null,
+      "deduct_net_income": null,
+      "ebit": 1739383000.0,
+      "equity": 6416015000.0,
+      "invested_capital": null,
+      "net_cash": -43548000.0,
+      "net_income": 1493619000.0,
+      "net_margin": 0.07154540809918589,
+      "ocf": 2146198000.0,
+      "period_end": "2025-12-31",
+      "revenue": 20876518000.0,
+      "roe": 0.25959321239125,
+      "roic": 0.10175601838724999,
+      "tax_rate": 0.100973,
+      "working_capital": null,
+      "year": 2025
+    }
+  ],
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "01478-hk",
+  "kill_switch": "",
+  "marginal_trend": "NOT_EVALUATED",
+  "name": "丘钛科技",
+  "name_en": "Q TECHNOLOGY (GROUP) COMPANY LIMITED",
+  "one_sentence_thesis": "",
+  "quality_gate": {
+    "gaps": [
+      "资本开支序列不完整。"
+    ],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": 0.044196,
+      "average_roe": null,
+      "average_roic": 0.044196,
+      "cumulative_deduct_net_income": 1854604000.0,
+      "cumulative_fcf": null,
+      "cumulative_net_income": 1854604000.0,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": "reported_net_income_proxy",
+      "ocf_to_net_income": null,
+      "return_metric": "ROIC",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROIC = 4.4%，低于 8%。",
+        "threshold": 0.08,
+        "value": 0.044196
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年平均 ROIC = 4.4%，低于 8%。",
+    "window_years": 3
+  },
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "sector": "资讯科技器材",
+  "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "01478.HK",
+      "track": "OTHER"
+    }
+  ],
+  "trend_signals": {
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v1",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年平均 ROIC = 4.4%，低于 8%。",
+    "working_capital_to_revenue": null
+  },
+  "valuations": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": null,
+      "market": "HK_CONNECT",
+      "market_cap": 4178995537.5,
+      "price": 3.5,
+      "price_date": "2026-12-21",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年平均 ROIC = 4.4%，低于 8%。",
+        "reason": "LOW_AVERAGE_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 1193998725.0,
+      "ticker": "01478.HK"
+    }
+  ]
+}

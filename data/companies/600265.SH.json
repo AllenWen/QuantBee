@@ -1,0 +1,82 @@
+{
+  "base_dcf": null,
+  "conservative_dcf": null,
+  "currency": "CNY",
+  "excellence_status": "NOT_TRACKED",
+  "exchange": "SSE",
+  "generated_at": "2026-12-21",
+  "is_financial_or_reit": false,
+  "issuer_id": "600265-sh",
+  "issuer_name": "*ST景谷",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
+  "market": "A_SHARE",
+  "market_cap": 1856000000.0,
+  "price": 14.3,
+  "price_date": "2026-12-21",
+  "price_source": "tencent_qt",
+  "public_profile": "600265-sh",
+  "quality_gate": {
+    "gaps": [],
+    "method": "qb-quality-gate-v1",
+    "metrics": {
+      "average_returns": -0.1895,
+      "average_roe": -0.1895,
+      "average_roic": null,
+      "cumulative_deduct_net_income": -277898497.72,
+      "cumulative_fcf": -160880496.19,
+      "cumulative_net_income": -312130905.18,
+      "cumulative_ocf": 69094056.4,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "ocf_to_net_income": null,
+      "return_metric": "ROE",
+      "window_years": 3
+    },
+    "passed": false,
+    "periods": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "ST_RISK",
+        "detail": "证券简称或主体标记包含 ST/*ST 风险警示。"
+      },
+      {
+        "category": "survival_loss",
+        "code": "CUMULATIVE_DEDUCT_LOSS",
+        "detail": "近三年扣非累计 -277,898,497.72 元为负。",
+        "value": -277898497.72
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -160,880,496.19 元 ≤ 0。",
+        "threshold": 0,
+        "value": -160880496.19
+      },
+      {
+        "category": "returns",
+        "code": "LOW_AVERAGE_RETURNS",
+        "detail": "近三年平均 ROE = -18.9%，低于 8%。",
+        "threshold": 0.08,
+        "value": -0.1895
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -277,898,497.72 元为负。；近三年累计自由现金流 -160,880,496.19 元 ≤ 0。；近三年平均 ROE = -18.9%，低于 8%。",
+    "window_years": 3
+  },
+  "research_margin_of_safety": null,
+  "research_status": "UNRESEARCHED",
+  "schema_version": "3.0",
+  "shares_outstanding": 129790209.79020977,
+  "ticker": "600265.SH",
+  "track": "OTHER",
+  "valuation_basis": "SCREEN",
+  "valuation_reason": "ST_RISK",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
+}

@@ -4,14 +4,14 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
-  Activity, ArrowLeft, ChevronDown, Database, Download, Printer, Scale, ShieldAlert,
+  Activity, ArrowLeft, ChevronDown, Database, Download, Printer, Scale, ShieldAlert, ShieldCheck,
 } from 'lucide-react';
 import {
   AsOf, Empty, ExcellenceBadge, LoadError, Loading, Mark, Money, TrackLabel, TrendBadge,
 } from '@/components/Common';
 import { TrendMetrics } from '@/components/TrendMetrics';
 import { issuerUrl, profileUrl, useCompany, validTicker } from '@/lib/data';
-import { markets, number } from '@/lib/format';
+import { markets, number, percent } from '@/lib/format';
 import type { CompanyData, PublicIssuer } from '@/lib/types';
 import { ExcellenceEvidence, Research } from './Research';
 import { ValuationSections } from './Valuation';
@@ -91,6 +91,7 @@ function Sheet({ pointer, issuer }: { pointer: CompanyData['pointer']; issuer: C
           <span className="inline-flex items-center gap-1.5 text-[13px]"><Scale size={15} />各方结论均完整保留于下方，未被删除或平均。</span>
         </section>
       )}
+      <QualityGatePanel issuer={issuer} />
       <div className="grid gap-5 lg:grid-cols-2">
         <ValuationSections security={security} issuer={issuer} />
       </div>
@@ -98,10 +99,46 @@ function Sheet({ pointer, issuer }: { pointer: CompanyData['pointer']; issuer: C
       <ExcellenceEvidence issuer={issuer} />
       <section className="sheet-panel panel">
         <div className="sheet-heading"><h2><Activity />经营边际</h2><TrendBadge trend={issuer.marginal_trend} /></div>
-        <TrendMetrics company={issuer} />
+        {issuer.marginal_trend === 'NOT_EVALUATED'
+          ? <p className="text-sm leading-relaxed text-muted">{issuer.quality_gate.summary}</p>
+          : <TrendMetrics company={issuer} />}
       </section>
       <DataQuality issuer={issuer} />
     </article>
+  );
+}
+
+function QualityGatePanel({ issuer }: { issuer: PublicIssuer }) {
+  const gate = issuer.quality_gate;
+  const passed = gate.status === 'PASS';
+  const failed = gate.status === 'FAIL';
+  const Icon = passed ? ShieldCheck : ShieldAlert;
+  const metrics = gate.metrics;
+  return (
+    <section className="sheet-panel panel" aria-label="商业质量前置闸门">
+      <div className="sheet-heading">
+        <h2><Icon />商业质量前置闸门</h2>
+        <b className={passed ? 'text-gain' : failed ? 'text-loss' : 'text-secondary'}>
+          {passed ? 'PASS · 好生意' : failed ? 'FAIL · 差生意极速跳过' : 'INSUFFICIENT_DATA · 证据不足'}
+        </b>
+      </div>
+      <p className="text-[13px] leading-relaxed text-secondary">{gate.summary}</p>
+      <dl className="assumption-grid mt-4">
+        <div><dt>观察窗口</dt><dd>{gate.periods.join(' / ') || '—'}</dd></div>
+        <div><dt>累计 OCF / 净利润</dt><dd>{percent(metrics.ocf_to_net_income as number | null)}</dd></div>
+        <div><dt>累计自由现金流</dt><dd><Money value={metrics.cumulative_fcf as number | null} currency={issuer.financial_currency ?? issuer.securities[0]?.currency ?? 'CNY'} /></dd></div>
+        <div><dt>平均 {String(metrics.return_metric ?? 'ROIC / ROE')}</dt><dd>{percent(metrics.average_returns as number | null)}</dd></div>
+      </dl>
+      {gate.reasons.length > 0 && (
+        <ul className="mt-4 list-disc space-y-1 pl-5 text-[13px] text-loss">
+          {gate.reasons.map((reason, i) => <li key={`${reason.code}-${i}`}>{reason.detail}</li>)}
+        </ul>
+      )}
+      {gate.gaps.length > 0 && <p className="mt-3 text-xs leading-relaxed text-muted">缺口：{gate.gaps.join('；')}</p>}
+      <p className="mt-3 text-xs text-muted">
+        闸门只做数学初筛，不是投资结论。港股扣非字段缺失时，指标中显式标注 reported_net_income_proxy。
+      </p>
+    </section>
   );
 }
 
