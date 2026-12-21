@@ -1,6 +1,6 @@
 {
-  "base_dcf": null,
-  "conservative_dcf": null,
+  "base_dcf": 16768708661.98,
+  "conservative_dcf": 11560372609.46,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "600531-sh",
   "issuer_name": "豫光金铅",
-  "margin_of_safety": null,
-  "marginal_trend": "NOT_EVALUATED",
+  "margin_of_safety": 0.047056,
+  "marginal_trend": "STABLE",
   "market": "A_SHARE",
   "market_cap": 11016000000.0,
   "price": 9.11,
@@ -17,39 +17,44 @@
   "price_source": "tencent_qt",
   "public_profile": "600531-sh",
   "quality_gate": {
+    "flags": [
+      "GROWTH_WORKING_CAPITAL"
+    ],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.145567,
       "average_roe": 0.145567,
       "average_roic": null,
+      "cash_conversion_basis": "growth_wc_adjusted",
       "cumulative_deduct_net_income": 2116262654.1,
       "cumulative_fcf": 162249769.57,
       "cumulative_net_income": 2248481023.35,
       "cumulative_ocf": 1345850033.65,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 3625004160.66,
+      "growth_wc_eligible": true,
+      "growth_wc_status": "GROWTH_WORKING_CAPITAL",
       "ocf_to_net_income": 0.59856,
       "return_metric": "ROE",
+      "revenue_growth_2y": 0.541551,
+      "wc_adjusted_ocf": 4970854194.31,
+      "wc_adjusted_ocf_to_net_income": 2.210761,
+      "wc_to_revenue_delta": 0.00785,
+      "wc_to_revenue_end": 0.216084,
+      "wc_to_revenue_start": 0.208234,
       "window_years": 3
     },
-    "passed": false,
+    "passed": true,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [
-      {
-        "category": "cash_quality",
-        "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 59.9%，低于 70%。",
-        "threshold": 0.7,
-        "value": 0.59856
-      }
-    ],
-    "skipped": true,
-    "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 59.9%，低于 70%。",
+    "reasons": [],
+    "skipped": false,
+    "status": "PASS",
+    "summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -59,6 +64,6 @@
   "ticker": "600531.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
-  "valuation_status": "SKIPPED_QUALITY_GATE"
+  "valuation_reason": null,
+  "valuation_status": "OK"
 }

@@ -139,6 +139,44 @@ def test_value_company_with_price_but_missing_total_shares_returns_insufficient_
     assert result["conservative_dcf"] == 1200.0
 
 
+def test_normalize_owner_earnings_deducts_wc_float_and_flags_distortion():
+    # 赛力斯 FY2025 样本：OCF 28.91B, CapEx 4.17B, NI 5.96B, WC -22.39B -> -36.72B
+    seres = dcf.normalize_owner_earnings(
+        ocf=28.91e9, capex=4.17e9, net_income=5.96e9,
+        working_capital_current=-36.72e9, working_capital_previous=-22.39e9,
+    )
+    assert seres["raw_owner_earnings"] == pytest.approx(24.74e9)
+    assert seres["wc_delta"] == pytest.approx(-14.33e9)
+    assert seres["normalized_owner_earnings"] == pytest.approx(10.41e9)
+    assert seres["wc_distorted"] is True
+    assert seres["wc_distortion_reason"] == "WORKING_CAPITAL_DISTORTED"
+
+    # 正常小幅 WC 流入：扣除浮存金流入但不触发极端失真拒估
+    mild = dcf.normalize_owner_earnings(
+        ocf=120.0, capex=20.0, net_income=95.0,
+        working_capital_current=90.0, working_capital_previous=100.0,
+    )
+    assert mild["raw_owner_earnings"] == 100.0
+    assert mild["normalized_owner_earnings"] == 90.0
+    assert mild["wc_distorted"] is False
+
+    # 正常成长期 WC 占用：回补上限不超过净利润，绝不反向高估
+    growth = dcf.normalize_owner_earnings(
+        ocf=80.0, capex=10.0, net_income=100.0,
+        working_capital_current=120.0, working_capital_previous=100.0,
+    )
+    assert growth["normalized_owner_earnings"] == 90.0
+    assert growth["wc_distorted"] is False
+
+    # 极端 WC 流出回流错配（OCF 远高于 NI 且 |dWC| >= 30% OCF）：触发失真保护且不虚增
+    extreme_out = dcf.normalize_owner_earnings(
+        ocf=254.0, capex=42.0, net_income=45.0,
+        working_capital_current=206.0, working_capital_previous=100.0,
+    )
+    assert extreme_out["normalized_owner_earnings"] == 212.0  # raw_oe >= net_income，不往上加
+    assert extreme_out["wc_distorted"] is True
+
+
 PREVIOUS = {"period": "FY2024", "revenue": 1000, "ocf": 100, "capex": 40}
 
 

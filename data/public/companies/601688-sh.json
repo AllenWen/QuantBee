@@ -103,19 +103,30 @@
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.088533,
       "average_roe": 0.088533,
       "average_roic": null,
+      "cash_conversion_basis": "failed",
       "cumulative_deduct_net_income": 38188558330.01,
       "cumulative_fcf": 19403706474.83,
       "cumulative_net_income": 44485291939.27,
       "cumulative_ocf": 24107806803.63,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 0.0,
+      "growth_wc_eligible": false,
+      "growth_wc_status": "NO_MATERIAL_REVENUE_GROWTH",
       "ocf_to_net_income": 0.541928,
       "return_metric": "ROE",
+      "revenue_growth_2y": -0.020987,
+      "wc_adjusted_ocf": 24107806803.63,
+      "wc_adjusted_ocf_to_net_income": 0.541928,
+      "wc_to_revenue_delta": 0.136443,
+      "wc_to_revenue_end": -2.612321,
+      "wc_to_revenue_start": -2.748764,
       "window_years": 3
     },
     "passed": false,
@@ -133,14 +144,14 @@
       {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 54.2%，低于 70%。",
+        "detail": "累计经营现金流 / 净利润 = 54.2%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
         "threshold": 0.7,
         "value": 0.541928
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：证券Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = 54.2%，低于 70%。",
+    "summary": "极速跳过：特殊行业：证券Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = 54.2%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -160,13 +171,13 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：证券Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = 54.2%，低于 70%。",
+    "summary": "极速跳过：特殊行业：证券Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = 54.2%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
     "working_capital_to_revenue": null
   },
   "valuations": [
@@ -192,7 +203,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：证券Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = 54.2%，低于 70%。",
+        "quality_summary": "极速跳过：特殊行业：证券Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = 54.2%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },

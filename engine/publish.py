@@ -89,18 +89,43 @@ def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, securit
            'quality_gate_status': quality['status'], 'quality_summary': quality['summary']}
     currency = security['currency']
     financial_currency = fin['currency'] if fin else currency
-    row = _sorted_years(fin)[-1] if fin and fin['financials'] else None
+    years = _sorted_years(fin) if fin and fin['financials'] else []
+    row = years[-1] if years else None
+    prev_row = years[-2] if (len(years) >= 2 and years[-1]['year'] - years[-2]['year'] == 1) else None
     if row is None or row.get('ocf') is None or row.get('capex') is None:
         out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'missing_financials'
         return out
     out['period'] = f"FY{row['year']}"
+    norm = math_dcf.normalize_owner_earnings(
+        ocf=row['ocf'], capex=row['capex'], net_income=row.get('net_income'),
+        working_capital_current=row.get('working_capital'),
+        working_capital_previous=prev_row.get('working_capital') if prev_row else None,
+    )
+    out.update(
+        raw_owner_earnings=norm['raw_owner_earnings'],
+        normalized_owner_earnings=norm['normalized_owner_earnings'],
+        wc_delta=norm['wc_delta'],
+        normalization_basis=norm['normalization_basis'],
+        wc_distortion={
+            'distorted': norm['wc_distorted'],
+            'reason': norm['wc_distortion_reason'],
+            'ocf_to_net_income': norm['ocf_to_net_income'],
+            'wc_delta_to_ocf': norm['wc_delta_to_ocf'],
+        },
+    )
+    if norm['wc_distorted']:
+        out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'WORKING_CAPITAL_DISTORTED'
+        out['owner_earnings'] = norm['raw_owner_earnings']
+        out['net_cash'] = row.get('net_cash') or 0.0
+        return out
+
     fx = (quote or {}).get('fx')
     if financial_currency != currency and not (fx and fx.get('fx_rate')):
         out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'fx_unavailable'
-        out['owner_earnings'] = round(math_dcf.owner_earnings_from_ocf(row['ocf'], row['capex']), 2)
+        out['owner_earnings'] = norm['normalized_owner_earnings']
         return out
     result = math_dcf.value_company(
-        owner_earnings=math_dcf.owner_earnings_from_ocf(row['ocf'], row['capex']),
+        owner_earnings=norm['normalized_owner_earnings'],
         net_cash=row.get('net_cash') or 0.0,
         price=quote['price'] if quote else None,
         total_shares=total_shares,

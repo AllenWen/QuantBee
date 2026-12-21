@@ -1,6 +1,6 @@
 {
-  "base_dcf": null,
-  "conservative_dcf": null,
+  "base_dcf": 10851185938.41,
+  "conservative_dcf": 7616220764.0,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "002895-sz",
   "issuer_name": "川恒股份",
-  "margin_of_safety": null,
-  "marginal_trend": "NOT_EVALUATED",
+  "margin_of_safety": -1.625141,
+  "marginal_trend": "STABLE",
   "market": "A_SHARE",
   "market_cap": 19994000000.0,
   "price": 33.0,
@@ -17,39 +17,44 @@
   "price_source": "tencent_qt",
   "public_profile": "002895-sz",
   "quality_gate": {
+    "flags": [
+      "GROWTH_WORKING_CAPITAL"
+    ],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.169333,
       "average_roe": 0.169333,
       "average_roic": null,
+      "cash_conversion_basis": "growth_wc_adjusted",
       "cumulative_deduct_net_income": 2940450411.56,
       "cumulative_fcf": 404180655.02,
       "cumulative_net_income": 2983125282.56,
       "cumulative_ocf": 2029499305.67,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 256925058.53,
+      "growth_wc_eligible": true,
+      "growth_wc_status": "GROWTH_WORKING_CAPITAL",
       "ocf_to_net_income": 0.680327,
       "return_metric": "ROE",
+      "revenue_growth_2y": 0.928022,
+      "wc_adjusted_ocf": 2286424364.2,
+      "wc_adjusted_ocf_to_net_income": 0.766453,
+      "wc_to_revenue_delta": -0.000566,
+      "wc_to_revenue_end": 0.064704,
+      "wc_to_revenue_start": 0.06527,
       "window_years": 3
     },
-    "passed": false,
+    "passed": true,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [
-      {
-        "category": "cash_quality",
-        "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 68.0%，低于 70%。",
-        "threshold": 0.7,
-        "value": 0.680327
-      }
-    ],
-    "skipped": true,
-    "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 68.0%，低于 70%。",
+    "reasons": [],
+    "skipped": false,
+    "status": "PASS",
+    "summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -59,6 +64,6 @@
   "ticker": "002895.SZ",
   "track": "STONE",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
-  "valuation_status": "SKIPPED_QUALITY_GATE"
+  "valuation_reason": null,
+  "valuation_status": "OK"
 }

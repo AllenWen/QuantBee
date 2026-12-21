@@ -292,6 +292,98 @@ def test_ah_seres_like_h_share_does_not_produce_99_percent_illusion(tmp_path):
     assert by_t["601127.SH"]["screen"]["margin_of_safety"] == pytest.approx(0.7973, abs=0.002)
 
 
+def test_seres_working_capital_distortion_blocks_false_high_mos_in_publish(tmp_path):
+    """P1: 当带有应付账款/营运资金剧烈波动时，赛力斯初筛应标为 WORKING_CAPITAL_DISTORTED 而非假性高折价。"""
+    base_world(tmp_path)
+    write(tmp_path / "issuers" / "seres.json", {
+        "issuer_id": "seres", "name": "赛力斯样本", "name_en": None, "sector": "汽车",
+        "is_financial_or_reit": False, "ir_hosts": [], "total_shares": 1741985086.0,
+    })
+    write(tmp_path / "securities" / "601127.SH.json", {
+        "issuer_id": "seres", "ticker": "601127.SH", "exchange": "SSE",
+        "market": "A_SHARE", "currency": "CNY", "track": "OTHER",
+    })
+    write(tmp_path / "securities" / "09927.HK.json", {
+        "issuer_id": "seres", "ticker": "09927.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "OTHER",
+    })
+    write(tmp_path / "financials" / "seres.json", {
+        "issuer_id": "seres", "currency": "CNY", "unit": "UNIT",
+        "financials": [
+            {"year": 2023, "period_end": "2023-12-31", "available_on": "2024-04-20",
+             "revenue": 35.8e9, "ocf": 6.4e9, "capex": 3.5e9, "net_income": -2.4e9,
+             "deduct_net_income": -4.8e9, "roe": -0.22, "net_cash": 13.2e9, "working_capital": -10.5e9},
+            {"year": 2024, "period_end": "2024-12-31", "available_on": "2025-04-20",
+             "revenue": 145.2e9, "ocf": 22.5e9, "capex": 7.1e9, "net_income": 5.95e9,
+             "deduct_net_income": 5.57e9, "roe": 0.45, "net_cash": 46.0e9, "working_capital": -22.39e9},
+            {"year": 2025, "period_end": "2025-12-31", "available_on": "2026-04-20",
+             "revenue": 165.1e9, "ocf": 28.91e9, "capex": 4.17e9, "net_income": 5.96e9,
+             "deduct_net_income": 5.14e9, "roe": 0.235, "net_cash": 87.29e9, "working_capital": -36.72e9},
+        ],
+        "data_quality": {"sources": ["test"], "synced_at": "2026-12-01T00:00:00Z"},
+    })
+    write(tmp_path / "prices" / "601127.SH" / "2026-12-21.json", {
+        "ticker": "601127.SH", "currency": "CNY", "price_date": "2026-12-21",
+        "price": 42.14, "shares_outstanding": 1741985086.0, "total_shares": 1741985086.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    write(tmp_path / "prices" / "09927.HK" / "2026-12-21.json", {
+        "ticker": "09927.HK", "currency": "HKD", "price_date": "2026-12-21",
+        "price": 27.3, "shares_outstanding": 108619000.0, "listing_shares": 108619000.0,
+        "total_shares": 1741985086.0, "price_source": "test_qt",
+        "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.1688, "fx_date": "2026-12-18", "fx_source": "test_fx"},
+    })
+    assert run(tmp_path) == 0
+    public = load(tmp_path / "public" / "companies" / "seres.json")
+    for val in public["valuations"]:
+        assert val["screen"]["status"] == "INSUFFICIENT_DATA"
+        assert val["screen"]["reason"] == "WORKING_CAPITAL_DISTORTED"
+        assert val["screen"]["margin_of_safety"] is None
+        assert val["screen"]["raw_owner_earnings"] == pytest.approx(24.74e9)
+        assert val["screen"]["normalized_owner_earnings"] == pytest.approx(10.41e9)
+        assert val["screen"]["wc_delta"] == pytest.approx(-14.33e9)
+
+
+def test_zhongji_style_growth_wc_passes_quality_gate_and_screens_in_publish(tmp_path):
+    """P1: 中际联合风格成长型营运资金扩表可通过 qb-quality-gate-v2 并正常进入初筛。"""
+    base_world(tmp_path)
+    write(tmp_path / "issuers" / "zhongji.json", {
+        "issuer_id": "zhongji", "name": "中际联合样本", "name_en": None, "sector": "通用设备",
+        "is_financial_or_reit": False, "ir_hosts": [], "total_shares": 212520000.0,
+    })
+    write(tmp_path / "securities" / "605305.SH.json", {
+        "issuer_id": "zhongji", "ticker": "605305.SH", "exchange": "SSE",
+        "market": "A_SHARE", "currency": "CNY", "track": "STONE",
+    })
+    write(tmp_path / "financials" / "zhongji.json", {
+        "issuer_id": "zhongji", "currency": "CNY", "unit": "UNIT",
+        "financials": [
+            {"year": 2023, "period_end": "2023-12-31", "available_on": "2024-04-20",
+             "revenue": 11.05e8, "ocf": 0.98e8, "capex": 0.24e8, "net_income": 2.07e8,
+             "deduct_net_income": 1.80e8, "roic": 0.14, "net_cash": 10.0e8, "working_capital": 4.92e8},
+            {"year": 2024, "period_end": "2024-12-31", "available_on": "2025-04-20",
+             "revenue": 12.99e8, "ocf": 2.80e8, "capex": 0.38e8, "net_income": 3.15e8,
+             "deduct_net_income": 2.84e8, "roic": 0.17, "net_cash": 12.0e8, "working_capital": 6.20e8},
+            {"year": 2025, "period_end": "2025-12-31", "available_on": "2026-04-20",
+             "revenue": 18.78e8, "ocf": 2.71e8, "capex": 0.17e8, "net_income": 5.30e8,
+             "deduct_net_income": 5.12e8, "roic": 0.22, "net_cash": 16.0e8, "working_capital": 8.59e8},
+        ],
+        "data_quality": {"sources": ["test"], "synced_at": "2026-12-01T00:00:00Z"},
+    })
+    write(tmp_path / "prices" / "605305.SH" / "2026-12-21.json", {
+        "ticker": "605305.SH", "currency": "CNY", "price_date": "2026-12-21",
+        "price": 30.0, "shares_outstanding": 212520000.0, "total_shares": 212520000.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    assert run(tmp_path) == 0
+    public = load(tmp_path / "public" / "companies" / "zhongji.json")
+    assert public["quality_gate"]["method"] == "qb-quality-gate-v2"
+    assert public["quality_gate"]["status"] == "PASS"
+    assert "GROWTH_WORKING_CAPITAL" in public["quality_gate"]["flags"]
+    assert public["valuations"][0]["screen"]["status"] == "OK"
+
+
 def test_pure_hk_single_listing_uses_total_shares_not_hk_tranche(tmp_path):
     """纯 H 股（如中石化 H / 同股不同权）仅有一条证券记录时，也必须使用全公司总股本。"""
     base_world(tmp_path)

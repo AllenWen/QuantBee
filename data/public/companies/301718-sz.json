@@ -98,44 +98,49 @@
   "is_financial_or_reit": false,
   "issuer_id": "301718-sz",
   "kill_switch": "",
-  "marginal_trend": "NOT_EVALUATED",
+  "marginal_trend": "DETERIORATING",
   "name": "通则康威",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [
+      "GROWTH_WORKING_CAPITAL"
+    ],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.216333,
       "average_roe": 0.216333,
       "average_roic": null,
+      "cash_conversion_basis": "growth_wc_adjusted",
       "cumulative_deduct_net_income": 261599009.74,
       "cumulative_fcf": 65091882.96,
       "cumulative_net_income": 282415142.19,
       "cumulative_ocf": 150388601.62,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 124948763.92,
+      "growth_wc_eligible": true,
+      "growth_wc_status": "GROWTH_WORKING_CAPITAL",
       "ocf_to_net_income": 0.532509,
       "return_metric": "ROE",
+      "revenue_growth_2y": 0.606585,
+      "wc_adjusted_ocf": 275337365.54,
+      "wc_adjusted_ocf_to_net_income": 0.974938,
+      "wc_to_revenue_delta": 0.032448,
+      "wc_to_revenue_end": 0.233442,
+      "wc_to_revenue_start": 0.200995,
       "window_years": 3
     },
-    "passed": false,
+    "passed": true,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [
-      {
-        "category": "cash_quality",
-        "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 53.3%，低于 70%。",
-        "threshold": 0.7,
-        "value": 0.532509
-      }
-    ],
-    "skipped": true,
-    "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 53.3%，低于 70%。",
+    "reasons": [],
+    "skipped": false,
+    "status": "PASS",
+    "summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -151,18 +156,38 @@
     }
   ],
   "trend_signals": {
-    "current_period": null,
-    "flags": {},
+    "current_period": "FY2025",
+    "flags": {
+      "fcf_turned_negative": true,
+      "gap_improving": false,
+      "gap_worsening": true,
+      "roic_strong": false,
+      "roic_weak": false,
+      "wc_deteriorating": false,
+      "wc_improving": false
+    },
     "incremental_roic": null,
-    "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v1",
-    "negative_flags": [],
-    "ocf_capex_gap": null,
+    "marginal_trend": "DETERIORATING",
+    "method": "qb-trend-v1",
+    "negative_flags": [
+      "gap_worsening",
+      "fcf_turned_negative"
+    ],
+    "ocf_capex_gap": {
+      "current": -2883960.78,
+      "delta": -27779954.8,
+      "delta_pct_of_revenue": -0.016872,
+      "previous": 24895994.02
+    },
     "positive_flags": [],
-    "previous_period": null,
-    "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 53.3%，低于 70%。",
-    "working_capital_to_revenue": null
+    "previous_period": "FY2024",
+    "score": -2,
+    "summary": "OCF−CapEx 剪刀差 -0.0 亿（去年 0.2 亿，变化 -1.69pp 收入），营运资本占收入 23.3%（+0.66pp），判定 DETERIORATING。",
+    "working_capital_to_revenue": {
+      "current": 0.233442,
+      "delta": 0.006562,
+      "previous": 0.22688
+    }
   },
   "valuations": [
     {
@@ -177,19 +202,32 @@
       "research": null,
       "screen": {
         "base_dcf": null,
-        "base_growth_rate": null,
+        "base_growth_rate": 0.03,
         "basis": "SCREEN",
         "conservative_dcf": null,
-        "discount_rate": null,
+        "discount_rate": 0.09,
+        "intrinsic_value_per_share": null,
         "margin_of_safety": null,
-        "method": "not_evaluated",
-        "net_cash": null,
-        "owner_earnings": null,
-        "period": null,
-        "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 53.3%，低于 70%。",
-        "reason": "LOW_CASH_CONVERSION",
-        "status": "SKIPPED_QUALITY_GATE"
+        "method": "ocf_minus_capex",
+        "net_cash": 436998481.91,
+        "normalization_basis": "raw_ocf_minus_capex",
+        "normalized_owner_earnings": -2883960.78,
+        "owner_earnings": -2883960.78,
+        "period": "FY2025",
+        "quality_gate_status": "PASS",
+        "quality_summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
+        "raw_owner_earnings": -2883960.78,
+        "reason": "non_positive_owner_earnings",
+        "status": "INSUFFICIENT_DATA",
+        "total_shares": 145769200.0,
+        "valuation_market_cap": null,
+        "wc_delta": 123021847.8,
+        "wc_distortion": {
+          "distorted": false,
+          "ocf_to_net_income": 0.58181,
+          "reason": null,
+          "wc_delta_to_ocf": 2.217144
+        }
       },
       "shares_outstanding": 145763056.2893721,
       "ticker": "301718.SZ"

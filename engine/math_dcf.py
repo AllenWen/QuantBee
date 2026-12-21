@@ -70,11 +70,21 @@ MIN_RATE_SPREAD = 0.005  # 基准增长率必须 ≤ 折现率 − 0.5 个百分
 GAP_MATERIALITY = 0.005   # Δ(OCF−CapEx) / 营业收入 的实质性阈值
 WC_MATERIALITY = 0.02     # Δ(营运资本/营业收入) 的实质性阈值
 
-# 商业质量前置闸门（qb-quality-gate-v1）：只做数学初筛，不含模型判断。
-QUALITY_METHOD = "qb-quality-gate-v1"
+# 商业质量前置闸门：只做数学初筛，不含模型判断。
+# v1 为原始硬阈值；v2 在保留全部硬底线基础上，仅当高成长伴随稳定的 WC/Revenue 占比且 3 年 FCF>0 时，
+# 允许以比例化成长营运资金解释账面 OCF/NI < 70%。
+QUALITY_METHOD_V1 = "qb-quality-gate-v1"
+QUALITY_METHOD_V2 = "qb-quality-gate-v2"
+QUALITY_METHOD = QUALITY_METHOD_V2
 QUALITY_WINDOW_YEARS = 3
 MIN_OCF_TO_NET_INCOME = 0.70
 MIN_AVERAGE_RETURNS = 0.08
+MIN_GROWTH_WC_REVENUE_GROWTH = 0.20
+MAX_GROWTH_WC_INTENSITY_DRIFT = 0.05
+
+# 营运资金畸变归一化与防护阈值（初筛所有者收益防护）
+WC_DISTORTION_OCF_TO_NI_RATIO = 2.0
+WC_DISTORTION_SHARE_OF_OCF = 0.30
 SPECIAL_INDUSTRY_KEYWORDS = (
     "银行", "保险", "证券", "券商", "信托", "期货", "多元金融", "资本市场服务",
     "货币金融服务", "房地产开发", "房地产", "REIT",
@@ -113,6 +123,66 @@ def owner_earnings_epv(ebit: float, tax_rate: float, da: float = 0.0,
 def owner_earnings_from_ocf(ocf: float, capex: float) -> float:
     """OCF 口径（保守）：OCF − 全部 CapEx（把全部资本开支视作维持性）。"""
     return ocf - capex
+
+
+def normalize_owner_earnings(
+    *,
+    ocf: float,
+    capex: float,
+    net_income: float | None = None,
+    working_capital_current: float | None = None,
+    working_capital_previous: float | None = None,
+) -> dict[str, Any]:
+    """对 OCF − CapEx 做营运资金变动归一化与畸变防护，同时保留原始值与归一化依据。
+
+    规则：
+    * ``raw_owner_earnings = ocf - capex``；``wc_delta = wc_cur - wc_prev``。
+    * 当 ``wc_delta < 0``（营运资金净流出减少/应付占款浮存金大幅流入推高 OCF）：
+      全额扣减 ``wc_delta``（``raw + wc_delta``），剥离一次性浮存金。
+    * 当 ``wc_delta >= 0``（营运资金净占用增加）：
+      仅在 ``0 < raw < net_income`` 时回补至多不超过 ``net_income``，防止高现金流企业被反向虚增。
+    * 当 ``net_income > 0``、``ocf >= 2 × net_income`` 且 ``|wc_delta| >= 30% × ocf`` 时，
+      标记 ``wc_distorted = True``（``WORKING_CAPITAL_DISTORTED``），阻止初筛输出假性极高安全边际。
+    """
+    ocf_n = float(ocf)
+    capex_n = float(capex)
+    ni_n = _num(net_income)
+    wc_cur = _num(working_capital_current)
+    wc_prev = _num(working_capital_previous)
+    raw = owner_earnings_from_ocf(ocf_n, capex_n)
+    wc_delta = (wc_cur - wc_prev) if (wc_cur is not None and wc_prev is not None) else None
+
+    if wc_delta is None:
+        normalized = raw
+        basis = "raw_ocf_minus_capex"
+    elif wc_delta < 0:
+        normalized = raw + wc_delta
+        basis = "wc_inflow_deducted"
+    elif ni_n is not None and 0 < raw < ni_n:
+        normalized = min(raw + wc_delta, ni_n)
+        basis = "wc_outflow_capped_at_net_income"
+    else:
+        normalized = raw
+        basis = "raw_ocf_minus_capex"
+
+    ocf_to_ni = (ocf_n / ni_n) if (ni_n is not None and ni_n > 0) else None
+    wc_share_of_ocf = (abs(wc_delta) / ocf_n) if (wc_delta is not None and ocf_n > 0) else None
+    distorted = bool(
+        ni_n is not None and ni_n > 0
+        and ocf_n >= WC_DISTORTION_OCF_TO_NI_RATIO * ni_n
+        and wc_delta is not None
+        and abs(wc_delta) >= WC_DISTORTION_SHARE_OF_OCF * ocf_n
+    )
+    return {
+        "raw_owner_earnings": round(raw, 2),
+        "normalized_owner_earnings": round(normalized, 2),
+        "wc_delta": round(wc_delta, 2) if wc_delta is not None else None,
+        "normalization_basis": basis,
+        "wc_distorted": distorted,
+        "wc_distortion_reason": "WORKING_CAPITAL_DISTORTED" if distorted else None,
+        "ocf_to_net_income": _round(ocf_to_ni),
+        "wc_delta_to_ocf": _round(wc_share_of_ocf),
+    }
 
 
 def conservative_dcf(owner_earnings: float, discount_rate: float,
@@ -167,14 +237,78 @@ def _annual_roic(row: Mapping[str, Any], previous: Mapping[str, Any] | None) -> 
     return ebit * (1.0 - tax) / ((ic + prior_ic) / 2.0)
 
 
+def _evaluate_growth_wc(recent: list[Mapping[str, Any]], ocf_sum: float, ni_sum: float,
+                        fcf_sum: float) -> dict[str, Any]:
+    """判断 OCF/NI < 70% 是否由可验证的高成长同步营运资金扩表所致。"""
+    base = {
+        "growth_wc_eligible": False,
+        "growth_wc_status": "WC_DATA_UNAVAILABLE",
+        "revenue_growth_2y": None,
+        "wc_to_revenue_start": None,
+        "wc_to_revenue_end": None,
+        "wc_to_revenue_delta": None,
+        "growth_wc_allowance": None,
+        "wc_adjusted_ocf": None,
+        "wc_adjusted_ocf_to_net_income": None,
+    }
+    if fcf_sum <= 0:
+        return {**base, "growth_wc_status": "NON_POSITIVE_FCF"}
+    revs = [_num(r.get("revenue")) for r in recent]
+    wcs = [_num(r.get("working_capital")) for r in recent]
+    if any(v is None or v <= 0 for v in revs) or any(v is None for v in wcs):
+        return base
+
+    rev0, rev2 = revs[0], revs[-1]
+    wc0, wc2 = wcs[0], wcs[-1]
+    assert rev0 is not None and rev2 is not None and wc0 is not None and wc2 is not None
+    rev_growth = (rev2 - rev0) / rev0
+    wc_ratio_0 = wc0 / rev0
+    wc_ratio_2 = wc2 / rev2
+    wc_ratio_delta = wc_ratio_2 - wc_ratio_0
+    # 只允许回补与起点 WC/Revenue 强度成比例的增长所需 WC，且不得超过实际 WC 增量
+    allowance = min(max(wc2 - wc0, 0.0), max(wc_ratio_0, 0.0) * max(rev2 - rev0, 0.0))
+    adj_ocf = ocf_sum + allowance
+    adj_ratio = adj_ocf / ni_sum
+
+    if rev_growth < MIN_GROWTH_WC_REVENUE_GROWTH:
+        status = "NO_MATERIAL_REVENUE_GROWTH"
+        eligible = False
+    elif wc_ratio_delta > MAX_GROWTH_WC_INTENSITY_DRIFT:
+        status = "WC_INTENSITY_DETERIORATING"
+        eligible = False
+    elif adj_ratio < MIN_OCF_TO_NET_INCOME:
+        status = "INSUFFICIENT_AFTER_GROWTH_WC"
+        eligible = False
+    else:
+        status = "GROWTH_WORKING_CAPITAL"
+        eligible = True
+
+    return {
+        "growth_wc_eligible": eligible,
+        "growth_wc_status": status,
+        "revenue_growth_2y": _round(rev_growth),
+        "wc_to_revenue_start": _round(wc_ratio_0),
+        "wc_to_revenue_end": _round(wc_ratio_2),
+        "wc_to_revenue_delta": _round(wc_ratio_delta),
+        "growth_wc_allowance": round(allowance, 2),
+        "wc_adjusted_ocf": round(adj_ocf, 2),
+        "wc_adjusted_ocf_to_net_income": _round(adj_ratio),
+    }
+
+
 def assess_business_quality(issuer: Mapping[str, Any], financials_doc: Mapping[str, Any] | None,
-                            *, as_of: str | None = None) -> dict:
+                            *, as_of: str | None = None, method: str = QUALITY_METHOD) -> dict:
     """纯数学商业质量初筛；FAIL 直接跳过，INSUFFICIENT_DATA 绝不冒充通过。
 
     规则固定为最近三个连续财年：特殊行业 / ST / 三年扣非累计为负 /
     累计 OCF < 70% 累计净利润 / 累计 FCF ≤ 0 / 三年平均 ROIC（或 ROE）< 8%。
-    港股同步源未提供扣非口径时，显式使用 reported_net_income_proxy，绝不静默冒充。
+    ``qb-quality-gate-v2`` 在保留全部硬底线的前提下，对三年累计 FCF > 0、
+    2 年营收增长 ≥ 20% 且营运资金占营收比未恶化（Δ(WC/Rev) ≤ +5pp）的公司，
+    允许以按期初强度比例化的成长营运资金解释账面 OCF/NI < 70%（标为 GROWTH_WORKING_CAPITAL）；
+    数据缺失或回款恶化时绝不放松。
     """
+    if method not in (QUALITY_METHOD_V1, QUALITY_METHOD_V2):
+        raise ValueError(f"不支持的质量闸门版本: {method}")
     rows = sorted((financials_doc or {}).get("financials") or [], key=lambda r: r["period_end"])
     if as_of:
         rows = [r for r in rows if r["period_end"] <= as_of and r.get("available_on", as_of) <= as_of]
@@ -182,6 +316,7 @@ def assess_business_quality(issuer: Mapping[str, Any], financials_doc: Mapping[s
     periods = [f"FY{r['year']}" for r in recent]
     reasons: list[dict] = []
     gaps: list[str] = []
+    flags: list[str] = []
 
     sector = str(issuer.get("sector") or "")
     name = str(issuer.get("name") or "")
@@ -206,6 +341,7 @@ def assess_business_quality(issuer: Mapping[str, Any], financials_doc: Mapping[s
         "average_roe": None,
         "return_metric": None,
         "average_returns": None,
+        "cash_conversion_basis": "not_applicable",
     }
 
     if len(recent) < QUALITY_WINDOW_YEARS:
@@ -247,10 +383,28 @@ def assess_business_quality(issuer: Mapping[str, Any], financials_doc: Mapping[s
             if all(v is not None for v in ni_vals) and sum(ni_vals) > 0:
                 ratio = ocf_sum / sum(ni_vals)
                 metrics["ocf_to_net_income"] = _round(ratio)
-                if ratio < MIN_OCF_TO_NET_INCOME:
-                    reasons.append({"code": "LOW_CASH_CONVERSION", "category": "cash_quality",
-                                    "detail": f"累计经营现金流 / 净利润 = {ratio:.1%}，低于 70%。",
-                                    "value": _round(ratio), "threshold": MIN_OCF_TO_NET_INCOME})
+                if ratio >= MIN_OCF_TO_NET_INCOME:
+                    metrics["cash_conversion_basis"] = "raw_ocf"
+                    if method == QUALITY_METHOD_V2:
+                        metrics["growth_wc_status"] = "NOT_NEEDED"
+                else:
+                    if method == QUALITY_METHOD_V2:
+                        gwc = _evaluate_growth_wc(recent, ocf_sum, sum(ni_vals), fcf_sum)
+                        metrics.update(gwc)
+                        if gwc["growth_wc_eligible"]:
+                            metrics["cash_conversion_basis"] = "growth_wc_adjusted"
+                            flags.append("GROWTH_WORKING_CAPITAL")
+                        else:
+                            metrics["cash_conversion_basis"] = "failed"
+                            reasons.append({"code": "LOW_CASH_CONVERSION", "category": "cash_quality",
+                                            "detail": (f"累计经营现金流 / 净利润 = {ratio:.1%}（低于 70%），"
+                                                       f"且不符合成长性营运资金例外（{gwc['growth_wc_status']}）。"),
+                                            "value": _round(ratio), "threshold": MIN_OCF_TO_NET_INCOME})
+                    else:
+                        metrics["cash_conversion_basis"] = "failed"
+                        reasons.append({"code": "LOW_CASH_CONVERSION", "category": "cash_quality",
+                                        "detail": f"累计经营现金流 / 净利润 = {ratio:.1%}，低于 70%。",
+                                        "value": _round(ratio), "threshold": MIN_OCF_TO_NET_INCOME})
             if fcf_sum <= 0:
                 reasons.append({"code": "NON_POSITIVE_CUMULATIVE_FCF", "category": "cash_quality",
                                 "detail": f"近三年累计自由现金流 {fcf_sum:,.2f} 元 ≤ 0。",
@@ -276,16 +430,20 @@ def assess_business_quality(issuer: Mapping[str, Any], financials_doc: Mapping[s
 
     status = "FAIL" if reasons else ("INSUFFICIENT_DATA" if gaps else "PASS")
     if status == "PASS":
-        summary = "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。"
+        if "GROWTH_WORKING_CAPITAL" in flags:
+            summary = "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。"
+        else:
+            summary = "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。"
     elif status == "FAIL":
         summary = "极速跳过：" + "；".join(item["detail"] for item in reasons)
     else:
         summary = "质量证据不足，不进入精细估值：" + "；".join(gaps)
     return {
-        "method": QUALITY_METHOD,
+        "method": method,
         "status": status,
         "passed": status == "PASS",
         "skipped": status == "FAIL",
+        "flags": flags,
         "window_years": QUALITY_WINDOW_YEARS,
         "periods": periods,
         "metrics": metrics,

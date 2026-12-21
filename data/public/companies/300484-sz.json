@@ -103,19 +103,32 @@
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [
+      "GROWTH_WORKING_CAPITAL"
+    ],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.0521,
       "average_roe": 0.0521,
       "average_roic": null,
+      "cash_conversion_basis": "growth_wc_adjusted",
       "cumulative_deduct_net_income": 87500291.93,
       "cumulative_fcf": 28906346.74,
       "cumulative_net_income": 103250419.15,
       "cumulative_ocf": 43338105.52,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 52392854.64,
+      "growth_wc_eligible": true,
+      "growth_wc_status": "GROWTH_WORKING_CAPITAL",
       "ocf_to_net_income": 0.419738,
       "return_metric": "ROE",
+      "revenue_growth_2y": 0.49275,
+      "wc_adjusted_ocf": 95730960.16,
+      "wc_adjusted_ocf_to_net_income": 0.927173,
+      "wc_to_revenue_delta": -0.134914,
+      "wc_to_revenue_end": 0.599999,
+      "wc_to_revenue_start": 0.734913,
       "window_years": 3
     },
     "passed": false,
@@ -126,13 +139,6 @@
     ],
     "reasons": [
       {
-        "category": "cash_quality",
-        "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 42.0%，低于 70%。",
-        "threshold": 0.7,
-        "value": 0.419738
-      },
-      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 5.2%，低于 8%。",
@@ -142,7 +148,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 42.0%，低于 70%。；近三年平均 ROE = 5.2%，低于 8%。",
+    "summary": "极速跳过：近三年平均 ROE = 5.2%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -162,13 +168,13 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 42.0%，低于 70%。；近三年平均 ROE = 5.2%，低于 8%。",
+    "summary": "极速跳过：近三年平均 ROE = 5.2%，低于 8%。",
     "working_capital_to_revenue": null
   },
   "valuations": [
@@ -194,8 +200,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 42.0%，低于 70%。；近三年平均 ROE = 5.2%，低于 8%。",
-        "reason": "LOW_CASH_CONVERSION",
+        "quality_summary": "极速跳过：近三年平均 ROE = 5.2%，低于 8%。",
+        "reason": "LOW_AVERAGE_RETURNS",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 207142857.14285713,

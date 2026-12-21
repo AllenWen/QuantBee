@@ -103,17 +103,20 @@
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.108867,
       "average_roe": 0.108867,
       "average_roic": null,
+      "cash_conversion_basis": "raw_ocf",
       "cumulative_deduct_net_income": 8056460936.58,
       "cumulative_fcf": 2539220215.67,
       "cumulative_net_income": 8844398860.05,
       "cumulative_ocf": 8616824096.96,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_status": "NOT_NEEDED",
       "ocf_to_net_income": 0.974269,
       "return_metric": "ROE",
       "window_years": 3
@@ -190,7 +193,7 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 77027735751.56,
+        "base_dcf": 77027735751.55,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
         "conservative_dcf": 51997500108.23,
@@ -199,14 +202,24 @@
         "margin_of_safety": 0.177254,
         "method": "ocf_minus_capex",
         "net_cash": 6070462230.56,
-        "owner_earnings": 4133433408.9900007,
+        "normalization_basis": "raw_ocf_minus_capex",
+        "normalized_owner_earnings": 4133433408.99,
+        "owner_earnings": 4133433408.99,
         "period": "FY2025",
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+        "raw_owner_earnings": 4133433408.99,
         "reason": null,
         "status": "OK",
         "total_shares": 8438017390.0,
-        "valuation_market_cap": 42780748167.3
+        "valuation_market_cap": 42780748167.3,
+        "wc_delta": 914196380.74,
+        "wc_distortion": {
+          "distorted": false,
+          "ocf_to_net_income": 1.558997,
+          "reason": null,
+          "wc_delta_to_ocf": 0.176762
+        }
       },
       "shares_outstanding": 8438067061.143984,
       "ticker": "601216.SH"

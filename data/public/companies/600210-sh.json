@@ -103,17 +103,20 @@
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.132767,
       "average_roe": 0.132767,
       "average_roic": null,
+      "cash_conversion_basis": "raw_ocf",
       "cumulative_deduct_net_income": 2132232208.14,
       "cumulative_fcf": 1448425785.57,
       "cumulative_net_income": 2405641804.8,
       "cumulative_ocf": 4880239137.88,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_status": "NOT_NEEDED",
       "ocf_to_net_income": 2.028664,
       "return_metric": "ROE",
       "window_years": 3
@@ -198,14 +201,24 @@
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
         "net_cash": 2171028649.75,
-        "owner_earnings": -55660744.98000002,
+        "normalization_basis": "wc_inflow_deducted",
+        "normalized_owner_earnings": -561914955.36,
+        "owner_earnings": -561914955.36,
         "period": "FY2025",
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+        "raw_owner_earnings": -55660744.98,
         "reason": "non_positive_owner_earnings",
         "status": "INSUFFICIENT_DATA",
         "total_shares": 1516736158.0,
-        "valuation_market_cap": null
+        "valuation_market_cap": null,
+        "wc_delta": -506254210.38,
+        "wc_distortion": {
+          "distorted": false,
+          "ocf_to_net_income": 1.152644,
+          "reason": null,
+          "wc_delta_to_ocf": 0.423425
+        }
       },
       "shares_outstanding": 1516740740.7407408,
       "ticker": "600210.SH"

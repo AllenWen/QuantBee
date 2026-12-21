@@ -103,17 +103,20 @@
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.094033,
       "average_roe": 0.094033,
       "average_roic": null,
+      "cash_conversion_basis": "raw_ocf",
       "cumulative_deduct_net_income": 205776662.27,
       "cumulative_fcf": 259769165.59,
       "cumulative_net_income": 205654534.33,
       "cumulative_ocf": 568646843.41,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_status": "NOT_NEEDED",
       "ocf_to_net_income": 2.765059,
       "return_metric": "ROE",
       "window_years": 3
@@ -199,14 +202,24 @@
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
         "net_cash": 242227295.73,
+        "normalization_basis": "raw_ocf_minus_capex",
+        "normalized_owner_earnings": -66839865.08,
         "owner_earnings": -66839865.08,
         "period": "FY2025",
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+        "raw_owner_earnings": -66839865.08,
         "reason": "non_positive_owner_earnings",
         "status": "INSUFFICIENT_DATA",
         "total_shares": 154572959.0,
-        "valuation_market_cap": null
+        "valuation_market_cap": null,
+        "wc_delta": 53260679.79,
+        "wc_distortion": {
+          "distorted": false,
+          "ocf_to_net_income": 1.48869,
+          "reason": null,
+          "wc_delta_to_ocf": 0.518161
+        }
       },
       "shares_outstanding": 154602675.05900863,
       "ticker": "301011.SZ"
