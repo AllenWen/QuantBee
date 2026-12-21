@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { RotateCcw, Search, X } from 'lucide-react';
 import { Empty, LoadError, Loading, PageHeading, Pagination, Select } from '@/components/Common';
 import { CompanyTable } from '@/components/CompanyTable';
-import { useIndex } from '@/lib/data';
+import { flatten, useIndex } from '@/lib/data';
 import { markets, matches, number, reasonText, research } from '@/lib/format';
 import type { MarketIndex } from '@/lib/types';
 
@@ -17,7 +17,8 @@ export function Directory() {
 }
 
 function MarketTable({ index }: { index: MarketIndex }) {
-  const { companies, counts, thresholds, as_of } = index;
+  const { counts, thresholds, as_of } = index;
+  const companies = flatten(index);
   const [filters, setFilters] = useState(noFilters);
   const [page, setPage] = useState(1);
   const [size, setSize] = useState(20);
@@ -39,9 +40,10 @@ function MarketTable({ index }: { index: MarketIndex }) {
     <>
       <PageHeading title="全市场目录" date={as_of} caption={
         <span className="flex flex-wrap gap-x-5 gap-y-1">
-          <span>共收录 <strong className="text-ink">{number(counts.total, 0)}</strong> 家公司</span>
-          <span>沪深 A 股 {number(counts.by_market.A_SHARE ?? 0, 0)} 家</span>
-          <span>港股通 {number(counts.by_market.HK_CONNECT ?? 0, 0)} 家</span>
+          <span>覆盖 <strong className="text-ink">{number(counts.issuers, 0)}</strong> 家发行主体</span>
+          <span>{number(counts.securities, 0)} 只证券</span>
+          <span>沪深 A 股 {number(counts.by_market?.A_SHARE ?? 0, 0)} 只</span>
+          <span>港股通 {number(counts.by_market?.HK_CONNECT ?? 0, 0)} 只</span>
         </span>
       } />
       <section className="panel overflow-hidden" aria-label="公司目录">

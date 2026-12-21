@@ -1,96 +1,156 @@
-import { ChartNoAxesCombined, CircleAlert, SlidersHorizontal } from 'lucide-react';
+import { ChartNoAxesCombined, CircleAlert, FileCheck2, SlidersHorizontal } from 'lucide-react';
 import { Money } from '@/components/Common';
-import { amount, margin, notApplicable, percent, tone, valuationIssue } from '@/lib/format';
-import type { Company } from '@/lib/types';
+import { amount, percent, reasonText, tone } from '@/lib/format';
+import type { PublicIssuer, ResearchValuation, ScreenValuation, SecurityValuation } from '@/lib/types';
 
-export function Valuation({ company: c }: { company: Company }) {
-  const discount = margin(c);
-  const issue = valuationIssue(c);
-  const excluded = notApplicable(c);
-  const convert = c.financial_currency !== c.currency;
-  const equity = (formula: string) => convert ? `(${formula}) × 汇率` : formula;
-  const rows = [
-    { label: '当前市值', value: c.market_cap, fill: 'bg-[#8996aa]' },
-    { label: '保守估值', value: c.conservative_dcf, fill: 'bg-gold' },
-    { label: '基准估值', value: c.base_dcf, fill: 'bg-[#33435c]' },
-  ];
-  // Normalize bar lengths only. Displayed amounts and margin come from math_dcf.
-  const max = Math.max(0, ...rows.map(row => row.value ?? 0));
+// 初筛与研究估值分开展示：屏幕估值是程序计算，研究估值冻结自已复核的研究文件。
+export function ValuationSections({ security, issuer }: {
+  security: SecurityValuation | undefined;
+  issuer: PublicIssuer;
+}) {
+  const screen = security?.screen ?? null;
+  const research = security?.research ?? null;
   return (
     <>
-      <section className={`sheet-panel panel ${excluded ? 'col-span-full' : ''}`}>
-        <div className="sheet-heading">
-          <h2><ChartNoAxesCombined />估值桥接</h2>
-          {excluded ? <b className="text-sm text-secondary">估值不适用</b> : (
-            <span className="flex items-center gap-2 text-[13px] text-muted">
-              安全边际 <strong className={`text-xl ${tone(discount)}`}>{percent(discount, true)}</strong>
-            </span>
-          )}
-        </div>
-        {issue && (
-          <p className="flex items-center gap-2 rounded-lg bg-canvas p-3 text-sm text-secondary">
-            <CircleAlert size={16} />{issue}
-          </p>
-        )}
-        {!excluded && (
-          <>
-            <dl className="value-bars">
-              {rows.map(row => (
-                <div key={row.label}>
-                  <dt>{row.label}</dt>
-                  <dd className="bar-track" aria-hidden="true">
-                    {row.value != null && row.value > 0 && <span className={row.fill} style={{ width: `${row.value / max * 100}%` }} />}
-                  </dd>
-                  <dd className="text-right font-semibold"><Money value={row.value} currency={c.currency} /></dd>
-                </div>
-              ))}
-            </dl>
-            <div className="bridge-note">
-              <p>保守估值（零增长）= {equity('所有者收益 ÷ r + 净现金调整')}</p>
-              <p>基准估值 = {equity('所有者收益 × (1 + g) ÷ (r − g) + 净现金调整')}</p>
-              <p>安全边际 = 1 − 当前市值 ÷ 保守估值</p>
-            </div>
-          </>
-        )}
-      </section>
-      {!excluded && <Assumptions company={c} />}
+      {screen && <ScreenValuationPanel screen={screen} security={security!} issuer={issuer} />}
+      <ResearchValuationPanel research={research} security={security} />
     </>
   );
 }
 
-function Assumptions({ company: c }: { company: Company }) {
-  const a = c.valuation_inputs;
-  const amounts = (value?: number | null) => amount(value, c.financial_currency);
-  const ebit = a.method === 'epv_ebit';
-  const sources = ebit ? [
-    ['正常化 EBIT', amounts(a.ebit)], ['税率', percent(a.tax_rate)],
-    ['折旧与摊销', amounts(a.da)], ['维持性资本开支', amounts(a.maintenance_capex)],
-  ] : [
-    ['经营现金流', amounts(a.ocf)], ['全部资本开支', amounts(a.capex)],
+function ScreenValuationPanel({ screen, security, issuer }: {
+  screen: ScreenValuation; security: SecurityValuation; issuer: PublicIssuer;
+}) {
+  const discount = screen.margin_of_safety;
+  const convert = !!security.fx && security.fx.from_currency === issuer.financial_currency;
+  const equity = (formula: string) => convert ? `(${formula}) × 汇率` : formula;
+  const rows = [
+    { label: '当前市值', value: security.market_cap, fill: 'bg-[#8996aa]' },
+    { label: '保守估值', value: screen.conservative_dcf, fill: 'bg-gold' },
+    { label: '基准估值', value: screen.base_dcf, fill: 'bg-[#33435c]' },
   ];
-  const fields = [
-    ...sources, ['所有者收益', amounts(a.owner_earnings)], ['净现金调整', amounts(a.net_cash)],
-    ['折现率 r', percent(c.discount_rate)], ['基准增长率 g', percent(a.base_growth_rate)],
-  ];
+  const max = Math.max(0, ...rows.map(row => row.value ?? 0));
   return (
     <section className="sheet-panel panel">
       <div className="sheet-heading">
-        <h2><SlidersHorizontal />估值假设</h2>
-        <span className="text-xs text-muted">{[a.period, a.formula].filter(Boolean).join(' · ')}</span>
+        <h2><ChartNoAxesCombined />估值桥接（数学初筛）</h2>
+        {screen.status !== 'OK' ? (
+          <b className="text-sm text-secondary">{screen.reason ? reasonText(screen.reason, 0) : '估值不适用'}</b>
+        ) : (
+          <span className="flex items-center gap-2 text-[13px] text-muted">
+            初筛折价率 <strong className={`text-xl ${tone(discount)}`}>{percent(discount, true)}</strong>
+          </span>
+        )}
       </div>
-      <p className="assumption-method">所有者收益 = {ebit ? 'EBIT × (1 − 税率) + 折旧摊销 − 维持性资本开支' : '经营现金流 − 全部资本开支'}</p>
+      {screen.status !== 'OK' && !screen.reason && (
+        <p className="flex items-center gap-2 rounded-lg bg-canvas p-3 text-sm text-secondary">
+          <CircleAlert size={16} />缺少必要数据，不作估值。
+        </p>
+      )}
+      {screen.status === 'OK' && (
+        <>
+          <dl className="value-bars">
+            {rows.map(row => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd className="bar-track" aria-hidden="true">
+                  {row.value != null && row.value > 0 && <span className={row.fill} style={{ width: `${row.value / max * 100}%` }} />}
+                </dd>
+                <dd className="text-right font-semibold"><Money value={row.value} currency={security.currency} /></dd>
+              </div>
+            ))}
+          </dl>
+          <div className="bridge-note">
+            <p>保守估值（零增长）= {equity('所有者收益 ÷ r + 净现金调整')}</p>
+            <p>基准估值 = {equity('所有者收益 × (1 + g) ÷ (r − g) + 净现金调整')}</p>
+            <p>初筛折价率 = 1 − 当前市值 ÷ 保守估值</p>
+          </div>
+          <Assumptions screen={screen} security={security} issuer={issuer} />
+        </>
+      )}
+    </section>
+  );
+}
+
+function Assumptions({ screen, security, issuer }: {
+  screen: ScreenValuation; security: SecurityValuation; issuer: PublicIssuer;
+}) {
+  const methods: Record<string, string> = {
+    ocf_minus_capex: '所有者收益 = 经营现金流 − 全部资本开支',
+    epv_ebit: '所有者收益 = 正常化 EBIT × (1 − 税率) + 折旧摊销 − 维持性资本开支',
+  };
+  const fx = security.fx;
+  return (
+    <section className="sheet-panel panel">
+      <div className="sheet-heading">
+        <h2><SlidersHorizontal />初筛假设</h2>
+        <span className="text-xs text-muted">{[screen.period, screen.method, 'qb-dcf-v1'].filter(Boolean).join(' · ')}</span>
+      </div>
+      {screen.method && <p className="assumption-method">{methods[screen.method] || screen.method}</p>}
       <dl className="assumption-grid">
-        {fields.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+        <div><dt>所有者收益</dt><dd>{amount(screen.owner_earnings, issuer.financial_currency ?? security.currency)}</dd></div>
+        <div><dt>净现金调整</dt><dd>{amount(screen.net_cash, issuer.financial_currency ?? security.currency)}</dd></div>
+        <div><dt>折现率 r</dt><dd>{percent(screen.discount_rate)}</dd></div>
+        <div><dt>基准增长率 g</dt><dd>{percent(screen.base_growth_rate)}</dd></div>
       </dl>
       <p className="mt-3 text-xs leading-relaxed text-muted">
-        {c.financial_currency !== c.currency ? (
-          a.fx_rate != null && a.fx_rate > 0 ? (
-            <>折算汇率：1 {c.financial_currency} = {a.fx_rate} {c.currency}
-              {[a.fx_date, a.fx_source].filter(Boolean).map((info, i) => <span key={i}> · {info}</span>)}
+        {issuer.financial_currency && issuer.financial_currency !== security.currency ? (
+          fx && fx.fx_rate > 0 ? (
+            <>折算汇率：1 {fx.from_currency} = {fx.fx_rate} {security.currency}
+              {[' ', fx.fx_date, fx.fx_source].filter(Boolean).join(' · ') && ` · ${[fx.fx_date, fx.fx_source].filter(Boolean).join(' · ')}`}
             </>
-          ) : <>缺少 {c.financial_currency} → {c.currency} 可用汇率，不能比较异币种金额。</>
-        ) : <>财报与交易币种一致，均为 {c.currency}。</>}
+          ) : <>缺少 {issuer.financial_currency} → {security.currency} 可用汇率，不能比较异币种金额。</>
+        ) : <>财报与交易币种一致，均为 {security.currency}。估值数字来自初筛，不是研究结论。</>}
       </p>
+    </section>
+  );
+}
+
+function ResearchValuationPanel({ research, security }: {
+  research: ResearchValuation | null; security: SecurityValuation | undefined;
+}) {
+  return (
+    <section className="sheet-panel panel">
+      <div className="sheet-heading">
+        <h2><FileCheck2 />已复核研究估值</h2>
+        {research && <span className="text-xs text-muted">冻结自研究文件 {research.research_id}</span>}
+      </div>
+      {!research ? (
+        <p className="text-sm leading-relaxed text-muted">
+          尚无通过独立复核的估值研究。上方的估值桥接是数学初筛，不代表任何研究者对该公司价值的判断。
+        </p>
+      ) : research.status !== 'OK' ? (
+        <p className="flex items-center gap-2 rounded-lg bg-canvas p-3 text-sm text-secondary">
+          <CircleAlert size={16} />
+          <span>{research.reason || '该研究的估值结论不适用于当前证券价格比较。'}</span>
+        </p>
+      ) : (
+        <>
+          <dl className="value-bars">
+            <div>
+              <dt>研究折价率（按当前价格重算）</dt>
+              <dd className="bar-track" aria-hidden="true" />
+              <dd className={`text-right text-lg font-semibold ${tone(research.margin_of_safety)}`}>
+                {percent(research.margin_of_safety, true)}
+              </dd>
+            </div>
+          </dl>
+          <dl className="assumption-grid mt-4">
+            <div><dt>判断基准日</dt><dd>{research.decision_as_of}</dd></div>
+            <div><dt>所有者收益</dt><dd>{amount(research.owner_earnings, research.financial_currency)}</dd></div>
+            <div><dt>保守估值（财报币种）</dt><dd>{amount(research.conservative_dcf, research.financial_currency)}</dd></div>
+            <div><dt>基准估值（财报币种）</dt><dd>{amount(research.base_dcf, research.financial_currency)}</dd></div>
+          </dl>
+          {research.fx && research.fx.fx_rate > 0 && (
+            <p className="mt-3 text-xs leading-relaxed text-muted">
+              折算汇率：1 {research.fx.from_currency} = {research.fx.fx_rate} {research.currency} · {research.fx.fx_date} · {research.fx.fx_source}
+            </p>
+          )}
+          <p className="mt-3 text-xs leading-relaxed text-muted">
+            研究文件中的估值数字一经复核即冻结；本页仅按最新价格重新计算折价率。此数字不构成投资建议。
+          </p>
+        </>
+      )}
     </section>
   );
 }

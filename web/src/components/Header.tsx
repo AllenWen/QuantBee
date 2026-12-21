@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Activity, ArrowUpRight, BookOpen, Layers3, Radar, Search, X } from 'lucide-react';
-import { useIndex } from '@/lib/data';
+import {
+  Activity, ArrowUpRight, BookOpen, ClipboardList, Gem, Layers3, Radar, Search, X,
+} from 'lucide-react';
+import { flatten, useIndex } from '@/lib/data';
 import { companyUrl, matches, percent } from '@/lib/format';
 import { Empty, LoadError, Loading, Mark } from './Common';
 
@@ -13,6 +15,8 @@ const links = [
   { href: '/', name: '低估雷达', icon: Radar },
   { href: '/universe/', name: '全市场目录', icon: Layers3 },
   { href: '/trends/', name: '经营边际', icon: Activity },
+  { href: '/excellence/', name: '长期卓越', icon: Gem },
+  { href: '/tasks/', name: '研究任务', icon: ClipboardList },
 ];
 
 type DialogKind = 'search' | 'guide';
@@ -84,7 +88,7 @@ function SearchPanel({ close }: { close: () => void }) {
   const { data, error, retry } = useIndex();
   const [query, setQuery] = useState('');
   const [current, setCurrent] = useState(0);
-  const results = data?.companies.filter(c => matches(c, query)).slice(0, 8) ?? [];
+  const results = (data ? flatten(data) : []).filter(c => matches(c, query)).slice(0, 8);
   return (
     <>
       <div className="flex items-center gap-3 border-b border-line py-5 pr-16 pl-6 text-muted">

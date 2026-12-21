@@ -6,7 +6,7 @@ import {
   Activity, ArrowDownWideNarrow, ArrowRight, ArrowUpWideNarrow, CircleHelp,
   LayoutGrid, List, ShieldAlert,
 } from 'lucide-react';
-import { useCompany, useIndex } from '@/lib/data';
+import { flatten, useCompany, useIndex } from '@/lib/data';
 import { companyUrl, margin, notApplicable, number, percent, tone, tracks, trends, valuationIssue } from '@/lib/format';
 import type { Entry, MarketIndex, Track } from '@/lib/types';
 import { CashFlowChart } from '@/components/CashFlowChart';
@@ -15,7 +15,7 @@ import {
   Select, TrackLabel, TrendBadge,
 } from '@/components/Common';
 import { CompanyTable } from '@/components/CompanyTable';
-import { RadarBanner } from '@/components/RadarBanner';
+import { RadarBanner, ThresholdNote } from '@/components/RadarBanner';
 import './radar.css';
 
 export default function RadarPage() {
@@ -32,7 +32,7 @@ function Radar({ index }: { index: MarketIndex }) {
   const [table, setTable] = useState(false);
   const [page, setPage] = useState(1);
   const pageSize = table ? 20 : 10;
-  const results = useMemo(() => index.companies
+  const results = useMemo(() => flatten(index)
     .filter(c => (!track || c.track === track) && (!trend || c.marginal_trend === trend))
     .sort((a, b) => {
       const byTicker = a.ticker.localeCompare(b.ticker);
@@ -43,6 +43,7 @@ function Radar({ index }: { index: MarketIndex }) {
       if (left == null || right == null) return Number(left == null) - Number(right == null) || byTicker;
       return (sort === 'desc' ? right - left : left - right) || byTicker;
     }), [index, track, trend, sort]);
+  const excluded = index.companies.filter(i => !i.recommendable).length;
   const visible = results.slice((page - 1) * pageSize, page * pageSize);
 
   return (
@@ -95,6 +96,15 @@ function Radar({ index }: { index: MarketIndex }) {
             onPage={p => { setPage(p); window.scrollTo(0, 0); }} />
         </div>
       )}
+      <div className="mt-5">
+        <ThresholdNote threshold={index.thresholds.deep_value} />
+        {excluded > 0 && (
+          <p className="mt-2 flex items-center gap-2 text-[13px] leading-relaxed text-muted">
+            <ShieldAlert size={15} className="shrink-0 text-[#e5604c]" />
+            另有 {number(excluded, 0)} 家公司的研究存在未解决的实质分歧，已从本页移除；各方结论均完整保留在公司页。
+          </p>
+        )}
+      </div>
     </>
   );
 }
@@ -104,6 +114,8 @@ function RadarCard({ company: c }: { company: Entry }) {
   const discount = margin(c);
   const issue = valuationIssue(c);
   const excluded = notApplicable(c);
+  // 未有已复核研究时，卡片展示的是数学初筛，不是研究结论。
+  const screenOnly = c.research_status === 'UNRESEARCHED' || c.research_margin_of_safety == null;
   return (
     <article className="panel radar-card" aria-label={c.name}>
       <div className="flex items-center gap-3">
@@ -133,8 +145,11 @@ function RadarCard({ company: c }: { company: Entry }) {
           {discount == null ? (
             <p className="mt-2 text-lg font-semibold text-secondary">{excluded ? '估值不适用' : '数据不足'}</p>
           ) : <p className={`discount ${tone(discount)}`}>{percent(discount, true)}</p>}
+          <p className="mt-1 text-xs text-muted">
+            {screenOnly ? '数学初筛 · 非研究结论' : `已复核研究折价 ${percent(c.research_margin_of_safety, true)}`}
+          </p>
         </div>
-        {data ? <CashFlowChart company={data} /> : error ? (
+        {data ? <CashFlowChart company={data.issuer} /> : error ? (
           <button className="chart-placeholder" onClick={retry}>经营现金流读取失败，点击重试</button>
         ) : <div className="chart-placeholder animate-pulse bg-canvas" aria-label="正在读取现金流" />}
       </div>

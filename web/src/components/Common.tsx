@@ -2,13 +2,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   CalendarDays, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, Gem, LoaderCircle,
-  Minus, SearchX, SunMedium, TrendingDown, TrendingUp, type LucideIcon,
+  Minus, Scale, SearchX, ShieldAlert, SunMedium, TrendingDown, TrendingUp, type LucideIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import type { Metric, Quote, Research, Track, Trend } from '@/lib/types';
-import { amountParts, companyUrl, number, research, tracks, trends } from '@/lib/format';
+import type {
+  Excellence, Metric, Research, Track, Trend, Verdict,
+} from '@/lib/types';
+import {
+  amountParts, companyUrl, excellence as excellenceLabels, number, research as researchLabels,
+  tracks, trends, verdicts,
+} from '@/lib/format';
 
-type Identity = Pick<Quote, 'name' | 'ticker'>;
+type Identity = { name: string; ticker: string };
 
 export function Mark({ company: c, size = 42 }: { company: Identity; size?: number }) {
   const style = { width: size, height: size, fontSize: size * 0.48 };
@@ -57,10 +62,41 @@ export function TrendBadge({ trend }: { trend: Trend }) {
 }
 
 export function ResearchStatus({ status }: { status: Research }) {
-  const color = { RESEARCHED: 'bg-gain', UNRESEARCHED: 'bg-[#a4adba]', OUTDATED: 'bg-[#e5a412]' };
+  const color = {
+    RESEARCHED: 'bg-gain', UNRESEARCHED: 'bg-[#a4adba]', DISPUTED: 'bg-[#e5604c]',
+  };
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-muted">
-      <span className={`size-1.5 rounded-full ${color[status]}`} />{research[status]}
+      <span className={`size-1.5 rounded-full ${color[status]}`} />{researchLabels[status]}
+    </span>
+  );
+}
+
+const excellenceStyle: Record<Excellence, string> = {
+  CANDIDATE: 'bg-canvas text-secondary',
+  EVIDENCE_SUPPORTED: 'bg-gain-soft text-gain',
+  DISPUTED: 'bg-[#fde8e9] text-loss',
+  FALSIFIED: 'bg-[#fde8e9] text-loss',
+  OUTDATED: 'bg-[#fdf3dc] text-[#8b5b00]',
+  INSUFFICIENT_DATA: 'bg-canvas text-muted',
+  NOT_APPLICABLE: 'bg-canvas text-muted',
+  NOT_TRACKED: 'bg-canvas text-muted',
+};
+
+export function ExcellenceBadge({ status }: { status: Excellence }) {
+  return <span className={`badge ${excellenceStyle[status] ?? 'bg-canvas text-muted'}`}>{excellenceLabels[status]}</span>;
+}
+
+export function VerdictBadge({ verdict }: { verdict: Verdict }) {
+  const style = {
+    APPROVE: 'bg-gain-soft text-gain',
+    NEEDS_WORK: 'bg-[#fdf3dc] text-[#8b5b00]',
+    DISPUTED: 'bg-[#fde8e9] text-loss',
+  } as const;
+  const Icon = verdict === 'APPROVE' ? CircleAlert : verdict === 'DISPUTED' ? ShieldAlert : Scale;
+  return (
+    <span className={`badge ${style[verdict]}`}>
+      <Icon size={14} strokeWidth={2.1} />{verdicts[verdict]}
     </span>
   );
 }

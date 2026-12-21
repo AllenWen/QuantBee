@@ -1,71 +1,107 @@
-// Views of the two published JSON documents. Nullable measurements stay nullable.
+// Views of the published JSON documents (engine.publish output, schema 3.0).
+// Nullable measurements stay nullable. 初筛（SCREEN）与研究结论（RESEARCH）分开建模，
+// 两者不合成任何综合分。
 export type Trend = 'IMPROVING' | 'STABLE' | 'DETERIORATING' | 'INSUFFICIENT_DATA';
 export type Track = 'GIANT' | 'STONE' | 'OTHER';
 export type Market = 'A_SHARE' | 'HK_CONNECT';
-export type Research = 'UNRESEARCHED' | 'RESEARCHED' | 'OUTDATED';
+export type Research = 'UNRESEARCHED' | 'RESEARCHED' | 'DISPUTED';
+export type Excellence =
+  | 'CANDIDATE' | 'EVIDENCE_SUPPORTED' | 'DISPUTED' | 'FALSIFIED'
+  | 'OUTDATED' | 'INSUFFICIENT_DATA' | 'NOT_APPLICABLE' | 'NOT_TRACKED';
+export type ValuationStatus = 'OK' | 'INSUFFICIENT_DATA' | 'VALUATION_NOT_APPLICABLE';
 export type Metric = number | null;
 
+/** 索引里的证券行：价格与初筛估值按证券分别计算，不同币种不合并。 */
 export interface Quote {
   ticker: string;
-  name: string;
+  exchange: string;
   market: Market;
-  sector: string;
-  track: Track;
   currency: string;
-  is_financial_or_reit: boolean;
   price: Metric;
   price_date: string | null;
   market_cap: Metric;
-  marginal_trend: Trend;
-  discount_rate: Metric;
+  valuation_status: ValuationStatus;
+  valuation_reason: string | null;
   conservative_dcf: Metric;
   base_dcf: Metric;
   margin_of_safety: Metric;
-  valuation_status: 'OK' | 'INSUFFICIENT_DATA' | 'VALUATION_NOT_APPLICABLE';
-  valuation_reason: string | null;
-  research_status: Research;
-  updated_at: string | null;
-  filing_period: string | null;
-  one_sentence_thesis: string;
-  kill_switch: string;
-}
-
-export interface Entry extends Quote {
-  trend_score: Metric;
-  incremental_roic: Metric;
-  gap_delta_pct_of_revenue: Metric;
-  fy_year: Metric;
+  discount_rate: Metric;
+  /** SCREEN = 数学初筛（qb-dcf-v1），不是研究结论。 */
+  valuation_basis: 'SCREEN';
+  /** 已通过独立复核的研究估值相对当前价格的折价；无已复核研究时为 null。 */
+  research_margin_of_safety: Metric;
   screen_bucket: 'DEEP_VALUE' | 'MODEST' | 'NOT_CHEAP' | 'NOT_APPLICABLE' | 'INSUFFICIENT_DATA';
   screening_reason: string;
 }
 
+/** 索引里的发行主体条目：同一公司多个上市地点只出现一次。 */
+export interface IssuerEntry {
+  issuer_id: string;
+  name: string;
+  name_en: string | null;
+  sector: string;
+  track: Track;
+  is_financial_or_reit: boolean;
+  marginal_trend: Trend;
+  trend_score: Metric;
+  research_status: Research;
+  excellence_status: Excellence;
+  /** 存在未解决实质分歧的公司为 false，已从主要推荐列表移除。 */
+  recommendable: boolean;
+  kill_switch: string;
+  one_sentence_thesis: string;
+  excellence_support: string | null;
+  excellence_counter: string | null;
+  excellence_research_id: string | null;
+  securities: Quote[];
+}
+
 export interface MarketIndex {
+  schema_version: string;
+  generated_at: string | null;
   as_of: string | null;
-  generated_at: string;
+  coverage: string;
+  research_deadline: string | null;
   thresholds: { deep_value: number };
   counts: {
-    total: number;
-    deep_value: number;
-    by_market: Partial<Record<Market, number>>;
-    by_trend: Partial<Record<Trend, number>>;
-    by_research_status: Partial<Record<Research, number>>;
+    issuers: number;
+    securities: number;
+    recommended?: number;
+    deep_value_securities?: number;
+    open_tasks?: number;
+    completed_tasks?: number;
+    by_market?: Partial<Record<Market, number>>;
+    by_trend?: Partial<Record<Trend, number>>;
+    by_research_status?: Partial<Record<Research, number>>;
+    by_excellence_status?: Partial<Record<Excellence, number>>;
   };
-  companies: Entry[];
+  companies: IssuerEntry[];
+  rejected: { path: string; reason: string }[];
 }
+
+/** 拍平后的列表行：发行主体字段 + 该证券的行情与初筛估值。 */
+export type Entry = Quote & Omit<IssuerEntry, 'securities'>;
 
 export interface FiscalYear {
   year: number;
+  period_end: string;
+  available_on: string;
   revenue?: Metric;
   net_income?: Metric;
   ocf?: Metric;
   capex?: Metric;
   ebit?: Metric;
-  working_capital?: Metric;
-  invested_capital?: Metric;
+  da?: Metric;
+  net_cash?: Metric;
+  buyback?: Metric;
+  dividends_paid?: Metric;
+  net_margin?: Metric;
+  [key: string]: Metric | string | number | undefined;
 }
 
 type Comparison = { current?: Metric; previous?: Metric; delta?: Metric };
 export interface Signals {
+  method: string;
   current_period: string | null;
   previous_period: string | null;
   ocf_capex_gap?: (Comparison & { delta_pct_of_revenue?: Metric }) | null;
@@ -73,50 +109,223 @@ export interface Signals {
   incremental_roic?: Metric;
   flags: Record<string, boolean>;
   summary: string;
+  [key: string]: unknown;
 }
 
-interface Assumptions {
-  formula: string;
-  method: 'ocf_minus_capex' | 'epv_ebit' | 'n_a';
-  owner_earnings?: Metric;
-  ocf?: Metric;
-  capex?: Metric;
-  ebit?: Metric;
-  tax_rate?: Metric;
-  da?: Metric;
-  maintenance_capex?: Metric;
-  net_cash?: Metric;
-  discount_rate?: Metric;
-  base_growth_rate?: Metric;
-  period?: string | null;
-  fx_rate?: Metric;
-  fx_date?: string | null;
-  fx_source?: string | null;
+export interface Fx {
+  from_currency: string;
+  fx_rate: number;
+  fx_date: string;
+  fx_source: string;
 }
 
-interface Citation {
-  title: string;
-  url: string;
-  doc_type: string;
-  publisher?: string | null;
-  period?: string | null;
-  note?: string | null;
+/** 数学初筛（程序计算，无研究介入）。 */
+export interface ScreenValuation {
+  basis: 'SCREEN';
+  status: ValuationStatus;
+  reason: string | null;
+  method: string;
+  period: string | null;
+  owner_earnings: Metric;
+  net_cash: Metric;
+  discount_rate: number;
+  base_growth_rate: number;
+  conservative_dcf: Metric;
+  base_dcf: Metric;
+  margin_of_safety: Metric;
 }
 
-export interface Company extends Quote {
-  exchange: string;
+/** 已复核研究估值：数字冻结自研究文件，折价按当前价格重算。 */
+export interface ResearchValuation {
+  research_id: string;
+  decision_as_of: string;
+  method: string | null;
+  period: string | null;
+  currency: string;
   financial_currency: string;
+  fx: Fx | null;
+  owner_earnings: Metric;
+  conservative_dcf: Metric;
+  base_dcf: Metric;
+  margin_of_safety: Metric;
+  status: ValuationStatus;
+  reason: string | null;
+  net_cash_policy: string | null;
+}
+
+export interface SecurityValuation {
+  ticker: string;
+  exchange: string;
+  market: Market;
+  currency: string;
+  price: Metric;
+  price_date: string | null;
+  price_source: string | null;
   shares_outstanding: Metric;
-  financials: FiscalYear[];
+  market_cap: Metric;
+  fx: Fx | null;
+  screen: ScreenValuation | null;
+  research: ResearchValuation | null;
+}
+
+export type ClaimTopic =
+  | 'OPERATING_QUALITY' | 'PER_SHARE_VALUE' | 'ADAPTATION' | 'CAPITAL_GOVERNANCE' | 'GENERAL';
+export type ClaimKind = 'HISTORICAL_FACT' | 'CURRENT_JUDGEMENT' | 'FUTURE_ASSUMPTION';
+export type ClaimStance = 'SUPPORT' | 'OPPOSE';
+
+export interface Claim {
+  claim_id: string;
+  topic?: ClaimTopic;
+  kind: ClaimKind;
+  stance?: ClaimStance;
+  statement: string;
+  evidence_ids: string[];
+  period?: string | null;
+}
+
+export type ConclusionStatus =
+  | 'SUPPORTED' | 'NOT_SUPPORTED' | 'INSUFFICIENT_EVIDENCE' | 'NOT_APPLICABLE' | 'SUPERSEDED';
+export interface Conclusion {
+  status: ConclusionStatus;
+  text: string;
+}
+
+export type Verdict = 'APPROVE' | 'NEEDS_WORK' | 'DISPUTED';
+
+export interface ReviewSummary {
+  review_id: string;
+  reviewer_agent: string;
+  reviewed_on: string;
+  verdict: Verdict;
+  judgement: string;
+  unresolved: { topic: string; note: string }[];
+}
+
+export type Lens = 'DURABILITY' | 'VALUATION' | 'BOTH';
+
+export interface EvidenceItem {
+  id: string;
+  doc_type: string;
+  title: string;
+  publisher: string;
+  url: string;
+  sha256: string;
+  disclosed_on: string;
+  period?: string | null;
+  locator: string;
+  note: string;
+  currency: string;
+  unit: string;
+  values: Record<string, number>;
+}
+
+export interface KnowledgeScope {
+  saw_price: boolean | null;
+  saw_prior_research: boolean | null;
+  saw_other_agents: boolean | null;
+  statement: string;
+}
+
+/** 公开档案里的一份研究（完整内容 + 它的全部有效复核）。 */
+export interface Assessment {
+  research_id: string;
+  task_id: string;
+  parent_research_id: string | null;
+  author_agent: string;
+  created_on: string;
+  decision_as_of: string;
+  research_lens: Lens;
+  question: string;
+  conclusions: { DURABILITY: Conclusion | null; VALUATION: Conclusion | null };
+  claims: Claim[];
+  counter_evidence: { statement: string; evidence_ids: string[] } | null;
+  falsification_conditions: { condition: string; next_check: string }[];
+  knowledge_scope: KnowledgeScope;
+  calculation: {
+    formula: string; currency: string; unit: string;
+    owner_earnings: Metric; conservative_dcf: Metric; base_dcf: Metric;
+  } | null;
+  evidence: EvidenceItem[];
+  reviews: ReviewSummary[];
+  review_state: 'UNREVIEWED' | 'NEEDS_WORK' | 'APPROVED' | 'DISPUTED';
+}
+
+/** data/public/companies/{issuer_id}.json：发行主体完整公开档案。 */
+export interface PublicIssuer {
+  schema_version: string;
+  generated_at: string | null;
+  issuer_id: string;
+  name: string;
+  name_en: string | null;
+  sector: string;
+  is_financial_or_reit: boolean;
+  financial_currency: string | null;
+  marginal_trend: Trend;
   trend_signals: Signals;
-  valuation_inputs: Assumptions;
-  business_moat: string;
-  forensic_check: string;
-  citations: Citation[];
-  data_quality: {
-    sources: string[];
-    gaps?: string[];
-    warnings?: string[];
-    synced_at?: string | null;
-  };
+  financials: FiscalYear[];
+  data_quality: { sources: string[]; warnings?: string[]; gaps?: string[]; synced_at: string | null };
+  research_status: Research;
+  disputed: { active: boolean; reason: string | null };
+  excellence: { status: Excellence; research_id: string | null; as_of: string | null; reason?: string | null };
+  excellence_support: { research_id: string | null; statement: string | null } | null;
+  excellence_counter: { research_id: string | null; statement: string | null } | null;
+  assessments: Assessment[];
+  valuations: SecurityValuation[];
+  securities: { ticker: string; exchange: string; market: Market; currency: string; track: Track }[];
+  kill_switch: string;
+  one_sentence_thesis: string;
+}
+
+/** data/companies/{ticker}.json：兼容的按证券轻量指针。 */
+export interface SecurityPointer {
+  schema_version: string;
+  generated_at: string | null;
+  issuer_id: string;
+  issuer_name: string;
+  ticker: string;
+  exchange: string;
+  market: Market;
+  currency: string;
+  track: Track;
+  is_financial_or_reit: boolean;
+  marginal_trend: Trend;
+  price: Metric;
+  price_date: string | null;
+  price_source: string | null;
+  shares_outstanding: Metric;
+  market_cap: Metric;
+  valuation_status: ValuationStatus;
+  valuation_reason: string | null;
+  conservative_dcf: Metric;
+  base_dcf: Metric;
+  margin_of_safety: Metric;
+  valuation_basis: 'SCREEN';
+  research_margin_of_safety: Metric;
+  research_status: Research;
+  excellence_status: Excellence;
+  public_profile: string;
+}
+
+export interface CompanyData {
+  pointer: SecurityPointer;
+  issuer: PublicIssuer;
+}
+
+export interface PublicTask {
+  task_id: string;
+  issuer_id: string;
+  issuer_name: string;
+  question: string;
+  research_lens: Lens;
+  decision_as_of: string;
+  status: 'OPEN' | 'COMPLETED';
+  created_on: string;
+  reports_submitted: number;
+  reports_approved: number;
+}
+
+export interface TasksFile {
+  schema_version: string;
+  generated_at: string | null;
+  tasks: PublicTask[];
 }

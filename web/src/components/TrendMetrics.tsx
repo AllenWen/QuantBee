@@ -1,5 +1,5 @@
 import { CalendarDays } from 'lucide-react';
-import type { Company } from '@/lib/types';
+import type { PublicIssuer } from '@/lib/types';
 import { amount, percent } from '@/lib/format';
 
 // These labels reflect the engine's flags. Do not infer trend from rounded numbers.
@@ -9,7 +9,7 @@ const signals: Record<string, string> = {
   roic_strong: '增量回报不低于折现率', roic_weak: '增量回报低于折现率',
 };
 
-export function TrendMetrics({ company: c }: { company: Company }) {
+export function TrendMetrics({ company: c }: { company: PublicIssuer }) {
   const t = c.trend_signals;
   const gap = t.ocf_capex_gap;
   const wc = t.working_capital_to_revenue;
@@ -28,7 +28,7 @@ export function TrendMetrics({ company: c }: { company: Company }) {
       good: t.flags.wc_improving, bad: t.flags.wc_deteriorating },
     { label: '增量 ROIC', hint: '新增投入资本回报率',
       value: percent(t.incremental_roic), previous: t.incremental_roic == null ? '暂无可比数据' : '当期增量回报',
-      reference: percent(c.discount_rate), context: '折现率' },
+      reference: '', context: '' },
   ];
   return (
     <div className="trend-metrics">

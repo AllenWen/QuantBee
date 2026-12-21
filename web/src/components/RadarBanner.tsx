@@ -1,16 +1,16 @@
-import { Building2, ScanSearch, TrendingDown, TrendingUp } from 'lucide-react';
+import { Building2, CalendarClock, CalendarDays, Info, ScanSearch, TrendingDown, TrendingUp } from 'lucide-react';
 import type { MarketIndex } from '@/lib/types';
 import { number, percent } from '@/lib/format';
 import { AsOf } from './Common';
 
 export function RadarBanner({ index }: { index: MarketIndex }) {
-  const { counts, as_of, thresholds } = index;
+  const { counts, as_of, thresholds, research_deadline: deadline, coverage } = index;
   const stats = [
-    { label: '覆盖公司', value: counts.total, icon: Building2, color: '#f8fafc' },
-    { label: '深度低估', value: counts.deep_value, icon: ScanSearch, color: '#ffcb44',
+    { label: '覆盖发行主体', value: counts.issuers, icon: Building2, color: '#f8fafc' },
+    { label: '深度低估证券', value: counts.deep_value_securities ?? 0, icon: ScanSearch, color: '#ffcb44',
       note: `≥ ${percent(thresholds.deep_value, false, '%', 0)}` },
-    { label: '经营变好', value: counts.by_trend.IMPROVING, icon: TrendingUp, color: '#52d7b3' },
-    { label: '经营变差', value: counts.by_trend.DETERIORATING, icon: TrendingDown, color: '#ff8387' },
+    { label: '经营变好', value: counts.by_trend?.IMPROVING ?? 0, icon: TrendingUp, color: '#52d7b3' },
+    { label: '经营变差', value: counts.by_trend?.DETERIORATING ?? 0, icon: TrendingDown, color: '#ff8387' },
   ];
   return (
     <section className="radar-banner" aria-label="市场概览">
@@ -23,10 +23,18 @@ export function RadarBanner({ index }: { index: MarketIndex }) {
         {stats.map(({ label, value, icon: Icon, color, note }) => (
           <div key={label}>
             <dt><Icon size={17} color={color} />{label}{note && <small>{note}</small>}</dt>
-            <dd style={{ color }}>{number(value ?? 0, 0)}<span>家</span></dd>
+            <dd style={{ color }}>{number(value ?? 0, 0)}<span>{label.includes('证券') ? '只' : '家'}</span></dd>
           </div>
         ))}
       </dl>
+      <div className="banner-meta">
+        <span><CalendarDays size={14} />最近价格日 {as_of ?? '—'}</span>
+        <span><CalendarClock size={14} />最近研究截止 {deadline ?? '—'}</span>
+        <span>{coverage}</span>
+        <span className="banner-basis">
+          <Info size={14} />未标注「已复核研究」的估值均为数学初筛（qb-dcf-v1），不是研究结论
+        </span>
+      </div>
     </section>
   );
 }
@@ -77,5 +85,19 @@ function RadarArt() {
         </g>
       </g>
     </svg>
+  );
+}
+
+export function ThresholdNote({ threshold }: { threshold: number }) {
+  return (
+    <div className="panel px-5 py-4 text-[13px] leading-relaxed text-muted">
+      <p>
+        折价率 = 1 − 当前市值 ÷ 保守估值；初筛线 <strong className="text-ink">{percent(threshold, false, '%', 0)}</strong>。
+        金融、地产与 REIT 不套用现金流折现估值。列表允许为空，这不是错误。
+      </p>
+      <p className="mt-1">
+        此页只有数学初筛与已复核研究两类数字，永远不合并成单一评分，也不构成投资建议。
+      </p>
+    </div>
   );
 }

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Info, TrendingDown, TrendingUp } from 'lucide-react';
 import { CompanyLink, Empty, LoadError, Loading, Mark, PageHeading, Pagination } from '@/components/Common';
 import { TrendMetrics } from '@/components/TrendMetrics';
-import { useCompany, useIndex } from '@/lib/data';
+import { flatten, useCompany, useIndex } from '@/lib/data';
 import { companyUrl, number } from '@/lib/format';
 import type { Entry } from '@/lib/types';
 
@@ -13,18 +13,19 @@ export function TrendRadar() {
   const { data, error, retry } = useIndex();
   if (error) return <LoadError retry={retry} />;
   if (!data) return <Loading />;
-  const counts = data.counts.by_trend;
+  const counts = data.counts.by_trend ?? {};
+  const rows = flatten(data);
   return (
     <>
       <PageHeading title="经营边际雷达" date={data.as_of}
         caption="比较相邻财年的现金流、营运资本占用与增量回报。" />
       <div className="grid items-start gap-6 lg:grid-cols-2">
-        <TrendColumn improving rows={data.companies.filter(c => c.marginal_trend === 'IMPROVING')} />
-        <TrendColumn improving={false} rows={data.companies.filter(c => c.marginal_trend === 'DETERIORATING')} />
+        <TrendColumn improving rows={rows.filter(c => c.marginal_trend === 'IMPROVING')} />
+        <TrendColumn improving={false} rows={rows.filter(c => c.marginal_trend === 'DETERIORATING')} />
       </div>
       <p className="mt-5 flex items-start gap-2 text-[13px] leading-relaxed text-muted">
         <Info className="mt-0.5" size={15} />
-        <span>仅列出经营变好或变差的公司。另有 {number(counts.STABLE ?? 0, 0)} 家走平、{number(counts.INSUFFICIENT_DATA ?? 0, 0)} 家数据不足。pp 表示百分点。</span>
+        <span>仅列出经营变好或变差的公司。另有 {number(counts.STABLE ?? 0, 0)} 家走平、{number(counts.INSUFFICIENT_DATA ?? 0, 0)} 家数据不足。pp 表示百分点。判断只来自财报，不是研究结论。</span>
       </p>
     </>
   );
@@ -67,7 +68,7 @@ function TrendCard({ entry }: { entry: Entry }) {
         </Link>
       </div>
       {error ? <LoadError retry={retry} message="无法读取经营指标。" />
-        : data ? <TrendMetrics company={data} /> : <Loading label="正在读取财报指标" />}
+        : data ? <TrendMetrics company={data.issuer} /> : <Loading label="正在读取财报指标" />}
     </article>
   );
 }

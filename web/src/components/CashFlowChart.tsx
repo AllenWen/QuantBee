@@ -1,14 +1,14 @@
 'use client';
 
 import { useId, useState } from 'react';
-import type { Company } from '@/lib/types';
+import type { PublicIssuer } from '@/lib/types';
 import { amount } from '@/lib/format';
 
 const width = 244;
 const height = 62;
 
 // Plot actual OCF, not an inferred stock price or a second valuation model.
-export function CashFlowChart({ company }: { company: Company }) {
+export function CashFlowChart({ company }: { company: PublicIssuer }) {
   const [focus, setFocus] = useState<number | null>(null);
   const id = useId();
   const series = company.financials.filter(row => row.ocf != null)
