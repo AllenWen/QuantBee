@@ -17,19 +17,32 @@
   "price_source": "tencent_qt",
   "public_profile": "688686-sh",
   "quality_gate": {
+    "flags": [
+      "GROWTH_WORKING_CAPITAL"
+    ],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.059333,
       "average_roe": 0.059333,
       "average_roic": null,
+      "cash_conversion_basis": "growth_wc_adjusted",
       "cumulative_deduct_net_income": 432537874.67,
       "cumulative_fcf": 105084074.92,
       "cumulative_net_income": 516148595.09,
       "cumulative_ocf": 350110068.91,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 216307909.07,
+      "growth_wc_eligible": true,
+      "growth_wc_status": "GROWTH_WORKING_CAPITAL",
       "ocf_to_net_income": 0.678313,
       "return_metric": "ROE",
+      "revenue_growth_2y": 0.344506,
+      "wc_adjusted_ocf": 566417977.98,
+      "wc_adjusted_ocf_to_net_income": 1.097393,
+      "wc_to_revenue_delta": 0.04657,
+      "wc_to_revenue_end": 0.711786,
+      "wc_to_revenue_start": 0.665216,
       "window_years": 3
     },
     "passed": false,
@@ -40,13 +53,6 @@
     ],
     "reasons": [
       {
-        "category": "cash_quality",
-        "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 67.8%，低于 70%。",
-        "threshold": 0.7,
-        "value": 0.678313
-      },
-      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 5.9%，低于 8%。",
@@ -56,7 +62,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 67.8%，低于 70%。；近三年平均 ROE = 5.9%，低于 8%。",
+    "summary": "极速跳过：近三年平均 ROE = 5.9%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -66,6 +72,6 @@
   "ticker": "688686.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_reason": "LOW_AVERAGE_RETURNS",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

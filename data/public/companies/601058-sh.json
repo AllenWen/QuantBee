@@ -103,17 +103,20 @@
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.210667,
       "average_roe": 0.210667,
       "average_roic": null,
+      "cash_conversion_basis": "raw_ocf",
       "cumulative_deduct_net_income": 10596299557.75,
       "cumulative_fcf": 912691100.91,
       "cumulative_net_income": 10676582600.53,
       "cumulative_ocf": 11780978160.47,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_status": "NOT_NEEDED",
       "ocf_to_net_income": 1.103441,
       "return_metric": "ROE",
       "window_years": 3
@@ -195,15 +198,28 @@
         "basis": "SCREEN",
         "conservative_dcf": null,
         "discount_rate": 0.09,
+        "intrinsic_value_per_share": null,
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
         "net_cash": 4579350244.4,
-        "owner_earnings": -638933634.9999995,
+        "normalization_basis": "wc_inflow_deducted",
+        "normalized_owner_earnings": -761551269.66,
+        "owner_earnings": -761551269.66,
         "period": "FY2025",
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+        "raw_owner_earnings": -638933635.0,
         "reason": "non_positive_owner_earnings",
-        "status": "INSUFFICIENT_DATA"
+        "status": "INSUFFICIENT_DATA",
+        "total_shares": 3288100259.0,
+        "valuation_market_cap": null,
+        "wc_delta": -122617634.66,
+        "wc_distortion": {
+          "distorted": false,
+          "ocf_to_net_income": 1.186318,
+          "reason": null,
+          "wc_delta_to_ocf": 0.029343
+        }
       },
       "shares_outstanding": 3288076923.076923,
       "ticker": "601058.SH"

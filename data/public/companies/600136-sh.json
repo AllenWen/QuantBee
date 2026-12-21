@@ -103,21 +103,32 @@
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [],
     "gaps": [
       "近三年 ROIC 与 ROE 均不完整。"
     ],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": null,
       "average_roe": null,
       "average_roic": null,
+      "cash_conversion_basis": "failed",
       "cumulative_deduct_net_income": -586070349.72,
       "cumulative_fcf": -120992156.66,
       "cumulative_net_income": 2747478244.1,
       "cumulative_ocf": -93873630.51,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": null,
+      "growth_wc_eligible": false,
+      "growth_wc_status": "NON_POSITIVE_FCF",
       "ocf_to_net_income": -0.034167,
       "return_metric": null,
+      "revenue_growth_2y": null,
+      "wc_adjusted_ocf": null,
+      "wc_adjusted_ocf_to_net_income": null,
+      "wc_to_revenue_delta": null,
+      "wc_to_revenue_end": null,
+      "wc_to_revenue_start": null,
       "window_years": 3
     },
     "passed": false,
@@ -146,7 +157,7 @@
       {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = -3.4%，低于 70%。",
+        "detail": "累计经营现金流 / 净利润 = -3.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。",
         "threshold": 0.7,
         "value": -0.034167
       },
@@ -160,7 +171,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -586,070,349.72 元为负。；累计经营现金流 / 净利润 = -3.4%，低于 70%。；近三年累计自由现金流 -120,992,156.66 元 ≤ 0。",
+    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -586,070,349.72 元为负。；累计经营现金流 / 净利润 = -3.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -120,992,156.66 元 ≤ 0。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -180,13 +191,13 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -586,070,349.72 元为负。；累计经营现金流 / 净利润 = -3.4%，低于 70%。；近三年累计自由现金流 -120,992,156.66 元 ≤ 0。",
+    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -586,070,349.72 元为负。；累计经营现金流 / 净利润 = -3.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -120,992,156.66 元 ≤ 0。",
     "working_capital_to_revenue": null
   },
   "valuations": [
@@ -212,7 +223,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -586,070,349.72 元为负。；累计经营现金流 / 净利润 = -3.4%，低于 70%。；近三年累计自由现金流 -120,992,156.66 元 ≤ 0。",
+        "quality_summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -586,070,349.72 元为负。；累计经营现金流 / 净利润 = -3.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -120,992,156.66 元 ≤ 0。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },

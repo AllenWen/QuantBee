@@ -205,7 +205,16 @@
       ],
       "properties": {
         "method": {
-          "const": "qb-quality-gate-v1"
+          "enum": [
+            "qb-quality-gate-v1",
+            "qb-quality-gate-v2"
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "status": {
           "enum": [

@@ -115,6 +115,236 @@ def test_fx_applies_to_both_equity_values_before_comparing_market_cap():
     assert result["margin_of_safety"] == 0.5
 
 
+def test_value_company_uses_price_and_total_shares_over_local_market_cap():
+    # H 股本地挂牌市值只有 200（20 股 × 10 元），但发行主体总股本为 100 股
+    result = dcf.value_company(
+        owner_earnings=120, net_cash=0, discount_rate=0.10, base_growth_rate=0.0,
+        price=10.0, total_shares=100.0, market_cap=200.0,
+    )
+    assert result["valuation_status"] == "OK"
+    assert result["conservative_dcf"] == 1200.0
+    assert result["intrinsic_value_per_share"] == 12.0
+    assert result["valuation_market_cap"] == 1000.0
+    assert result["margin_of_safety"] == pytest.approx(1 - 1000.0 / 1200.0, abs=1e-6)
+
+
+def test_value_company_with_price_but_missing_total_shares_returns_insufficient_data():
+    result = dcf.value_company(
+        owner_earnings=120, net_cash=0, discount_rate=0.10, base_growth_rate=0.0,
+        price=10.0, total_shares=None, market_cap=200.0,
+    )
+    assert result["valuation_status"] == "INSUFFICIENT_DATA"
+    assert result["valuation_reason"] == "missing_total_shares"
+    assert result["margin_of_safety"] is None
+    assert result["conservative_dcf"] == 1200.0
+
+
+def test_normalize_owner_earnings_deducts_wc_float_and_flags_distortion():
+    # 赛力斯 FY2025 样本：OCF 28.91B, CapEx 4.17B, NI 5.96B, WC -22.39B -> -36.72B
+    seres = dcf.normalize_owner_earnings(
+        ocf=28.91e9, capex=4.17e9, net_income=5.96e9,
+        working_capital_current=-36.72e9, working_capital_previous=-22.39e9,
+    )
+    assert seres["raw_owner_earnings"] == pytest.approx(24.74e9)
+    assert seres["wc_delta"] == pytest.approx(-14.33e9)
+    assert seres["normalized_owner_earnings"] == pytest.approx(10.41e9)
+    assert seres["wc_distorted"] is True
+    assert seres["wc_distortion_reason"] == "WORKING_CAPITAL_DISTORTED"
+
+    # 正常小幅 WC 流入：扣除浮存金流入但不触发极端失真拒估
+    mild = dcf.normalize_owner_earnings(
+        ocf=120.0, capex=20.0, net_income=95.0,
+        working_capital_current=90.0, working_capital_previous=100.0,
+    )
+    assert mild["raw_owner_earnings"] == 100.0
+    assert mild["normalized_owner_earnings"] == 90.0
+    assert mild["wc_distorted"] is False
+
+    # 正常成长期 WC 占用：回补上限不超过净利润，绝不反向高估
+    growth = dcf.normalize_owner_earnings(
+        ocf=80.0, capex=10.0, net_income=100.0,
+        working_capital_current=120.0, working_capital_previous=100.0,
+    )
+    assert growth["normalized_owner_earnings"] == 90.0
+    assert growth["wc_distorted"] is False
+
+    # 极端 WC 流出回流错配（OCF 远高于 NI 且 |dWC| >= 30% OCF）：触发失真保护且不虚增
+    extreme_out = dcf.normalize_owner_earnings(
+        ocf=254.0, capex=42.0, net_income=45.0,
+        working_capital_current=206.0, working_capital_previous=100.0,
+    )
+    assert extreme_out["normalized_owner_earnings"] == 212.0  # raw_oe >= net_income，不往上加
+    assert extreme_out["wc_distorted"] is True
+
+
+def _zhongji_build_payload(**overrides):
+    """中际联合风格 10 年分部 + 存量维保 + 净现金 + 终局PE 测算输入。"""
+    payload = {
+        "formula": "qb-build-v1",
+        "ticker": "605305.SH",
+        "base_year": 2025,
+        "horizon_years": 10,
+        "discount_rate": 0.09,
+        "financial_currency": "CNY",
+        "currency": "CNY",
+        "total_shares": 212_520_000.0,
+        "price": 30.0,
+        "net_cash_policy": "REPORTED",
+        "net_cash": 1.6e9,
+        "segments": [
+            {
+                "name": "新装设备",
+                "mode": "unit_economics",
+                # 10 万台需求 × 50% 份额 × 4 万元/台 = 20 亿元/年营收；25% 净利率 → 5.0 亿元/年利润
+                "market_units": 100_000.0,
+                "market_share": 0.50,
+                "unit_price": 40_000.0,
+                "net_margin": 0.25,
+                "fcf_conversion": 1.0,
+            },
+            {
+                "name": "存量维保",
+                "mode": "installed_base",
+                # 期初在网 18 万台，每年净增 1 万台（新增 5 万 - 拆机 4 万）→ 第10年 28 万台；
+                # 50% 付费（14 万台）× 4000 元/台 = 5.6 亿元，45% 净利率 → 2.52 亿元利润（第10年合计 7.52 亿）
+                "initial_units": 180_000.0,
+                "annual_additions": 50_000.0,
+                "annual_retirements": 40_000.0,
+                "fee_paying_ratio": 0.50,
+                "annual_fee_per_unit": 4_000.0,
+                "net_margin": 0.45,
+                "fcf_conversion": 1.0,
+            },
+        ],
+        "terminal": {
+            "method": "terminal_multiple",
+            "metric": "net_profit",
+            "multiple": 10.0,
+        },
+    }
+    payload.update(overrides)
+    return payload
+
+
+def test_build_v1_zhongji_segmented_and_installed_base_model():
+    res = dcf.value_build_company(_zhongji_build_payload())
+    assert res["formula"] == "qb-build-v1"
+    assert res["valuation_status"] == "OK"
+    assert len(res["yearly_schedule"]) == 10
+
+    # 第1年：新装 20亿(净利5亿) + 存量(18+1=19万台×50%×4000=3.8亿, 净利1.71亿) → 营收23.8亿, 净利6.71亿
+    y1 = res["yearly_schedule"][0]
+    assert y1["year"] == 2026
+    assert y1["revenue"] == pytest.approx(2.38e9)
+    assert y1["net_profit"] == pytest.approx(6.71e8)
+    assert y1["fcf"] == pytest.approx(6.71e8)
+
+    # 第10年：新装 20亿(净利5亿) + 存量(28万台×50%×4000=5.6亿, 净利2.52亿) → 营收25.6亿, 净利7.52亿
+    y10 = res["yearly_schedule"][9]
+    assert y10["year"] == 2035
+    assert y10["revenue"] == pytest.approx(2.56e9)
+    assert y10["net_profit"] == pytest.approx(7.52e8)
+
+    # 终局价值 = 7.52亿 × 10 = 75.2亿（未折现）；现值 + 10年FCF现值 + 16亿净现金 = 股权价值
+    assert res["terminal_value_financial_currency"] == pytest.approx(7.52e9)
+    r = 0.09
+    expected_pv_fcf = sum(row["fcf"] / ((1 + r) ** row["year_index"]) for row in res["yearly_schedule"])
+    expected_pv_tv = 7.52e9 / ((1 + r) ** 10)
+    expected_eq = expected_pv_fcf + expected_pv_tv + 1.6e9
+    assert res["pv_cash_flows_financial_currency"] == pytest.approx(expected_pv_fcf, rel=1e-6)
+    assert res["pv_terminal_value_financial_currency"] == pytest.approx(expected_pv_tv, rel=1e-6)
+    assert res["equity_value_financial_currency"] == pytest.approx(expected_eq, rel=1e-6)
+    assert res["conservative_dcf"] == pytest.approx(expected_eq, rel=1e-6)
+    assert res["intrinsic_value_per_share"] == pytest.approx(expected_eq / 212_520_000.0, rel=1e-4)
+    assert res["margin_of_safety"] == pytest.approx(1 - (30.0 * 212_520_000.0) / expected_eq, abs=1e-5)
+
+
+def test_build_v1_revenue_growth_and_perpetual_growth_and_multilisting():
+    payload = {
+        "formula": "qb-build-v1",
+        "horizon_years": 3,
+        "discount_rate": 0.10,
+        "financial_currency": "CNY",
+        "currency": "HKD",
+        "fx_rate": 1.2,
+        "total_shares": 100.0,
+        "price": 12.0,
+        "net_cash_policy": "EXCLUDE",
+        "net_cash": 500.0,
+        "segments": [
+            {
+                "name": "主业",
+                "mode": "revenue_growth",
+                "base_revenue": 100.0,
+                "growth_rates": [0.10, 0.10, 0.10],
+                "net_margin": 0.20,
+                "fcf_conversion": 1.0,
+            },
+            {
+                "name": "副业",
+                "mode": "revenue_schedule",
+                "revenues": [50.0, 50.0, 50.0],
+                "net_margin": 0.20,
+                "fcf_conversion": 1.0,
+            },
+        ],
+        "terminal": {"method": "perpetual_growth", "growth_rate": 0.02, "metric": "fcf"},
+        "listings": [
+            {"ticker": "000001.SZ", "currency": "CNY", "price": 10.0, "fx_rate": 1.0},
+            {"ticker": "07001.HK", "currency": "HKD", "price": 12.0, "fx_rate": 1.2},
+        ],
+    }
+    res = dcf.value_build_company(payload)
+    assert res["valuation_status"] == "OK"
+    assert res["net_cash"] == 0.0  # EXCLUDE
+    # Y1=110+50=160 (FCF=32), Y2=121+50=171 (FCF=34.2), Y3=133.1+50=183.1 (FCF=36.62)
+    assert res["yearly_schedule"][2]["fcf"] == pytest.approx(36.62)
+    tv = 36.62 * 1.02 / (0.10 - 0.02)
+    eq_cny = 32 / 1.1 + 34.2 / 1.21 + 36.62 / 1.331 + tv / 1.331
+    assert res["equity_value_financial_currency"] == pytest.approx(eq_cny, abs=0.01)
+    assert res["conservative_dcf"] == pytest.approx(eq_cny * 1.2, abs=0.02)
+    assert len(res["listings"]) == 2
+    # A 股 10 CNY vs H 股 12 HKD（汇率1.2）同价 → 安全边际一致
+    assert res["listings"][0]["margin_of_safety"] == res["listings"][1]["margin_of_safety"]
+
+
+def test_build_v1_boundary_conditions_return_insufficient_data():
+    # 1) 负利润
+    neg = dcf.value_build_company(_zhongji_build_payload(segments=[
+        {"name": "亏损", "mode": "revenue_schedule", "revenues": [100.0, 100.0], "net_margin": -0.10}
+    ], horizon_years=2))
+    assert neg["valuation_status"] == "INSUFFICIENT_DATA"
+    assert neg["valuation_reason"] == "non_positive_profit"
+    assert neg["conservative_dcf"] is None
+
+    # 2) 非法折现率
+    bad_r = dcf.value_build_company(_zhongji_build_payload(discount_rate=0.0))
+    assert bad_r["valuation_status"] == "INSUFFICIENT_DATA"
+    assert bad_r["valuation_reason"] == "invalid_discount_rate"
+
+    # 3) 缺 fx
+    no_fx = dcf.value_build_company(_zhongji_build_payload(currency="HKD", fx_rate=None))
+    assert no_fx["valuation_status"] == "INSUFFICIENT_DATA"
+    assert no_fx["valuation_reason"] == "fx_unavailable"
+    assert no_fx["conservative_dcf"] is None
+
+    # 4) 有现价但缺总股本
+    no_shares = dcf.value_build_company(_zhongji_build_payload(total_shares=None))
+    assert no_shares["valuation_status"] == "INSUFFICIENT_DATA"
+    assert no_shares["valuation_reason"] == "missing_total_shares"
+    assert no_shares["margin_of_safety"] is None
+
+
+def test_build_v1_cli_invocation(tmp_path, capsys):
+    inp = tmp_path / "build.json"
+    inp.write_text(json.dumps(_zhongji_build_payload()), encoding="utf-8")
+    assert dcf.main(["--input", str(inp)]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["formula"] == "qb-build-v1"
+    assert out["valuation"]["valuation_status"] == "OK"
+    assert len(out["valuation"]["yearly_schedule"]) == 10
+
+
 PREVIOUS = {"period": "FY2024", "revenue": 1000, "ocf": 100, "capex": 40}
 
 

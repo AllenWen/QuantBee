@@ -17,19 +17,32 @@
   "price_source": "tencent_qt",
   "public_profile": "002058-sz",
   "quality_gate": {
+    "flags": [
+      "GROWTH_WORKING_CAPITAL"
+    ],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 1.510067,
       "average_roe": 1.510067,
       "average_roic": null,
+      "cash_conversion_basis": "growth_wc_adjusted",
       "cumulative_deduct_net_income": -30028327.33,
       "cumulative_fcf": 40639703.77,
       "cumulative_net_income": 182418672.17,
       "cumulative_ocf": 118065305.2,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 279494250.27,
+      "growth_wc_eligible": true,
+      "growth_wc_status": "GROWTH_WORKING_CAPITAL",
       "ocf_to_net_income": 0.647222,
       "return_metric": "ROE",
+      "revenue_growth_2y": 4.198896,
+      "wc_adjusted_ocf": 397559555.47,
+      "wc_adjusted_ocf_to_net_income": 2.17938,
+      "wc_to_revenue_delta": -0.332528,
+      "wc_to_revenue_end": 0.50426,
+      "wc_to_revenue_start": 0.836788,
       "window_years": 3
     },
     "passed": false,
@@ -44,18 +57,11 @@
         "code": "CUMULATIVE_DEDUCT_LOSS",
         "detail": "近三年扣非累计 -30,028,327.33 元为负。",
         "value": -30028327.33
-      },
-      {
-        "category": "cash_quality",
-        "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 64.7%，低于 70%。",
-        "threshold": 0.7,
-        "value": 0.647222
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -30,028,327.33 元为负。；累计经营现金流 / 净利润 = 64.7%，低于 70%。",
+    "summary": "极速跳过：近三年扣非累计 -30,028,327.33 元为负。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

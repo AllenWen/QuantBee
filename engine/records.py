@@ -258,13 +258,92 @@ def valuation(s: Snapshot, report: dict, *, quote=None, security=None) -> dict:
         inputs = {'ebit': values['ebit'], 'tax_rate': a['tax_rate'], 'da': values['da'],
                   'maintenance_capex': values['capex'] * a['maintenance_fraction']}
     fx = (quote or {}).get('fx', {})
+    total_shares = None
+    total_shares_reason = None
+    if quote is not None:
+        secs = [sec for sec in s.securities.values() if sec['issuer_id'] == cid]
+        total_shares, total_shares_reason = resolve_total_shares(s.issuers[cid], secs, s.prices)
     return math_dcf.value_company(
         **inputs, period=f"FY{row['year']}", financial_currency=f['currency'],
         currency=security['currency'] if security else f['currency'],
         net_cash=values['net_cash'] if a['net_cash_policy'] == 'REPORTED' else 0,
         discount_rate=a['discount_rate'], base_growth_rate=a['base_growth_rate'],
         is_financial_or_reit=s.issuers[cid]['is_financial_or_reit'],
-        market_cap=market_cap(quote), fx_rate=fx.get('fx_rate'), fx_date=fx.get('fx_date'), fx_source=fx.get('fx_source'))
+        price=quote['price'] if quote else None,
+        total_shares=total_shares,
+        total_shares_reason=total_shares_reason,
+        market_cap=market_cap(quote),
+        fx_rate=fx.get('fx_rate'), fx_date=fx.get('fx_date'), fx_source=fx.get('fx_source'))
+
+
+def _positive_num(value) -> float | None:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        out = float(value)
+    except (TypeError, ValueError):
+        return None
+    if out <= 0:
+        return None
+    return out
+
+
+def resolve_total_shares(issuer: dict, securities: list[dict], prices: dict[str, dict]) -> tuple[float | None, str | None]:
+    """确定性解析发行主体全公司总股本（跨上市地统一分母）。
+
+    优先级与护栏：
+    1. 报价文件显式携带的 ``total_shares``（A 股为总股本、港股为全公司总股本）：
+       若同主体多只证券均有 ``total_shares`` 且差异超过 5%，说明可能存在母子公司误合并或口径冲突，
+       返回 ``(None, "ambiguous_total_shares")``，绝不猜测或平均；
+       否则按最新价日期（同日期优先 A 股）确定性选取同一数值，使所有上市地共用同一总股本。
+    2. 发行主体档案显式记录的 ``issuer.total_shares``。
+    3. 仅当无显式 ``total_shares`` 时的兼容回退：
+       - 单只 A 股（且未标 ``listing_shares``）：沿用 ``shares_outstanding``；
+       - 多只上市地且各自 ``shares_outstanding`` 差异 ≤ 1%（如早期对称测试数据）：沿用；
+       - 单只港股通或跨地 ``shares_outstanding`` 不一致：无法区分 H 股股本与全公司总股本，
+         返回 ``(None, "missing_total_shares")``，严禁以单地股本充当全公司总股本。
+    """
+    quoted = [(sec, prices[sec['ticker']]) for sec in securities if sec['ticker'] in prices]
+    explicit: list[tuple[dict, dict, float]] = []
+    for sec, q in quoted:
+        ts = _positive_num(q.get('total_shares'))
+        if ts is not None:
+            explicit.append((sec, q, ts))
+    if explicit:
+        vals = [ts for _, _, ts in explicit]
+        hi, lo = max(vals), min(vals)
+        if (hi - lo) / hi > 0.05:
+            return None, 'ambiguous_total_shares'
+        explicit.sort(key=lambda item: (item[1]['price_date'], item[0]['market'] == 'A_SHARE', item[0]['ticker']),
+                      reverse=True)
+        return explicit[0][2], None
+
+    issuer_ts = _positive_num(issuer.get('total_shares'))
+    if issuer_ts is not None:
+        return issuer_ts, None
+
+    if not quoted:
+        return None, 'missing_market_cap'
+    if len(securities) == 1:
+        sec, q = quoted[0]
+        if sec['market'] == 'A_SHARE' and _positive_num(q.get('listing_shares')) is None:
+            sh = _positive_num(q.get('shares_outstanding'))
+            return (sh, None) if sh is not None else (None, 'missing_total_shares')
+        return None, 'missing_total_shares'
+
+    if len(quoted) == len(securities):
+        sh_vals = [_positive_num(q.get('shares_outstanding')) for _, q in quoted]
+        if all(v is not None for v in sh_vals):
+            hi, lo = max(sh_vals), min(sh_vals)  # type: ignore[type-var]
+            if (hi - lo) / hi <= 0.01:
+                return sh_vals[0], None
+    return None, 'missing_total_shares'
+
+
+def valuation_market_cap(quote: dict | None, total_shares: float | None) -> float | None:
+    if not quote or total_shares is None or total_shares <= 0:
+        return None
+    return float(round(Decimal(str(quote['price'])) * Decimal(str(total_shares)), 2))
 
 
 def market_cap(quote):
@@ -273,9 +352,57 @@ def market_cap(quote):
     return float(round(Decimal(str(quote['price'])) * Decimal(str(quote['shares_outstanding'])), 2))
 
 
-def _blank_calculation(currency: str) -> dict:
-    return {'formula': math_dcf.FORMULA_VERSION, 'unit': 'UNIT', 'currency': currency, 'owner_earnings': None,
+def _blank_calculation(currency: str, formula: str = math_dcf.FORMULA_VERSION) -> dict:
+    base = {'formula': formula, 'unit': 'UNIT', 'currency': currency, 'owner_earnings': None,
             'conservative_dcf': None, 'base_dcf': None}
+    if formula == math_dcf.BUILD_FORMULA_VERSION:
+        base.update({
+            'yearly_schedule': [],
+            'terminal_value': None,
+            'pv_cash_flows': None,
+            'pv_terminal_value': None,
+            'net_cash': None,
+            'total_shares': None,
+            'per_share_value': None,
+        })
+    return base
+
+
+def _build_calculation(s: Snapshot, report: dict, values: dict) -> dict:
+    cid = report['issuer_id']
+    fin_ccy = s.financials[cid]['currency']
+    a = report['assumptions']
+    if s.issuers[cid]['is_financial_or_reit']:
+        return _blank_calculation(fin_ccy, math_dcf.BUILD_FORMULA_VERSION)
+    net_cash = values['net_cash'] if a['net_cash_policy'] == 'REPORTED' else 0.0
+    secs = [sec for sec in s.securities.values() if sec['issuer_id'] == cid]
+    resolved_shares, _ = resolve_total_shares(s.issuers[cid], secs, s.prices)
+    total_shares = a.get('total_shares') or resolved_shares
+    res = math_dcf.value_build_company({
+        **a,
+        'financial_currency': fin_ccy,
+        'currency': fin_ccy,
+        'net_cash': net_cash,
+        'total_shares': total_shares,
+        'is_financial_or_reit': False,
+    })
+    require(res['valuation_status'] == 'OK',
+            f"{report['research_id']}: 分部估值假设无效或利润非正 ({res['valuation_reason']})")
+    return {
+        'formula': math_dcf.BUILD_FORMULA_VERSION,
+        'unit': 'UNIT',
+        'currency': fin_ccy,
+        'owner_earnings': None,
+        'conservative_dcf': res['conservative_dcf'],
+        'base_dcf': res['base_dcf'],
+        'yearly_schedule': res['yearly_schedule'],
+        'terminal_value': res['terminal_value_financial_currency'],
+        'pv_cash_flows': res['pv_cash_flows_financial_currency'],
+        'pv_terminal_value': res['pv_terminal_value_financial_currency'],
+        'net_cash': res['net_cash'],
+        'total_shares': res['total_shares'],
+        'per_share_value': res['per_share_financial_currency'],
+    }
 
 
 def calculate(s: Snapshot, report: dict) -> dict | None:
@@ -284,9 +411,21 @@ def calculate(s: Snapshot, report: dict) -> dict | None:
         return None
     # A draft may omit the program-owned calculation block; it may never supply prices or a discount.
     currency = s.financials[report['issuer_id']]['currency']
-    validate('report', {**report, 'calculation': _blank_calculation(currency)})
+    method = report['assumptions']['method']
+    formula = math_dcf.BUILD_FORMULA_VERSION if method == 'segmented_build' else math_dcf.FORMULA_VERSION
+    validate('report', {**report, 'calculation': _blank_calculation(currency, formula)})
     if s.issuers[report['issuer_id']]['is_financial_or_reit']:
-        return _blank_calculation(currency)
+        return _blank_calculation(currency, formula)
+    if method == 'segmented_build':
+        cid = report['issuer_id']
+        row = next((r for r in s.financials[cid]['financials'] if r['period_end'] == report['period_end']), None)
+        require(row is not None, '财报期间不存在')
+        require(row['available_on'] <= report['decision_as_of'] <= report['created_on'] <= today(),
+                '财报尚未披露、判断基准日无效或研究使用未来数据')
+        values = _evidence(s, report, row)
+        if report['assumptions']['net_cash_policy'] == 'REPORTED':
+            require('net_cash' in values, '缺少原文金额: [\'net_cash\']')
+        return _build_calculation(s, report, values)
     result = valuation(s, report)
     oe = result['valuation_inputs'].get('owner_earnings')
     return {**_blank_calculation(currency), 'owner_earnings': round(oe, 2) if oe is not None else None,
@@ -357,31 +496,40 @@ def audit_report(s: Snapshot, report: dict) -> None:
     values = _evidence(s, report, row)
     if lens in ('VALUATION', 'BOTH'):
         a = report['assumptions']
-        needed = {'capex', 'ocf'} if a['method'] == 'ocf_minus_capex' else {'ebit', 'da', 'capex'}
-        if a['net_cash_policy'] == 'REPORTED':
-            needed.add('net_cash')
-        require(needed <= values.keys(), f"{report['research_id']}: 缺少原文金额 {sorted(needed - values.keys())}")
-        require(values['capex'] >= 0, f"{report['research_id']}: 资本支出应为付现正数或零")
-        require(a['base_growth_rate'] <= a['discount_rate'] - math_dcf.MIN_RATE_SPREAD + 1e-12,
-                f"{report['research_id']}: 增长率超出安全范围")
-        require(row['available_on'] <= report['decision_as_of'],
-                f"{report['research_id']}: 所依据财报在判断基准日之后才可得")
-        if not s.issuers[cid]['is_financial_or_reit']:
-            if a['method'] == 'ocf_minus_capex':
-                inputs = {'owner_earnings': math_dcf.owner_earnings_from_ocf(values['ocf'], values['capex']),
-                          'extra_inputs': {'ocf': values['ocf'], 'capex': values['capex']}}
-            else:
-                inputs = {'ebit': values['ebit'], 'tax_rate': a['tax_rate'], 'da': values['da'],
-                          'maintenance_capex': values['capex'] * a['maintenance_fraction']}
-            result = math_dcf.value_company(
-                **inputs, period=f"FY{row['year']}", financial_currency=s.financials[cid]['currency'],
-                net_cash=values['net_cash'] if a['net_cash_policy'] == 'REPORTED' else 0,
-                discount_rate=a['discount_rate'], base_growth_rate=a['base_growth_rate'])
-            oe = result['valuation_inputs'].get('owner_earnings')
-            expected = {**_blank_calculation(s.financials[cid]['currency']),
-                        'owner_earnings': round(oe, 2) if oe is not None else None,
-                        'conservative_dcf': result['conservative_dcf'], 'base_dcf': result['base_dcf']}
-            require(report['calculation'] == expected, f"{report['research_id']}: 研究结果与引擎复算不符")
+        if a['method'] == 'segmented_build':
+            needed = {'net_cash'} if a['net_cash_policy'] == 'REPORTED' else set()
+            require(needed <= values.keys(), f"{report['research_id']}: 缺少原文金额 {sorted(needed - values.keys())}")
+            if not s.issuers[cid]['is_financial_or_reit']:
+                require(row['available_on'] <= report['decision_as_of'],
+                        f"{report['research_id']}: 所依据财报在判断基准日之后才可得")
+                expected = _build_calculation(s, report, values)
+                require(report['calculation'] == expected, f"{report['research_id']}: 研究结果与引擎复算不符")
+        else:
+            needed = {'capex', 'ocf'} if a['method'] == 'ocf_minus_capex' else {'ebit', 'da', 'capex'}
+            if a['net_cash_policy'] == 'REPORTED':
+                needed.add('net_cash')
+            require(needed <= values.keys(), f"{report['research_id']}: 缺少原文金额 {sorted(needed - values.keys())}")
+            require(values['capex'] >= 0, f"{report['research_id']}: 资本支出应为付现正数或零")
+            require(a['base_growth_rate'] <= a['discount_rate'] - math_dcf.MIN_RATE_SPREAD + 1e-12,
+                    f"{report['research_id']}: 增长率超出安全范围")
+            require(row['available_on'] <= report['decision_as_of'],
+                    f"{report['research_id']}: 所依据财报在判断基准日之后才可得")
+            if not s.issuers[cid]['is_financial_or_reit']:
+                if a['method'] == 'ocf_minus_capex':
+                    inputs = {'owner_earnings': math_dcf.owner_earnings_from_ocf(values['ocf'], values['capex']),
+                              'extra_inputs': {'ocf': values['ocf'], 'capex': values['capex']}}
+                else:
+                    inputs = {'ebit': values['ebit'], 'tax_rate': a['tax_rate'], 'da': values['da'],
+                              'maintenance_capex': values['capex'] * a['maintenance_fraction']}
+                result = math_dcf.value_company(
+                    **inputs, period=f"FY{row['year']}", financial_currency=s.financials[cid]['currency'],
+                    net_cash=values['net_cash'] if a['net_cash_policy'] == 'REPORTED' else 0,
+                    discount_rate=a['discount_rate'], base_growth_rate=a['base_growth_rate'])
+                oe = result['valuation_inputs'].get('owner_earnings')
+                expected = {**_blank_calculation(s.financials[cid]['currency']),
+                            'owner_earnings': round(oe, 2) if oe is not None else None,
+                            'conservative_dcf': result['conservative_dcf'], 'base_dcf': result['base_dcf']}
+                require(report['calculation'] == expected, f"{report['research_id']}: 研究结果与引擎复算不符")
 
 
 def audit_review(s: Snapshot, review: dict) -> None:

@@ -103,19 +103,30 @@
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.126867,
       "average_roe": 0.126867,
       "average_roic": null,
+      "cash_conversion_basis": "failed",
       "cumulative_deduct_net_income": 1731857831.71,
       "cumulative_fcf": 662559771.12,
       "cumulative_net_income": 1882815996.64,
       "cumulative_ocf": 1036800713.96,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 0.0,
+      "growth_wc_eligible": false,
+      "growth_wc_status": "NO_MATERIAL_REVENUE_GROWTH",
       "ocf_to_net_income": 0.550665,
       "return_metric": "ROE",
+      "revenue_growth_2y": -0.216043,
+      "wc_adjusted_ocf": 1036800713.96,
+      "wc_adjusted_ocf_to_net_income": 0.550665,
+      "wc_to_revenue_delta": 0.237497,
+      "wc_to_revenue_end": 0.797808,
+      "wc_to_revenue_start": 0.56031,
       "window_years": 3
     },
     "passed": false,
@@ -128,14 +139,14 @@
       {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 55.1%，低于 70%。",
+        "detail": "累计经营现金流 / 净利润 = 55.1%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
         "threshold": 0.7,
         "value": 0.550665
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 55.1%，低于 70%。",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 55.1%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -155,13 +166,13 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 55.1%，低于 70%。",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 55.1%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
     "working_capital_to_revenue": null
   },
   "valuations": [
@@ -187,7 +198,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 55.1%，低于 70%。",
+        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 55.1%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
         "reason": "LOW_CASH_CONVERSION",
         "status": "SKIPPED_QUALITY_GATE"
       },

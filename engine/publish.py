@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 from . import math_dcf, records
-from .records import Snapshot, encode, market_cap, require, save, validate
+from .records import Snapshot, encode, market_cap, require, resolve_total_shares, save, validate, valuation_market_cap
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -74,7 +74,9 @@ def not_evaluated_trend(quality: dict) -> dict:
 
 
 def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, security: dict,
-                     quality: dict | None = None) -> dict:
+                     quality: dict | None = None, *,
+                     total_shares: float | None = None,
+                     total_shares_reason: str | None = None) -> dict:
     """仅对通过质量闸门者计算最新财年零增长初筛；不是研究结论。"""
     quality = quality or math_dcf.assess_business_quality(issuer, fin)
     if not quality['passed']:
@@ -82,23 +84,52 @@ def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, securit
     out = {'basis': 'SCREEN', 'status': None, 'reason': None, 'method': 'ocf_minus_capex',
            'period': None, 'owner_earnings': None, 'net_cash': None, 'discount_rate': DEFAULT_DISCOUNT_RATE,
            'base_growth_rate': DEFAULT_BASE_GROWTH, 'conservative_dcf': None, 'base_dcf': None,
-           'margin_of_safety': None, 'quality_gate_status': quality['status'],
-           'quality_summary': quality['summary']}
+           'margin_of_safety': None, 'total_shares': total_shares,
+           'intrinsic_value_per_share': None, 'valuation_market_cap': None,
+           'quality_gate_status': quality['status'], 'quality_summary': quality['summary']}
     currency = security['currency']
     financial_currency = fin['currency'] if fin else currency
-    row = _sorted_years(fin)[-1] if fin and fin['financials'] else None
+    years = _sorted_years(fin) if fin and fin['financials'] else []
+    row = years[-1] if years else None
+    prev_row = years[-2] if (len(years) >= 2 and years[-1]['year'] - years[-2]['year'] == 1) else None
     if row is None or row.get('ocf') is None or row.get('capex') is None:
         out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'missing_financials'
         return out
     out['period'] = f"FY{row['year']}"
+    norm = math_dcf.normalize_owner_earnings(
+        ocf=row['ocf'], capex=row['capex'], net_income=row.get('net_income'),
+        working_capital_current=row.get('working_capital'),
+        working_capital_previous=prev_row.get('working_capital') if prev_row else None,
+    )
+    out.update(
+        raw_owner_earnings=norm['raw_owner_earnings'],
+        normalized_owner_earnings=norm['normalized_owner_earnings'],
+        wc_delta=norm['wc_delta'],
+        normalization_basis=norm['normalization_basis'],
+        wc_distortion={
+            'distorted': norm['wc_distorted'],
+            'reason': norm['wc_distortion_reason'],
+            'ocf_to_net_income': norm['ocf_to_net_income'],
+            'wc_delta_to_ocf': norm['wc_delta_to_ocf'],
+        },
+    )
+    if norm['wc_distorted']:
+        out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'WORKING_CAPITAL_DISTORTED'
+        out['owner_earnings'] = norm['raw_owner_earnings']
+        out['net_cash'] = row.get('net_cash') or 0.0
+        return out
+
     fx = (quote or {}).get('fx')
     if financial_currency != currency and not (fx and fx.get('fx_rate')):
         out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'fx_unavailable'
-        out['owner_earnings'] = round(math_dcf.owner_earnings_from_ocf(row['ocf'], row['capex']), 2)
+        out['owner_earnings'] = norm['normalized_owner_earnings']
         return out
     result = math_dcf.value_company(
-        owner_earnings=math_dcf.owner_earnings_from_ocf(row['ocf'], row['capex']),
+        owner_earnings=norm['normalized_owner_earnings'],
         net_cash=row.get('net_cash') or 0.0,
+        price=quote['price'] if quote else None,
+        total_shares=total_shares,
+        total_shares_reason=total_shares_reason,
         market_cap=market_cap(quote),
         discount_rate=DEFAULT_DISCOUNT_RATE, base_growth_rate=DEFAULT_BASE_GROWTH,
         currency=currency, financial_currency=financial_currency,
@@ -108,7 +139,9 @@ def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, securit
                owner_earnings=result['valuation_inputs'].get('owner_earnings'),
                net_cash=result['valuation_inputs'].get('net_cash'),
                conservative_dcf=result['conservative_dcf'], base_dcf=result['base_dcf'],
-               margin_of_safety=result['margin_of_safety'])
+               margin_of_safety=result['margin_of_safety'],
+               intrinsic_value_per_share=result.get('intrinsic_value_per_share'),
+               valuation_market_cap=result.get('valuation_market_cap'))
     return out
 
 
@@ -145,17 +178,20 @@ def screening_reason(screen: dict) -> str:
 # 已复核研究估值：数字冻结自研究文件，折价按当前价格重算
 # ---------------------------------------------------------------------------
 def research_valuation(report: dict, quote: dict | None, security: dict,
-                       financial_currency: str, *, is_financial_or_reit: bool = False) -> dict | None:
+                       financial_currency: str, *, is_financial_or_reit: bool = False,
+                       total_shares: float | None = None,
+                       total_shares_reason: str | None = None) -> dict | None:
     if is_financial_or_reit:
         return {'research_id': report['research_id'], 'decision_as_of': report['decision_as_of'],
                 'method': None, 'period': None, 'currency': security['currency'],
                 'financial_currency': financial_currency, 'fx': None, 'owner_earnings': None,
                 'conservative_dcf': None, 'base_dcf': None, 'margin_of_safety': None,
+                'total_shares': total_shares, 'intrinsic_value_per_share': None,
+                'valuation_market_cap': None,
                 'status': 'VALUATION_NOT_APPLICABLE', 'reason': 'financial_or_reit',
                 'net_cash_policy': None}
     calc = report['calculation']
     cons_fin, base_fin, oe = calc['conservative_dcf'], calc['base_dcf'], calc['owner_earnings']
-    mc = market_cap(quote)
     fx = (quote or {}).get('fx')
     convert = financial_currency != security['currency']
     if convert:
@@ -165,17 +201,25 @@ def research_valuation(report: dict, quote: dict | None, security: dict,
         rate, fx_out = 1.0, None
     reason = None
     cons_sec = base_sec = None
+    val_mc = None
+    iv_per_share = None
     if cons_fin is None or rate is None:
         reason = 'missing_financials' if cons_fin is None else 'fx_unavailable'
     else:
         cons_sec = round(cons_fin * rate, 2)
         base_sec = round(base_fin * rate, 2) if base_fin is not None else None
-        if mc is None:
+        iv_per_share = round(cons_sec / total_shares, 4) if (total_shares and total_shares > 0) else None
+        if not quote or quote.get('price') is None or float(quote['price']) <= 0:
             reason = 'missing_market_cap'
-    margin = math_dcf.margin_of_safety(mc, cons_sec) if cons_sec is not None else None
-    return {
+        elif total_shares is None or total_shares <= 0:
+            reason = total_shares_reason or 'missing_total_shares'
+        else:
+            val_mc = valuation_market_cap(quote, total_shares)
+    margin = math_dcf.margin_of_safety(val_mc, cons_sec) if (cons_sec is not None and val_mc is not None) else None
+    out = {
         'research_id': report['research_id'],
         'decision_as_of': report['decision_as_of'],
+        'formula': calc.get('formula', math_dcf.FORMULA_VERSION),
         'method': report['assumptions']['method'],
         'period': f"FY{report['period_end'][:4]}",
         'currency': security['currency'],
@@ -185,10 +229,22 @@ def research_valuation(report: dict, quote: dict | None, security: dict,
         'conservative_dcf': cons_sec,
         'base_dcf': base_sec,
         'margin_of_safety': margin,
+        'total_shares': total_shares,
+        'intrinsic_value_per_share': iv_per_share,
+        'valuation_market_cap': val_mc,
         'status': 'OK' if margin is not None else 'INSUFFICIENT_DATA',
         'reason': reason,
         'net_cash_policy': report['assumptions']['net_cash_policy'],
     }
+    if calc.get('formula') == math_dcf.BUILD_FORMULA_VERSION:
+        out.update({
+            'terminal_value': round(calc['terminal_value'] * rate, 2) if (calc.get('terminal_value') is not None and rate is not None) else None,
+            'pv_cash_flows': round(calc['pv_cash_flows'] * rate, 2) if (calc.get('pv_cash_flows') is not None and rate is not None) else None,
+            'pv_terminal_value': round(calc['pv_terminal_value'] * rate, 2) if (calc.get('pv_terminal_value') is not None and rate is not None) else None,
+            'net_cash': round(calc['net_cash'] * rate, 2) if (calc.get('net_cash') is not None and rate is not None) else None,
+            'yearly_schedule': calc.get('yearly_schedule', []),
+        })
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -362,15 +418,20 @@ def build(s: Snapshot) -> tuple[list[dict], list[dict], dict, dict]:
                                         discount_rate=DEFAULT_DISCOUNT_RATE)
                  if quality['passed'] else not_evaluated_trend(quality))
 
+        total_shares, total_shares_reason = resolve_total_shares(issuer, securities, s.prices)
         valuations = []
         for security in securities:
             quote = s.prices.get(security['ticker'])
-            screen = screen_valuation(issuer, fin, quote, security, quality)
+            screen = screen_valuation(issuer, fin, quote, security, quality,
+                                      total_shares=total_shares,
+                                      total_shares_reason=total_shares_reason)
             valued_research = latest_approved(issuer_reports, s.reviews, lens='VALUATION') if quality['passed'] else None
             research = None
             if valued_research and fin:
                 research = research_valuation(valued_research, quote, security, fin['currency'],
-                                              is_financial_or_reit=issuer['is_financial_or_reit'])
+                                              is_financial_or_reit=issuer['is_financial_or_reit'],
+                                              total_shares=total_shares,
+                                              total_shares_reason=total_shares_reason)
             valuations.append({
                 'ticker': security['ticker'], 'exchange': security['exchange'], 'market': security['market'],
                 'currency': security['currency'],

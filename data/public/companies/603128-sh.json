@@ -98,44 +98,49 @@
   "is_financial_or_reit": false,
   "issuer_id": "603128-sh",
   "kill_switch": "",
-  "marginal_trend": "NOT_EVALUATED",
+  "marginal_trend": "IMPROVING",
   "name": "华贸物流",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [
+      "GROWTH_WORKING_CAPITAL"
+    ],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.091533,
       "average_roe": 0.091533,
       "average_roic": null,
+      "cash_conversion_basis": "growth_wc_adjusted",
       "cumulative_deduct_net_income": 1371466892.24,
       "cumulative_fcf": 589628599.31,
       "cumulative_net_income": 1643701444.55,
       "cumulative_ocf": 870454263.98,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 286351919.86,
+      "growth_wc_eligible": true,
+      "growth_wc_status": "GROWTH_WORKING_CAPITAL",
       "ocf_to_net_income": 0.52957,
       "return_metric": "ROE",
+      "revenue_growth_2y": 0.229734,
+      "wc_adjusted_ocf": 1156806183.84,
+      "wc_adjusted_ocf_to_net_income": 0.703781,
+      "wc_to_revenue_delta": 0.012768,
+      "wc_to_revenue_end": 0.098094,
+      "wc_to_revenue_start": 0.085326,
       "window_years": 3
     },
-    "passed": false,
+    "passed": true,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [
-      {
-        "category": "cash_quality",
-        "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 53.0%，低于 70%。",
-        "threshold": 0.7,
-        "value": 0.52957
-      }
-    ],
-    "skipped": true,
-    "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 53.0%，低于 70%。",
+    "reasons": [],
+    "skipped": false,
+    "status": "PASS",
+    "summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -151,18 +156,37 @@
     }
   ],
   "trend_signals": {
-    "current_period": null,
-    "flags": {},
+    "current_period": "FY2025",
+    "flags": {
+      "fcf_turned_negative": false,
+      "gap_improving": true,
+      "gap_worsening": false,
+      "roic_strong": false,
+      "roic_weak": false,
+      "wc_deteriorating": false,
+      "wc_improving": false
+    },
     "incremental_roic": null,
-    "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v1",
+    "marginal_trend": "IMPROVING",
+    "method": "qb-trend-v1",
     "negative_flags": [],
-    "ocf_capex_gap": null,
-    "positive_flags": [],
-    "previous_period": null,
-    "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 53.0%，低于 70%。",
-    "working_capital_to_revenue": null
+    "ocf_capex_gap": {
+      "current": 255001607.61,
+      "delta": 156211385.13,
+      "delta_pct_of_revenue": 0.008696,
+      "previous": 98790222.48
+    },
+    "positive_flags": [
+      "gap_improving"
+    ],
+    "previous_period": "FY2024",
+    "score": 1,
+    "summary": "OCF−CapEx 剪刀差 2.6 亿（去年 1.0 亿，变化 +0.87pp 收入），营运资本占收入 9.8%（+0.64pp），判定 IMPROVING。",
+    "working_capital_to_revenue": {
+      "current": 0.098094,
+      "delta": 0.006388,
+      "previous": 0.091706
+    }
   },
   "valuations": [
     {
@@ -176,20 +200,33 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": null,
-        "base_growth_rate": null,
+        "base_dcf": 9431630303.03,
+        "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": null,
-        "discount_rate": null,
-        "margin_of_safety": null,
-        "method": "not_evaluated",
-        "net_cash": null,
-        "owner_earnings": null,
-        "period": null,
-        "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 53.0%，低于 70%。",
-        "reason": "LOW_CASH_CONVERSION",
-        "status": "SKIPPED_QUALITY_GATE"
+        "conservative_dcf": 6948444880.75,
+        "discount_rate": 0.09,
+        "intrinsic_value_per_share": 5.308,
+        "margin_of_safety": 0.050493,
+        "method": "ocf_minus_capex",
+        "net_cash": 2392141353.64,
+        "normalization_basis": "wc_outflow_capped_at_net_income",
+        "normalized_owner_earnings": 410067317.44,
+        "owner_earnings": 410067317.44,
+        "period": "FY2025",
+        "quality_gate_status": "PASS",
+        "quality_summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
+        "raw_owner_earnings": 255001607.61,
+        "reason": null,
+        "status": "OK",
+        "total_shares": 1309046494.0,
+        "valuation_market_cap": 6597594329.76,
+        "wc_delta": 155065709.83,
+        "wc_distortion": {
+          "distorted": false,
+          "ocf_to_net_income": 0.833494,
+          "reason": null,
+          "wc_delta_to_ocf": 0.38096
+        }
       },
       "shares_outstanding": 1309126984.1269841,
       "ticker": "603128.SH"

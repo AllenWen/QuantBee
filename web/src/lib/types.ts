@@ -12,13 +12,14 @@ export type ValuationStatus = 'OK' | 'INSUFFICIENT_DATA' | 'VALUATION_NOT_APPLIC
 export type Metric = number | null;
 
 export interface QualityGate {
-  method: 'qb-quality-gate-v1';
+  method: 'qb-quality-gate-v1' | 'qb-quality-gate-v2';
   status: 'PASS' | 'FAIL' | 'INSUFFICIENT_DATA';
   passed: boolean;
   skipped: boolean;
+  flags?: string[];
   window_years: number;
   periods: string[];
-  metrics: Record<string, number | string | null>;
+  metrics: Record<string, number | string | boolean | null>;
   reasons: { code: string; category: string; detail: string; value?: Metric; threshold?: Metric }[];
   gaps: string[];
   summary: string;
@@ -150,20 +151,44 @@ export interface ScreenValuation {
   method: string;
   period: string | null;
   owner_earnings: Metric;
+  raw_owner_earnings?: Metric;
+  normalized_owner_earnings?: Metric;
+  wc_delta?: Metric;
+  normalization_basis?: string;
+  wc_distortion?: {
+    distorted: boolean;
+    reason: string | null;
+    ocf_to_net_income: Metric;
+    wc_delta_to_ocf: Metric;
+  };
   net_cash: Metric;
   discount_rate: Metric;
   base_growth_rate: Metric;
   conservative_dcf: Metric;
   base_dcf: Metric;
   margin_of_safety: Metric;
+  total_shares?: Metric;
+  intrinsic_value_per_share?: Metric;
+  valuation_market_cap?: Metric;
   quality_gate_status?: QualityGate['status'];
   quality_summary?: string;
+}
+
+export interface BuildYearRow {
+  year_index: number;
+  year: number | null;
+  revenue: number;
+  net_profit: number;
+  fcf: number;
+  pv_fcf: number;
+  segments?: Record<string, { revenue: number; net_profit: number; fcf: number }>;
 }
 
 /** 已复核研究估值：数字冻结自研究文件，折价按当前价格重算。 */
 export interface ResearchValuation {
   research_id: string;
   decision_as_of: string;
+  formula?: string;
   method: string | null;
   period: string | null;
   currency: string;
@@ -173,6 +198,14 @@ export interface ResearchValuation {
   conservative_dcf: Metric;
   base_dcf: Metric;
   margin_of_safety: Metric;
+  total_shares?: Metric;
+  intrinsic_value_per_share?: Metric;
+  valuation_market_cap?: Metric;
+  terminal_value?: Metric;
+  pv_cash_flows?: Metric;
+  pv_terminal_value?: Metric;
+  net_cash?: Metric;
+  yearly_schedule?: BuildYearRow[];
   status: ValuationStatus;
   reason: string | null;
   net_cash_policy: string | null;
@@ -269,6 +302,13 @@ export interface Assessment {
   calculation: {
     formula: string; currency: string; unit: string;
     owner_earnings: Metric; conservative_dcf: Metric; base_dcf: Metric;
+    yearly_schedule?: BuildYearRow[];
+    terminal_value?: Metric;
+    pv_cash_flows?: Metric;
+    pv_terminal_value?: Metric;
+    net_cash?: Metric;
+    total_shares?: Metric;
+    per_share_value?: Metric;
   } | null;
   evidence: EvidenceItem[];
   reviews: ReviewSummary[];

@@ -146,17 +146,20 @@
   "name_en": "Tencent Holdings Limited",
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.133867,
       "average_roe": null,
       "average_roic": 0.133867,
+      "cash_conversion_basis": "raw_ocf",
       "cumulative_deduct_net_income": 534131000000.0,
       "cumulative_fcf": 527199000000.0,
       "cumulative_net_income": 534131000000.0,
       "cumulative_ocf": 783535000000.0,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "growth_wc_status": "NOT_NEEDED",
       "ocf_to_net_income": 1.466934,
       "return_metric": "ROIC",
       "window_years": 3
@@ -218,7 +221,12 @@
     {
       "currency": "HKD",
       "exchange": "HKEX",
-      "fx": null,
+      "fx": {
+        "from_currency": "CNY",
+        "fx_date": "2026-12-18",
+        "fx_rate": 1.1688,
+        "fx_source": "frankfurter.app (ECB)"
+      },
       "market": "HK_CONNECT",
       "market_cap": 3176241013766.6,
       "price": 349.4,
@@ -226,20 +234,33 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": null,
+        "base_dcf": 3940898088400.0,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": null,
+        "conservative_dcf": 2594918462666.67,
         "discount_rate": 0.09,
-        "margin_of_safety": null,
+        "intrinsic_value_per_share": 285.4521,
+        "margin_of_safety": -0.224023,
         "method": "ocf_minus_capex",
-        "net_cash": null,
+        "net_cash": 107145000000.0,
+        "normalization_basis": "raw_ocf_minus_capex",
+        "normalized_owner_earnings": 190171000000.0,
         "owner_earnings": 190171000000.0,
         "period": "FY2025",
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "reason": "fx_unavailable",
-        "status": "INSUFFICIENT_DATA"
+        "raw_owner_earnings": 190171000000.0,
+        "reason": null,
+        "status": "OK",
+        "total_shares": 9090558139.0,
+        "valuation_market_cap": 3176241013766.6,
+        "wc_delta": null,
+        "wc_distortion": {
+          "distorted": false,
+          "ocf_to_net_income": 1.347844,
+          "reason": null,
+          "wc_delta_to_ocf": null
+        }
       },
       "shares_outstanding": 9090558139.0,
       "ticker": "00700.HK"

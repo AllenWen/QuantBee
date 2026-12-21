@@ -1,6 +1,6 @@
 {
-  "base_dcf": null,
-  "conservative_dcf": null,
+  "base_dcf": 15287921648.67,
+  "conservative_dcf": 10418091569.35,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "002595-sz",
   "issuer_name": "豪迈科技",
-  "margin_of_safety": null,
-  "marginal_trend": "NOT_EVALUATED",
+  "margin_of_safety": -4.0673,
+  "marginal_trend": "STABLE",
   "market": "A_SHARE",
   "market_cap": 52792000000.0,
   "price": 45.51,
@@ -17,39 +17,44 @@
   "price_source": "tencent_qt",
   "public_profile": "002595-sz",
   "quality_gate": {
+    "flags": [
+      "GROWTH_WORKING_CAPITAL"
+    ],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.211533,
       "average_roe": 0.211533,
       "average_roic": null,
+      "cash_conversion_basis": "growth_wc_adjusted",
       "cumulative_deduct_net_income": 5719184463.02,
       "cumulative_fcf": 2191011648.17,
       "cumulative_net_income": 6016840023.94,
       "cumulative_ocf": 3777958889.14,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 1818490811.74,
+      "growth_wc_eligible": true,
+      "growth_wc_status": "GROWTH_WORKING_CAPITAL",
       "ocf_to_net_income": 0.627898,
       "return_metric": "ROE",
+      "revenue_growth_2y": 0.546015,
+      "wc_adjusted_ocf": 5596449700.88,
+      "wc_adjusted_ocf_to_net_income": 0.930131,
+      "wc_to_revenue_delta": -0.00795,
+      "wc_to_revenue_end": 0.479334,
+      "wc_to_revenue_start": 0.487285,
       "window_years": 3
     },
-    "passed": false,
+    "passed": true,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [
-      {
-        "category": "cash_quality",
-        "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 62.8%，低于 70%。",
-        "threshold": 0.7,
-        "value": 0.627898
-      }
-    ],
-    "skipped": true,
-    "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 62.8%，低于 70%。",
+    "reasons": [],
+    "skipped": false,
+    "status": "PASS",
+    "summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -59,6 +64,6 @@
   "ticker": "002595.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
-  "valuation_status": "SKIPPED_QUALITY_GATE"
+  "valuation_reason": null,
+  "valuation_status": "OK"
 }

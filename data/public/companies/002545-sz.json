@@ -103,17 +103,20 @@
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
+    "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.089767,
       "average_roe": 0.089767,
       "average_roic": null,
+      "cash_conversion_basis": "raw_ocf",
       "cumulative_deduct_net_income": 2349448347.4,
       "cumulative_fcf": 3758618119.1,
       "cumulative_net_income": 2404283919.36,
       "cumulative_ocf": 4618296640.28,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_status": "NOT_NEEDED",
       "ocf_to_net_income": 1.920862,
       "return_metric": "ROE",
       "window_years": 3
@@ -193,15 +196,28 @@
         "basis": "SCREEN",
         "conservative_dcf": 27213601126.54,
         "discount_rate": 0.09,
-        "margin_of_safety": 0.495326,
+        "intrinsic_value_per_share": 21.8748,
+        "margin_of_safety": 0.49531,
         "method": "ocf_minus_capex",
         "net_cash": 3629732094.65,
+        "normalization_basis": "raw_ocf_minus_capex",
+        "normalized_owner_earnings": 2122548212.87,
         "owner_earnings": 2122548212.87,
         "period": "FY2025",
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+        "raw_owner_earnings": 2122548212.87,
         "reason": null,
-        "status": "OK"
+        "status": "OK",
+        "total_shares": 1244062083.0,
+        "valuation_market_cap": 13734445396.32,
+        "wc_delta": 116386262.01,
+        "wc_distortion": {
+          "distorted": false,
+          "ocf_to_net_income": 1.979382,
+          "reason": null,
+          "wc_delta_to_ocf": 0.048746
+        }
       },
       "shares_outstanding": 1244021739.130435,
       "ticker": "002545.SZ"

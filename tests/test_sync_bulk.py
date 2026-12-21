@@ -50,3 +50,31 @@ def test_hk_bulk_does_not_treat_partial_capex_as_total(monkeypatch):
     financials = sync_universe.fetch_hk_bulk_financials(universe)
     assert financials[ticker]["years"][0]["capex"] is None
     assert any("不能作为总 CapEx" in warning for warning in financials[ticker]["warnings"])
+
+
+def test_parse_tencent_quote_extracts_total_and_listing_shares():
+    hk_parts = [""] * 75
+    hk_parts[3] = "27.30"
+    hk_parts[30] = "2026/12/21 16:08:00"
+    hk_parts[39] = "8.5"
+    hk_parts[45] = "29.65"  # H股局部市值（亿港元）
+    hk_parts[69] = "1741985086"  # 全公司总股本
+    hk_parts[70] = "108619000"   # H股挂牌股本
+    parsed_hk = sync_universe.parse_tencent_quote("09927.HK", "~".join(hk_parts))
+    assert parsed_hk is not None
+    assert parsed_hk["total_shares"] == 1741985086.0
+    assert parsed_hk["listing_shares"] == 108619000.0
+    assert parsed_hk["shares_outstanding"] == 108619000.0
+
+    a_parts = [""] * 76
+    a_parts[3] = "42.14"
+    a_parts[30] = "20261221150000"
+    a_parts[39] = "12.3"
+    a_parts[45] = "734.07"
+    a_parts[46] = "2.1"
+    a_parts[73] = "1741985086"   # A股总股本
+    parsed_a = sync_universe.parse_tencent_quote("601127.SH", "~".join(a_parts))
+    assert parsed_a is not None
+    assert parsed_a["total_shares"] == 1741985086.0
+    assert parsed_a["listing_shares"] is None
+    assert parsed_a["shares_outstanding"] == 1741985086.0

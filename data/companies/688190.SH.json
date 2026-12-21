@@ -17,19 +17,30 @@
   "price_source": "tencent_qt",
   "public_profile": "688190-sh",
   "quality_gate": {
+    "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v1",
+    "method": "qb-quality-gate-v2",
     "metrics": {
       "average_returns": 0.1405,
       "average_roe": 0.1405,
       "average_roic": null,
+      "cash_conversion_basis": "failed",
       "cumulative_deduct_net_income": 930572569.96,
       "cumulative_fcf": 246719827.96,
       "cumulative_net_income": 987376926.38,
       "cumulative_ocf": 394536742.12,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_allowance": 30009638.45,
+      "growth_wc_eligible": false,
+      "growth_wc_status": "NO_MATERIAL_REVENUE_GROWTH",
       "ocf_to_net_income": 0.399581,
       "return_metric": "ROE",
+      "revenue_growth_2y": 0.066339,
+      "wc_adjusted_ocf": 424546380.57,
+      "wc_adjusted_ocf_to_net_income": 0.429974,
+      "wc_to_revenue_delta": 0.109362,
+      "wc_to_revenue_end": 0.364642,
+      "wc_to_revenue_start": 0.25528,
       "window_years": 3
     },
     "passed": false,
@@ -42,14 +53,14 @@
       {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
-        "detail": "累计经营现金流 / 净利润 = 40.0%，低于 70%。",
+        "detail": "累计经营现金流 / 净利润 = 40.0%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
         "threshold": 0.7,
         "value": 0.399581
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 40.0%，低于 70%。",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 40.0%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

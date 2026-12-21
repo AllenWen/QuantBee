@@ -25,7 +25,9 @@ def codes(result):
 
 
 def test_good_business_passes_with_auditable_metrics():
-    result = dcf.assess_business_quality(ISSUER, fin([row(y) for y in (2023, 2024, 2025)]))
+    result = dcf.assess_business_quality(
+        ISSUER, fin([row(y) for y in (2023, 2024, 2025)]), method="qb-quality-gate-v1"
+    )
     assert result["status"] == "PASS"
     assert result["method"] == "qb-quality-gate-v1"
     assert result["window_years"] == 3
@@ -113,3 +115,74 @@ def test_hk_reported_profit_proxy_is_explicit_not_silent():
     result = dcf.assess_business_quality(ISSUER, fin(rows))
     assert result["status"] == "PASS"
     assert result["metrics"]["deduct_net_income_basis"] == "reported_net_income_proxy"
+
+
+def test_v2_growth_working_capital_zhongji_style_passes():
+    """中际联合风格：高成长导致营运资金随收入同步扩表，但 WC/Revenue 保持稳定、3年FCF为正。"""
+    rows = [
+        {**row(2023, ni=2.07e8, deduct=1.80e8, ocf=0.98e8, capex=0.24e8, roic=0.14),
+         "revenue": 11.05e8, "working_capital": 4.92e8},
+        {**row(2024, ni=3.15e8, deduct=2.84e8, ocf=2.80e8, capex=0.38e8, roic=0.17),
+         "revenue": 12.99e8, "working_capital": 6.20e8},
+        {**row(2025, ni=5.30e8, deduct=5.12e8, ocf=2.71e8, capex=0.17e8, roic=0.22),
+         "revenue": 18.78e8, "working_capital": 8.59e8},
+    ]
+    v1 = dcf.assess_business_quality(ISSUER, fin(rows), method="qb-quality-gate-v1")
+    assert v1["status"] == "FAIL"
+    assert "LOW_CASH_CONVERSION" in codes(v1)
+
+    v2 = dcf.assess_business_quality(ISSUER, fin(rows))
+    assert v2["method"] == "qb-quality-gate-v2"
+    assert v2["status"] == "PASS"
+    assert v2["passed"] is True
+    assert "GROWTH_WORKING_CAPITAL" in v2["flags"]
+    assert v2["metrics"]["ocf_to_net_income"] < 0.70  # 保留原始 61.7% 口径不篡改
+    assert v2["metrics"]["wc_adjusted_ocf_to_net_income"] >= 0.70
+    assert v2["metrics"]["cash_conversion_basis"] == "growth_wc_adjusted"
+    assert v2["metrics"]["growth_wc_status"] == "GROWTH_WORKING_CAPITAL"
+
+
+def test_v2_receivables_deterioration_with_flat_revenue_still_fails():
+    """真实回款恶化：收入停滞甚至微降，但应收/存货推高营运资金，必须继续判 FAIL。"""
+    rows = [
+        {**row(2023, ni=100, deduct=95, ocf=50, capex=10, roic=0.12), "revenue": 1000.0, "working_capital": 200.0},
+        {**row(2024, ni=100, deduct=95, ocf=45, capex=10, roic=0.12), "revenue": 1020.0, "working_capital": 350.0},
+        {**row(2025, ni=100, deduct=95, ocf=40, capex=10, roic=0.12), "revenue": 1000.0, "working_capital": 600.0},
+    ]
+    v2 = dcf.assess_business_quality(ISSUER, fin(rows))
+    assert v2["status"] == "FAIL"
+    assert "LOW_CASH_CONVERSION" in codes(v2)
+    assert "GROWTH_WORKING_CAPITAL" not in v2["flags"]
+
+
+def test_v2_wc_intensity_bloating_even_with_revenue_growth_fails():
+    """即使收入增长 >= 20%，若 WC/Revenue 大幅恶化（>+5pp，如靠赊销冲规模），仍不予放行。"""
+    rows = [
+        {**row(2023, ni=100, deduct=95, ocf=55, capex=10, roic=0.12), "revenue": 1000.0, "working_capital": 200.0},
+        {**row(2024, ni=120, deduct=110, ocf=55, capex=10, roic=0.12), "revenue": 1150.0, "working_capital": 450.0},
+        {**row(2025, ni=140, deduct=130, ocf=55, capex=10, roic=0.12), "revenue": 1300.0, "working_capital": 700.0},
+    ]
+    v2 = dcf.assess_business_quality(ISSUER, fin(rows))
+    assert v2["status"] == "FAIL"
+    assert "LOW_CASH_CONVERSION" in codes(v2)
+    assert v2["metrics"]["growth_wc_status"] == "WC_INTENSITY_DETERIORATING"
+
+
+def test_v2_missing_revenue_or_wc_never_fakes_pass():
+    """缺失收入或营运资金数据时，不得假装成长性营运资金通过。"""
+    rows = [row(2023, ni=100, ocf=60), row(2024, ni=100, ocf=60), row(2025, ni=100, ocf=60)]
+    v2 = dcf.assess_business_quality(ISSUER, fin(rows))
+    assert v2["status"] == "FAIL"
+    assert "LOW_CASH_CONVERSION" in codes(v2)
+    assert v2["metrics"]["growth_wc_status"] == "WC_DATA_UNAVAILABLE"
+
+
+def test_v2_non_positive_fcf_still_fails_even_with_growth_wc():
+    rows = [
+        {**row(2023, ni=100, deduct=95, ocf=60, capex=80, roic=0.15), "revenue": 1000.0, "working_capital": 200.0},
+        {**row(2024, ni=120, deduct=115, ocf=70, capex=80, roic=0.15), "revenue": 1200.0, "working_capital": 240.0},
+        {**row(2025, ni=150, deduct=145, ocf=80, capex=80, roic=0.15), "revenue": 1500.0, "working_capital": 300.0},
+    ]
+    v2 = dcf.assess_business_quality(ISSUER, fin(rows))
+    assert v2["status"] == "FAIL"
+    assert "NON_POSITIVE_CUMULATIVE_FCF" in codes(v2)
