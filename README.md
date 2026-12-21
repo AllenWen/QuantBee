@@ -35,7 +35,9 @@ quantbee/
 │   ├── math_dcf.py                 # qb-quality-gate-v2（兼容 v1）前置质量闸门；qb-dcf-v1（零增长 EPV/基准 DCF、营运资金归一化与畸变防护）；qb-build-v1（N年分部/存量预测+终局倍数）
 │   ├── records.py                  # 研究/复核提交与全量体检：作者≠审阅者、任务绑定、证据白名单、哈希绑定、flock+os.link 追加、统一总股本解析
 │   ├── citations.py                # 证据域名白名单与黑名单（新闻/自媒体/股吧/雪球/卖方研报一律拒绝）
-│   └── publish.py                  # 唯一发布写入者：校验→合并→生成 public_* 与 index；价格刷新只动市场层与折价
+│   ├── publish.py                  # 唯一发布写入者：校验→合并→生成 public_* 与 index；价格刷新只动市场层与折价
+│   └── analyze_dcf.py              # 批量确定性 10 年 DCF 分析器（跳过明细不达标标的，按中国国债收益率+终局PE运行 qb-build-v1）
+├── analysis/                       # 批量 qb-build-v1 分析结果（universe_qb_build_results.json / summary.md）
 ├── data/
 │   ├── issuer_map.json             # ticker → issuer_id 解析表（sync 维护）
 │   ├── issuers/ securities/ financials/ prices/   # 基础输入层
@@ -83,6 +85,9 @@ python3 -m engine.records check
 # 4) 发布：校验 → 生成 public/companies、兼容 companies、index.json、public/tasks.json
 python3 -m engine.publish --check   # 只校验，不写
 python3 -m engine.publish           # 正式发布（幂等，可重复运行）
+
+# 4b) 对质量与明细均过关的全市场标的运行 10 年 qb-build-v1 DCF（中国10Y国债折现 + 终局PE）
+python3 -m engine.analyze_dcf
 
 # 5) 测试
 python3 -m pytest -q
