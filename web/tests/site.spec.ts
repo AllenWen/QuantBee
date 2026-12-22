@@ -39,13 +39,24 @@ test.afterEach(async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('首页以定性研究为主线并严格隔离三层，深度案例页展示 16 家分层结果', async ({ page }) => {
+test('首页以定性研究为主线并严格隔离三层，深度案例与翻查记录页可查', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: '先读懂好生意，再谈估值与价格' })).toBeVisible();
-  await expect(page.getByText('层 C · 主结论层')).toBeVisible();
-  await expect(page.getByText(/层 B · 人工假设案例 · 未独立复核/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: '先看懂好生意，再谈估值与价格' })).toBeVisible();
+  await expect(page.getByText('待核实线索 · 尚未独立复核 · 不构成已确认好生意')).toBeVisible();
+  await expect(page.getByText('盐田港').first()).toBeVisible();
+  await expect(page.getByText('为什么容易被忽略').first()).toBeVisible();
+  await expect(page.getByText('它靠什么持续赚钱').first()).toBeVisible();
+  await expect(page.getByText(/最可能看错什么/).first()).toBeVisible();
   await expect(page.getByText(/层 A · 数学初筛 · 仅供候选发现 · 非研究结论 · 非推荐/)).toBeVisible();
   await expect(page.getByText('反面警示 · 未复核').first()).toBeVisible();
+
+  await page.goto('/scans/');
+  await expect(page.getByRole('heading', { name: '研究记录、略过理由与续查断点' })).toBeVisible();
+  await expect(page.getByText('00012-hk').first()).toBeVisible();
+
+  await page.goto('/company/?id=000088.SZ');
+  await expect(page.getByRole('heading', { name: '商业翻查与初研记录' })).toBeVisible();
+  await expect(page.getByText(/未经独立复核，不标成已确认的好生意/)).toBeVisible();
 
   await page.goto('/cases/');
   await expect(page.getByRole('heading', { name: /人工定性「毛估估」研究案例/ })).toBeVisible();

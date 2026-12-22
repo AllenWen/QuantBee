@@ -116,6 +116,7 @@ export interface IssuerEntry {
   excellence_support: string | null;
   excellence_counter: string | null;
   excellence_research_id: string | null;
+  scan_status?: ScanStatus | null;
   curated?: CuratedIndexSummary | null;
   securities: Quote[];
 }
@@ -395,6 +396,70 @@ export interface PublicIssuer {
   kill_switch: string;
   one_sentence_thesis: string;
   curated?: CuratedCase | null;
+  latest_scan?: LatestScan | null;
+}
+
+export type ScanStatus = 'SKIP' | 'INSUFFICIENT_DATA' | 'TO_DEEP_DIVE' | 'PENDING_REVIEW' | 'REVIEWED';
+
+export interface ScanEvidenceRef {
+  title: string;
+  url?: string | null;
+  locator: string;
+  disclosed_on: string;
+  note?: string;
+}
+
+export interface LatestScan {
+  round_id: string;
+  agent: string;
+  scanned_on: string;
+  status: ScanStatus;
+  summary: string;
+  why_overlooked?: string | null;
+  how_it_makes_money?: string | null;
+  biggest_risk?: string | null;
+  linked_task_id?: string | null;
+  linked_research_id?: string | null;
+  evidence_refs: ScanEvidenceRef[];
+}
+
+export interface PublishedScanRecord extends LatestScan {
+  issuer_id: string;
+  name: string;
+  primary_ticker: string | null;
+  sector: string;
+  research_status: Research;
+}
+
+export interface ScanRoundSummary {
+  round_id: string;
+  agent: string;
+  scanned_on: string;
+  range_start: string;
+  range_end: string;
+  next_issuer_id: string | null;
+  count: number;
+  discoveries_count: number;
+  notes: string;
+}
+
+export interface PublicScans {
+  schema_version: string;
+  generated_at: string | null;
+  order: 'issuer_id_asc';
+  total_issuers: number;
+  scanned_count: number;
+  counts_by_status: Record<string, number>;
+  checkpoint: {
+    last_round_id: string | null;
+    last_scanned_on: string | null;
+    last_issuer_id: string | null;
+    next_issuer_id: string | null;
+    progress_pct: number;
+  };
+  rounds: ScanRoundSummary[];
+  discoveries: PublishedScanRecord[];
+  records: PublishedScanRecord[];
 }
 
 /** data/companies/{ticker}.json：兼容的按证券轻量指针。 */

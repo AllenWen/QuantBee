@@ -146,6 +146,7 @@ class Snapshot:
     tasks: dict
     reports: dict
     reviews: dict
+    scans: dict = field(default_factory=dict)
     reports_raw: dict = field(default_factory=dict)
     rejected: dict = field(default_factory=dict)
 
@@ -559,8 +560,48 @@ def audit_review(s: Snapshot, review: dict) -> None:
         require(review['unresolved'], f'{rid}: 实质分歧必须写明未解决的争议点')
 
 
+def audit_scan_round(s: Snapshot, scan_round: dict) -> None:
+    validate('scan_round', scan_round)
+    rid = scan_round['round_id']
+    require(scan_round['scanned_on'] <= today(), f'{rid}: 翻查日期在未来')
+    require(scan_round['range_start'] in s.issuers and scan_round['range_end'] in s.issuers,
+            f'{rid}: 翻查范围发行主体不存在')
+    require(scan_round['range_start'] <= scan_round['range_end'], f'{rid}: range_start 不可晚于 range_end')
+    nxt = scan_round.get('next_issuer_id')
+    require(nxt is None or nxt in s.issuers, f'{rid}: 断点 next_issuer_id 不存在')
+    seen: set[str] = set()
+    for entry in scan_round['entries']:
+        iid = entry['issuer_id']
+        require(iid in s.issuers, f'{rid}/{iid}: 发行主体不存在')
+        require(iid not in seen, f'{rid}/{iid}: 同轮次内发行主体重复')
+        seen.add(iid)
+        require(entry['scanned_on'] <= today(), f'{rid}/{iid}: 翻查日期在未来')
+        for ref in entry['evidence_refs']:
+            require(ref['disclosed_on'] <= entry['scanned_on'], f'{rid}/{iid}: 一手出处披露晚于翻查日')
+            if url := ref.get('url'):
+                link = urlsplit(url)
+                require(not is_banned_citation_url(url) and not link.username and not link.password
+                        and link.port in (None, 80, 443) and '\\' not in url,
+                        f'{rid}/{iid}: 翻查出处命中禁止域名或非法 URL: {url}')
+        if entry['status'] in ('TO_DEEP_DIVE', 'PENDING_REVIEW', 'REVIEWED'):
+            for field_name in ('why_overlooked', 'how_it_makes_money', 'biggest_risk'):
+                require(bool((entry.get(field_name) or '').strip()),
+                        f'{rid}/{iid}: {entry["status"]} 必须填写 {field_name}')
+        if task_id := entry.get('linked_task_id'):
+            require(task_id in s.tasks, f'{rid}/{iid}: 关联任务 {task_id} 不存在')
+        if entry['status'] == 'REVIEWED':
+            linked_rid = entry.get('linked_research_id')
+            require(bool(linked_rid and linked_rid in s.reports),
+                    f'{rid}/{iid}: REVIEWED 必须关联已通过校验的正式研究报告')
+            has_approve = any(
+                rev['research_id'] == linked_rid and rev['verdict'] == 'APPROVE'
+                for rev in s.reviews.values()
+            )
+            require(has_approve, f'{rid}/{iid}: REVIEWED 必须已获得正式 APPROVE 独立复核')
+
+
 def collect(root: Path = DATA) -> Snapshot:
-    """读取并校验全部输入层。基础层与任务层损坏即失败；研究/复核逐文件容错并记录拒绝原因。"""
+    """读取并校验全部输入层。基础层与任务层损坏即失败；研究/复核/翻查逐文件容错并记录拒绝原因。"""
     issuers = _rows(root, 'issuers', 'issuer', 'issuer_id')
     securities = _rows(root, 'securities', 'security', 'ticker')
     financials = _rows(root, 'financials', 'financials', 'issuer_id')
@@ -604,6 +645,22 @@ def collect(root: Path = DATA) -> Snapshot:
             continue
         reviews[review_id] = review
     s.reviews = reviews
+
+    scans = {}
+    scans_dir = root / 'scans'
+    if scans_dir.is_dir():
+        for path in sorted(scans_dir.glob('*.json')):
+            round_id = path.name.removesuffix('.json')
+            try:
+                scan_round = read(path)
+                require(scan_round.get('round_id') == round_id, f'{path}: 文件名必须匹配 round_id')
+                audit_scan_round(s, scan_round)
+            except (ValueError, OSError) as exc:
+                rejected[f'scans/{round_id}.json'] = str(exc)
+                continue
+            scans[round_id] = scan_round
+    s.scans = scans
+
     s.rejected = rejected
     return s
 
@@ -617,14 +674,19 @@ def load(root: Path = DATA) -> Snapshot:
 
 def submit(root: Path, kind: str, record: dict, agent: str) -> Path:
     validate(kind, record)
-    identity = 'author_agent' if kind == 'report' else 'reviewer_agent'
+    identity = {'report': 'author_agent', 'review': 'reviewer_agent', 'scan_round': 'agent'}[kind]
     require(record[identity] == agent, f'{identity} 与提交人不一致')
-    folder = {'report': 'reports', 'review': 'reviews'}[kind]
-    key = {'report': 'research_id', 'review': 'review_id'}[kind]
+    folder = {'report': 'reports', 'review': 'reviews', 'scan_round': 'scans'}[kind]
+    key = {'report': 'research_id', 'review': 'review_id', 'scan_round': 'round_id'}[kind]
     path = root / folder / f"{record[key]}.json"
     with locked(root):
         s = collect(root)
-        (audit_report if kind == 'report' else audit_review)(s, record)
+        if kind == 'report':
+            audit_report(s, record)
+        elif kind == 'review':
+            audit_review(s, record)
+        else:
+            audit_scan_round(s, record)
         save(path, encode(record), append=True)
     return path
 
@@ -633,10 +695,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data-dir', type=Path, default=DATA)
     commands = parser.add_subparsers(dest='action', required=True)
-    commands.add_parser('check', help='全量体检：基础层必须通过，研究/复核逐文件报告拒绝原因')
+    commands.add_parser('check', help='全量体检：基础层必须通过，研究/复核/翻查逐文件报告拒绝原因')
     commands.add_parser('calculate', help='研究草稿复算，不写入任何文件').add_argument('path', type=Path)
-    for kind in ('report', 'review'):
-        command = commands.add_parser('submit-' + kind, help='检查并追加文件，不发布')
+    for action_name, kind in (('submit-report', 'report'), ('submit-review', 'review'), ('submit-scan', 'scan_round')):
+        command = commands.add_parser(action_name, help='检查并追加文件，不发布')
         command.add_argument('path', type=Path)
         command.add_argument('--agent', required=True)
     args = parser.parse_args(argv)
@@ -644,14 +706,15 @@ def main(argv=None):
         if args.action == 'check':
             s = collect(args.data_dir)
             print(f'输入通过：{len(s.issuers)} 家发行主体，{len(s.securities)} 只证券，{len(s.tasks)} 个任务，'
-                  f'{len(s.reports)} 份研究，{len(s.reviews)} 份复核')
+                  f'{len(s.reports)} 份研究，{len(s.reviews)} 份复核，{len(s.scans)} 轮翻查')
             for key, reason in sorted(s.rejected.items()):
                 print(f'  拒绝 {key}: {reason}', file=sys.stderr)
             return 1 if s.rejected else 0
         elif args.action == 'calculate':
             print(encode(calculate(collect(args.data_dir), read(args.path))).decode(), end='')
         else:
-            path = submit(args.data_dir, args.action.removeprefix('submit-'), read(args.path), args.agent)
+            kind_map = {'submit-report': 'report', 'submit-review': 'review', 'submit-scan': 'scan_round'}
+            path = submit(args.data_dir, kind_map[args.action], read(args.path), args.agent)
             print(path, digest(path))
         return 0
     except (OSError, ValueError, ArithmeticError) as exc:

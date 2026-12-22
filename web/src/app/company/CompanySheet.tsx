@@ -4,7 +4,8 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
-  Activity, ArrowLeft, ChevronDown, Database, Download, Printer, Scale, ShieldAlert, ShieldCheck,
+  Activity, ArrowLeft, ChevronDown, Compass, Database, Download, ExternalLink, FileSearch,
+  Printer, Scale, ShieldAlert, ShieldCheck,
 } from 'lucide-react';
 import {
   AsOf, Empty, ExcellenceBadge, LoadError, Loading, Mark, Money, TrackLabel, TrendBadge,
@@ -12,10 +13,18 @@ import {
 import { TrendMetrics } from '@/components/TrendMetrics';
 import { issuerUrl, profileUrl, useCompany, validTicker } from '@/lib/data';
 import { markets, number, percent } from '@/lib/format';
-import type { CompanyData, PublicIssuer } from '@/lib/types';
+import type { CompanyData, LatestScan, PublicIssuer, ScanStatus } from '@/lib/types';
 import { ExcellenceEvidence, Research } from './Research';
 import { CuratedSection } from './CuratedSection';
 import { ValuationSections } from './Valuation';
+
+const scanBadges: Record<ScanStatus, { label: string; badge: string }> = {
+  SKIP: { label: '快速略过', badge: 'bg-canvas text-muted' },
+  INSUFFICIENT_DATA: { label: '资料不足', badge: 'bg-[#fdf3dc] text-[#8b5b00]' },
+  TO_DEEP_DIVE: { label: '待深挖 · 未独立复核', badge: 'bg-[#e6f7f2] text-[#0b6b53]' },
+  PENDING_REVIEW: { label: '待复核', badge: 'bg-[#eef2ff] text-[#35469c]' },
+  REVIEWED: { label: '复核通过', badge: 'bg-gain-soft text-gain' },
+};
 
 export function CompanySheet() {
   const id = useSearchParams().get('id')?.trim().toUpperCase();
@@ -92,6 +101,7 @@ function Sheet({ pointer, issuer }: { pointer: CompanyData['pointer']; issuer: C
           <span className="inline-flex items-center gap-1.5 text-[13px]"><Scale size={15} />各方结论均完整保留于下方，未被删除或平均。</span>
         </section>
       )}
+      {issuer.latest_scan && <ScanSection scan={issuer.latest_scan} reviewed={issuer.research_status === 'RESEARCHED'} />}
       <QualityGatePanel issuer={issuer} />
       <div className="grid gap-5 lg:grid-cols-2">
         <ValuationSections security={security} issuer={issuer} />
@@ -107,6 +117,72 @@ function Sheet({ pointer, issuer }: { pointer: CompanyData['pointer']; issuer: C
       </section>
       <DataQuality issuer={issuer} />
     </article>
+  );
+}
+
+function ScanSection({ scan, reviewed }: { scan: LatestScan; reviewed: boolean }) {
+  const st = scanBadges[scan.status];
+  return (
+    <section className="sheet-panel panel" aria-label="商业翻查与初研记录">
+      <div className="sheet-heading">
+        <h2><Compass />商业翻查与初研记录</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`badge ${st.badge}`}>{st.label}</span>
+          <span className="text-xs text-muted">{scan.scanned_on} · {scan.round_id}</span>
+        </div>
+      </div>
+
+      {!reviewed && (
+        <p className="mb-3 rounded-lg bg-[#fdf3dc] px-3.5 py-2 text-xs font-medium text-[#8b5b00]">
+          未经独立复核，不标成已确认的好生意（以下判断与原文定位来自 {scan.agent} 逐家翻查记录）。
+        </p>
+      )}
+
+      <p className="text-sm leading-relaxed text-ink">{scan.summary}</p>
+
+      {(scan.why_overlooked || scan.how_it_makes_money || scan.biggest_risk) && (
+        <dl className="mt-4 grid gap-3 rounded-xl bg-canvas/50 p-4 text-[13px] leading-relaxed md:grid-cols-3">
+          <div>
+            <dt className="font-semibold text-ink">为什么容易被忽略</dt>
+            <dd className="mt-1 text-secondary">{scan.why_overlooked || '—'}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-ink">它靠什么持续赚钱</dt>
+            <dd className="mt-1 text-secondary">{scan.how_it_makes_money || '—'}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-loss">最强反证 / 最可能看错什么</dt>
+            <dd className="mt-1 text-secondary">{scan.biggest_risk || '—'}</dd>
+          </div>
+        </dl>
+      )}
+
+      <div className="mt-4 border-t border-line pt-3">
+        <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-secondary">
+          <FileSearch size={14} />一手披露原文定位
+        </p>
+        <ul className="space-y-1.5 text-xs text-secondary">
+          {scan.evidence_refs.map((ref, idx) => (
+            <li key={idx} className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              {ref.url ? (
+                <a href={ref.url} target="_blank" rel="noopener noreferrer" className="text-link inline-flex items-center gap-1">
+                  {ref.title}<ExternalLink size={12} />
+                </a>
+              ) : (
+                <strong className="text-ink">{ref.title}</strong>
+              )}
+              <span className="text-muted">定位：{ref.locator}</span>
+              <span className="text-muted">披露日：{ref.disclosed_on}</span>
+              {ref.note && <span className="text-muted">({ref.note})</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-3 flex justify-end text-xs">
+        <Link href="/scans/" prefetch={false} className="text-link">查看完整 A→Z 翻查台账与断点 →</Link>
+      </div>
+    </section>
   );
 }
 

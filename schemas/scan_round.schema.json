@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "商业翻查与断点轮次记录（输入层 data/scans/，绝不伪装成正式研报）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "round_id",
+    "agent",
+    "scanned_on",
+    "order",
+    "range_start",
+    "range_end",
+    "next_issuer_id",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "round_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$" },
+    "agent": { "type": "string", "minLength": 1 },
+    "scanned_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "order": { "const": "issuer_id_asc" },
+    "range_start": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$" },
+    "range_end": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$" },
+    "next_issuer_id": { "type": ["string", "null"], "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$" },
+    "notes": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "issuer_id",
+          "status",
+          "summary",
+          "evidence_refs",
+          "scanned_on"
+        ],
+        "properties": {
+          "issuer_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$" },
+          "status": {
+            "enum": [
+              "SKIP",
+              "INSUFFICIENT_DATA",
+              "TO_DEEP_DIVE",
+              "PENDING_REVIEW",
+              "REVIEWED"
+            ]
+          },
+          "summary": { "type": "string", "minLength": 4 },
+          "why_overlooked": { "type": ["string", "null"] },
+          "how_it_makes_money": { "type": ["string", "null"] },
+          "biggest_risk": { "type": ["string", "null"] },
+          "linked_task_id": { "type": ["string", "null"] },
+          "linked_research_id": { "type": ["string", "null"] },
+          "scanned_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["title", "locator", "disclosed_on"],
+              "properties": {
+                "title": { "type": "string", "minLength": 2 },
+                "url": { "type": ["string", "null"], "format": "uri", "pattern": "^https?://" },
+                "locator": { "type": "string", "minLength": 1 },
+                "disclosed_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+                "note": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

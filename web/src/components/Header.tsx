@@ -13,6 +13,7 @@ import { Empty, LoadError, Loading, Mark } from './Common';
 
 const links = [
   { href: '/', name: '定性研究', icon: BookOpen },
+  { href: '/scans/', name: '翻查记录', icon: Search },
   { href: '/cases/', name: '深度案例', icon: Layers3 },
   { href: '/excellence/', name: '长期卓越', icon: Gem },
   { href: '/tasks/', name: '研究任务', icon: ClipboardList },

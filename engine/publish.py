@@ -583,6 +583,7 @@ def build(s: Snapshot, *,
                 (c['statement'] for c in current_durability['claims'] if c.get('stance') == 'OPPOSE'), None)
 
         pub_curated, idx_curated = _build_curated_blocks(curated_map.get(issuer_id), s.prices)
+        latest_scan = _latest_scan_by_issuer(s, research_status).get(issuer_id)
 
         public_issuers.append({
             'schema_version': '3.0',
@@ -615,6 +616,7 @@ def build(s: Snapshot, *,
             'kill_switch': _published_counter(current_any),
             'one_sentence_thesis': _published_thesis(current_any),
             'curated': pub_curated,
+            'latest_scan': latest_scan,
         })
 
         index_entries.append({
@@ -635,6 +637,7 @@ def build(s: Snapshot, *,
             'excellence_support': support_claim,
             'excellence_counter': counter,
             'excellence_research_id': current_durability['research_id'] if current_durability else None,
+            'scan_status': latest_scan['status'] if latest_scan else None,
             'curated': idx_curated,
             'securities': [_security_row(v) for v in valuations],
         })
@@ -714,6 +717,7 @@ def _index(s: Snapshot, entries: list[dict]) -> dict:
     input_dates += [report['created_on'] for report in s.reports.values()]
     input_dates += [review['reviewed_on'] for review in s.reviews.values()]
     input_dates += [task['created_on'] for task in s.tasks.values()]
+    input_dates += [scan['scanned_on'] for scan in getattr(s, 'scans', {}).values()]
     open_deadlines = sorted(task['decision_as_of'] for task in s.tasks.values() if task['status'] == 'OPEN')
 
     def count(key: str, rows) -> dict[str, int]:
@@ -780,6 +784,95 @@ def _index(s: Snapshot, entries: list[dict]) -> dict:
     }
 
 
+def _latest_scan_by_issuer(s: Snapshot, research_status: str | None = None,
+                           research_status_map: dict[str, str] | None = None) -> dict[str, dict]:
+    scans = sorted(getattr(s, 'scans', {}).values(), key=lambda r: (r['scanned_on'], r['round_id']))
+    latest: dict[str, dict] = {}
+    for scan_round in scans:
+        for entry in scan_round['entries']:
+            iid = entry['issuer_id']
+            st = entry['status']
+            r_status = research_status_map[iid] if research_status_map else (research_status or 'UNRESEARCHED')
+            if st == 'REVIEWED' and r_status != 'RESEARCHED':
+                st = 'PENDING_REVIEW'
+            latest[iid] = {
+                'round_id': scan_round['round_id'],
+                'agent': scan_round['agent'],
+                'scanned_on': entry['scanned_on'],
+                'status': st,
+                'summary': entry['summary'],
+                'why_overlooked': entry.get('why_overlooked'),
+                'how_it_makes_money': entry.get('how_it_makes_money'),
+                'biggest_risk': entry.get('biggest_risk'),
+                'linked_task_id': entry.get('linked_task_id'),
+                'linked_research_id': entry.get('linked_research_id'),
+                'evidence_refs': entry['evidence_refs'],
+            }
+    return latest
+
+
+def build_scans(s: Snapshot, index: dict) -> dict:
+    research_status_map = {c['issuer_id']: c['research_status'] for c in index['companies']}
+    primary_ticker_map = {
+        c['issuer_id']: (c['securities'][0]['ticker'] if c['securities'] else None)
+        for c in index['companies']
+    }
+    scans = sorted(getattr(s, 'scans', {}).values(), key=lambda r: (r['scanned_on'], r['round_id']))
+    latest = _latest_scan_by_issuer(s, research_status_map=research_status_map)
+    rounds = []
+    for scan_round in scans:
+        disc_count = sum(1 for e in scan_round['entries'] if e['status'] in ('TO_DEEP_DIVE', 'PENDING_REVIEW', 'REVIEWED'))
+        rounds.append({
+            'round_id': scan_round['round_id'],
+            'agent': scan_round['agent'],
+            'scanned_on': scan_round['scanned_on'],
+            'range_start': scan_round['range_start'],
+            'range_end': scan_round['range_end'],
+            'next_issuer_id': scan_round.get('next_issuer_id'),
+            'count': len(scan_round['entries']),
+            'discoveries_count': disc_count,
+            'notes': scan_round.get('notes', ''),
+        })
+    records_list = []
+    for iid in sorted(latest):
+        row = latest[iid]
+        issuer = s.issuers[iid]
+        records_list.append({
+            'issuer_id': iid,
+            'name': issuer['name'],
+            'primary_ticker': primary_ticker_map.get(iid),
+            'sector': issuer['sector'],
+            'research_status': research_status_map.get(iid, 'UNRESEARCHED'),
+            **row,
+        })
+    discoveries = [r for r in records_list if r['status'] in ('TO_DEEP_DIVE', 'PENDING_REVIEW', 'REVIEWED')]
+    counts_by_status = {'SKIP': 0, 'INSUFFICIENT_DATA': 0, 'TO_DEEP_DIVE': 0, 'PENDING_REVIEW': 0, 'REVIEWED': 0}
+    for r in records_list:
+        counts_by_status[r['status']] = counts_by_status.get(r['status'], 0) + 1
+    total_issuers = len(s.issuers)
+    last_round = rounds[-1] if rounds else None
+    all_sorted_issuers = sorted(s.issuers)
+    checkpoint = {
+        'last_round_id': last_round['round_id'] if last_round else None,
+        'last_scanned_on': last_round['scanned_on'] if last_round else None,
+        'last_issuer_id': last_round['range_end'] if last_round else None,
+        'next_issuer_id': (last_round['next_issuer_id'] if last_round else (all_sorted_issuers[0] if all_sorted_issuers else None)),
+        'progress_pct': round(len(records_list) / total_issuers * 100.0, 2) if total_issuers else 0.0,
+    }
+    return {
+        'schema_version': '1.0',
+        'generated_at': index['generated_at'],
+        'order': 'issuer_id_asc',
+        'total_issuers': total_issuers,
+        'scanned_count': len(records_list),
+        'counts_by_status': counts_by_status,
+        'checkpoint': checkpoint,
+        'rounds': list(reversed(rounds)),
+        'discoveries': discoveries,
+        'records': records_list,
+    }
+
+
 def _tasks(s: Snapshot) -> dict:
     rows = []
     for task_id, task in sorted(s.tasks.items()):
@@ -823,12 +916,14 @@ def main(argv: list[str] | None = None) -> int:
             s, quality_method=args.quality_method, screen_formula=args.screen_formula,
             curated_path=curated_path,
         )
+        scans_public = build_scans(s, index)
         for doc in public_issuers:
             validate('public_issuer', doc)
         for doc in compat_securities:
             validate('public_security', doc)
         validate('public_index', index)
         validate('public_tasks', tasks_public)
+        validate('public_scans', scans_public)
         if args.check:
             print(f"校验通过：{len(public_issuers)} 家发行主体，{len(compat_securities)} 只证券，"
                   f"{len(index['rejected'])} 份输入被拒绝（详见 index.rejected）")
@@ -840,6 +935,7 @@ def main(argv: list[str] | None = None) -> int:
         for doc in compat_securities:
             save(data / 'companies' / f"{doc['ticker']}.json", encode(doc))
         save(data / 'public' / 'tasks.json', encode(tasks_public))
+        save(data / 'public' / 'scans.json', encode(scans_public))
         save(data / 'index.json', encode(index))
 
         published = {f"{doc['issuer_id']}.json" for doc in public_issuers}

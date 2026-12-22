@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { CompanyData, Entry, IssuerEntry, MarketIndex, TasksFile } from './types';
+import type { CompanyData, Entry, IssuerEntry, MarketIndex, PublicScans, TasksFile } from './types';
 
 export const validTicker = (id: string) => /^\d{5,6}\.(SH|SZ|HK)$/.test(id);
 export const profileUrl = (id: string) => `/data/companies/${encodeURIComponent(id)}.json`;
 export const issuerUrl = (issuerId: string) =>
   `/data/public/companies/${encodeURIComponent(issuerId)}.json`;
 export const tasksUrl = () => '/data/public/tasks.json';
+export const scansUrl = () => '/data/public/scans.json';
 
 // The search dialog and list pages share one index. Company pages read the
 // per-ticker pointer first, then the full published issuer profile.
@@ -39,6 +40,10 @@ function loadTasks(signal?: AbortSignal) {
   return readJson<TasksFile>(tasksUrl(), signal);
 }
 
+function loadScans(signal?: AbortSignal) {
+  return readJson<PublicScans>(scansUrl(), signal);
+}
+
 function useData<T>(key: string, load: (key: string, signal?: AbortSignal) => Promise<T>) {
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<{ key: string; data?: T; error?: boolean }>();
@@ -60,6 +65,7 @@ function useData<T>(key: string, load: (key: string, signal?: AbortSignal) => Pr
 export const useIndex = () => useData('market', loadIndex);
 export const useCompany = (id: string) => useData(id, loadCompany);
 export const useTasks = () => useData('tasks', () => loadTasks());
+export const useScans = () => useData('scans', () => loadScans());
 
 /** 同一公司多个上市地点只算一家公司；列表行 = 发行主体字段 + 该证券的行情与初筛估值。 */
 export function flatten(index: MarketIndex): Entry[] {
