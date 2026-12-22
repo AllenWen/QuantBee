@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.3255,
       "average_roe": -0.3255,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": -0.284774,
       "cumulative_deduct_net_income": -579453857.62,
       "cumulative_fcf": 78160116.12,
       "cumulative_net_income": 532403029.99,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": 0.0,
       "growth_wc_eligible": false,
       "growth_wc_status": "WC_INTENSITY_DETERIORATING",
+      "latest_deduct_margin": -0.179912,
+      "latest_returns": 0.034,
       "ocf_to_net_income": 0.227559,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.373306,
@@ -57,6 +60,13 @@
         "value": -579453857.62
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -28.5%（要求 ≥ 5.0%）或最新年度 -18.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.284774
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = 22.8%（低于 70%），且不符合成长性营运资金例外（WC_INTENSITY_DETERIORATING）。",
@@ -73,7 +83,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -579,453,857.62 元为负。；累计经营现金流 / 净利润 = 22.8%（低于 70%），且不符合成长性营运资金例外（WC_INTENSITY_DETERIORATING）。；近三年平均 ROE = -32.6%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -579,453,857.62 元为负。；近三年累计扣非净利率 -28.5%（要求 ≥ 5.0%）或最新年度 -18.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 22.8%（低于 70%），且不符合成长性营运资金例外（WC_INTENSITY_DETERIORATING）。；近三年平均 ROE = -32.6%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

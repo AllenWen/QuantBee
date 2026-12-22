@@ -1,6 +1,6 @@
 {
-  "base_dcf": 7000289293.1,
-  "conservative_dcf": 4796798789.51,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "002404-sz",
   "issuer_name": "嘉欣丝绸",
-  "margin_of_safety": 0.374192,
-  "marginal_trend": "IMPROVING",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 3002000000.0,
   "price": 5.36,
@@ -19,32 +19,43 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.094,
       "average_roe": 0.094,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.033683,
       "cumulative_deduct_net_income": 458727085.71,
       "cumulative_fcf": 863700630.52,
       "cumulative_net_income": 557678393.02,
       "cumulative_ocf": 1087044629.57,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.033269,
+      "latest_returns": 0.0914,
       "ocf_to_net_income": 1.949232,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 3.4%（要求 ≥ 5.0%）或最新年度 3.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.033269
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 3.4%（要求 ≥ 5.0%）或最新年度 3.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +65,6 @@
   "ticker": "002404.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

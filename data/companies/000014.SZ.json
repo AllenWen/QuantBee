@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.094067,
       "average_roe": 0.094067,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.188667,
       "cumulative_deduct_net_income": 388138031.7,
       "cumulative_fcf": 400236628.03,
       "cumulative_net_income": 387854288.08,
       "cumulative_ocf": 413946761.68,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.485005,
+      "latest_returns": -0.0971,
       "ocf_to_net_income": 1.067274,
       "return_metric": "ROE",
       "window_years": 3
@@ -46,11 +49,32 @@
         "category": "special_industry",
         "code": "SPECIAL_INDUSTRY",
         "detail": "特殊行业：房地产开发，不使用通用 DCF。"
+      },
+      {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -150,419,991.49 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -150419991.49
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 18.9%（要求 ≥ 5.0%）或最新年度 -48.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.485005
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = -9.7%，低于 6%。",
+        "threshold": 0.06,
+        "value": -0.0971
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；最新年度扣非净利润 -150,419,991.49 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 18.9%（要求 ≥ 5.0%）或最新年度 -48.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；最新年度 ROE = -9.7%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

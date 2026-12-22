@@ -1,6 +1,6 @@
 {
-  "base_dcf": 63752604085.67,
-  "conservative_dcf": 46104315407.44,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "HKD",
   "excellence_status": "NOT_TRACKED",
   "exchange": "HKEX",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "688036-sh",
   "issuer_name": "传音控股",
-  "margin_of_safety": -0.067705,
-  "marginal_trend": "DETERIORATING",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "HK_CONNECT",
   "market_cap": 3684970484.0,
   "price": 39.56,
@@ -19,32 +19,43 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.240467,
       "average_roe": 0.240467,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.059239,
       "cumulative_deduct_net_income": 11646410472.97,
       "cumulative_fcf": 13712132845.33,
       "cumulative_net_income": 13666632629.71,
       "cumulative_ocf": 16158053492.46,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.03006,
+      "latest_returns": 0.1271,
       "ocf_to_net_income": 1.1823,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 5.9%（要求 ≥ 5.0%）或最新年度 3.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.03006
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 5.9%（要求 ≥ 5.0%）或最新年度 3.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +65,6 @@
   "ticker": "02636.HK",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

@@ -1,5 +1,63 @@
 {
   "assessments": [],
+  "curated": {
+    "business_thesis": "典型的“长青老IP+爆款脉冲新游”A股精品游戏公司。段永平/巴菲特式毛估估最忌讳把产品爆发年的17.9亿净利当成未来10年起点直接外推！\n• 常态化拆解：1) 《问道》端手游长青基本盘约19亿流水，按每年-3%自然缓坡下滑，净利率30%；2) 新游管线（含《一念逍遥》《杖剑传说》《问剑长生》及后续储备）2025年处于43亿流水高峰，保守按中周期稳态28亿起步（而非43亿！），年增速0%~+2%，净利率22%。这样算出的常态化利润基数是~11.8亿，而不是17.9亿！\n• 高分红纪律：老板卢竑岩极克制，常年分红率75%-80%+且不盲目烧钱买量，10年积累现金极丰厚。",
+    "category": "脉冲型研发游戏 (STONE · 严防把高峰当稳态)",
+    "disclaimer": "人工假设案例 · 未独立复核 · 不构成研究结论/投资建议",
+    "formula": "qb-build-v1",
+    "fy2025_summary": "营收62.05亿(+67.9%)，归母净利17.94亿(+89.8%)，OCF 27.96亿；分红14.06亿(78.4%)。《杖剑传说》《问剑长生》等爆款驱动脉冲高增，但《问道手游》流水-6.6%。",
+    "is_cautionary": false,
+    "net_cash_note": "2025年末货币资金43.90亿 + 银行理财8.78亿（有息负债可忽略）≈ 52.0亿净现金（占236亿市值的22%）。",
+    "reported_cash_only_cny": 4390000000.0,
+    "risk_factors": "爆款新游生命周期往往仅1-2年，若后续储备青黄不接，净利润随时从18亿回落至9-10亿；核心现金牛《问道》已运营多年呈缓慢自然下滑态势。",
+    "segments": [
+      {
+        "fcf_conversion": 0.98,
+        "mode": "revenue_growth",
+        "name": "问道端手游长青基本盘(19亿,-3%/年自然衰减)"
+      },
+      {
+        "fcf_conversion": 0.95,
+        "mode": "revenue_growth",
+        "name": "新游矩阵中周期稳态(自43亿脉冲折算28亿起步,+2%→0%)"
+      }
+    ],
+    "short_category": "脉冲型研发游戏 (STONE",
+    "terminal_pe": 10.0,
+    "true_net_cash_cny": 5200000000.0,
+    "valuations": [
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 24878177089.79,
+          "discount_rate": 0.015033,
+          "equity_value": 24878177089.79,
+          "intrinsic_value_per_share": 345.3331,
+          "margin_of_safety": 0.050569,
+          "net_cash": 5200000000.0,
+          "pv_cash_flows": 10197644902.8,
+          "pv_terminal_value": 9480532186.98
+        },
+        "currency": "CNY",
+        "fx_rate": null,
+        "market": "A_SHARE",
+        "price": 327.87,
+        "stress_5pct": {
+          "conservative_dcf": 20515774165.84,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 284.7787,
+          "margin_of_safety": -0.151315
+        },
+        "stress_8pct": {
+          "conservative_dcf": 17748955308.9,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 246.3726,
+          "margin_of_safety": -0.330789
+        },
+        "ticker": "603444.SH",
+        "total_shares": 72041101.0
+      }
+    ]
+  },
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +163,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.263667,
       "average_roe": 0.263667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.264648,
       "cumulative_deduct_net_income": 3727615324.81,
       "cumulative_fcf": 5147699282.78,
       "cumulative_net_income": 3863705046.28,
       "cumulative_ocf": 5229971359.97,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.279061,
+      "latest_returns": 0.3327,
       "ocf_to_net_income": 1.353616,
       "return_metric": "ROE",
       "window_years": 3
@@ -190,19 +251,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 52331897355.4,
+        "base_dcf": 41544692299.37,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 35420356695.32,
+        "conservative_dcf": 28438346950.32,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 491.6687,
-        "margin_of_safety": 0.333149,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 394.7517,
+        "margin_of_safety": 0.169427,
         "method": "ocf_minus_capex",
         "net_cash": 4390006860.32,
         "normalization_basis": "raw_ocf_minus_capex",
         "normalized_owner_earnings": 2792731485.15,
-        "owner_earnings": 2792731485.15,
+        "owner_earnings": 2164350608.1,
         "period": "FY2025",
+        "profit_anchor": 1731480486.48,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 2164350608.1,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 2792731485.15,
@@ -212,7 +277,9 @@
         "valuation_market_cap": 23620115784.87,
         "wc_delta": 73608195.08,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.558726,
           "reason": null,
           "wc_delta_to_ocf": 0.026328

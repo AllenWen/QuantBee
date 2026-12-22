@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,12 +106,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.2519,
       "average_roe": 0.2519,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.126954,
       "cumulative_deduct_net_income": 296015237.58,
       "cumulative_fcf": 63162637.29,
       "cumulative_net_income": 324231109.22,
@@ -119,6 +121,8 @@
       "growth_wc_allowance": 13733203.49,
       "growth_wc_eligible": false,
       "growth_wc_status": "NO_MATERIAL_REVENUE_GROWTH",
+      "latest_deduct_margin": 0.057152,
+      "latest_returns": 0.0547,
       "ocf_to_net_income": 0.436242,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.117347,
@@ -142,11 +146,18 @@
         "detail": "累计经营现金流 / 净利润 = 43.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
         "threshold": 0.7,
         "value": 0.436242
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 5.5%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0547
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 43.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 43.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；最新年度 ROE = 5.5%，低于 6%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -166,13 +177,13 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 43.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 43.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；最新年度 ROE = 5.5%，低于 6%。",
     "working_capital_to_revenue": null
   },
   "valuations": [
@@ -198,7 +209,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 43.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
+        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 43.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；最新年度 ROE = 5.5%，低于 6%。",
         "reason": "LOW_CASH_CONVERSION",
         "status": "SKIPPED_QUALITY_GATE"
       },

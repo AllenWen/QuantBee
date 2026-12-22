@@ -1,6 +1,6 @@
 {
-  "base_dcf": 7847839390.9,
-  "conservative_dcf": 5333141362.12,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "603271-sh",
   "issuer_name": "永杰新材",
-  "margin_of_safety": -0.13424,
-  "marginal_trend": "STABLE",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 6049000000.0,
   "price": 30.53,
@@ -19,32 +19,43 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1889,
       "average_roe": 0.1889,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.040911,
       "cumulative_deduct_net_income": 992340920.34,
       "cumulative_fcf": 938435914.75,
       "cumulative_net_income": 972617229.46,
       "cumulative_ocf": 1159569673.87,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.044214,
+      "latest_returns": 0.1639,
       "ocf_to_net_income": 1.192216,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 4.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.040911
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 4.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +65,6 @@
   "ticker": "603271.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

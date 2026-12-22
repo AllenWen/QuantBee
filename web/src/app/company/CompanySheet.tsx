@@ -14,6 +14,7 @@ import { issuerUrl, profileUrl, useCompany, validTicker } from '@/lib/data';
 import { markets, number, percent } from '@/lib/format';
 import type { CompanyData, PublicIssuer } from '@/lib/types';
 import { ExcellenceEvidence, Research } from './Research';
+import { CuratedSection } from './CuratedSection';
 import { ValuationSections } from './Valuation';
 
 export function CompanySheet() {
@@ -95,6 +96,7 @@ function Sheet({ pointer, issuer }: { pointer: CompanyData['pointer']; issuer: C
       <div className="grid gap-5 lg:grid-cols-2">
         <ValuationSections security={security} issuer={issuer} />
       </div>
+      {issuer.curated && <CuratedSection curated={issuer.curated} activeTicker={pointer.ticker} />}
       <Research issuer={issuer} />
       <ExcellenceEvidence issuer={issuer} />
       <section className="sheet-panel panel">

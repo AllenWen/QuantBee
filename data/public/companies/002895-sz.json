@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -107,12 +108,13 @@
       "GROWTH_WORKING_CAPITAL"
     ],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.169333,
       "average_roe": 0.169333,
       "average_roic": null,
       "cash_conversion_basis": "growth_wc_adjusted",
+      "cumulative_deduct_margin": 0.158487,
       "cumulative_deduct_net_income": 2940450411.56,
       "cumulative_fcf": 404180655.02,
       "cumulative_net_income": 2983125282.56,
@@ -121,6 +123,8 @@
       "growth_wc_allowance": 256925058.53,
       "growth_wc_eligible": true,
       "growth_wc_status": "GROWTH_WORKING_CAPITAL",
+      "latest_deduct_margin": 0.149242,
+      "latest_returns": 0.1817,
       "ocf_to_net_income": 0.680327,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.928022,
@@ -207,6 +211,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 7616220764.0,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 12.5708,
         "margin_of_safety": -1.625141,
         "method": "ocf_minus_capex",
@@ -215,6 +220,9 @@
         "normalized_owner_earnings": 534214432.47,
         "owner_earnings": 534214432.47,
         "period": "FY2025",
+        "profit_anchor": 1242899866.82,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 534214432.47,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
         "raw_owner_earnings": 272147204.38,
@@ -224,7 +232,9 @@
         "valuation_market_cap": 19993656639.0,
         "wc_delta": 262067228.09,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.509346,
           "reason": null,
           "wc_delta_to_ocf": 0.408269

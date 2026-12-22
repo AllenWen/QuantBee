@@ -1,5 +1,69 @@
 {
   "assessments": [],
+  "curated": {
+    "business_thesis": "看似低PE+70%高分红的大湾区收息股，但用“真实商业常识”一算就会发现两个致命约束：\n1) 2025年18亿净利润虚高（扣非仅15.23亿，受深中通道分流广珠/佛开同比承压）；\n2) 公路特许经营权到期后归零，必须靠广惠改扩建（总投资305.2亿×35%资本金×51%股比≈54.5亿资本开支）续命延寿——前5年建设期资本开支吞噬现金（FCF/NI仅约65%），后5年通车叠加公路高折旧护盾回升至125%，第10年末按剩余收费年期给8x残值PE，且必须扣除真实-5.7亿净负债。",
+    "category": "有限寿命特许经营 · 揭示净现金与改扩建陷阱 (STONE)",
+    "disclaimer": "人工假设案例 · 未独立复核 · 不构成研究结论/投资建议",
+    "formula": "qb-build-v1",
+    "fy2025_summary": "营收44.70亿(-2.2%)，归母净利18.01亿(+15.3%系广佛高速3.43亿减值转回一次性收益)，扣非净利仅15.23亿(-7.4%)，OCF 35.59亿，70%分红(派现12.6亿)。",
+    "is_cautionary": false,
+    "net_cash_note": "重大纠偏！AkShare只抓到货币资金65.45亿，但2025年报长期借款高达67.23亿（同比增49%）、一年内到期非流动负债1.63亿及短期借款约2.3亿，真实净现金为负5.7亿元（并非+65亿净现金，差了71亿）！",
+    "reported_cash_only_cny": 6545000000.0,
+    "risk_factors": "2025年利润含3.43亿一次性减值冲回不可持续；广惠等改扩建需约54.5亿资本金投入；部分旧路产收费到期；账面实为净负债而非净现金。",
+    "segments": [
+      {
+        "fcf_conversion": [
+          0.65,
+          0.65,
+          0.65,
+          0.7,
+          0.85,
+          1.15,
+          1.25,
+          1.25,
+          1.2,
+          1.15
+        ],
+        "mode": "revenue_growth",
+        "name": "大湾区收费公路(44.7亿,前稳后靠改扩建延寿,含折旧与CapEx节奏)"
+      }
+    ],
+    "short_category": "有限寿命公路",
+    "terminal_pe": 8.0,
+    "true_net_cash_cny": -570000000.0,
+    "valuations": [
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 23791541752.83,
+          "discount_rate": 0.015033,
+          "equity_value": 23791541752.83,
+          "intrinsic_value_per_share": 11.3791,
+          "margin_of_safety": -0.220659,
+          "net_cash": -570000000.0,
+          "pv_cash_flows": 13467243645.72,
+          "pv_terminal_value": 10894298107.11
+        },
+        "currency": "CNY",
+        "fx_rate": null,
+        "market": "A_SHARE",
+        "price": 13.89,
+        "stress_5pct": {
+          "conservative_dcf": 18178258933.81,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 8.6944,
+          "margin_of_safety": -0.59758
+        },
+        "stress_8pct": {
+          "conservative_dcf": 14622165955.46,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 6.9936,
+          "margin_of_safety": -0.986102
+        },
+        "ticker": "000429.SZ",
+        "total_shares": 2090806126.0
+      }
+    ]
+  },
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +169,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1655,
       "average_roe": 0.1655,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.350081,
       "cumulative_deduct_net_income": 4872682205.3,
       "cumulative_fcf": 4641476136.08,
       "cumulative_net_income": 4997270868.56,
       "cumulative_ocf": 10647643552.66,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.340737,
+      "latest_returns": 0.1683,
       "ocf_to_net_income": 2.130692,
       "return_metric": "ROE",
       "window_years": 3
@@ -195,6 +262,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 19323645150.55,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 9.2422,
         "margin_of_safety": -0.502889,
         "method": "ocf_minus_capex",
@@ -203,6 +271,9 @@
         "normalized_owner_earnings": 1150043868.76,
         "owner_earnings": 1150043868.76,
         "period": "FY2025",
+        "profit_anchor": 1523003689.21,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 1150043868.76,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1129313819.38,
@@ -212,7 +283,9 @@
         "valuation_market_cap": 29041297090.14,
         "wc_delta": 20730049.38,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.976028,
           "reason": null,
           "wc_delta_to_ocf": 0.005824

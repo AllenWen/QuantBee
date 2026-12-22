@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.114267,
       "average_roe": 0.114267,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.041441,
       "cumulative_deduct_net_income": 10197941478.8,
       "cumulative_fcf": -531408178.43,
       "cumulative_net_income": 10018694852.08,
       "cumulative_ocf": 41681314031.13,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.047877,
+      "latest_returns": 0.1559,
       "ocf_to_net_income": 4.160354,
       "return_metric": "ROE",
       "window_years": 3
@@ -43,6 +46,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 4.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.041441
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -531,408,178.43 元 ≤ 0。",
@@ -52,7 +62,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -531,408,178.43 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 4.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -531,408,178.43 元 ≤ 0。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -62,6 +72,6 @@
   "ticker": "600547.SH",
   "track": "GIANT",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "NON_POSITIVE_CUMULATIVE_FCF",
+  "valuation_reason": "THIN_CORE_MARGIN",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

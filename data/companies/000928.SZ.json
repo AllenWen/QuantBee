@@ -9,7 +9,7 @@
   "issuer_id": "000928-sz",
   "issuer_name": "中钢国际",
   "margin_of_safety": null,
-  "marginal_trend": "STABLE",
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 7905000000.0,
   "price": 5.51,
@@ -19,32 +19,50 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.090667,
       "average_roe": 0.090667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.032166,
       "cumulative_deduct_net_income": 1863658123.71,
       "cumulative_fcf": 4110507691.34,
       "cumulative_net_income": 2081961499.26,
       "cumulative_ocf": 4164911833.3,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.035176,
+      "latest_returns": 0.0582,
       "ocf_to_net_income": 2.000475,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 3.2%（要求 ≥ 5.0%）或最新年度 3.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.032166
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 5.8%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0582
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 3.2%（要求 ≥ 5.0%）或最新年度 3.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；最新年度 ROE = 5.8%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +72,6 @@
   "ticker": "000928.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "WORKING_CAPITAL_DISTORTED",
-  "valuation_status": "INSUFFICIENT_DATA"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

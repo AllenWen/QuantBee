@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -98,39 +99,50 @@
   "is_financial_or_reit": false,
   "issuer_id": "603866-sh",
   "kill_switch": "",
-  "marginal_trend": "STABLE",
+  "marginal_trend": "NOT_EVALUATED",
   "name": "桃李面包",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.091033,
       "average_roe": 0.091033,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.072055,
       "cumulative_deduct_net_income": 1318168918.24,
       "cumulative_fcf": 718872635.41,
       "cumulative_net_income": 1379982607.61,
       "cumulative_ocf": 2572542790.96,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.049372,
+      "latest_returns": 0.0553,
       "ocf_to_net_income": 1.864185,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 5.5%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0553
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：最新年度 ROE = 5.5%，低于 6%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -146,39 +158,18 @@
     }
   ],
   "trend_signals": {
-    "current_period": "FY2025",
-    "flags": {
-      "fcf_turned_negative": false,
-      "gap_improving": true,
-      "gap_worsening": false,
-      "roic_strong": false,
-      "roic_weak": true,
-      "wc_deteriorating": false,
-      "wc_improving": false
-    },
-    "incremental_roic": -1.089847,
-    "marginal_trend": "STABLE",
-    "method": "qb-trend-v1",
-    "negative_flags": [
-      "roic_weak"
-    ],
-    "ocf_capex_gap": {
-      "current": 428382334.31,
-      "delta": 87224865.61,
-      "delta_pct_of_revenue": 0.01601,
-      "previous": 341157468.7
-    },
-    "positive_flags": [
-      "gap_improving"
-    ],
-    "previous_period": "FY2024",
-    "score": 0,
-    "summary": "OCF−CapEx 剪刀差 4.3 亿（去年 3.4 亿，变化 +1.60pp 收入），营运资本占收入 -0.4%（-0.79pp），增量 ROIC -109.0%（折现率 9.0%），判定 STABLE。",
-    "working_capital_to_revenue": {
-      "current": -0.004339,
-      "delta": -0.007855,
-      "previous": 0.003516
-    }
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v3",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：最新年度 ROE = 5.5%，低于 6%。",
+    "working_capital_to_revenue": null
   },
   "valuations": [
     {
@@ -192,33 +183,20 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 6745308540.41,
-        "base_growth_rate": 0.03,
+        "base_dcf": null,
+        "base_growth_rate": null,
         "basis": "SCREEN",
-        "conservative_dcf": 4423966882.81,
-        "discount_rate": 0.09,
-        "intrinsic_value_per_share": 2.7655,
-        "margin_of_safety": -0.392171,
-        "method": "ocf_minus_capex",
-        "net_cash": 164624391.81,
-        "normalization_basis": "wc_inflow_deducted",
-        "normalized_owner_earnings": 383340824.19,
-        "owner_earnings": 383340824.19,
-        "period": "FY2025",
-        "quality_gate_status": "PASS",
-        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "raw_owner_earnings": 428382334.31,
-        "reason": null,
-        "status": "OK",
-        "total_shares": 1599719155.0,
-        "valuation_market_cap": 6158918746.75,
-        "wc_delta": -45041510.12,
-        "wc_distortion": {
-          "distorted": false,
-          "ocf_to_net_income": 2.692006,
-          "reason": null,
-          "wc_delta_to_ocf": 0.058944
-        }
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：最新年度 ROE = 5.5%，低于 6%。",
+        "reason": "LOW_LATEST_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 1599740259.7402596,
       "ticker": "603866.SH"

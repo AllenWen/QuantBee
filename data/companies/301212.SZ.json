@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.025633,
       "average_roe": 0.025633,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.046901,
       "cumulative_deduct_net_income": 93232116.8,
       "cumulative_fcf": -428102789.97,
       "cumulative_net_income": 102224282.64,
       "cumulative_ocf": 167104756.21,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.0164,
+      "latest_returns": 0.0103,
       "ocf_to_net_income": 1.634687,
       "return_metric": "ROE",
       "window_years": 3
@@ -42,6 +45,13 @@
       "FY2025"
     ],
     "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.7%（要求 ≥ 5.0%）或最新年度 1.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.0164
+      },
       {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
@@ -59,7 +69,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -428,102,789.97 元 ≤ 0。；近三年平均 ROE = 2.6%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.7%（要求 ≥ 5.0%）或最新年度 1.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -428,102,789.97 元 ≤ 0。；近三年平均 ROE = 2.6%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -69,6 +79,6 @@
   "ticker": "301212.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "NON_POSITIVE_CUMULATIVE_FCF",
+  "valuation_reason": "THIN_CORE_MARGIN",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

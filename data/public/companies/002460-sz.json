@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +106,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.033467,
       "average_roe": 0.033467,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.018719,
       "cumulative_deduct_net_income": 1403180743.85,
       "cumulative_fcf": -17036419995.59,
       "cumulative_net_income": 4485777105.06,
       "cumulative_ocf": 8252597320.29,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.016699,
+      "latest_returns": 0.038,
       "ocf_to_net_income": 1.839725,
       "return_metric": "ROE",
       "window_years": 3
@@ -128,6 +132,20 @@
       "FY2025"
     ],
     "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -385,436,349.45 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -385436349.45
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 1.9%（要求 ≥ 5.0%）或最新年度 -1.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.016699
+      },
       {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
@@ -145,7 +163,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -17,036,419,995.59 元 ≤ 0。；近三年平均 ROE = 3.3%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -385,436,349.45 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 1.9%（要求 ≥ 5.0%）或最新年度 -1.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -17,036,419,995.59 元 ≤ 0。；近三年平均 ROE = 3.3%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -172,13 +190,13 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年累计自由现金流 -17,036,419,995.59 元 ≤ 0。；近三年平均 ROE = 3.3%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -385,436,349.45 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 1.9%（要求 ≥ 5.0%）或最新年度 -1.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -17,036,419,995.59 元 ≤ 0。；近三年平均 ROE = 3.3%，低于 8%。",
     "working_capital_to_revenue": null
   },
   "valuations": [
@@ -204,8 +222,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年累计自由现金流 -17,036,419,995.59 元 ≤ 0。；近三年平均 ROE = 3.3%，低于 8%。",
-        "reason": "NON_POSITIVE_CUMULATIVE_FCF",
+        "quality_summary": "极速跳过：最新年度扣非净利润 -385,436,349.45 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 1.9%（要求 ≥ 5.0%）或最新年度 -1.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -17,036,419,995.59 元 ≤ 0。；近三年平均 ROE = 3.3%，低于 8%。",
+        "reason": "LATEST_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 2096703617.2695448,
@@ -238,8 +256,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年累计自由现金流 -17,036,419,995.59 元 ≤ 0。；近三年平均 ROE = 3.3%，低于 8%。",
-        "reason": "NON_POSITIVE_CUMULATIVE_FCF",
+        "quality_summary": "极速跳过：最新年度扣非净利润 -385,436,349.45 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 1.9%（要求 ≥ 5.0%）或最新年度 -1.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -17,036,419,995.59 元 ≤ 0。；近三年平均 ROE = 3.3%，低于 8%。",
+        "reason": "LATEST_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 483100705.0,

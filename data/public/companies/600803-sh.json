@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -98,39 +99,50 @@
   "is_financial_or_reit": false,
   "issuer_id": "600803-sh",
   "kill_switch": "",
-  "marginal_trend": "STABLE",
+  "marginal_trend": "NOT_EVALUATED",
   "name": "新奥股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.242667,
       "average_roe": 0.242667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.025717,
       "cumulative_deduct_net_income": 10576510000.0,
       "cumulative_fcf": 16317810000.0,
       "cumulative_net_income": 16265610000.0,
       "cumulative_ocf": 42188120000.0,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.033508,
+      "latest_returns": 0.1935,
       "ocf_to_net_income": 2.5937,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.6%（要求 ≥ 5.0%）或最新年度 3.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.025717
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 2.6%（要求 ≥ 5.0%）或最新年度 3.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -146,37 +158,18 @@
     }
   ],
   "trend_signals": {
-    "current_period": "FY2025",
-    "flags": {
-      "fcf_turned_negative": false,
-      "gap_improving": false,
-      "gap_worsening": false,
-      "roic_strong": false,
-      "roic_weak": true,
-      "wc_deteriorating": false,
-      "wc_improving": false
-    },
-    "incremental_roic": -3.094927,
-    "marginal_trend": "STABLE",
-    "method": "qb-trend-v1",
-    "negative_flags": [
-      "roic_weak"
-    ],
-    "ocf_capex_gap": {
-      "current": 6028650000.0,
-      "delta": 240280000.0,
-      "delta_pct_of_revenue": 0.001827,
-      "previous": 5788370000.0
-    },
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v3",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
     "positive_flags": [],
-    "previous_period": "FY2024",
-    "score": -1,
-    "summary": "OCF−CapEx 剪刀差 60.3 亿（去年 57.9 亿，变化 +0.18pp 收入），营运资本占收入 -1.6%（-0.57pp），增量 ROIC -309.5%（折现率 9.0%），判定 STABLE。",
-    "working_capital_to_revenue": {
-      "current": -0.015998,
-      "delta": -0.005736,
-      "previous": -0.010261
-    }
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年累计扣非净利率 2.6%（要求 ≥ 5.0%）或最新年度 3.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+    "working_capital_to_revenue": null
   },
   "valuations": [
     {
@@ -190,33 +183,20 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 107108033333.33,
-        "base_growth_rate": 0.03,
+        "base_dcf": null,
+        "base_growth_rate": null,
         "basis": "SCREEN",
-        "conservative_dcf": 74895505555.56,
-        "discount_rate": 0.09,
-        "intrinsic_value_per_share": 24.1974,
-        "margin_of_safety": 0.111062,
-        "method": "ocf_minus_capex",
-        "net_cash": 15789950000.0,
-        "normalization_basis": "wc_inflow_deducted",
-        "normalized_owner_earnings": 5319500000.0,
-        "owner_earnings": 5319500000.0,
-        "period": "FY2025",
-        "quality_gate_status": "PASS",
-        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "raw_owner_earnings": 6028650000.0,
-        "reason": null,
-        "status": "OK",
-        "total_shares": 3095185107.0,
-        "valuation_market_cap": 66577431651.57,
-        "wc_delta": -709150000.0,
-        "wc_distortion": {
-          "distorted": false,
-          "ocf_to_net_income": 3.04754,
-          "reason": null,
-          "wc_delta_to_ocf": 0.049707
-        }
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 2.6%（要求 ≥ 5.0%）或最新年度 3.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 3095165039.516504,
       "ticker": "600803.SH"

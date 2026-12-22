@@ -839,3 +839,77 @@ def test_p0_great_wall_motor_style_blocked_and_screen_profit_cap_applied(tmp_pat
     assert cap_screen["raw_owner_earnings"] == pytest.approx(1900.0)
     assert cap_screen["owner_earnings"] == pytest.approx(1.25 * 1160.0)
     assert cap_screen["profit_cap_applied"] is True
+
+
+def test_p1_curated_cases_published_as_separate_layer_with_ah_currency_separation(tmp_path):
+    """P1: analysis/buffett_maogugu_results.json 作为层 B 发布到 public/index，不伪装成已复核研究且 A/H 分币种。"""
+    base_world(tmp_path)
+    write(tmp_path / "issuers" / "601633-sh.json", {
+        "issuer_id": "601633-sh", "name": "长城汽车", "name_en": None, "sector": "汽车",
+        "is_financial_or_reit": False, "ir_hosts": [], "total_shares": 8578203824.0,
+    })
+    write(tmp_path / "securities" / "601633.SH.json", {
+        "issuer_id": "601633-sh", "ticker": "601633.SH", "exchange": "SSE",
+        "market": "A_SHARE", "currency": "CNY", "track": "GIANT",
+    })
+    write(tmp_path / "securities" / "02333.HK.json", {
+        "issuer_id": "601633-sh", "ticker": "02333.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "GIANT",
+    })
+    write(tmp_path / "financials" / "601633-sh.json", {
+        "issuer_id": "601633-sh", "currency": "CNY", "unit": "UNIT",
+        "financials": [
+            {"year": 2023, "period_end": "2023-12-31", "available_on": "2024-04-20",
+             "revenue": 1732.1e8, "ocf": 177.5e8, "capex": 90.0e8, "net_income": 70.22e8,
+             "deduct_net_income": 48.34e8, "roe": 0.105, "net_cash": 150.0e8, "working_capital": -120.0e8},
+            {"year": 2024, "period_end": "2024-12-31", "available_on": "2025-04-20",
+             "revenue": 2021.9e8, "ocf": 277.8e8, "capex": 102.0e8, "net_income": 126.92e8,
+             "deduct_net_income": 97.06e8, "roe": 0.165, "net_cash": 210.0e8, "working_capital": -109.1e8},
+            {"year": 2025, "period_end": "2025-12-31", "available_on": "2026-04-20",
+             "revenue": 2228.2e8, "ocf": 403.6e8, "capex": 115.1e8, "net_income": 98.65e8,
+             "deduct_net_income": 60.59e8, "roe": 0.132, "net_cash": 288.46e8, "working_capital": -101.3e8},
+        ],
+        "data_quality": {"sources": ["test"], "synced_at": "2026-12-01T00:00:00Z"},
+    })
+    write(tmp_path / "prices" / "601633.SH" / "2026-12-21.json", {
+        "ticker": "601633.SH", "currency": "CNY", "price_date": "2026-12-21",
+        "price": 12.18, "shares_outstanding": 8578203824.0, "total_shares": 8578203824.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    write(tmp_path / "prices" / "02333.HK" / "2026-12-21.json", {
+        "ticker": "02333.HK", "currency": "HKD", "price_date": "2026-12-21",
+        "price": 5.785, "shares_outstanding": 2295000000.0, "listing_shares": 2295000000.0,
+        "total_shares": 8578203824.0, "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.1688, "fx_date": "2026-12-18", "fx_source": "test_fx"},
+    })
+    curated_file = Path(__file__).resolve().parents[1] / "analysis" / "buffett_maogugu_results.json"
+    assert run(tmp_path, "--curated-path", str(curated_file)) == 0
+    first_pub = (tmp_path / "public" / "companies" / "601633-sh.json").read_bytes()
+    first_idx = (tmp_path / "index.json").read_bytes()
+    assert run(tmp_path, "--curated-path", str(curated_file)) == 0
+    assert (tmp_path / "public" / "companies" / "601633-sh.json").read_bytes() == first_pub
+    assert (tmp_path / "index.json").read_bytes() == first_idx
+
+    gwm = json.loads(first_pub.decode("utf-8"))
+    assert gwm["research_status"] == "UNRESEARCHED"
+    assert gwm["assessments"] == []
+    curated = gwm["curated"]
+    assert curated is not None
+    assert curated["is_cautionary"] is True
+    assert "未独立复核" in curated["disclaimer"]
+    by_t = {v["ticker"]: v for v in curated["valuations"]}
+    assert by_t["601633.SH"]["currency"] == "CNY"
+    assert by_t["601633.SH"]["cgb_1_5pct"]["intrinsic_value_per_share"] == pytest.approx(8.7739, abs=1e-3)
+    assert by_t["601633.SH"]["cgb_1_5pct"]["margin_of_safety"] == pytest.approx(-0.3882, abs=1e-3)
+    assert by_t["601633.SH"]["stress_8pct"]["intrinsic_value_per_share"] == pytest.approx(6.3819, abs=1e-3)
+    assert by_t["02333.HK"]["currency"] == "HKD"
+    assert by_t["02333.HK"]["cgb_1_5pct"]["intrinsic_value_per_share"] == pytest.approx(10.2549, abs=1e-3)
+    assert by_t["02333.HK"]["cgb_1_5pct"]["margin_of_safety"] == pytest.approx(0.4359, abs=1e-3)
+    assert by_t["02333.HK"]["stress_8pct"]["intrinsic_value_per_share"] == pytest.approx(7.4592, abs=1e-3)
+
+    idx = json.loads(first_idx.decode("utf-8"))
+    assert idx["counts"]["curated_cases"] == 1
+    assert idx["counts"]["curated_cautionary"] == 1
+    gwm_idx = next(c for c in idx["companies"] if c["issuer_id"] == "601633-sh")
+    assert gwm_idx["curated"]["is_cautionary"] is True
+    assert gwm_idx["quality_gate"]["status"] == "FAIL"

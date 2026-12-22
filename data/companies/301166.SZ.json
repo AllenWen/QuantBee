@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.004167,
       "average_roe": -0.004167,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": -0.01343,
       "cumulative_deduct_net_income": -46029764.47,
       "cumulative_fcf": -124722533.64,
       "cumulative_net_income": 27519137.15,
       "cumulative_ocf": 105709132.73,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.039876,
+      "latest_returns": -0.0112,
       "ocf_to_net_income": 3.841295,
       "return_metric": "ROE",
       "window_years": 3
@@ -49,6 +52,13 @@
         "value": -46029764.47
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -1.3%（要求 ≥ 5.0%）或最新年度 -4.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.039876
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -124,722,533.64 元 ≤ 0。",
@@ -65,7 +75,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -46,029,764.47 元为负。；近三年累计自由现金流 -124,722,533.64 元 ≤ 0。；近三年平均 ROE = -0.4%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -46,029,764.47 元为负。；近三年累计扣非净利率 -1.3%（要求 ≥ 5.0%）或最新年度 -4.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -124,722,533.64 元 ≤ 0。；近三年平均 ROE = -0.4%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

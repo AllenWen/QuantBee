@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.238467,
       "average_roe": -0.238467,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.860892,
       "cumulative_deduct_net_income": -757410467.24,
       "cumulative_fcf": 349665700.16,
       "cumulative_net_income": -757449374.17,
       "cumulative_ocf": 351637914.84,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.436213,
+      "latest_returns": -0.1981,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,6 +51,13 @@
         "value": -757410467.24
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -86.1%（要求 ≥ 5.0%）或最新年度 -43.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.860892
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -23.8%，低于 8%。",
@@ -57,7 +67,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -757,410,467.24 元为负。；近三年平均 ROE = -23.8%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -757,410,467.24 元为负。；近三年累计扣非净利率 -86.1%（要求 ≥ 5.0%）或最新年度 -43.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -23.8%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

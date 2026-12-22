@@ -1,6 +1,6 @@
 {
-  "base_dcf": 7061931468.0,
-  "conservative_dcf": 5332993497.59,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "300613-sz",
   "issuer_name": "富瀚微",
-  "margin_of_safety": -2.4634,
-  "marginal_trend": "IMPROVING",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 18470000000.0,
   "price": 79.28,
@@ -19,32 +19,43 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.084633,
       "average_roe": 0.084633,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.108139,
       "cumulative_deduct_net_income": 573400542.29,
       "cumulative_fcf": 880593753.58,
       "cumulative_net_income": 655093300.86,
       "cumulative_ocf": 1180526535.1,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.078398,
+      "latest_returns": 0.0511,
       "ocf_to_net_income": 1.802074,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 5.1%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0511
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：最新年度 ROE = 5.1%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +65,6 @@
   "ticker": "300613.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "LOW_LATEST_RETURNS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

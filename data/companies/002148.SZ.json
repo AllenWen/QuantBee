@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0119,
       "average_roe": 0.0119,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.004322,
       "cumulative_deduct_net_income": 4014014.52,
       "cumulative_fcf": 4041403.09,
       "cumulative_net_income": 43455685.54,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": 0.0,
       "growth_wc_eligible": false,
       "growth_wc_status": "INSUFFICIENT_AFTER_GROWTH_WC",
+      "latest_deduct_margin": -0.035868,
+      "latest_returns": -0.0046,
       "ocf_to_net_income": 0.354301,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.439184,
@@ -51,6 +54,20 @@
     ],
     "reasons": [
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -13,694,722.77 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -13694722.77
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 0.4%（要求 ≥ 5.0%）或最新年度 -3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.035868
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = 35.4%（低于 70%），且不符合成长性营运资金例外（INSUFFICIENT_AFTER_GROWTH_WC）。",
@@ -67,7 +84,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 35.4%（低于 70%），且不符合成长性营运资金例外（INSUFFICIENT_AFTER_GROWTH_WC）。；近三年平均 ROE = 1.2%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -13,694,722.77 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 0.4%（要求 ≥ 5.0%）或最新年度 -3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 35.4%（低于 70%），且不符合成长性营运资金例外（INSUFFICIENT_AFTER_GROWTH_WC）。；近三年平均 ROE = 1.2%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -77,6 +94,6 @@
   "ticker": "002148.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_reason": "LATEST_DEDUCT_LOSS",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

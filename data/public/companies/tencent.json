@@ -1,5 +1,68 @@
 {
   "assessments": [],
+  "curated": {
+    "business_thesis": "中国人的数字操作系统（微信13.8亿月活+全球最大游戏生态+企业微信/云/微信支付）。\n• 三大主业毛估估：\n  1) 游戏（本土+国际2,416亿）：长青游戏底盘稳固，按年增6%逐步放缓至3%，稳态净利率38%；\n  2) 营销服务/广告（1,450亿）：视频号加载率+AI精准定向仍在释放，按+11%逐步收敛至+4.5%，净利率38%；\n  3) 金融科技及企业服务+其他（3,652亿）：支付随消费修复、云与AI提效，按+6%收敛至+4%，但显式扣除每年约800亿级AI/GPU资本开支（令该板块FCF转化率压缩至45%以防虚高自由现金流）。\n• 回购护城河：以当前349.40港元（约2.72万亿人民币市值），每年回购+分红超1,200亿港元，实质相当于每年帮留存股东注销1.5%以上股本。\n• 终局倍数：生态不可替代，10年后给15x成熟期PE折现。",
+    "category": "数字基础设施垄断 (研究任务 task-0002/0004)",
+    "disclaimer": "人工假设案例 · 未独立复核 · 不构成研究结论/投资建议",
+    "formula": "qb-build-v1",
+    "fy2025_summary": "营收7,517.7亿(+14%)，IFRS归母净利2,248.4亿(+16%)，Non-IFRS净利2,596.3亿(+17%)，CapEx 792亿后自由现金流仍达1,826亿(+18%)；回购800亿港元+派息约486亿港元。",
+    "is_cautionary": false,
+    "net_cash_note": "2025年末账面净现金1,071.45亿元（总现金4,949亿扣总有息负债）。此外账上还持有上市+非上市股权投资公允价值合计10,358亿元（约等于当前市值的38%），在毛估估DCF中完全按0元保守忽略，仅作额外安全垫！",
+    "reported_cash_only_cny": 107145000000.0,
+    "risk_factors": "AI算力资本开支持续高企（2025年792亿）可能拉低边际ROIC；游戏监管与版号节奏；宏观消费疲软拖累微信商业支付费率与广告主预算；大股东Prosus持续慢速减持压制短期估值。",
+    "segments": [
+      {
+        "fcf_conversion": 0.95,
+        "mode": "revenue_growth",
+        "name": "国内外游戏(2,416亿,+6%→+3%)"
+      },
+      {
+        "fcf_conversion": 0.95,
+        "mode": "revenue_growth",
+        "name": "营销服务/视频号AI广告(1,450亿,+11%→+4.5%)"
+      },
+      {
+        "fcf_conversion": 0.55,
+        "mode": "revenue_growth",
+        "name": "金融科技/云及其他(3,652亿,含重AI CapEx拖累)"
+      }
+    ],
+    "short_category": "数字基础设施垄断 (研究任务 task-0002/0004)",
+    "terminal_pe": 15.0,
+    "true_net_cash_cny": 107145000000.0,
+    "valuations": [
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 8239763825799.85,
+          "discount_rate": 0.015033,
+          "equity_value": 7049763711327.73,
+          "intrinsic_value_per_share": 906.409,
+          "margin_of_safety": 0.614523,
+          "net_cash": 107145000000.0,
+          "pv_cash_flows": 2254006259502.38,
+          "pv_terminal_value": 4688612451825.35
+        },
+        "currency": "HKD",
+        "fx_rate": 1.1688,
+        "market": "HK_CONNECT",
+        "price": 349.4,
+        "stress_5pct": {
+          "conservative_dcf": 6207710799671.38,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 682.8746,
+          "margin_of_safety": 0.488339
+        },
+        "stress_8pct": {
+          "conservative_dcf": 4942650623072.07,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 543.7126,
+          "margin_of_safety": 0.357381
+        },
+        "ticker": "00700.HK",
+        "total_shares": 9090558139.0
+      }
+    ]
+  },
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -148,18 +211,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.133867,
       "average_roe": null,
       "average_roic": 0.133867,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.264285,
       "cumulative_deduct_net_income": 534131000000.0,
       "cumulative_fcf": 527199000000.0,
       "cumulative_net_income": 534131000000.0,
       "cumulative_ocf": 783535000000.0,
       "deduct_net_income_basis": "reported_net_income_proxy",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.299085,
+      "latest_returns": 0.152467,
       "ocf_to_net_income": 1.466934,
       "return_metric": "ROIC",
       "window_years": 3
@@ -239,6 +305,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 2594918462666.67,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 285.4521,
         "margin_of_safety": -0.224023,
         "method": "ocf_minus_capex",
@@ -247,6 +314,9 @@
         "normalized_owner_earnings": 190171000000.0,
         "owner_earnings": 190171000000.0,
         "period": "FY2025",
+        "profit_anchor": 224842000000.0,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 190171000000.0,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 190171000000.0,
@@ -256,7 +326,9 @@
         "valuation_market_cap": 3176241013766.6,
         "wc_delta": null,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.347844,
           "reason": null,
           "wc_delta_to_ocf": null

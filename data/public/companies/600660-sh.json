@@ -1,5 +1,96 @@
 {
   "assessments": [],
+  "curated": {
+    "business_thesis": "全球汽车玻璃绝对第一（2025年产量约1.69亿平米，全球市占率35%+，远超圣戈班/旭硝子/板硝子）。\n• 量价双升逻辑：1) 全球汽车年销量~9,000万辆波动不大，但福耀凭借对手扩产意愿低持续抢份额（10年从1.69亿平米增至2.20亿平米）；2) 新能源车天幕玻璃、HUD、隔热镀膜/调光玻璃带动单车玻璃面积和单平米ASP从248元稳步提升至305元。\n• 重资产资本开支扣减（关键！）：汽车玻璃不是软件，每年需60-77亿资本开支建安徽/福建/美国新厂，因此不能把93亿净利润全当自由现金流，FCF转化率保守按70%计算，10年后产能扩张放缓可逐步升至82%。",
+    "category": "全球制造业单品垄断 · A+H同权对比 (GIANT)",
+    "disclaimer": "人工假设案例 · 未独立复核 · 不构成研究结论/投资建议",
+    "formula": "qb-build-v1",
+    "fy2025_summary": "营收457.87亿(+16.7%)，归母净利93.12亿(+24.2%)，OCF 120.55亿，CapEx高达61.64亿（2026预算77.3亿），分红54.8亿(58.9%)。",
+    "is_cautionary": false,
+    "net_cash_note": "2025年末货币资金192.41亿，但有息负债合计约163亿（短借76.1亿+一年内到期非流动负债52.3亿+长借约30亿+超短融5亿），实际净现金约29亿，远低于表面货币资金192亿！",
+    "reported_cash_only_cny": 19274000000.0,
+    "risk_factors": "重资本开支周期（2026年CapEx计划77.3亿）压制短期自由现金流，折旧上行；纯碱/天然气成本波动及欧美贸易关税风险。",
+    "segments": [
+      {
+        "fcf_conversion": {
+          "end": 0.82,
+          "start": 0.68
+        },
+        "mode": "unit_economics",
+        "name": "全球汽车玻璃(1.69→2.20亿㎡,ASP 248→305元/㎡)"
+      },
+      {
+        "fcf_conversion": 0.75,
+        "mode": "revenue_growth",
+        "name": "汽车饰件SAM及其他(39亿,+6%→+3%)"
+      }
+    ],
+    "short_category": "全球制造业单品垄断",
+    "terminal_pe": 12.0,
+    "true_net_cash_cny": 2900000000.0,
+    "valuations": [
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 274809162238.84,
+          "discount_rate": 0.015033,
+          "equity_value": 235120775358.35,
+          "intrinsic_value_per_share": 105.3012,
+          "margin_of_safety": 0.497157,
+          "net_cash": 2900000000.0,
+          "pv_cash_flows": 81522529348.08,
+          "pv_terminal_value": 150698246010.27
+        },
+        "currency": "HKD",
+        "fx_rate": 1.1688,
+        "market": "HK_CONNECT",
+        "price": 52.95,
+        "stress_5pct": {
+          "conservative_dcf": 207160010315.23,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 79.3795,
+          "margin_of_safety": 0.332951
+        },
+        "stress_8pct": {
+          "conservative_dcf": 164986479612.42,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 63.2194,
+          "margin_of_safety": 0.162441
+        },
+        "ticker": "03606.HK",
+        "total_shares": 2609743532.0
+      },
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 235120775358.35,
+          "discount_rate": 0.015033,
+          "equity_value": 235120775358.35,
+          "intrinsic_value_per_share": 90.0934,
+          "margin_of_safety": 0.369765,
+          "net_cash": 2900000000.0,
+          "pv_cash_flows": 81522529348.08,
+          "pv_terminal_value": 150698246010.27
+        },
+        "currency": "CNY",
+        "fx_rate": null,
+        "market": "A_SHARE",
+        "price": 56.78,
+        "stress_5pct": {
+          "conservative_dcf": 177241624157.46,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 67.9153,
+          "margin_of_safety": 0.163959
+        },
+        "stress_8pct": {
+          "conservative_dcf": 141158863460.32,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 54.0892,
+          "margin_of_safety": -0.049747
+        },
+        "ticker": "600660.SH",
+        "total_shares": 2609743532.0
+      }
+    ]
+  },
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +196,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.224167,
       "average_roe": 0.224167,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.187294,
       "cumulative_deduct_net_income": 22138151837.0,
       "cumulative_fcf": 12122193297.0,
       "cumulative_net_income": 22439536327.0,
       "cumulative_ocf": 28241858771.0,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.200157,
+      "latest_returns": 0.2556,
       "ocf_to_net_income": 1.258576,
       "return_metric": "ROE",
       "window_years": 3
@@ -209,6 +303,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 110539266370.48,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 42.3564,
         "margin_of_safety": -0.250107,
         "method": "ocf_minus_capex",
@@ -217,6 +312,9 @@
         "normalized_owner_earnings": 6777113917.0,
         "owner_earnings": 6777113917.0,
         "period": "FY2025",
+        "profit_anchor": 9164684348.0,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 6777113917.0,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 5891008343.0,
@@ -226,7 +324,9 @@
         "valuation_market_cap": 138185920019.4,
         "wc_delta": 886105574.0,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.294534,
           "reason": null,
           "wc_delta_to_ocf": 0.073505
@@ -251,6 +351,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 94575005450.44,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 36.2392,
         "margin_of_safety": -0.566812,
         "method": "ocf_minus_capex",
@@ -259,6 +360,9 @@
         "normalized_owner_earnings": 6777113917.0,
         "owner_earnings": 6777113917.0,
         "period": "FY2025",
+        "profit_anchor": 9164684348.0,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 6777113917.0,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 5891008343.0,
@@ -268,7 +372,9 @@
         "valuation_market_cap": 148181237746.96,
         "wc_delta": 886105574.0,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.294534,
           "reason": null,
           "wc_delta_to_ocf": 0.073505

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -148,17 +149,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.016932,
       "average_roe": null,
       "average_roic": 0.016932,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.020022,
       "cumulative_deduct_net_income": 2702189000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 2702189000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.01244,
+      "latest_returns": 0.011258,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -176,6 +180,13 @@
         "detail": "特殊行业：地产，不使用通用 DCF。"
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.0%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.01244
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROIC = 1.7%，低于 8%。",
@@ -185,7 +196,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年平均 ROIC = 1.7%，低于 8%。",
+    "summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年累计扣非净利率 2.0%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = 1.7%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -205,13 +216,13 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年平均 ROIC = 1.7%，低于 8%。",
+    "summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年累计扣非净利率 2.0%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = 1.7%，低于 8%。",
     "working_capital_to_revenue": null
   },
   "valuations": [
@@ -237,7 +248,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年平均 ROIC = 1.7%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年累计扣非净利率 2.0%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = 1.7%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },

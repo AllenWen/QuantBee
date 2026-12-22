@@ -1,6 +1,6 @@
 {
-  "base_dcf": 36375585965.92,
-  "conservative_dcf": 24566241103.62,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "605599-sh",
   "issuer_name": "菜百股份",
-  "margin_of_safety": 0.468421,
-  "marginal_trend": "IMPROVING",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 13059000000.0,
   "price": 16.79,
@@ -19,32 +19,43 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.216733,
       "average_roe": 0.216733,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.03608,
       "cumulative_deduct_net_income": 2366995261.97,
       "cumulative_fcf": 2949071550.04,
       "cumulative_net_income": 2558862507.38,
       "cumulative_ocf": 3057343853.49,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.035589,
+      "latest_returns": 0.2647,
       "ocf_to_net_income": 1.194806,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 3.6%（要求 ≥ 5.0%）或最新年度 3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.035589
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 3.6%（要求 ≥ 5.0%）或最新年度 3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +65,6 @@
   "ticker": "605599.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

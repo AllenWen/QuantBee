@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +106,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.145233,
       "average_roe": 0.145233,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.058141,
       "cumulative_deduct_net_income": 3184541302.5,
       "cumulative_fcf": 1323315467.06,
       "cumulative_net_income": 3880332832.41,
       "cumulative_ocf": 3619104635.39,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.0526,
+      "latest_returns": 0.1158,
       "ocf_to_net_income": 0.932679,
       "return_metric": "ROE",
       "window_years": 3
@@ -197,6 +201,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 15243266364.25,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 17.1139,
         "margin_of_safety": 0.063337,
         "method": "ocf_minus_capex",
@@ -205,6 +210,9 @@
         "normalized_owner_earnings": 1224649270.66,
         "owner_earnings": 1224649270.66,
         "period": "FY2025",
+        "profit_anchor": 1042453628.41,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 1224649270.66,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 850558925.78,
@@ -214,7 +222,9 @@
         "valuation_market_cap": 14277804958.83,
         "wc_delta": 475463648.36,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.323993,
           "reason": null,
           "wc_delta_to_ocf": 0.293238

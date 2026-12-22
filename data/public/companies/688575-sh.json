@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +106,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0884,
       "average_roe": 0.0884,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.100049,
       "cumulative_deduct_net_income": 587820802.92,
       "cumulative_fcf": -736700531.39,
       "cumulative_net_income": 679888797.71,
       "cumulative_ocf": 878561076.69,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.044669,
+      "latest_returns": 0.0086,
       "ocf_to_net_income": 1.292213,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,11 +138,18 @@
         "detail": "近三年累计自由现金流 -736,700,531.39 元 ≤ 0。",
         "threshold": 0,
         "value": -736700531.39
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 0.9%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0086
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -736,700,531.39 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计自由现金流 -736,700,531.39 元 ≤ 0。；最新年度 ROE = 0.9%，低于 6%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -158,13 +169,13 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年累计自由现金流 -736,700,531.39 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计自由现金流 -736,700,531.39 元 ≤ 0。；最新年度 ROE = 0.9%，低于 6%。",
     "working_capital_to_revenue": null
   },
   "valuations": [
@@ -190,7 +201,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年累计自由现金流 -736,700,531.39 元 ≤ 0。",
+        "quality_summary": "极速跳过：近三年累计自由现金流 -736,700,531.39 元 ≤ 0。；最新年度 ROE = 0.9%，低于 6%。",
         "reason": "NON_POSITIVE_CUMULATIVE_FCF",
         "status": "SKIPPED_QUALITY_GATE"
       },

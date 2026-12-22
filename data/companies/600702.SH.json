@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.113433,
       "average_roe": 0.113433,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.137219,
       "cumulative_deduct_net_income": 2314016583.14,
       "cumulative_fcf": -3084073652.63,
       "cumulative_net_income": 2338171508.66,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.045031,
+      "latest_returns": 0.0328,
       "ocf_to_net_income": -0.22057,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -63,11 +66,18 @@
         "detail": "近三年累计自由现金流 -3,084,073,652.63 元 ≤ 0。",
         "threshold": 0,
         "value": -3084073652.63
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 3.3%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0328
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = -22.1%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -3,084,073,652.63 元 ≤ 0。",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = -22.1%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -3,084,073,652.63 元 ≤ 0。；最新年度 ROE = 3.3%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -98,39 +99,57 @@
   "is_financial_or_reit": false,
   "issuer_id": "002543-sz",
   "kill_switch": "",
-  "marginal_trend": "DETERIORATING",
+  "marginal_trend": "NOT_EVALUATED",
   "name": "万和电气",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1075,
       "average_roe": 0.1075,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.074297,
       "cumulative_deduct_net_income": 1536067586.92,
       "cumulative_fcf": 1063220698.88,
       "cumulative_net_income": 1441522037.99,
       "cumulative_ocf": 2199766378.26,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.037953,
+      "latest_returns": 0.0462,
       "ocf_to_net_income": 1.526003,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 7.4%（要求 ≥ 5.0%）或最新年度 3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.037953
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 4.6%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0462
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 7.4%（要求 ≥ 5.0%）或最新年度 3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；最新年度 ROE = 4.6%，低于 6%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -146,39 +165,18 @@
     }
   ],
   "trend_signals": {
-    "current_period": "FY2025",
-    "flags": {
-      "fcf_turned_negative": true,
-      "gap_improving": false,
-      "gap_worsening": true,
-      "roic_strong": false,
-      "roic_weak": true,
-      "wc_deteriorating": false,
-      "wc_improving": false
-    },
-    "incremental_roic": -0.371633,
-    "marginal_trend": "DETERIORATING",
-    "method": "qb-trend-v1",
-    "negative_flags": [
-      "gap_worsening",
-      "fcf_turned_negative",
-      "roic_weak"
-    ],
-    "ocf_capex_gap": {
-      "current": -91773490.17,
-      "delta": -265579237.47,
-      "delta_pct_of_revenue": -0.036739,
-      "previous": 173805747.3
-    },
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v3",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
     "positive_flags": [],
-    "previous_period": "FY2024",
-    "score": -3,
-    "summary": "OCF−CapEx 剪刀差 -0.9 亿（去年 1.7 亿，变化 -3.67pp 收入），营运资本占收入 13.9%（+1.56pp），增量 ROIC -37.2%（折现率 9.0%），判定 DETERIORATING。",
-    "working_capital_to_revenue": {
-      "current": 0.139316,
-      "delta": 0.015561,
-      "previous": 0.123756
-    }
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年累计扣非净利率 7.4%（要求 ≥ 5.0%）或最新年度 3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；最新年度 ROE = 4.6%，低于 6%。",
+    "working_capital_to_revenue": null
   },
   "valuations": [
     {
@@ -193,32 +191,19 @@
       "research": null,
       "screen": {
         "base_dcf": null,
-        "base_growth_rate": 0.03,
+        "base_growth_rate": null,
         "basis": "SCREEN",
         "conservative_dcf": null,
-        "discount_rate": 0.09,
-        "intrinsic_value_per_share": null,
+        "discount_rate": null,
         "margin_of_safety": null,
-        "method": "ocf_minus_capex",
-        "net_cash": 1429871317.75,
-        "normalization_basis": "raw_ocf_minus_capex",
-        "normalized_owner_earnings": -91773490.17,
-        "owner_earnings": -91773490.17,
-        "period": "FY2025",
-        "quality_gate_status": "PASS",
-        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "raw_owner_earnings": -91773490.17,
-        "reason": "non_positive_owner_earnings",
-        "status": "INSUFFICIENT_DATA",
-        "total_shares": 743600000.0,
-        "valuation_market_cap": null,
-        "wc_delta": 98486720.95,
-        "wc_distortion": {
-          "distorted": false,
-          "ocf_to_net_income": 1.326272,
-          "reason": null,
-          "wc_delta_to_ocf": 0.344325
-        }
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 7.4%（要求 ≥ 5.0%）或最新年度 3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；最新年度 ROE = 4.6%，低于 6%。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 743525741.0296412,
       "ticker": "002543.SZ"

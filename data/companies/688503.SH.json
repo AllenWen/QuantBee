@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0896,
       "average_roe": 0.0896,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.031879,
       "cumulative_deduct_net_income": 1191337077.23,
       "cumulative_fcf": -7207951365.43,
       "cumulative_net_income": 1279773671.59,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.026742,
+      "latest_returns": 0.087,
       "ocf_to_net_income": -5.179192,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -51,6 +54,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 3.2%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.026742
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = -517.9%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。",
@@ -67,7 +77,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = -517.9%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -7,207,951,365.43 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 3.2%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -517.9%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -7,207,951,365.43 元 ≤ 0。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -77,6 +87,6 @@
   "ticker": "688503.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_reason": "THIN_CORE_MARGIN",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -148,17 +149,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.094576,
       "average_roe": null,
       "average_roic": 0.094576,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.044325,
       "cumulative_deduct_net_income": 903080000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 903080000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.055427,
+      "latest_returns": 0.129686,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -169,10 +173,18 @@
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "INSUFFICIENT_DATA",
-    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.4%（要求 ≥ 5.0%）或最新年度 5.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.044325
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 4.4%（要求 ≥ 5.0%）或最新年度 5.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -192,13 +204,13 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.4%（要求 ≥ 5.0%）或最新年度 5.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "working_capital_to_revenue": null
   },
   "valuations": [
@@ -223,10 +235,10 @@
         "net_cash": null,
         "owner_earnings": null,
         "period": null,
-        "quality_gate_status": "INSUFFICIENT_DATA",
-        "quality_summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
-        "reason": "quality_data_insufficient",
-        "status": "INSUFFICIENT_DATA"
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 4.4%（要求 ≥ 5.0%）或最新年度 5.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 2628771112.0,
       "ticker": "02517.HK"

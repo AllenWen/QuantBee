@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -107,12 +108,13 @@
       "GROWTH_WORKING_CAPITAL"
     ],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1586,
       "average_roe": 0.1586,
       "average_roic": null,
       "cash_conversion_basis": "growth_wc_adjusted",
+      "cumulative_deduct_margin": 0.237336,
       "cumulative_deduct_net_income": 334971033.79,
       "cumulative_fcf": 167004982.66,
       "cumulative_net_income": 346555016.09,
@@ -121,6 +123,8 @@
       "growth_wc_allowance": 54199917.31,
       "growth_wc_eligible": true,
       "growth_wc_status": "GROWTH_WORKING_CAPITAL",
+      "latest_deduct_margin": 0.245006,
+      "latest_returns": 0.1638,
       "ocf_to_net_income": 0.664775,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.403967,
@@ -207,6 +211,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 1739877116.53,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 12.5786,
         "margin_of_safety": -1.491529,
         "method": "ocf_minus_capex",
@@ -215,6 +220,9 @@
         "normalized_owner_earnings": 141760957.92,
         "owner_earnings": 141760957.92,
         "period": "FY2025",
+        "profit_anchor": 130090419.86,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 141760957.92,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
         "raw_owner_earnings": 174908323.69,
@@ -224,7 +232,9 @@
         "valuation_market_cap": 4334955099.34,
         "wc_delta": -33147365.77,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.37182,
           "reason": null,
           "wc_delta_to_ocf": 0.176473

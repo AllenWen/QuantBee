@@ -1,5 +1,63 @@
 {
   "assessments": [],
+  "curated": {
+    "business_thesis": "华润赋能完成去渠道泡沫后的“东阿阿胶”正处于最舒服的轻资产现金流阶段（毛利率73.5%、净利率26%、104%分红回购）。\n• 物理约束：驴皮原材料供给全球稀缺决定了销量不可能爆发，过去5年修复主要靠去库存+小包装/桃花姬/复方阿胶浆拓展OTC消费人群。未来10年按+5%逐步回落至+2.5%温和增长，对应10年后年赚约25亿。\n• 在国债1.5%背景下，当前340亿市值（扣52.7亿现金后主业287亿，约16.5x PE）具备稳健的长期复利空间。",
+    "category": "高毛利品牌中药滋补垄断",
+    "disclaimer": "人工假设案例 · 未独立复核 · 不构成研究结论/投资建议",
+    "formula": "qb-build-v1",
+    "fy2025_summary": "营收67.00亿(+13.2%)，归母净利17.39亿(+11.7%)，OCF 22.89亿；阿胶及系列61.98亿(+11.8%)；分红+回购18.19亿(104.6%)。",
+    "is_cautionary": false,
+    "net_cash_note": "2025年末账面纯货币资金52.67亿，无有息负债，占339.7亿市值15.5%。",
+    "reported_cash_only_cny": 5267000000.0,
+    "risk_factors": "历史上曾发生“囤货提价→渠道爆雷”的深刻教训，需持续盯防应收账款和存货周转天数；年轻群体对传统滋补品的渗透持续性。",
+    "segments": [
+      {
+        "fcf_conversion": 0.98,
+        "mode": "revenue_growth",
+        "name": "阿胶及系列主业(62.0亿,+5.5%→+2.5%)"
+      },
+      {
+        "fcf_conversion": 0.9,
+        "mode": "revenue_growth",
+        "name": "皇家围场等新滋补/药品(5.0亿,+8%→+3%)"
+      }
+    ],
+    "short_category": "高毛利品牌中药滋补垄断",
+    "terminal_pe": 12.0,
+    "true_net_cash_cny": 5267000000.0,
+    "valuations": [
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 51050378094.36,
+          "discount_rate": 0.015033,
+          "equity_value": 51050378094.36,
+          "intrinsic_value_per_share": 79.7878,
+          "margin_of_safety": 0.334485,
+          "net_cash": 5267000000.0,
+          "pv_cash_flows": 19758804854.68,
+          "pv_terminal_value": 26024573239.68
+        },
+        "currency": "CNY",
+        "fx_rate": null,
+        "market": "A_SHARE",
+        "price": 53.1,
+        "stress_5pct": {
+          "conservative_dcf": 40204437288.43,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 62.8364,
+          "margin_of_safety": 0.154948
+        },
+        "stress_8pct": {
+          "conservative_dcf": 33390924745.83,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 52.1874,
+          "margin_of_safety": -0.017487
+        },
+        "ticker": "000423.SZ",
+        "total_shares": 639826824.0
+      }
+    ]
+  },
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +163,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.141167,
       "average_roe": 0.141167,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.237218,
       "cumulative_deduct_net_income": 4168506388.08,
       "cumulative_fcf": 6858841389.79,
       "cumulative_net_income": 4446751969.09,
       "cumulative_ocf": 7093362728.88,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.244473,
+      "latest_returns": 0.1666,
       "ocf_to_net_income": 1.595178,
       "return_metric": "ROE",
       "window_years": 3
@@ -190,19 +251,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 42856349580.75,
+        "base_dcf": 40418025248.09,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 29596836985.28,
+        "conservative_dcf": 28018633533.73,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 46.2576,
-        "margin_of_safety": -0.14792,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 43.791,
+        "margin_of_safety": -0.212579,
         "method": "ocf_minus_capex",
         "net_cash": 5267456076.17,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 2189644281.82,
-        "owner_earnings": 2189644281.82,
+        "owner_earnings": 2047605971.18,
         "period": "FY2025",
+        "profit_anchor": 1638084776.94,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 2047605971.18,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 2206535872.51,
@@ -212,7 +277,9 @@
         "valuation_market_cap": 33974804354.4,
         "wc_delta": -16891590.69,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.316589,
           "reason": null,
           "wc_delta_to_ocf": 0.007379

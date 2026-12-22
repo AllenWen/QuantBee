@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.093267,
       "average_roe": 0.093267,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.093566,
       "cumulative_deduct_net_income": 1094480528.7,
       "cumulative_fcf": -566065375.16,
       "cumulative_net_income": 1155906506.65,
       "cumulative_ocf": 1626102538.37,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.052771,
+      "latest_returns": 0.051,
       "ocf_to_net_income": 1.406777,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,11 +51,18 @@
         "detail": "近三年累计自由现金流 -566,065,375.16 元 ≤ 0。",
         "threshold": 0,
         "value": -566065375.16
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 5.1%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.051
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -566,065,375.16 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计自由现金流 -566,065,375.16 元 ≤ 0。；最新年度 ROE = 5.1%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

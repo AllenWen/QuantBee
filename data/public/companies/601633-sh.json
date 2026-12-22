@@ -1,5 +1,88 @@
 {
   "assessments": [],
+  "curated": {
+    "business_thesis": "作为“为什么机械定量初筛必须被业务常识否决”的反面教材对照：\n• 表面看历史净利润高、账面现金多、H股(02333.HK)5.79港元极便宜；但仔细看2025年报真相：营收增长10%至2,228亿，**扣非归母净利却暴跌37.5%至60.6亿（扣非净利率仅2.7%）**，暴露整车制造在残酷价格战+高研发高CapEx下的艰难生态！\n• 若按扣非现实净利率2.6%→2.3%（约55亿稳态净利，不再幻想2024年126亿高峰）、重资本开支下50% FCF转化率、终局6x整车竞争PE重算：A股12.18元(1,045亿市值)显著高估（安全边际为负），仅港股极度折价后才有账面残值空间——完美印证巴菲特“远离艰难整车红海”的原则。",
+    "category": "反面警示对照 · 重资产周期价格战 (GIANT)",
+    "disclaimer": "人工假设案例 · 未独立复核 · 不构成研究结论/投资建议",
+    "formula": "qb-build-v1",
+    "fy2025_summary": "营收2,228.2亿(+10.2%)，归母净利98.65亿(-22.1%)，**扣非归母净利暴跌至60.59亿(-37.5%，扣非净利率仅2.7%)**；OCF 403.5亿（受应付账款及营运资金波动影响）。",
+    "is_cautionary": true,
+    "net_cash_note": "2025年末货币资金约288.46亿，扣除短期借款65.32亿及长期借款(含一年内到期)24.50亿后真实净现金约198亿。",
+    "reported_cash_only_cny": 28846000000.0,
+    "risk_factors": "国内新能源价格战看不到尽头，扣非净利率已跌破3%；海外利润高度依赖俄罗斯等单一地缘高风险市场；重资产持续烧钱迭代。",
+    "segments": [
+      {
+        "fcf_conversion": 0.5,
+        "mode": "revenue_growth",
+        "name": "整车及零部件制造(2,228亿,+1.5%→+0.5%,价格战下2.6%→2.3%扣非净利率)"
+      }
+    ],
+    "short_category": "反面警示对照",
+    "terminal_pe": 6.0,
+    "true_net_cash_cny": 19800000000.0,
+    "valuations": [
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 87968711414.63,
+          "discount_rate": 0.015033,
+          "equity_value": 75264126809.23,
+          "intrinsic_value_per_share": 10.2549,
+          "margin_of_safety": 0.435879,
+          "net_cash": 19800000000.0,
+          "pv_cash_flows": 26639867805.47,
+          "pv_terminal_value": 28824259003.76
+        },
+        "currency": "HKD",
+        "fx_rate": 1.1688,
+        "market": "HK_CONNECT",
+        "price": 5.785,
+        "stress_5pct": {
+          "conservative_dcf": 73272478792.15,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 8.5417,
+          "margin_of_safety": 0.322734
+        },
+        "stress_8pct": {
+          "conservative_dcf": 63986397722.38,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 7.4592,
+          "margin_of_safety": 0.224448
+        },
+        "ticker": "02333.HK",
+        "total_shares": 8578203824.0
+      },
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 75264126809.23,
+          "discount_rate": 0.015033,
+          "equity_value": 75264126809.23,
+          "intrinsic_value_per_share": 8.7739,
+          "margin_of_safety": -0.388208,
+          "net_cash": 19800000000.0,
+          "pv_cash_flows": 26639867805.47,
+          "pv_terminal_value": 28824259003.76
+        },
+        "currency": "CNY",
+        "fx_rate": null,
+        "market": "A_SHARE",
+        "price": 12.18,
+        "stress_5pct": {
+          "conservative_dcf": 62690348042.56,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 7.3081,
+          "margin_of_safety": -0.666644
+        },
+        "stress_8pct": {
+          "conservative_dcf": 54745377928.12,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 6.3819,
+          "margin_of_safety": -0.908523
+        },
+        "ticker": "601633.SH",
+        "total_shares": 8578203824.0
+      }
+    ]
+  },
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -98,39 +181,50 @@
   "is_financial_or_reit": false,
   "issuer_id": "601633-sh",
   "kill_switch": "",
-  "marginal_trend": "STABLE",
+  "marginal_trend": "NOT_EVALUATED",
   "name": "长城汽车",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.131667,
       "average_roe": 0.131667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.034396,
       "cumulative_deduct_net_income": 20576619233.54,
       "cumulative_fcf": 45780214270.92,
       "cumulative_net_income": 29546617228.87,
       "cumulative_ocf": 85880674128.41,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.027192,
+      "latest_returns": 0.1176,
       "ocf_to_net_income": 2.906616,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 3.4%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.027192
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 3.4%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -153,39 +247,18 @@
     }
   ],
   "trend_signals": {
-    "current_period": "FY2025",
-    "flags": {
-      "fcf_turned_negative": false,
-      "gap_improving": true,
-      "gap_worsening": false,
-      "roic_strong": false,
-      "roic_weak": true,
-      "wc_deteriorating": false,
-      "wc_improving": false
-    },
-    "incremental_roic": -0.199032,
-    "marginal_trend": "STABLE",
-    "method": "qb-trend-v1",
-    "negative_flags": [
-      "roic_weak"
-    ],
-    "ocf_capex_gap": {
-      "current": 28846009200.6,
-      "delta": 12952557725.23,
-      "delta_pct_of_revenue": 0.058129,
-      "previous": 15893451475.37
-    },
-    "positive_flags": [
-      "gap_improving"
-    ],
-    "previous_period": "FY2024",
-    "score": 0,
-    "summary": "OCF−CapEx 剪刀差 288.5 亿（去年 158.9 亿，变化 +5.81pp 收入），营运资本占收入 -4.5%（+0.85pp），增量 ROIC -19.9%（折现率 9.0%），判定 STABLE。",
-    "working_capital_to_revenue": {
-      "current": -0.045448,
-      "delta": 0.008493,
-      "previous": -0.053941
-    }
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v3",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年累计扣非净利率 3.4%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+    "working_capital_to_revenue": null
   },
   "valuations": [
     {
@@ -204,33 +277,20 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 612493436906.48,
-        "base_growth_rate": 0.03,
+        "base_dcf": null,
+        "base_growth_rate": null,
         "basis": "SCREEN",
-        "conservative_dcf": 408329076053.75,
-        "discount_rate": 0.09,
-        "intrinsic_value_per_share": 47.6008,
-        "margin_of_safety": 0.878468,
-        "method": "ocf_minus_capex",
-        "net_cash": 28846312373.34,
-        "normalization_basis": "raw_ocf_minus_capex",
-        "normalized_owner_earnings": 28846009200.6,
-        "owner_earnings": 28846009200.6,
-        "period": "FY2025",
-        "quality_gate_status": "PASS",
-        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "raw_owner_earnings": 28846009200.6,
-        "reason": null,
-        "status": "OK",
-        "total_shares": 8578203824.0,
-        "valuation_market_cap": 49624909121.84,
-        "wc_delta": 779637302.16,
-        "wc_distortion": {
-          "distorted": false,
-          "ocf_to_net_income": 4.090649,
-          "reason": null,
-          "wc_delta_to_ocf": 0.019319
-        }
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 3.4%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 2295358000.0,
       "ticker": "02333.HK"
@@ -246,33 +306,20 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 524036136983.64,
-        "base_growth_rate": 0.03,
+        "base_dcf": null,
+        "base_growth_rate": null,
         "basis": "SCREEN",
-        "conservative_dcf": 349357525713.34,
-        "discount_rate": 0.09,
-        "intrinsic_value_per_share": 40.7262,
-        "margin_of_safety": 0.70093,
-        "method": "ocf_minus_capex",
-        "net_cash": 28846312373.34,
-        "normalization_basis": "raw_ocf_minus_capex",
-        "normalized_owner_earnings": 28846009200.6,
-        "owner_earnings": 28846009200.6,
-        "period": "FY2025",
-        "quality_gate_status": "PASS",
-        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "raw_owner_earnings": 28846009200.6,
-        "reason": null,
-        "status": "OK",
-        "total_shares": 8578203824.0,
-        "valuation_market_cap": 104482522576.32,
-        "wc_delta": 779637302.16,
-        "wc_distortion": {
-          "distorted": false,
-          "ocf_to_net_income": 4.090649,
-          "reason": null,
-          "wc_delta_to_ocf": 0.019319
-        }
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 3.4%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 8578243021.34647,
       "ticker": "601633.SH"

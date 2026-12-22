@@ -1,5 +1,68 @@
 {
   "assessments": [],
+  "curated": {
+    "business_thesis": "中国五金店与电商插座/墙壁开关的绝对标准品（百万个线下五金网点深度绑定+天猫市占第一，净利率高达25.4%）。\n• 地产后周期压制与对冲：受新房竣工减少影响，2025年墙开及插座短暂负增长(-4.8%)，但26Q1已重回正增长。毛估估不奢望高增长，电连接与智能电工仅按0%→+2%极低速存量翻新计算，新能源充电桩/海外按+10%→+4%温和贡献。\n• 真实赔率：762亿市值扣掉152亿真实净现金后，主业仅值610亿（对应40.7亿净利约15x PE，且90%分红回购提供4.8%股东回报），属于高质量但需耐心等更好买点（或国债低利率下合理偏低估）。",
+    "category": "民用电工隐形垄断 · 理财现金重估",
+    "disclaimer": "人工假设案例 · 未独立复核 · 不构成研究结论/投资建议",
+    "formula": "qb-build-v1",
+    "fy2025_summary": "营收160.26亿(-4.8%)，归母净利40.71亿(-4.7%)，OCF 47.44亿；电连接70.8亿(-7.9%)、智能电工照明81.0亿(-2.8%)、新能源8.2亿(+5.7%)；分红+回购36.85亿(90.5%)；26Q1营收+3.5%、净利+8.6%回暖。",
+    "is_cautionary": false,
+    "net_cash_note": "重要报表纠正！AkShare纯货币资金仅抓取41.67亿（其中34.46亿受限/大额存单），而2025年报披露货币资金及交易性金融资产（银行理财）合计超160亿，有息负债不足8亿，真实净现金家底超152亿（占762亿市值20%）！",
+    "reported_cash_only_cny": 4167000000.0,
+    "risk_factors": "地产竣工持续下行拖累装修前装墙开需求；新能源充电桩竞争激烈毛利率低于传统插座；若只看41.7亿货币资金表面数字会低估110亿家底。",
+    "segments": [
+      {
+        "fcf_conversion": 0.95,
+        "mode": "revenue_growth",
+        "name": "电连接/转换器(70.8亿,0%→+1.5%)"
+      },
+      {
+        "fcf_conversion": 0.95,
+        "mode": "revenue_growth",
+        "name": "智能电工照明(81.0亿,+1%→+2%)"
+      },
+      {
+        "fcf_conversion": 0.85,
+        "mode": "revenue_growth",
+        "name": "新能源充电桩及储能(8.2亿,+12%→+4%)"
+      }
+    ],
+    "short_category": "民用电工隐形垄断",
+    "terminal_pe": 10.0,
+    "true_net_cash_cny": 15200000000.0,
+    "valuations": [
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 96384681440.76,
+          "discount_rate": 0.015033,
+          "equity_value": 96384681440.76,
+          "intrinsic_value_per_share": 53.4447,
+          "margin_of_safety": 0.209837,
+          "net_cash": 15200000000.0,
+          "pv_cash_flows": 39229965488.77,
+          "pv_terminal_value": 41954715951.99
+        },
+        "currency": "CNY",
+        "fx_rate": null,
+        "market": "A_SHARE",
+        "price": 42.23,
+        "stress_5pct": {
+          "conservative_dcf": 77776088113.23,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 43.1264,
+          "margin_of_safety": 0.020785
+        },
+        "stress_8pct": {
+          "conservative_dcf": 66026862054.1,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 36.6115,
+          "margin_of_safety": -0.153463
+        },
+        "ticker": "603195.SH",
+        "total_shares": 1803446009.0
+      }
+    ]
+  },
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +168,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.275833,
       "average_roe": 0.275833,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.227996,
       "cumulative_deduct_net_income": 11069577365.8,
       "cumulative_fcf": 11207460621.87,
       "cumulative_net_income": 12212972689.27,
       "cumulative_ocf": 13301321346.66,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.226164,
+      "latest_returns": 0.2491,
       "ocf_to_net_income": 1.089114,
       "return_metric": "ROE",
       "window_years": 3
@@ -197,6 +263,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 51317910727.69,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 28.4555,
         "margin_of_safety": -0.484073,
         "method": "ocf_minus_capex",
@@ -205,6 +272,9 @@
         "normalized_owner_earnings": 4243553241.6,
         "owner_earnings": 4243553241.6,
         "period": "FY2025",
+        "profit_anchor": 3624581661.66,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 4243553241.6,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 4243553241.6,
@@ -214,7 +284,9 @@
         "valuation_market_cap": 76159524960.07,
         "wc_delta": 985564.1,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.165345,
           "reason": null,
           "wc_delta_to_ocf": 0.000208

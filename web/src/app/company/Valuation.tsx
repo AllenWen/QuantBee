@@ -34,7 +34,7 @@ function ScreenValuationPanel({ screen, security, issuer }: {
   return (
     <section className="sheet-panel panel">
       <div className="sheet-heading">
-        <h2><ChartNoAxesCombined />估值桥接（数学初筛）</h2>
+        <h2><ChartNoAxesCombined />层 A · 估值桥接（数学初筛）</h2>
         {screen.status !== 'OK' ? (
           <b className="text-sm text-secondary">{screen.reason ? reasonText(screen.reason, 0) : '估值不适用'}</b>
         ) : (
@@ -48,10 +48,13 @@ function ScreenValuationPanel({ screen, security, issuer }: {
           <CircleAlert size={16} />缺少必要数据，不作估值。
         </p>
       )}
-      {screen.reason === 'WORKING_CAPITAL_DISTORTED' && (
+      {(screen.reason === 'WORKING_CAPITAL_DISTORTED' || screen.reason === 'CASHFLOW_PROFIT_DIVERGENCE') && (
         <div className="space-y-2 rounded-lg bg-canvas p-3 text-sm text-secondary">
           <p className="flex items-center gap-2 font-medium text-ink">
-            <CircleAlert size={16} />营运资金变动畸变防护触发，未输出初筛估值与安全边际。
+            <CircleAlert size={16} />
+            {screen.reason === 'CASHFLOW_PROFIT_DIVERGENCE'
+              ? '现金流与扣非利润严重背离防护触发，未输出初筛估值与安全边际。'
+              : '营运资金变动/占款畸变防护触发，未输出初筛估值与安全边际。'}
           </p>
           <p className="text-xs text-muted">
             原始 OCF−CapEx：{amount(screen.raw_owner_earnings, issuer.financial_currency ?? security.currency)} ·
@@ -100,7 +103,7 @@ function Assumptions({ screen, security, issuer }: {
     <section className="sheet-panel panel">
       <div className="sheet-heading">
         <h2><SlidersHorizontal />初筛假设</h2>
-        <span className="text-xs text-muted">{[screen.period, screen.method, 'qb-dcf-v1'].filter(Boolean).join(' · ')}</span>
+        <span className="text-xs text-muted">{[screen.period, screen.method, screen.formula ?? 'qb-dcf-v1'].filter(Boolean).join(' · ')}</span>
       </div>
       {screen.method && <p className="assumption-method">{methods[screen.method] || screen.method}</p>}
       <dl className="assumption-grid">
@@ -128,7 +131,7 @@ function ResearchValuationPanel({ research, security }: {
   return (
     <section className="sheet-panel panel">
       <div className="sheet-heading">
-        <h2><FileCheck2 />已复核研究估值</h2>
+        <h2><FileCheck2 />层 C · 已复核研究估值</h2>
         {research && <span className="text-xs text-muted">冻结自研究文件 {research.research_id}</span>}
       </div>
       {!research ? (

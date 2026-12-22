@@ -9,7 +9,7 @@
   "issuer_id": "600487-sh",
   "issuer_name": "亨通光电",
   "margin_of_safety": null,
-  "marginal_trend": "DETERIORATING",
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 95622000000.0,
   "price": 38.77,
@@ -19,32 +19,43 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.093167,
       "average_roe": 0.093167,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.041122,
       "cumulative_deduct_net_income": 7174195620.35,
       "cumulative_fcf": 949359737.99,
       "cumulative_net_income": 7602696192.1,
       "cumulative_ocf": 7927308378.18,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.03837,
+      "latest_returns": 0.0896,
       "ocf_to_net_income": 1.042697,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.03837
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +65,6 @@
   "ticker": "600487.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "non_positive_owner_earnings",
-  "valuation_status": "INSUFFICIENT_DATA"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +106,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0956,
       "average_roe": 0.0956,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.124173,
       "cumulative_deduct_net_income": 667553087.23,
       "cumulative_fcf": 456201389.36,
       "cumulative_net_income": 839251684.86,
       "cumulative_ocf": 1468265529.07,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.114996,
+      "latest_returns": 0.0851,
       "ocf_to_net_income": 1.749494,
       "return_metric": "ROE",
       "window_years": 3
@@ -198,26 +202,32 @@
         "basis": "SCREEN",
         "conservative_dcf": null,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": null,
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
         "net_cash": 1666995544.88,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": -146582642.58,
-        "owner_earnings": -146582642.58,
+        "owner_earnings": 121974888.97,
         "period": "FY2025",
+        "profit_anchor": 218208629.49,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": -146582642.58,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 121974888.97,
-        "reason": "non_positive_owner_earnings",
+        "reason": "WORKING_CAPITAL_DISTORTED",
         "status": "INSUFFICIENT_DATA",
         "total_shares": 322247130.0,
         "valuation_market_cap": null,
         "wc_delta": -268557531.55,
         "wc_distortion": {
-          "distorted": false,
+          "cashflow_profit_diverged": false,
+          "distorted": true,
+          "negative_wc_float_risk": true,
           "ocf_to_net_income": 1.991707,
-          "reason": null,
+          "reason": "WORKING_CAPITAL_DISTORTED",
           "wc_delta_to_ocf": 0.509452
         }
       },

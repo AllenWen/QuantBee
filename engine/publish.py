@@ -27,6 +27,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -35,6 +36,8 @@ from .records import Snapshot, encode, market_cap, require, resolve_total_shares
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
+DEFAULT_CURATED_PATH = ROOT / 'analysis' / 'buffett_maogugu_results.json'
+CURATED_DISCLAIMER = '人工假设案例 · 未独立复核 · 不构成研究结论/投资建议'
 
 DEEP_VALUE_THRESHOLD = 0.30
 DEFAULT_DISCOUNT_RATE = math_dcf.DEFAULT_DISCOUNT_RATE
@@ -406,12 +409,118 @@ def _trend_period(years: list[dict], index: int) -> dict | None:
     return {'period': f"FY{row['year']}", **{k: row.get(k) for k in keys}}
 
 
+def _load_curated_map(curated_path: Path | None) -> dict[str, dict]:
+    if not curated_path or not curated_path.exists():
+        return {}
+    raw = json.loads(curated_path.read_text(encoding='utf-8'))
+    out: dict[str, dict] = {}
+    for item in raw:
+        case = item.get('case') or {}
+        iid = case.get('issuer_id')
+        if iid:
+            out[iid] = item
+    return out
+
+
+def _curated_tier(tier: dict, price: float | None, total_shares: float | None, *, include_details: bool = False) -> dict:
+    iv = tier.get('intrinsic_value_per_share')
+    mos = tier.get('margin_of_safety')
+    if iv and iv > 0 and price is not None and price > 0:
+        mos = round(1.0 - price / iv, 6)
+    base = {
+        'discount_rate': tier.get('discount_rate'),
+        'conservative_dcf': tier.get('conservative_dcf'),
+        'intrinsic_value_per_share': round(iv, 4) if iv is not None else None,
+        'margin_of_safety': mos,
+    }
+    if include_details:
+        base.update({
+            'pv_cash_flows': tier.get('pv_cash_flows_financial_currency'),
+            'pv_terminal_value': tier.get('pv_terminal_value_financial_currency'),
+            'net_cash': tier.get('net_cash'),
+            'equity_value': tier.get('equity_value_financial_currency'),
+        })
+    return base
+
+
+def _build_curated_blocks(item: dict | None, prices: dict[str, dict]) -> tuple[dict | None, dict | None]:
+    if not item:
+        return None, None
+    case = item['case']
+    category = str(case['category'])
+    short_cat = str(case.get('short_category') or category.split(' · ')[0])
+    is_cautionary = '反面警示' in category
+    common = {
+        'disclaimer': CURATED_DISCLAIMER,
+        'formula': math_dcf.BUILD_FORMULA_VERSION,
+        'category': category,
+        'short_category': short_cat,
+        'is_cautionary': is_cautionary,
+        'terminal_pe': float(case['terminal_pe']),
+        'true_net_cash_cny': case.get('true_net_cash_cny'),
+        'reported_cash_only_cny': case.get('reported_cash_only_cny'),
+        'net_cash_note': str(case.get('net_cash_note') or ''),
+        'fy2025_summary': str(case.get('fy2025_summary') or ''),
+        'business_thesis': str(case.get('business_thesis') or ''),
+        'risk_factors': str(case.get('risk_factors') or ''),
+    }
+    pub_vals = []
+    idx_secs = []
+    for sec_row in item.get('securities', []):
+        sec = sec_row['security']
+        ticker = sec['ticker']
+        quote = prices.get(ticker)
+        price = float(quote['price']) if (quote and quote.get('price') is not None) else sec.get('price')
+        total_shares = sec.get('total_shares')
+        cgb = _curated_tier(sec_row['cgb_1_5pct'], price, total_shares, include_details=True)
+        s5 = _curated_tier(sec_row['stress_5pct'], price, total_shares, include_details=False)
+        s8 = _curated_tier(sec_row['stress_8pct'], price, total_shares, include_details=False)
+        pub_vals.append({
+            'ticker': ticker,
+            'market': sec['market'],
+            'currency': sec['currency'],
+            'price': price,
+            'total_shares': total_shares,
+            'fx_rate': sec.get('fx_rate'),
+            'cgb_1_5pct': cgb,
+            'stress_5pct': s5,
+            'stress_8pct': s8,
+        })
+        idx_secs.append({
+            'ticker': ticker,
+            'currency': sec['currency'],
+            'price': price,
+            'cgb_1_5pct': _curated_tier(sec_row['cgb_1_5pct'], price, total_shares, include_details=False),
+            'stress_5pct': s5,
+            'stress_8pct': s8,
+        })
+    pub_curated = {
+        **common,
+        'segments': [
+            {
+                'name': str(seg.get('name') or ''),
+                'mode': str(seg.get('mode') or ''),
+                'fcf_conversion': seg.get('fcf_conversion'),
+            }
+            for seg in case.get('segments', [])
+        ],
+        'valuations': pub_vals,
+    }
+    idx_curated = {
+        **common,
+        'securities': idx_secs,
+    }
+    return pub_curated, idx_curated
+
+
 def build(s: Snapshot, *,
           quality_method: str = math_dcf.QUALITY_METHOD,
-          screen_formula: str = math_dcf.SCREEN_FORMULA_VERSION) -> tuple[list[dict], list[dict], dict, dict]:
+          screen_formula: str = math_dcf.SCREEN_FORMULA_VERSION,
+          curated_path: Path | None = None) -> tuple[list[dict], list[dict], dict, dict]:
     public_issuers: list[dict] = []
     compat_securities: list[dict] = []
     index_entries: list[dict] = []
+    curated_map = _load_curated_map(curated_path)
 
     for issuer_id in sorted(s.issuers):
         issuer = s.issuers[issuer_id]
@@ -473,6 +582,8 @@ def build(s: Snapshot, *,
             counter = (current_durability['counter_evidence'] or {}).get('statement') or next(
                 (c['statement'] for c in current_durability['claims'] if c.get('stance') == 'OPPOSE'), None)
 
+        pub_curated, idx_curated = _build_curated_blocks(curated_map.get(issuer_id), s.prices)
+
         public_issuers.append({
             'schema_version': '3.0',
             'generated_at': None,  # filled after all inputs are seen
@@ -503,6 +614,7 @@ def build(s: Snapshot, *,
                             'currency': sec['currency'], 'track': sec['track']} for sec in securities],
             'kill_switch': _published_counter(current_any),
             'one_sentence_thesis': _published_thesis(current_any),
+            'curated': pub_curated,
         })
 
         index_entries.append({
@@ -523,6 +635,7 @@ def build(s: Snapshot, *,
             'excellence_support': support_claim,
             'excellence_counter': counter,
             'excellence_research_id': current_durability['research_id'] if current_durability else None,
+            'curated': idx_curated,
             'securities': [_security_row(v) for v in valuations],
         })
 
@@ -655,6 +768,8 @@ def _index(s: Snapshot, entries: list[dict]) -> dict:
                 for row in entry['securities'] if row['screen_bucket'] == 'DEEP_VALUE'
             ),
             'deep_value_securities': sum(1 for row in security_rows if row['screen_bucket'] == 'DEEP_VALUE'),
+            'curated_cases': sum(1 for entry in entries if entry.get('curated') is not None),
+            'curated_cautionary': sum(1 for entry in entries if (entry.get('curated') or {}).get('is_cautionary')),
             'open_tasks': sum(1 for task in s.tasks.values() if task['status'] == 'OPEN'),
             'completed_tasks': sum(1 for task in s.tasks.values() if task['status'] == 'COMPLETED'),
             'rejected_reports': sum(1 for key in s.rejected if key.startswith('reports/')),
@@ -694,14 +809,19 @@ def _tasks(s: Snapshot) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog='python -m engine.publish', description=__doc__)
     parser.add_argument('--data-dir', type=Path, default=DATA)
+    parser.add_argument('--curated-path', type=Path, default=None)
     parser.add_argument('--quality-method', default=math_dcf.QUALITY_METHOD)
     parser.add_argument('--screen-formula', default=math_dcf.SCREEN_FORMULA_VERSION)
     parser.add_argument('--check', action='store_true', help='只校验并生成到内存，不写任何文件')
     args = parser.parse_args(argv)
     try:
         s = records.collect(args.data_dir)
+        curated_path = args.curated_path
+        if curated_path is None and args.data_dir.resolve() == DATA.resolve() and DEFAULT_CURATED_PATH.exists():
+            curated_path = DEFAULT_CURATED_PATH
         public_issuers, compat_securities, index, tasks_public = build(
-            s, quality_method=args.quality_method, screen_formula=args.screen_formula
+            s, quality_method=args.quality_method, screen_formula=args.screen_formula,
+            curated_path=curated_path,
         )
         for doc in public_issuers:
             validate('public_issuer', doc)

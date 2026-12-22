@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 2.122667,
       "average_roe": 2.122667,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.644725,
       "cumulative_deduct_net_income": -1734074553.31,
       "cumulative_fcf": 84726065.09,
       "cumulative_net_income": -1519111087.77,
       "cumulative_ocf": 225981309.41,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.407933,
+      "latest_returns": 10.0689,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -46,11 +49,18 @@
         "code": "CUMULATIVE_DEDUCT_LOSS",
         "detail": "近三年扣非累计 -1,734,074,553.31 元为负。",
         "value": -1734074553.31
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -64.5%（要求 ≥ 5.0%）或最新年度 -40.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.644725
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -1,734,074,553.31 元为负。",
+    "summary": "极速跳过：近三年扣非累计 -1,734,074,553.31 元为负。；近三年累计扣非净利率 -64.5%（要求 ≥ 5.0%）或最新年度 -40.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

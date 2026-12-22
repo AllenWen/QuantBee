@@ -1,5 +1,93 @@
 {
   "assessments": [],
+  "curated": {
+    "business_thesis": "中国调味品第一品牌（酱油全国40%份额+百万级餐饮/家庭终端网络），几乎无需资本开支的商业机器。\n• 量价天井：中国人口见顶+餐饮弱复苏，酱油总销量增长有限，主要靠零添加/有机等结构升级及海外/复调渗透。假设酱油未来10年仅按+4%逐步降至+2%，蚝油及调味酱/复调按+5.5%降至+3%，全盘10年复合收入约+3.8%，稳态净利率维持24.5%。\n• A+H折价亮点：同一家海天，A股2,063亿市值溢价明显，而港股(03288.HK)仅1,401亿人民币市值（扣345亿净现金后主业仅1,056亿，对应70亿净利仅15x PE，且享有5.6%以上股息率）。",
+    "category": "调味品现金印钞机 · A+H对比 (GIANT)",
+    "disclaimer": "人工假设案例 · 未独立复核 · 不构成研究结论/投资建议",
+    "formula": "qb-build-v1",
+    "fy2025_summary": "营收288.73亿(+7.3%)，归母净利70.38亿(+11.0%)，OCF 77.46亿；酱油149.3亿(毛利率48.7%)，蚝油48.7亿；分红79.5亿(113%)且承诺2025-27分红率≥80%。",
+    "is_cautionary": false,
+    "net_cash_note": "2025年末货币资金246.04亿 + 低风险理财产品101.05亿 - 有息负债仅2.2亿 = 真实净现金344.9亿（占H股市值约25%）。",
+    "reported_cash_only_cny": 24604000000.0,
+    "risk_factors": "大豆/白糖等农产品价格周期性上涨；中炬高新/千禾等细分竞品冲击；若A股估值偏高则缺乏足够安全边际，必须等好价格或选H股。",
+    "segments": [
+      {
+        "fcf_conversion": 0.98,
+        "mode": "revenue_growth",
+        "name": "酱油基本盘(149.3亿,+4%→+2%)"
+      },
+      {
+        "fcf_conversion": 0.95,
+        "mode": "revenue_growth",
+        "name": "蚝油/酱类/醋及复调(139.4亿,+5.5%→+3%)"
+      }
+    ],
+    "short_category": "调味品现金印钞机",
+    "terminal_pe": 15.0,
+    "true_net_cash_cny": 34490000000.0,
+    "valuations": [
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 282009802138.5,
+          "discount_rate": 0.015033,
+          "equity_value": 241281487113.71,
+          "intrinsic_value_per_share": 48.2565,
+          "margin_of_safety": 0.419353,
+          "net_cash": 34490000000.0,
+          "pv_cash_flows": 77874329831.46,
+          "pv_terminal_value": 128917157282.25
+        },
+        "currency": "HKD",
+        "fx_rate": 1.1688,
+        "market": "HK_CONNECT",
+        "price": 28.02,
+        "stress_5pct": {
+          "conservative_dcf": 223235056558.46,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 38.1992,
+          "margin_of_safety": 0.266477
+        },
+        "stress_8pct": {
+          "conservative_dcf": 186481019545.1,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 31.91,
+          "margin_of_safety": 0.121905
+        },
+        "ticker": "03288.HK",
+        "total_shares": 5843973444.0
+      },
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 241281487113.71,
+          "discount_rate": 0.015033,
+          "equity_value": 241281487113.71,
+          "intrinsic_value_per_share": 41.2872,
+          "margin_of_safety": 0.144771,
+          "net_cash": 34490000000.0,
+          "pv_cash_flows": 77874329831.46,
+          "pv_terminal_value": 128917157282.25
+        },
+        "currency": "CNY",
+        "fx_rate": null,
+        "market": "A_SHARE",
+        "price": 35.31,
+        "stress_5pct": {
+          "conservative_dcf": 190995086035.64,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 32.6824,
+          "margin_of_safety": -0.080398
+        },
+        "stress_8pct": {
+          "conservative_dcf": 159549126920.86,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 27.3015,
+          "margin_of_safety": -0.293336
+        },
+        "ticker": "603288.SH",
+        "total_shares": 5843973444.0
+      }
+    ]
+  },
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +193,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.206933,
       "average_roe": 0.206933,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.227893,
       "cumulative_deduct_net_income": 18308304503.82,
       "cumulative_fcf": 17157825038.01,
       "cumulative_net_income": 19008717780.81,
       "cumulative_ocf": 21941803520.64,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.237086,
+      "latest_returns": 0.1959,
       "ocf_to_net_income": 1.154302,
       "return_metric": "ROE",
       "window_years": 3
@@ -208,6 +299,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 109955310144.17,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 18.8152,
         "margin_of_safety": -0.489224,
         "method": "ocf_minus_capex",
@@ -216,6 +308,9 @@
         "normalized_owner_earnings": 6252453666.8,
         "owner_earnings": 6252453666.8,
         "period": "FY2025",
+        "profit_anchor": 6845473101.28,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 6252453666.8,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 6462349471.6,
@@ -225,7 +320,9 @@
         "valuation_market_cap": 163748135900.88,
         "wc_delta": -209895804.8,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.100517,
           "reason": null,
           "wc_delta_to_ocf": 0.027097
@@ -250,6 +347,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 94075385133.62,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 16.0978,
         "margin_of_safety": -1.193461,
         "method": "ocf_minus_capex",
@@ -258,6 +356,9 @@
         "normalized_owner_earnings": 6252453666.8,
         "owner_earnings": 6252453666.8,
         "period": "FY2025",
+        "profit_anchor": 6845473101.28,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 6252453666.8,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 6462349471.6,
@@ -267,7 +368,9 @@
         "valuation_market_cap": 206350702307.64,
         "wc_delta": -209895804.8,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.100517,
           "reason": null,
           "wc_delta_to_ocf": 0.027097

@@ -1,6 +1,6 @@
 {
-  "base_dcf": 3387441152.55,
-  "conservative_dcf": 2364888363.91,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "603060-sh",
   "issuer_name": "国检集团",
-  "margin_of_safety": -0.516221,
-  "marginal_trend": "STABLE",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 3586000000.0,
   "price": 4.46,
@@ -19,32 +19,50 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1002,
       "average_roe": 0.1002,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.05902,
       "cumulative_deduct_net_income": 465143721.93,
       "cumulative_fcf": 119991018.87,
       "cumulative_net_income": 580154245.08,
       "cumulative_ocf": 916703263.84,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.03026,
+      "latest_returns": 0.0571,
       "ocf_to_net_income": 1.580103,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 5.9%（要求 ≥ 5.0%）或最新年度 3.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.03026
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 5.7%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0571
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 5.9%（要求 ≥ 5.0%）或最新年度 3.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；最新年度 ROE = 5.7%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +72,6 @@
   "ticker": "603060.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

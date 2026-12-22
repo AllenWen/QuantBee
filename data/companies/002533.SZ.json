@@ -1,6 +1,6 @@
 {
-  "base_dcf": 12582872370.66,
-  "conservative_dcf": 8950059513.78,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "002533-sz",
   "issuer_name": "金杯电工",
-  "margin_of_safety": 0.111896,
-  "marginal_trend": "STABLE",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 7949000000.0,
   "price": 10.83,
@@ -21,12 +21,13 @@
       "GROWTH_WORKING_CAPITAL"
     ],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.142333,
       "average_roe": 0.142333,
       "average_roic": null,
       "cash_conversion_basis": "growth_wc_adjusted",
+      "cumulative_deduct_margin": 0.02865,
       "cumulative_deduct_net_income": 1526568354.51,
       "cumulative_fcf": 473817551.61,
       "cumulative_net_income": 1691393556.5,
@@ -35,6 +36,8 @@
       "growth_wc_allowance": 900317509.63,
       "growth_wc_eligible": true,
       "growth_wc_status": "GROWTH_WORKING_CAPITAL",
+      "latest_deduct_margin": 0.025838,
+      "latest_returns": 0.1415,
       "ocf_to_net_income": 0.624945,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.328781,
@@ -45,16 +48,24 @@
       "wc_to_revenue_start": 0.179058,
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.9%（要求 ≥ 5.0%）或最新年度 2.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.025838
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 2.9%（要求 ≥ 5.0%）或最新年度 2.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -64,6 +75,6 @@
   "ticker": "002533.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

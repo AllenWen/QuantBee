@@ -84,6 +84,110 @@
           "quality_gate"
         ],
         "properties": {
+          "curated": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "disclaimer",
+              "formula",
+              "category",
+              "short_category",
+              "is_cautionary",
+              "terminal_pe",
+              "true_net_cash_cny",
+              "reported_cash_only_cny",
+              "net_cash_note",
+              "fy2025_summary",
+              "business_thesis",
+              "risk_factors",
+              "securities"
+            ],
+            "properties": {
+              "disclaimer": {
+                "type": "string"
+              },
+              "formula": {
+                "const": "qb-build-v1"
+              },
+              "category": {
+                "type": "string"
+              },
+              "short_category": {
+                "type": "string"
+              },
+              "is_cautionary": {
+                "type": "boolean"
+              },
+              "terminal_pe": {
+                "type": "number"
+              },
+              "true_net_cash_cny": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "reported_cash_only_cny": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "net_cash_note": {
+                "type": "string"
+              },
+              "fy2025_summary": {
+                "type": "string"
+              },
+              "business_thesis": {
+                "type": "string"
+              },
+              "risk_factors": {
+                "type": "string"
+              },
+              "securities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "ticker",
+                    "currency",
+                    "price",
+                    "cgb_1_5pct",
+                    "stress_5pct",
+                    "stress_8pct"
+                  ],
+                  "properties": {
+                    "ticker": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "cgb_1_5pct": {
+                      "type": "object"
+                    },
+                    "stress_5pct": {
+                      "type": "object"
+                    },
+                    "stress_8pct": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "issuer_id": {
             "type": "string"
           },

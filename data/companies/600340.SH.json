@@ -21,17 +21,19 @@
     "gaps": [
       "近三年 ROIC 与 ROE 均不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": null,
       "average_roe": null,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.649792,
       "cumulative_deduct_net_income": -44364628249.72,
       "cumulative_fcf": -7724721554.2,
       "cumulative_net_income": -33703864244.23,
       "cumulative_ocf": -7640446586.46,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -2.627382,
       "ocf_to_net_income": null,
       "return_metric": null,
       "window_years": 3
@@ -60,6 +62,13 @@
         "value": -44364628249.72
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -65.0%（要求 ≥ 5.0%）或最新年度 -262.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -2.627382
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -7,724,721,554.20 元 ≤ 0。",
@@ -69,7 +78,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -44,364,628,249.72 元为负。；近三年累计自由现金流 -7,724,721,554.20 元 ≤ 0。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -44,364,628,249.72 元为负。；近三年累计扣非净利率 -65.0%（要求 ≥ 5.0%）或最新年度 -262.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -7,724,721,554.20 元 ≤ 0。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

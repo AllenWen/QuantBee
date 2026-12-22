@@ -21,17 +21,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -2.124588,
       "average_roe": null,
       "average_roic": -2.124588,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -3.708273,
       "cumulative_deduct_net_income": -5966503000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": -5966503000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": -1.73252,
+      "latest_returns": -1.37713,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -50,6 +53,13 @@
         "value": -5966503000.0
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -370.8%（要求 ≥ 5.0%）或最新年度 -173.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -3.708273
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROIC = -212.5%，低于 8%。",
@@ -59,7 +69,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -5,966,503,000.00 元为负。；近三年平均 ROIC = -212.5%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -5,966,503,000.00 元为负。；近三年累计扣非净利率 -370.8%（要求 ≥ 5.0%）或最新年度 -173.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = -212.5%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

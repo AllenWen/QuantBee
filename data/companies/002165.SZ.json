@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.012433,
       "average_roe": 0.012433,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.005645,
       "cumulative_deduct_net_income": 46084452.68,
       "cumulative_fcf": 84585835.04,
       "cumulative_net_income": 114115291.89,
       "cumulative_ocf": 519969051.82,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.003749,
+      "latest_returns": 0.0085,
       "ocf_to_net_income": 4.556524,
       "return_metric": "ROE",
       "window_years": 3
@@ -43,6 +46,20 @@
     ],
     "reasons": [
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -10,464,590.44 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -10464590.44
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 0.6%（要求 ≥ 5.0%）或最新年度 -0.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.003749
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 1.2%，低于 8%。",
@@ -52,7 +69,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 1.2%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -10,464,590.44 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 0.6%（要求 ≥ 5.0%）或最新年度 -0.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.2%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -62,6 +79,6 @@
   "ticker": "002165.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_AVERAGE_RETURNS",
+  "valuation_reason": "LATEST_DEDUCT_LOSS",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

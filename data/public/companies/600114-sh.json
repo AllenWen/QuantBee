@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -105,18 +106,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.134233,
       "average_roe": 0.134233,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.069594,
       "cumulative_deduct_net_income": 1046805825.92,
       "cumulative_fcf": 969895032.63,
       "cumulative_net_income": 1130691105.17,
       "cumulative_ocf": 1650120200.88,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.085959,
+      "latest_returns": 0.1764,
       "ocf_to_net_income": 1.459391,
       "return_metric": "ROE",
       "window_years": 3
@@ -192,19 +196,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 13863765911.42,
+        "base_dcf": 11491441553.97,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 9098537576.19,
+        "conservative_dcf": 7563052555.19,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 13.2183,
-        "margin_of_safety": -0.740011,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 10.9876,
+        "margin_of_safety": -1.093276,
         "method": "ocf_minus_capex",
         "net_cash": 354999346.41,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 786918440.68,
-        "owner_earnings": 786918440.68,
+        "owner_earnings": 648724788.79,
         "period": "FY2025",
+        "profit_anchor": 518979831.03,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 648724788.79,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 812964215.2,
@@ -214,7 +222,9 @@
         "valuation_market_cap": 15831556006.0,
         "wc_delta": -26045774.52,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.872135,
           "reason": null,
           "wc_delta_to_ocf": 0.025967

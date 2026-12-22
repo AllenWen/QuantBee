@@ -49,6 +49,53 @@ export interface Quote {
   quality_reason: string | null;
 }
 
+export interface CuratedTier {
+  discount_rate: number | null;
+  conservative_dcf: number | null;
+  intrinsic_value_per_share: number | null;
+  margin_of_safety: number | null;
+  pv_cash_flows?: number | null;
+  pv_terminal_value?: number | null;
+  net_cash?: number | null;
+  equity_value?: number | null;
+}
+
+export interface CuratedSecuritySummary {
+  ticker: string;
+  currency: string;
+  price: Metric;
+  cgb_1_5pct: CuratedTier;
+  stress_5pct: CuratedTier;
+  stress_8pct: CuratedTier;
+}
+
+export interface CuratedIndexSummary {
+  disclaimer: string;
+  formula: 'qb-build-v1';
+  category: string;
+  short_category: string;
+  is_cautionary: boolean;
+  terminal_pe: number;
+  true_net_cash_cny: Metric;
+  reported_cash_only_cny: Metric;
+  net_cash_note: string;
+  fy2025_summary: string;
+  business_thesis: string;
+  risk_factors: string;
+  securities: CuratedSecuritySummary[];
+}
+
+export interface CuratedSecurityValuation extends CuratedSecuritySummary {
+  market: string;
+  total_shares: Metric;
+  fx_rate: Metric;
+}
+
+export interface CuratedCase extends Omit<CuratedIndexSummary, 'securities'> {
+  segments: { name: string; mode: string; fcf_conversion: number | number[] | Record<string, number> | null }[];
+  valuations: CuratedSecurityValuation[];
+}
+
 /** 索引里的发行主体条目：同一公司多个上市地点只出现一次。 */
 export interface IssuerEntry {
   issuer_id: string;
@@ -69,6 +116,7 @@ export interface IssuerEntry {
   excellence_support: string | null;
   excellence_counter: string | null;
   excellence_research_id: string | null;
+  curated?: CuratedIndexSummary | null;
   securities: Quote[];
 }
 
@@ -84,6 +132,8 @@ export interface MarketIndex {
     securities: number;
     recommended?: number;
     deep_value_securities?: number;
+    curated_cases?: number;
+    curated_cautionary?: number;
     open_tasks?: number;
     completed_tasks?: number;
     by_market?: Partial<Record<Market, number>>;
@@ -146,6 +196,7 @@ export interface Fx {
 /** 数学初筛（程序计算，无研究介入）。 */
 export interface ScreenValuation {
   basis: 'SCREEN';
+  formula?: string;
   status: ValuationStatus;
   reason: string | null;
   method: string;
@@ -153,6 +204,9 @@ export interface ScreenValuation {
   owner_earnings: Metric;
   raw_owner_earnings?: Metric;
   normalized_owner_earnings?: Metric;
+  profit_capped_owner_earnings?: Metric;
+  profit_anchor?: Metric;
+  profit_cap_applied?: boolean;
   wc_delta?: Metric;
   normalization_basis?: string;
   wc_distortion?: {
@@ -340,6 +394,7 @@ export interface PublicIssuer {
   securities: { ticker: string; exchange: string; market: Market; currency: string; track: Track }[];
   kill_switch: string;
   one_sentence_thesis: string;
+  curated?: CuratedCase | null;
 }
 
 /** data/companies/{ticker}.json：兼容的按证券轻量指针。 */

@@ -380,6 +380,158 @@
       "type": "string",
       "description": "兼容字段：最近一份已复核研究的估值结论摘录；无已复核研究时为空字符串"
     },
+    "curated": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "层 B：人工假设深度研究案例（qb-build-v1，未独立复核），与数学初筛及已复核研究严格分离",
+      "required": [
+        "disclaimer",
+        "formula",
+        "category",
+        "short_category",
+        "is_cautionary",
+        "terminal_pe",
+        "true_net_cash_cny",
+        "reported_cash_only_cny",
+        "net_cash_note",
+        "fy2025_summary",
+        "business_thesis",
+        "risk_factors",
+        "segments",
+        "valuations"
+      ],
+      "properties": {
+        "disclaimer": {
+          "type": "string"
+        },
+        "formula": {
+          "const": "qb-build-v1"
+        },
+        "category": {
+          "type": "string"
+        },
+        "short_category": {
+          "type": "string"
+        },
+        "is_cautionary": {
+          "type": "boolean"
+        },
+        "terminal_pe": {
+          "type": "number"
+        },
+        "true_net_cash_cny": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "reported_cash_only_cny": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "net_cash_note": {
+          "type": "string"
+        },
+        "fy2025_summary": {
+          "type": "string"
+        },
+        "business_thesis": {
+          "type": "string"
+        },
+        "risk_factors": {
+          "type": "string"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "mode",
+              "fcf_conversion"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "mode": {
+                "type": "string"
+              },
+              "fcf_conversion": {
+                "type": [
+                  "number",
+                  "array",
+                  "object",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "valuations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ticker",
+              "market",
+              "currency",
+              "price",
+              "total_shares",
+              "fx_rate",
+              "cgb_1_5pct",
+              "stress_5pct",
+              "stress_8pct"
+            ],
+            "properties": {
+              "ticker": {
+                "type": "string"
+              },
+              "market": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "price": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "total_shares": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "fx_rate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cgb_1_5pct": {
+                "type": "object"
+              },
+              "stress_5pct": {
+                "type": "object"
+              },
+              "stress_8pct": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
     "excellence_support": {
       "type": [
         "object",

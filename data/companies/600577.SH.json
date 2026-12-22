@@ -9,7 +9,7 @@
   "issuer_id": "600577-sh",
   "issuer_name": "精达股份",
   "margin_of_safety": null,
-  "marginal_trend": "IMPROVING",
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 15824000000.0,
   "price": 7.09,
@@ -19,32 +19,43 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.096,
       "average_roe": 0.096,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.022797,
       "cumulative_deduct_net_income": 1479549743.02,
       "cumulative_fcf": 1671863546.5,
       "cumulative_net_income": 1587304861.01,
       "cumulative_ocf": 2324892350.07,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.023087,
+      "latest_returns": 0.1007,
       "ocf_to_net_income": 1.464679,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 2.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.022797
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 2.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +65,6 @@
   "ticker": "600577.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "WORKING_CAPITAL_DISTORTED",
-  "valuation_status": "INSUFFICIENT_DATA"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

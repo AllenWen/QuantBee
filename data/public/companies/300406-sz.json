@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -98,39 +99,50 @@
   "is_financial_or_reit": false,
   "issuer_id": "300406-sz",
   "kill_switch": "",
-  "marginal_trend": "DETERIORATING",
+  "marginal_trend": "NOT_EVALUATED",
   "name": "九强生物",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.112567,
       "average_roe": 0.112567,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.258476,
       "cumulative_deduct_net_income": 1229327593.57,
       "cumulative_fcf": 1509292818.85,
       "cumulative_net_income": 1251908008.15,
       "cumulative_ocf": 1764215174.7,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.137268,
+      "latest_returns": 0.0471,
       "ocf_to_net_income": 1.409221,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 4.7%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0471
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：最新年度 ROE = 4.7%，低于 6%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -146,39 +158,18 @@
     }
   ],
   "trend_signals": {
-    "current_period": "FY2025",
-    "flags": {
-      "fcf_turned_negative": false,
-      "gap_improving": false,
-      "gap_worsening": true,
-      "roic_strong": false,
-      "roic_weak": true,
-      "wc_deteriorating": true,
-      "wc_improving": false
-    },
-    "incremental_roic": -1.844927,
-    "marginal_trend": "DETERIORATING",
-    "method": "qb-trend-v1",
-    "negative_flags": [
-      "gap_worsening",
-      "wc_deteriorating",
-      "roic_weak"
-    ],
-    "ocf_capex_gap": {
-      "current": 525868999.78,
-      "delta": -20493401.32,
-      "delta_pct_of_revenue": -0.015119,
-      "previous": 546362401.1
-    },
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v3",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
     "positive_flags": [],
-    "previous_period": "FY2024",
-    "score": -3,
-    "summary": "OCF−CapEx 剪刀差 5.3 亿（去年 5.5 亿，变化 -1.51pp 收入），营运资本占收入 84.5%（+10.32pp），增量 ROIC -184.5%（折现率 9.0%），判定 DETERIORATING。",
-    "working_capital_to_revenue": {
-      "current": 0.844695,
-      "delta": 0.103221,
-      "previous": 0.741474
-    }
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：最新年度 ROE = 4.7%，低于 6%。",
+    "working_capital_to_revenue": null
   },
   "valuations": [
     {
@@ -192,33 +183,20 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 8106773228.45,
-        "base_growth_rate": 0.03,
+        "base_dcf": null,
+        "base_growth_rate": null,
         "basis": "SCREEN",
-        "conservative_dcf": 5437462671.69,
-        "discount_rate": 0.09,
-        "intrinsic_value_per_share": 9.2767,
-        "margin_of_safety": -0.408903,
-        "method": "ocf_minus_capex",
-        "net_cash": 539645136.36,
-        "normalization_basis": "wc_inflow_deducted",
-        "normalized_owner_earnings": 440803578.18,
-        "owner_earnings": 440803578.18,
-        "period": "FY2025",
-        "quality_gate_status": "PASS",
-        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "raw_owner_earnings": 525868999.78,
-        "reason": null,
-        "status": "OK",
-        "total_shares": 586140553.0,
-        "valuation_market_cap": 7660857027.71,
-        "wc_delta": -85065421.6,
-        "wc_distortion": {
-          "distorted": false,
-          "ocf_to_net_income": 2.976233,
-          "reason": null,
-          "wc_delta_to_ocf": 0.150529
-        }
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：最新年度 ROE = 4.7%，低于 6%。",
+        "reason": "LOW_LATEST_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 586151491.966335,
       "ticker": "300406.SZ"

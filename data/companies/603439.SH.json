@@ -1,6 +1,6 @@
 {
-  "base_dcf": 2771100519.38,
-  "conservative_dcf": 1930959858.09,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
@@ -8,8 +8,8 @@
   "is_financial_or_reit": false,
   "issuer_id": "603439-sh",
   "issuer_name": "三力制药",
-  "margin_of_safety": -1.034929,
-  "marginal_trend": "DETERIORATING",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 3929000000.0,
   "price": 9.73,
@@ -19,32 +19,50 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1407,
       "average_roe": 0.1407,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.098491,
       "cumulative_deduct_net_income": 539947757.66,
       "cumulative_fcf": 368579960.36,
       "cumulative_net_income": 612984902.77,
       "cumulative_ocf": 548351014.46,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.015458,
+      "latest_returns": 0.0311,
       "ocf_to_net_income": 0.894559,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 9.8%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.015458
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 3.1%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0311
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 9.8%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；最新年度 ROE = 3.1%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +72,6 @@
   "ticker": "603439.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

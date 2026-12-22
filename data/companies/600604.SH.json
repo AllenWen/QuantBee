@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.0243,
       "average_roe": -0.0243,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.105339,
       "cumulative_deduct_net_income": -495400118.88,
       "cumulative_fcf": -730724145.33,
       "cumulative_net_income": -462471270.14,
       "cumulative_ocf": -622421237.86,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.30097,
+      "latest_returns": -0.0504,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -53,6 +56,13 @@
         "value": -495400118.88
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -10.5%（要求 ≥ 5.0%）或最新年度 -30.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.30097
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -730,724,145.33 元 ≤ 0。",
@@ -69,7 +79,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -495,400,118.88 元为负。；近三年累计自由现金流 -730,724,145.33 元 ≤ 0。；近三年平均 ROE = -2.4%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -495,400,118.88 元为负。；近三年累计扣非净利率 -10.5%（要求 ≥ 5.0%）或最新年度 -30.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -730,724,145.33 元 ≤ 0。；近三年平均 ROE = -2.4%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

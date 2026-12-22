@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.103933,
       "average_roe": 0.103933,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.035553,
       "cumulative_deduct_net_income": 338729119.45,
       "cumulative_fcf": 342825135.54,
       "cumulative_net_income": 368774087.41,
       "cumulative_ocf": 489161225.94,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.030202,
+      "latest_returns": 0.0776,
       "ocf_to_net_income": 1.326452,
       "return_metric": "ROE",
       "window_years": 3
@@ -46,11 +49,18 @@
         "category": "special_industry",
         "code": "SPECIAL_INDUSTRY",
         "detail": "特殊行业：房地产服务，不使用通用 DCF。"
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 3.6%（要求 ≥ 5.0%）或最新年度 3.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.030202
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。",
+    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；近三年累计扣非净利率 3.6%（要求 ≥ 5.0%）或最新年度 3.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

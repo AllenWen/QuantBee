@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.032667,
       "average_roe": 0.032667,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.098231,
       "cumulative_deduct_net_income": 146057807.02,
       "cumulative_fcf": 53247984.07,
       "cumulative_net_income": 193544691.4,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": 0.0,
       "growth_wc_eligible": false,
       "growth_wc_status": "NO_MATERIAL_REVENUE_GROWTH",
+      "latest_deduct_margin": -0.309129,
+      "latest_returns": -0.0302,
       "ocf_to_net_income": 0.595801,
       "return_metric": "ROE",
       "revenue_growth_2y": -0.726981,
@@ -56,6 +59,20 @@
         "detail": "证券简称或主体标记包含 ST/*ST 风险警示。"
       },
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -70,099,503.69 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -70099503.69
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 9.8%（要求 ≥ 5.0%）或最新年度 -30.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.309129
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = 59.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
@@ -72,7 +89,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；累计经营现金流 / 净利润 = 59.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；近三年平均 ROE = 3.3%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；最新年度扣非净利润 -70,099,503.69 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 9.8%（要求 ≥ 5.0%）或最新年度 -30.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 59.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；近三年平均 ROE = 3.3%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

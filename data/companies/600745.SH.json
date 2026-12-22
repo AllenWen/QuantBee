@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.114767,
       "average_roe": -0.114767,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.014637,
       "cumulative_deduct_net_income": -2430606628.25,
       "cumulative_fcf": 6246995137.36,
       "cumulative_net_income": -10399301504.58,
       "cumulative_ocf": 16206850019.77,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.010097,
+      "latest_returns": -0.2969,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -53,6 +56,13 @@
         "value": -2430606628.25
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -1.5%（要求 ≥ 5.0%）或最新年度 -1.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.014637
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -11.5%，低于 8%。",
@@ -62,7 +72,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -2,430,606,628.25 元为负。；近三年平均 ROE = -11.5%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -2,430,606,628.25 元为负。；近三年累计扣非净利率 -1.5%（要求 ≥ 5.0%）或最新年度 -1.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -11.5%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

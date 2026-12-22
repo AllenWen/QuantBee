@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.050767,
       "average_roe": 0.050767,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.028009,
       "cumulative_deduct_net_income": 1563506265.47,
       "cumulative_fcf": 1036384682.57,
       "cumulative_net_income": 2011581242.58,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": 0.0,
       "growth_wc_eligible": false,
       "growth_wc_status": "NO_MATERIAL_REVENUE_GROWTH",
+      "latest_deduct_margin": 0.019261,
+      "latest_returns": 0.0324,
       "ocf_to_net_income": 0.609337,
       "return_metric": "ROE",
       "revenue_growth_2y": -0.142697,
@@ -51,6 +54,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.8%（要求 ≥ 5.0%）或最新年度 1.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.019261
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = 60.9%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
@@ -67,7 +77,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 60.9%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；近三年平均 ROE = 5.1%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 2.8%（要求 ≥ 5.0%）或最新年度 1.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 60.9%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；近三年平均 ROE = 5.1%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -77,6 +87,6 @@
   "ticker": "002081.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_reason": "THIN_CORE_MARGIN",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

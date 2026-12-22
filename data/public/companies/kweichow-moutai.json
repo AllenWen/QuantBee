@@ -1,5 +1,63 @@
 {
   "assessments": [],
+  "curated": {
+    "business_thesis": "中国高端社交与礼赠液态黄金。段永平常说买茅台就像拿着一张永续免税牌照。\n• 物理量价拆解：2025年茅台酒营收1,465亿（约4.68万吨，综合出厂+直营均价~313万/吨），系列酒222.8亿（约3.84万吨，~58万/吨）。受宏观政商需求与批价回归影响，假设2026-2027年经历2年盘整（销量微增、吨价持平），此后随着产能基酒释放（10年后茅台酒销量缓慢升至5.6万吨）叠加i茅台/直营占比维持，出厂均价年复合仅按1.5%极保守温和上移（远低于通胀/历史提价幅度）。\n• 现金牛本质：年CapEx仅30多亿，净利润几乎92%以上可转化为自由现金流并分红/回购返还股东。\n• 终局倍数：即便进入完全零增长的成熟消费垄断期，品牌护城河仍配得上16x成熟PE（对应6.25%永久收益率）。",
+    "category": "顶级消费垄断 (研究任务 task-0001/0003)",
+    "disclaimer": "人工假设案例 · 未独立复核 · 不构成研究结论/投资建议",
+    "formula": "qb-build-v1",
+    "fy2025_summary": "总营收1,720.54亿(-1.2%)，归母净利823.20亿(-4.5%)，毛利率91.18%，CapEx仅31.3亿（占净利3.8%），分红650.3亿(79%)+回购约60亿。",
+    "is_cautionary": false,
+    "net_cash_note": "2025年末合并广义现金储备1,876.51亿（货币516.9亿+拆出资金991.0亿+一年内到期存单268.7亿+买入返售88.8亿+债权11.1亿），剔除财务公司吸收集团成员存款180.38亿并按归母比例折算≈1,610亿（无任何外部有息负债）；若仅看财报“货币资金”会低估1,093亿。",
+    "reported_cash_only_cny": 51691000000.0,
+    "risk_factors": "高端白酒消费场景受经济周期和商务宴请萎缩冲击；批价下跌压缩渠道囤货需求（金融属性褪去）；财务公司大量资金存放同业/集团成员单位需持续跟踪关联交易透明度。",
+    "segments": [
+      {
+        "fcf_conversion": 0.92,
+        "mode": "unit_economics",
+        "name": "茅台酒(基酒放量4.68→5.60万吨,均价313→355万/吨)"
+      },
+      {
+        "fcf_conversion": 0.9,
+        "mode": "unit_economics",
+        "name": "系列酒(3.84→4.50万吨,均价58→64万/吨)"
+      }
+    ],
+    "short_category": "顶级消费垄断 (研究任务 task-0001/0003)",
+    "terminal_pe": 16.0,
+    "true_net_cash_cny": 161000000000.0,
+    "valuations": [
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 2532712329555.09,
+          "discount_rate": 0.015033,
+          "equity_value": 2532712329555.09,
+          "intrinsic_value_per_share": 2026.0376,
+          "margin_of_safety": 0.25918,
+          "net_cash": 161000000000.0,
+          "pv_cash_flows": 822125113449.0,
+          "pv_terminal_value": 1549587216106.09
+        },
+        "currency": "CNY",
+        "fx_rate": null,
+        "market": "A_SHARE",
+        "price": 1500.93,
+        "stress_5pct": {
+          "conservative_dcf": 1947475715339.22,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 1557.8789,
+          "margin_of_safety": 0.036555
+        },
+        "stress_8pct": {
+          "conservative_dcf": 1582421913930.99,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 1265.8549,
+          "margin_of_safety": -0.185705
+        },
+        "ticker": "600519.SH",
+        "total_shares": 1250081601.0
+      }
+    ]
+  },
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -106,18 +164,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.342467,
       "average_roe": 0.342467,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.49912,
       "cumulative_deduct_net_income": 243286578058.19,
       "cumulative_fcf": 210153082020.11,
       "cumulative_net_income": 243282285074.05,
       "cumulative_ocf": 220579144878.87,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.487408,
+      "latest_returns": 0.3253,
       "ocf_to_net_income": 0.90668,
       "return_metric": "ROE",
       "window_years": 3
@@ -198,6 +259,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 773579963700.17,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 618.8236,
         "margin_of_safety": -1.425457,
         "method": "ocf_minus_capex",
@@ -206,6 +268,9 @@
         "normalized_owner_earnings": 64970041747.83,
         "owner_earnings": 64970041747.83,
         "period": "FY2025",
+        "profit_anchor": 82293107655.25,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 64970041747.83,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 58394610072.94,
@@ -215,7 +280,9 @@
         "valuation_market_cap": 1876284977388.93,
         "wc_delta": 6575431674.89,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.747354,
           "reason": null,
           "wc_delta_to_ocf": 0.106879

@@ -21,17 +21,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.091358,
       "average_roe": null,
       "average_roic": 0.091358,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.169009,
       "cumulative_deduct_net_income": 3480178773.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 3480178773.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.007408,
+      "latest_returns": 0.003194,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -42,10 +45,25 @@
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "INSUFFICIENT_DATA",
-    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 16.9%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.007408
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROIC = 0.3%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.003194
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 16.9%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；最新年度 ROIC = 0.3%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -55,6 +73,6 @@
   "ticker": "00975.HK",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "quality_data_insufficient",
-  "valuation_status": "INSUFFICIENT_DATA"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

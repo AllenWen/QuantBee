@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -107,12 +108,13 @@
       "GROWTH_WORKING_CAPITAL"
     ],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.097833,
       "average_roe": 0.097833,
       "average_roic": null,
       "cash_conversion_basis": "growth_wc_adjusted",
+      "cumulative_deduct_margin": 0.149004,
       "cumulative_deduct_net_income": 4129384584.12,
       "cumulative_fcf": 156383372.54,
       "cumulative_net_income": 5513056711.7,
@@ -121,6 +123,8 @@
       "growth_wc_allowance": 3180409460.86,
       "growth_wc_eligible": true,
       "growth_wc_status": "GROWTH_WORKING_CAPITAL",
+      "latest_deduct_margin": 0.125139,
+      "latest_returns": 0.0997,
       "ocf_to_net_income": 0.503682,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.977267,
@@ -202,19 +206,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 42801322508.78,
+        "base_dcf": 41207447760.08,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 30507984239.2,
+        "conservative_dcf": 29476350097.64,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 31.8507,
-        "margin_of_safety": -7.415504,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 30.7737,
+        "margin_of_safety": -7.710036,
         "method": "ocf_minus_capex",
         "net_cash": 7951400258.31,
         "normalization_basis": "wc_outflow_capped_at_net_income",
         "normalized_owner_earnings": 2030092558.28,
-        "owner_earnings": 2030092558.28,
+        "owner_earnings": 1937245485.54,
         "period": "FY2025",
+        "profit_anchor": 1549796388.43,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 1937245485.54,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
         "raw_owner_earnings": 1440425909.48,
@@ -224,7 +232,9 @@
         "valuation_market_cap": 256740062957.92,
         "wc_delta": 589666648.8,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.087086,
           "reason": null,
           "wc_delta_to_ocf": 0.256896

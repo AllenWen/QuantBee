@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.068133,
       "average_roe": 0.068133,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.01509,
       "cumulative_deduct_net_income": 37976542.57,
       "cumulative_fcf": 85791159.24,
       "cumulative_net_income": 92236610.8,
       "cumulative_ocf": 205522844.17,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.036467,
+      "latest_returns": 0.0891,
       "ocf_to_net_income": 2.228213,
       "return_metric": "ROE",
       "window_years": 3
@@ -43,6 +46,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.01509
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 6.8%，低于 8%。",
@@ -52,7 +62,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 6.8%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 6.8%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -62,6 +72,6 @@
   "ticker": "300254.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_AVERAGE_RETURNS",
+  "valuation_reason": "THIN_CORE_MARGIN",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

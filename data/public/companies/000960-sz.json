@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -98,39 +99,50 @@
   "is_financial_or_reit": false,
   "issuer_id": "000960-sz",
   "kill_switch": "",
-  "marginal_trend": "DETERIORATING",
+  "marginal_trend": "NOT_EVALUATED",
   "name": "锡业股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.085833,
       "average_roe": 0.085833,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.044921,
       "cumulative_deduct_net_income": 5743952009.66,
       "cumulative_fcf": 4328738109.78,
       "cumulative_net_income": 4818775895.49,
       "cumulative_ocf": 6893244367.86,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.055549,
+      "latest_returns": 0.0977,
       "ocf_to_net_income": 1.430497,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.5%（要求 ≥ 5.0%）或最新年度 5.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.044921
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 4.5%（要求 ≥ 5.0%）或最新年度 5.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -146,40 +158,18 @@
     }
   ],
   "trend_signals": {
-    "current_period": "FY2025",
-    "flags": {
-      "fcf_turned_negative": false,
-      "gap_improving": false,
-      "gap_worsening": true,
-      "roic_strong": true,
-      "roic_weak": false,
-      "wc_deteriorating": true,
-      "wc_improving": false
-    },
-    "incremental_roic": 0.481318,
-    "marginal_trend": "DETERIORATING",
-    "method": "qb-trend-v1",
-    "negative_flags": [
-      "gap_worsening",
-      "wc_deteriorating"
-    ],
-    "ocf_capex_gap": {
-      "current": 665169263.85,
-      "delta": -1830241462.12,
-      "delta_pct_of_revenue": -0.042041,
-      "previous": 2495410725.97
-    },
-    "positive_flags": [
-      "roic_strong"
-    ],
-    "previous_period": "FY2024",
-    "score": -1,
-    "summary": "OCF−CapEx 剪刀差 6.7 亿（去年 25.0 亿，变化 -4.20pp 收入），营运资本占收入 21.3%（+5.07pp），增量 ROIC 48.1%（折现率 9.0%），判定 DETERIORATING。",
-    "working_capital_to_revenue": {
-      "current": 0.21261,
-      "delta": 0.050729,
-      "previous": 0.161881
-    }
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v3",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年累计扣非净利率 4.5%（要求 ≥ 5.0%）或最新年度 5.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+    "working_capital_to_revenue": null
   },
   "valuations": [
     {
@@ -193,33 +183,20 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 36303476239.82,
-        "base_growth_rate": 0.03,
+        "base_dcf": null,
+        "base_growth_rate": null,
         "basis": "SCREEN",
-        "conservative_dcf": 24397166871.28,
-        "discount_rate": 0.09,
-        "intrinsic_value_per_share": 14.8272,
-        "margin_of_safety": -0.435199,
-        "method": "ocf_minus_capex",
-        "net_cash": 2550727662.95,
-        "normalization_basis": "wc_outflow_capped_at_net_income",
-        "normalized_owner_earnings": 1966179528.75,
-        "owner_earnings": 1966179528.75,
-        "period": "FY2025",
-        "quality_gate_status": "PASS",
-        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "raw_owner_earnings": 665169263.85,
-        "reason": null,
-        "status": "OK",
-        "total_shares": 1645431952.0,
-        "valuation_market_cap": 35014791938.56,
-        "wc_delta": 2461313630.92,
-        "wc_distortion": {
-          "distorted": false,
-          "ocf_to_net_income": 0.658876,
-          "reason": null,
-          "wc_delta_to_ocf": 1.89994
-        }
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 4.5%（要求 ≥ 5.0%）或最新年度 5.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 1645441729.3233082,
       "ticker": "000960.SZ"

@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.082567,
       "average_roe": -0.082567,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.246824,
       "cumulative_deduct_net_income": -180247447.05,
       "cumulative_fcf": -241857390.2,
       "cumulative_net_income": -200884011.12,
       "cumulative_ocf": -170064768.76,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.435956,
+      "latest_returns": -0.142,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -53,6 +56,13 @@
         "value": -180247447.05
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -24.7%（要求 ≥ 5.0%）或最新年度 -43.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.435956
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -241,857,390.20 元 ≤ 0。",
@@ -69,7 +79,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -180,247,447.05 元为负。；近三年累计自由现金流 -241,857,390.20 元 ≤ 0。；近三年平均 ROE = -8.3%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -180,247,447.05 元为负。；近三年累计扣非净利率 -24.7%（要求 ≥ 5.0%）或最新年度 -43.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -241,857,390.20 元 ≤ 0。；近三年平均 ROE = -8.3%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
