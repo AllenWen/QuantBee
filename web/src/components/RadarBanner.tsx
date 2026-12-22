@@ -16,7 +16,7 @@ export function RadarBanner({ index }: { index: MarketIndex }) {
     <section className="radar-banner" aria-label="市场概览">
       <RadarArt />
       <div className="banner-heading">
-        <h1 className="page-title">低估公司雷达</h1>
+        <h1 className="page-title">数学初筛候选（层 A）</h1>
         <AsOf date={as_of} />
       </div>
       <dl className="banner-stats">
@@ -33,7 +33,7 @@ export function RadarBanner({ index }: { index: MarketIndex }) {
         <span>质量证据不足 {number(counts.quality_insufficient_data ?? 0, 0)} 家（不冒充好生意）</span>
         <span>{coverage}</span>
         <span className="banner-basis">
-          <Info size={14} />未标注「已复核研究」的估值均为数学初筛（qb-dcf-v1），不是研究结论
+          <Info size={14} />数学初筛 · 仅供候选发现 · 非研究结论 · 非推荐（qb-quality-gate-v3 + qb-dcf-v2）
         </span>
       </div>
     </section>

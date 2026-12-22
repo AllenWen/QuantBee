@@ -447,3 +447,29 @@ def test_calculate_and_audit_qb_build_v1_report_and_legacy_compat(world):
                 "calculation": {**calc, "conservative_dcf": calc["conservative_dcf"] + 1.0}}
     with pytest.raises(ValueError, match="与引擎复算不符"):
         records.submit(world, "report", tampered, "agent-a")
+
+
+def test_qualitative_checklist_is_optional_and_validated(world):
+    """P2: 扩展 report schema 的定性检查清单，旧 v2 报告保持合法，完整填写可提交、残缺结构被拒绝。"""
+    base = draft(world, research_id="r-qual-ok", values={"ocf": 140.0, "capex": 20.0})
+    with_checklist = {
+        **base,
+        "qualitative_checklist": {
+            "business_model_unit_economics": "B 端大型风电整机厂付费，单台设备与存量维保双轮驱动。",
+            "industry_structure_ceiling": "新增装机受年度并网容量上限约束，但存量风机台数随时间累计。",
+            "moat_pricing_power": "整机认证周期长且安全事故惩罚高，高空作业设备客户粘性强。",
+            "accounting_cash_quality": "应收随营收同步增长，无负营运资本占款或高折旧透支。",
+            "capital_allocation_governance": "低 CapEx 维持运营，需重点核查高管与实控人减持公告。",
+            "base_rate_counter_case": "海外高空作业设备同行在高景气末期易因产能扩张出现利润率回落。",
+        },
+    }
+    records.submit(world, "report", with_checklist, "agent-a")
+    assert "r-qual-ok" in records.collect(world).reports
+
+    bad_checklist = {
+        **base,
+        "research_id": "r-qual-bad",
+        "qualitative_checklist": {"business_model_unit_economics": "仅填写一项且缺其余五个维度"},
+    }
+    with pytest.raises(ValueError):
+        records.submit(world, "report", bad_checklist, "agent-a")

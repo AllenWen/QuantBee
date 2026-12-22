@@ -12,11 +12,13 @@ import { companyUrl, matches, percent } from '@/lib/format';
 import { Empty, LoadError, Loading, Mark } from './Common';
 
 const links = [
-  { href: '/', name: '低估雷达', icon: Radar },
-  { href: '/universe/', name: '全市场目录', icon: Layers3 },
-  { href: '/trends/', name: '经营边际', icon: Activity },
+  { href: '/', name: '定性研究', icon: BookOpen },
+  { href: '/cases/', name: '深度案例', icon: Layers3 },
   { href: '/excellence/', name: '长期卓越', icon: Gem },
   { href: '/tasks/', name: '研究任务', icon: ClipboardList },
+  { href: '/screen/', name: '数学初筛', icon: Radar },
+  { href: '/universe/', name: '全市场', icon: Layers3 },
+  { href: '/trends/', name: '经营边际', icon: Activity },
 ];
 
 type DialogKind = 'search' | 'guide';

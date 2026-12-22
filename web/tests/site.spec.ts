@@ -39,21 +39,45 @@ test.afterEach(async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('雷达按索引降序展示，并支持赛道、趋势与列表切换', async ({ page }) => {
+test('首页以定性研究为主线并严格隔离三层，深度案例页展示 16 家分层结果', async ({ page }) => {
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: '先读懂好生意，再谈估值与价格' })).toBeVisible();
+  await expect(page.getByText('层 C · 主结论层')).toBeVisible();
+  await expect(page.getByText(/层 B · 人工假设案例 · 未独立复核/)).toBeVisible();
+  await expect(page.getByText(/层 A · 数学初筛 · 仅供候选发现 · 非研究结论 · 非推荐/)).toBeVisible();
+  await expect(page.getByText('反面警示 · 未复核').first()).toBeVisible();
+
+  await page.goto('/cases/');
+  await expect(page.getByRole('heading', { name: /人工定性「毛估估」研究案例/ })).toBeVisible();
+  await expect(page.getByText('长城汽车').first()).toBeVisible();
+  await expect(page.getByText('8.77').first()).toBeVisible();
+  await expect(page.getByText('10.25').first()).toBeVisible();
+  await expect(page.getByText('-38.82%').first()).toBeVisible();
+  await expect(page.getByText('+43.59%').first()).toBeVisible();
+});
+
+test('数学初筛页(/screen/)按索引降序展示，并支持赛道、趋势与列表切换', async ({ page }) => {
+  await page.goto('/screen/');
+  const passRows = rows.filter(r => r.quality_gate.status === 'PASS')
+    .sort((a, b) => ((b.margin_of_safety ?? -999) - (a.margin_of_safety ?? -999)) || a.ticker.localeCompare(b.ticker));
   const cards = page.locator('main article');
-  await expect(cards).toHaveCount(Math.min(10, rows.length));
-  await expect(cards.first()).toContainText(quote.ticker);
+  await expect(cards).toHaveCount(Math.min(10, passRows.length));
+  if (passRows.length > 0) {
+    await expect(cards.first()).toContainText(passRows[0].ticker);
+  }
+  await expect(page.getByText('数学初筛 · 仅供候选发现 · 非研究结论 · 非推荐').first()).toBeVisible();
   await expect(page.getByText('最近价格日')).toBeVisible();
   await expect(page.getByText(/最近研究截止/)).toBeVisible();
   await page.getByRole('button', { name: '阳光巨头' }).click();
   await page.getByLabel('经营趋势', { exact: true }).selectOption('IMPROVING');
-  const matches = rows.filter(c => c.track === 'GIANT' && c.marginal_trend === 'IMPROVING');
+  const matches = passRows.filter(c => c.track === 'GIANT' && c.marginal_trend === 'IMPROVING');
   await expect(cards).toHaveCount(Math.min(10, matches.length));
   await page.getByRole('button', { name: '全部赛道' }).click();
   await page.getByLabel('经营趋势', { exact: true }).selectOption('');
   await page.getByRole('button', { name: '列表视图' }).click();
-  await expect(page.locator('tbody tr').first()).toContainText(quote.ticker);
+  if (passRows.length > 0) {
+    await expect(page.locator('tbody tr').first()).toContainText(passRows[0].ticker);
+  }
   await page.getByRole('button', { name: '指标说明' }).click();
   await expect(page.getByRole('dialog')).toContainText('保守股权价值');
   await page.keyboard.press('Escape');

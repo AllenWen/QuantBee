@@ -279,6 +279,54 @@
         }
       }
     },
+    "qualitative_checklist": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "可选的结构化定性商业研究检查清单（见 docs/qualitative_research_template.md）；严禁转为机械评分。",
+      "required": [
+        "business_model_unit_economics",
+        "industry_structure_ceiling",
+        "moat_pricing_power",
+        "accounting_cash_quality",
+        "capital_allocation_governance",
+        "base_rate_counter_case"
+      ],
+      "properties": {
+        "business_model_unit_economics": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "industry_structure_ceiling": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "moat_pricing_power": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "accounting_cash_quality": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "capital_allocation_governance": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "base_rate_counter_case": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        }
+      }
+    },
     "evidence": {
       "type": "array",
       "minItems": 1,

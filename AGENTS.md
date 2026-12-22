@@ -26,10 +26,11 @@ python3 -c 'import json; [print(t["task_id"], t["issuer_name"], t["research_lens
 **可以改：只新建 `data/reports/*.json`（经 CLI 提交）。**
 **不可以改：issuers / securities / financials / prices / tasks / sources / 任何发布输出；别人的报告。**
 
-1. 按 `schemas/report.schema.json` v2 起草。要点：
+1. 按 `schemas/report.schema.json` v2（并参考 `docs/qualitative_research_template.md` 定性商业研究模板）起草。要点：
    - `task_id` 必须指向存在的任务，`research_lens` 不能超出任务允许的视角，`decision_as_of ≤ 任务截止日`。
    - 修订已有研究时 `parent_research_id` 指向旧报告；旧报告与其结论永远保留。
    - 每条 claim（`HISTORICAL_FACT` / `CURRENT_JUDGEMENT` / `FUTURE_ASSUMPTION`）挂 `evidence_ids`；长期（DURABILITY/BOTH）视角的 claim 必须带 `topic`（经营质量 / 每股价值 / 适应变化 / 资本与治理）与 `stance`（SUPPORT/OPPOSE）——**四类证据都要有正反两方**。
+   - 推荐填写可选结构化字段 `qualitative_checklist`（生意模式与单位经济、行业结构与物理天花板、护城河与定价权、会计质量与现金转化、资本配置与治理、跨学科常识基率与反面对照）；严禁把主观判断压成机器评分。
    - 长期视角必填 `counter_evidence`（最强反证）与 `falsification_conditions`（可观察的推翻条件 + 复查节奏）。
    - 结论可以是 `SUPPORTED / NOT_SUPPORTED / INSUFFICIENT_EVIDENCE / NOT_APPLICABLE / SUPERSEDED`；「证据不足」「当前不支持」「已被推翻」同样是有价值的研究结果。
    - 估值视角（VALUATION/BOTH）：假设与计算由 `engine.records calculate` 或 `math_dcf` 生成，禁止手写数字；`values` 金额与财务快照必须一致（单位完整，非万元/亿元/每股）；只能引用 `available_on ≤ decision_as_of` 的财务行。
@@ -37,7 +38,7 @@ python3 -c 'import json; [print(t["task_id"], t["issuer_name"], t["research_lens
 2. 复算并提交：
 
 ```bash
-python3 -m engine.records calculate --input "$WORK/assumptions.json"   # 草稿复算，不写文件
+python3 -m engine.records calculate path/to/report-draft.json   # 草稿复算，输出含 calculation 的 JSON，不写文件
 python3 -m engine.records submit-report --agent your-agent-name data/reports/<issuer>-<slug>.json
 ```
 
