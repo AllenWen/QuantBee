@@ -76,16 +76,18 @@ def not_evaluated_trend(quality: dict) -> dict:
 def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, security: dict,
                      quality: dict | None = None, *,
                      total_shares: float | None = None,
-                     total_shares_reason: str | None = None) -> dict:
+                     total_shares_reason: str | None = None,
+                     screen_formula: str = math_dcf.SCREEN_FORMULA_VERSION) -> dict:
     """仅对通过质量闸门者计算最新财年零增长初筛；不是研究结论。"""
     quality = quality or math_dcf.assess_business_quality(issuer, fin)
     if not quality['passed']:
         return skipped_screen(quality)
-    out = {'basis': 'SCREEN', 'status': None, 'reason': None, 'method': 'ocf_minus_capex',
-           'period': None, 'owner_earnings': None, 'net_cash': None, 'discount_rate': DEFAULT_DISCOUNT_RATE,
-           'base_growth_rate': DEFAULT_BASE_GROWTH, 'conservative_dcf': None, 'base_dcf': None,
-           'margin_of_safety': None, 'total_shares': total_shares,
-           'intrinsic_value_per_share': None, 'valuation_market_cap': None,
+    out = {'basis': 'SCREEN', 'formula': screen_formula, 'status': None, 'reason': None,
+           'method': 'ocf_minus_capex', 'period': None, 'owner_earnings': None, 'net_cash': None,
+           'discount_rate': DEFAULT_DISCOUNT_RATE, 'base_growth_rate': DEFAULT_BASE_GROWTH,
+           'conservative_dcf': None, 'base_dcf': None, 'margin_of_safety': None,
+           'total_shares': total_shares, 'intrinsic_value_per_share': None,
+           'valuation_market_cap': None, 'profit_cap_applied': False,
            'quality_gate_status': quality['status'], 'quality_summary': quality['summary']}
     currency = security['currency']
     financial_currency = fin['currency'] if fin else currency
@@ -96,14 +98,25 @@ def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, securit
         out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'missing_financials'
         return out
     out['period'] = f"FY{row['year']}"
+    if screen_formula == math_dcf.SCREEN_FORMULA_VERSION and row.get('deduct_net_income') is not None and row['deduct_net_income'] <= 0:
+        out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'non_positive_deduct_net_income'
+        out['net_cash'] = row.get('net_cash') or 0.0
+        return out
+    use_v2 = screen_formula == math_dcf.SCREEN_FORMULA_VERSION
     norm = math_dcf.normalize_owner_earnings(
         ocf=row['ocf'], capex=row['capex'], net_income=row.get('net_income'),
+        deduct_net_income=row.get('deduct_net_income'),
         working_capital_current=row.get('working_capital'),
         working_capital_previous=prev_row.get('working_capital') if prev_row else None,
+        strict_profit_guard=use_v2,
     )
+    effective_oe = norm['profit_capped_owner_earnings'] if use_v2 else norm['normalized_owner_earnings']
     out.update(
         raw_owner_earnings=norm['raw_owner_earnings'],
         normalized_owner_earnings=norm['normalized_owner_earnings'],
+        profit_capped_owner_earnings=norm['profit_capped_owner_earnings'],
+        profit_anchor=norm['profit_anchor'],
+        profit_cap_applied=norm['profit_cap_applied'] if use_v2 else False,
         wc_delta=norm['wc_delta'],
         normalization_basis=norm['normalization_basis'],
         wc_distortion={
@@ -111,10 +124,12 @@ def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, securit
             'reason': norm['wc_distortion_reason'],
             'ocf_to_net_income': norm['ocf_to_net_income'],
             'wc_delta_to_ocf': norm['wc_delta_to_ocf'],
+            'negative_wc_float_risk': norm['negative_wc_float_risk'],
+            'cashflow_profit_diverged': norm['cashflow_profit_diverged'],
         },
     )
     if norm['wc_distorted']:
-        out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'WORKING_CAPITAL_DISTORTED'
+        out['status'], out['reason'] = 'INSUFFICIENT_DATA', norm['wc_distortion_reason'] or 'WORKING_CAPITAL_DISTORTED'
         out['owner_earnings'] = norm['raw_owner_earnings']
         out['net_cash'] = row.get('net_cash') or 0.0
         return out
@@ -122,10 +137,10 @@ def screen_valuation(issuer: dict, fin: dict | None, quote: dict | None, securit
     fx = (quote or {}).get('fx')
     if financial_currency != currency and not (fx and fx.get('fx_rate')):
         out['status'], out['reason'] = 'INSUFFICIENT_DATA', 'fx_unavailable'
-        out['owner_earnings'] = norm['normalized_owner_earnings']
+        out['owner_earnings'] = effective_oe
         return out
     result = math_dcf.value_company(
-        owner_earnings=norm['normalized_owner_earnings'],
+        owner_earnings=effective_oe,
         net_cash=row.get('net_cash') or 0.0,
         price=quote['price'] if quote else None,
         total_shares=total_shares,
@@ -391,7 +406,9 @@ def _trend_period(years: list[dict], index: int) -> dict | None:
     return {'period': f"FY{row['year']}", **{k: row.get(k) for k in keys}}
 
 
-def build(s: Snapshot) -> tuple[list[dict], list[dict], dict, dict]:
+def build(s: Snapshot, *,
+          quality_method: str = math_dcf.QUALITY_METHOD,
+          screen_formula: str = math_dcf.SCREEN_FORMULA_VERSION) -> tuple[list[dict], list[dict], dict, dict]:
     public_issuers: list[dict] = []
     compat_securities: list[dict] = []
     index_entries: list[dict] = []
@@ -413,7 +430,7 @@ def build(s: Snapshot) -> tuple[list[dict], list[dict], dict, dict]:
         approved = [r for r in issuer_reports if review_state(s.reviews, r) == 'APPROVED']
         research_status = 'DISPUTED' if disputed else ('RESEARCHED' if approved else 'UNRESEARCHED')
 
-        quality = math_dcf.assess_business_quality(issuer, fin)
+        quality = math_dcf.assess_business_quality(issuer, fin, method=quality_method)
         trend = (math_dcf.analyze_trend(_trend_period(years, -1), _trend_period(years, -2),
                                         discount_rate=DEFAULT_DISCOUNT_RATE)
                  if quality['passed'] else not_evaluated_trend(quality))
@@ -424,7 +441,8 @@ def build(s: Snapshot) -> tuple[list[dict], list[dict], dict, dict]:
             quote = s.prices.get(security['ticker'])
             screen = screen_valuation(issuer, fin, quote, security, quality,
                                       total_shares=total_shares,
-                                      total_shares_reason=total_shares_reason)
+                                      total_shares_reason=total_shares_reason,
+                                      screen_formula=screen_formula)
             valued_research = latest_approved(issuer_reports, s.reviews, lens='VALUATION') if quality['passed'] else None
             research = None
             if valued_research and fin:
@@ -676,11 +694,15 @@ def _tasks(s: Snapshot) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog='python -m engine.publish', description=__doc__)
     parser.add_argument('--data-dir', type=Path, default=DATA)
+    parser.add_argument('--quality-method', default=math_dcf.QUALITY_METHOD)
+    parser.add_argument('--screen-formula', default=math_dcf.SCREEN_FORMULA_VERSION)
     parser.add_argument('--check', action='store_true', help='只校验并生成到内存，不写任何文件')
     args = parser.parse_args(argv)
     try:
         s = records.collect(args.data_dir)
-        public_issuers, compat_securities, index, tasks_public = build(s)
+        public_issuers, compat_securities, index, tasks_public = build(
+            s, quality_method=args.quality_method, screen_formula=args.screen_formula
+        )
         for doc in public_issuers:
             validate('public_issuer', doc)
         for doc in compat_securities:

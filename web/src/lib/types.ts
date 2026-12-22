@@ -12,7 +12,7 @@ export type ValuationStatus = 'OK' | 'INSUFFICIENT_DATA' | 'VALUATION_NOT_APPLIC
 export type Metric = number | null;
 
 export interface QualityGate {
-  method: 'qb-quality-gate-v1' | 'qb-quality-gate-v2';
+  method: 'qb-quality-gate-v1' | 'qb-quality-gate-v2' | 'qb-quality-gate-v3';
   status: 'PASS' | 'FAIL' | 'INSUFFICIENT_DATA';
   passed: boolean;
   skipped: boolean;
