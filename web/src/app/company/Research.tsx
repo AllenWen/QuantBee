@@ -14,7 +14,7 @@ export function Research({ issuer }: { issuer: PublicIssuer }) {
   const items = [...issuer.assessments].sort((a, b) =>
     b.created_on.localeCompare(a.created_on) || b.research_id.localeCompare(a.research_id));
   return (
-    <section className="sheet-panel panel">
+    <section className="sheet-panel panel col-span-full">
       <div className="sheet-heading">
         <h2><FileSearch />完整研究</h2>
         <span className="inline-flex items-center gap-2 text-[13px] text-muted">
@@ -108,7 +108,7 @@ function ConclusionBlock({ label, conclusion }: { label: string; conclusion: Con
   return (
     <div className="rounded-lg bg-canvas px-3.5 py-3">
       <p className="mb-1 flex items-center gap-2 font-medium text-ink">
-        {label}<span className={`badge ${conclusion.status === 'SUPPORTED' ? 'bg-gain-soft text-gain' : 'bg-panel text-secondary'} ${toneClass}`}>{conclusionLabels[conclusion.status]}</span>
+        {label}<span className={`badge ${conclusion.status === 'SUPPORTED' ? 'bg-gain-soft text-gain' : 'bg-white text-secondary'} ${toneClass}`}>{conclusionLabels[conclusion.status]}</span>
       </p>
       <p className="text-secondary">{conclusion.text}</p>
     </div>
@@ -260,7 +260,7 @@ export function ExcellenceEvidence({ issuer }: { issuer: PublicIssuer }) {
   if (e.status === 'NOT_TRACKED') return null;
   const durable = issuer.assessments.find(a => a.research_id === e.research_id);
   return (
-    <section className="sheet-panel panel">
+    <section className="sheet-panel panel col-span-full">
       <div className="sheet-heading">
         <h2><Database />长期卓越候选评估</h2>
         <ExcellenceBadge status={e.status} />

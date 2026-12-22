@@ -1,0 +1,243 @@
+{
+  "review_id": "rev-ynby-fy2025-moat-01",
+  "research_id": "ynby-fy2025-moat-01",
+  "reviewer_agent": "deeparena-reviewer",
+  "reviewed_on": "2026-12-21",
+  "content_sha256": "038841a2a330b6e1d9ddf6999bb322a544f0689952bf472e50fe9fca187e5aaa",
+  "evidence_ids": [
+    "ynby-annual-2025"
+  ],
+  "checks": {
+    "original": {
+      "passed": true,
+      "note": "已核对 2025 年报原文 P2、P7、P23、P104-114、P160 与 P171，工业/商业分部毛利、现金、上海医药联营与 46.43 亿分红数字完全准确。"
+    },
+    "assumptions": {
+      "passed": true,
+      "note": "清晰剥离上海医药联营收益并显式披露 60.9% 低毛利商业分销及 15.17% 销售费用增长反证，情景独立于现价。"
+    },
+    "calculation": {
+      "passed": true,
+      "note": "已独立调用 math_dcf.value_build_company 重算，结果与研究报告 calculation 完全一致。"
+    }
+  },
+  "recalculation": {
+    "formula": "qb-build-v1",
+    "unit": "UNIT",
+    "currency": "CNY",
+    "owner_earnings": null,
+    "conservative_dcf": 62583353481.12,
+    "base_dcf": 73132610027.1,
+    "yearly_schedule": [
+      {
+        "year_index": 1,
+        "year": 2026,
+        "revenue": 42436936696.78,
+        "net_profit": 4125345388.81,
+        "fcf": 3728104322.18,
+        "pv_fcf": 3436040849.94,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 16977302029.14,
+            "net_profit": 3565233426.12,
+            "fcf": 3280014752.03
+          },
+          "commercial_distribution": {
+            "revenue": 25459634667.63,
+            "net_profit": 560111962.69,
+            "fcf": 448089570.15
+          }
+        }
+      },
+      {
+        "year_index": 2,
+        "year": 2027,
+        "revenue": 43837469338.54,
+        "net_profit": 4347661073.81,
+        "fcf": 3931626550.85,
+        "pv_fcf": 3339740959.34,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 17995940150.89,
+            "net_profit": 3779147431.69,
+            "fcf": 3476815637.15
+          },
+          "commercial_distribution": {
+            "revenue": 25841529187.65,
+            "net_profit": 568513642.13,
+            "fcf": 454810913.7
+          }
+        }
+      },
+      {
+        "year_index": 3,
+        "year": 2028,
+        "revenue": 45304848685.41,
+        "net_profit": 4582937624.35,
+        "fcf": 4147057652.79,
+        "pv_fcf": 3246765021.03,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 19075696559.94,
+            "net_profit": 4005896277.59,
+            "fcf": 3685424575.38
+          },
+          "commercial_distribution": {
+            "revenue": 26229152125.46,
+            "net_profit": 577041346.76,
+            "fcf": 461633077.41
+          }
+        }
+      },
+      {
+        "year_index": 4,
+        "year": 2029,
+        "revenue": 46842827760.88,
+        "net_profit": 4831947021.2,
+        "fcf": 4375107623.47,
+        "pv_fcf": 3156965152.0,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 20220238353.54,
+            "net_profit": 4246250054.24,
+            "fcf": 3906550049.9
+          },
+          "commercial_distribution": {
+            "revenue": 26622589407.35,
+            "net_profit": 585696966.96,
+            "fcf": 468557573.57
+          }
+        }
+      },
+      {
+        "year_index": 5,
+        "year": 2030,
+        "revenue": 48455380903.21,
+        "net_profit": 5095507478.96,
+        "fcf": 4616528990.07,
+        "pv_fcf": 3070201476.32,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 21433452654.75,
+            "net_profit": 4501025057.5,
+            "fcf": 4140943052.9
+          },
+          "commercial_distribution": {
+            "revenue": 27021928248.46,
+            "net_profit": 594482421.47,
+            "fcf": 475585937.17
+          }
+        }
+      },
+      {
+        "year_index": 6,
+        "year": 2031,
+        "revenue": 50146716986.22,
+        "net_profit": 5374486218.74,
+        "fcf": 4872119362.3,
+        "pv_fcf": 2986341643.88,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 22719459814.04,
+            "net_profit": 4771086560.95,
+            "fcf": 4389399636.07
+          },
+          "commercial_distribution": {
+            "revenue": 27427257172.18,
+            "net_profit": 603399657.79,
+            "fcf": 482719726.23
+          }
+        }
+      },
+      {
+        "year_index": 7,
+        "year": 2032,
+        "revenue": 51921293432.64,
+        "net_profit": 5669802407.26,
+        "fcf": 5142724136.36,
+        "pv_fcf": 2905260379.38,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 24082627402.88,
+            "net_profit": 5057351754.6,
+            "fcf": 4652763614.24
+          },
+          "commercial_distribution": {
+            "revenue": 27838666029.77,
+            "net_profit": 612450652.65,
+            "fcf": 489960522.12
+          }
+        }
+      },
+      {
+        "year_index": 8,
+        "year": 2033,
+        "revenue": 53783831067.26,
+        "net_profit": 5982430272.33,
+        "fcf": 5429239361.05,
+        "pv_fcf": 2826839059.64,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 25527585047.05,
+            "net_profit": 5360792859.88,
+            "fcf": 4931929431.09
+          },
+          "commercial_distribution": {
+            "revenue": 28256246020.21,
+            "net_profit": 621637412.44,
+            "fcf": 497309929.96
+          }
+        }
+      },
+      {
+        "year_index": 9,
+        "year": 2034,
+        "revenue": 55739329860.39,
+        "net_profit": 6313402405.1,
+        "fcf": 5732614775.86,
+        "pv_fcf": 2750965317.35,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 27059240149.87,
+            "net_profit": 5682440431.47,
+            "fcf": 5227845196.96
+          },
+          "commercial_distribution": {
+            "revenue": 28680089710.52,
+            "net_profit": 630961973.63,
+            "fcf": 504769578.91
+          }
+        }
+      },
+      {
+        "year_index": 10,
+        "year": 2035,
+        "revenue": 57793085615.04,
+        "net_profit": 6663813260.6,
+        "fcf": 6053857031.36,
+        "pv_fcf": 2677532669.69,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 28682794558.87,
+            "net_profit": 6023386857.36,
+            "fcf": 5541515908.77
+          },
+          "commercial_distribution": {
+            "revenue": 29110291056.17,
+            "net_profit": 640426403.24,
+            "fcf": 512341122.59
+          }
+        }
+      }
+    ],
+    "terminal_value": 96625292278.67,
+    "pv_cash_flows": 30396652528.57,
+    "pv_terminal_value": 42735957498.53,
+    "net_cash": 0.0,
+    "total_shares": 1784262603.0,
+    "per_share_value": 35.0752
+  },
+  "verdict": "APPROVE",
+  "judgement": "批准发布：对医药工业护城河与商业批发拖累做出平衡区分，估值区间谨慎合理。",
+  "unresolved": []
+}

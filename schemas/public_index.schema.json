@@ -213,6 +213,12 @@
           "is_financial_or_reit": {
             "type": "boolean"
           },
+          "latest_gross_margin": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "marginal_trend": {
             "enum": [
               "IMPROVING",
@@ -274,6 +280,17 @@
           "scan_status": {
             "type": ["string", "null"],
             "enum": ["SKIP", "INSUFFICIENT_DATA", "TO_DEEP_DIVE", "PENDING_REVIEW", "REVIEWED", null]
+          },
+          "moat_status": {
+            "type": ["string", "null"],
+            "enum": ["CREDIBLE", "CONTESTED", "WEAK", "INSUFFICIENT_EVIDENCE", "UNRESEARCHED", null]
+          },
+          "valuation_verdict": {
+            "type": ["string", "null"],
+            "enum": [
+              "ATTRACTIVE_MARGIN", "FAIR_TIGHT", "WATCH_EXPENSIVE",
+              "UNRELIABLE", "MOAT_UNCLEAR", "UNRESEARCHED", null
+            ]
           },
           "securities": {
             "type": "array",

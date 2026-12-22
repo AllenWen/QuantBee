@@ -304,6 +304,8 @@ def assessment(report: dict, reviews: dict) -> dict:
         'falsification_conditions': report['falsification_conditions'],
         'knowledge_scope': report['knowledge_scope'],
         'calculation': report.get('calculation'),
+        'moat_assessment': report.get('moat_assessment'),
+        'valuation_range': report.get('valuation_range'),
         'evidence': report['evidence'],
         'reviews': [{'review_id': review['review_id'], 'reviewer_agent': review['reviewer_agent'],
                      'reviewed_on': review['reviewed_on'], 'verdict': review['verdict'],
@@ -420,6 +422,266 @@ def _load_curated_map(curated_path: Path | None) -> dict[str, dict]:
         if iid:
             out[iid] = item
     return out
+
+
+def _fmt_amt(value: float | None, currency: str | None) -> str:
+    if value is None:
+        return '—'
+    unit = '元' if currency == 'CNY' else ('港元' if currency == 'HKD' else (currency or ''))
+    if abs(value) >= 1e8:
+        return f'{value / 1e8:,.2f} 亿{unit}'
+    if abs(value) >= 1e4:
+        return f'{value / 1e4:,.2f} 万{unit}'
+    return f'{value:,.2f} {unit}'
+
+
+def _band_per_share(band: dict | None, rate: float | None, total_shares: float | None) -> list[float] | None:
+    if not band or rate is None or not total_shares or total_shares <= 0:
+        return None
+    lo, hi = band.get('equity_value_low'), band.get('equity_value_high')
+    if lo is None or hi is None:
+        return None
+    return [round(lo * rate / total_shares, 2), round(hi * rate / total_shares, 2)]
+
+
+def _build_moat_judgement(
+    current_durability: dict | None,
+    disputed: bool,
+    dispute_reason: str | None,
+) -> dict:
+    if disputed:
+        return {
+            'status': 'CONTESTED',
+            'moat_trend': 'UNCERTAIN',
+            'research_id': current_durability['research_id'] if current_durability else None,
+            'decision_as_of': current_durability['decision_as_of'] if current_durability else None,
+            'summary': dispute_reason or '独立复核存在实质分歧，护城河结论待解。',
+            'why_customers_pay': None,
+            'mechanism_framework': None,
+            'competing_explanation': None,
+            'buffett_cash_test': None,
+            'counter_evidence': _published_counter(current_durability) or (dispute_reason or ''),
+        }
+    if current_durability is None:
+        return {
+            'status': 'UNRESEARCHED',
+            'moat_trend': None,
+            'research_id': None,
+            'decision_as_of': None,
+            'summary': '尚未完成经独立复核的护城河深挖研究。',
+            'why_customers_pay': None,
+            'mechanism_framework': None,
+            'competing_explanation': None,
+            'buffett_cash_test': None,
+            'counter_evidence': '',
+        }
+    ma = current_durability.get('moat_assessment')
+    dur_conc = current_durability['conclusions'].get('DURABILITY') or {}
+    dur_status = dur_conc.get('status')
+    if ma:
+        status = ma['credibility']
+        trend = ma['moat_trend']
+        summary = ma['summary']
+    else:
+        status_map = {
+            'SUPPORTED': 'CREDIBLE',
+            'NOT_SUPPORTED': 'WEAK',
+            'SUPERSEDED': 'WEAK',
+            'INSUFFICIENT_EVIDENCE': 'INSUFFICIENT_EVIDENCE',
+        }
+        status = status_map.get(dur_status, 'INSUFFICIENT_EVIDENCE')
+        trend = 'UNCERTAIN'
+        summary = dur_conc.get('text') or ''
+    return {
+        'status': status,
+        'moat_trend': trend,
+        'research_id': current_durability['research_id'],
+        'decision_as_of': current_durability['decision_as_of'],
+        'summary': summary,
+        'why_customers_pay': ma['why_customers_pay'] if ma else None,
+        'mechanism_framework': ma['mechanism_framework'] if ma else None,
+        'competing_explanation': ma['competing_explanation'] if ma else None,
+        'buffett_cash_test': ma['buffett_cash_test'] if ma else None,
+        'counter_evidence': _published_counter(current_durability),
+    }
+
+
+def _build_valuation_judgement(
+    valued_research: dict | None,
+    moat_judgement: dict,
+    valuations: list[dict],
+    fin: dict | None,
+    total_shares: float | None,
+    total_shares_reason: str | None,
+    is_financial_or_reit: bool,
+) -> dict:
+    fin_ccy = fin['currency'] if fin else None
+    if valued_research is None or is_financial_or_reit:
+        sec_rows = [
+            {
+                'ticker': v['ticker'],
+                'exchange': v['exchange'],
+                'market': v['market'],
+                'currency': v['currency'],
+                'price': v['price'],
+                'price_date': v['price_date'],
+                'total_shares': total_shares,
+                'valuation_market_cap': valuation_market_cap({'price': v['price']}, total_shares) if (v['price'] and total_shares) else None,
+                'fx_rate': (v['fx'] or {}).get('fx_rate'),
+                'fx_date': (v['fx'] or {}).get('fx_date'),
+                'weak_per_share': None,
+                'normal_per_share': None,
+                'strong_per_share': None,
+                'implied_owner_earnings_yield': None,
+                'verdict': 'UNRESEARCHED',
+                'implied_expectation_note': '尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。' if is_financial_or_reit else '尚未完成经独立复核的区间估值与现价反推。',
+            }
+            for v in valuations
+        ]
+        return {
+            'status': 'UNRESEARCHED',
+            'research_id': valued_research['research_id'] if valued_research else None,
+            'decision_as_of': valued_research['decision_as_of'] if valued_research else None,
+            'period': f"FY{valued_research['period_end'][:4]}" if valued_research and valued_research.get('period_end') else None,
+            'financial_currency': fin_ccy,
+            'summary': '尚未完成经独立复核的估值深挖研究。',
+            'error_tolerance_note': None,
+            'key_drivers': [],
+            'weak_case': None,
+            'normal_case': None,
+            'strong_case': None,
+            'securities': sec_rows,
+        }
+
+    vr = valued_research.get('valuation_range')
+    val_conc = valued_research['conclusions'].get('VALUATION') or {}
+    period = f"FY{valued_research['period_end'][:4]}" if valued_research.get('period_end') else None
+    if not vr:
+        calc = valued_research.get('calculation') or {}
+        cons_fin = calc.get('conservative_dcf')
+        base_fin = calc.get('base_dcf')
+        oe_fin = calc.get('owner_earnings')
+        reliability = 'RELIABLE' if (cons_fin is not None and base_fin is not None) else 'INSUFFICIENT_EVIDENCE'
+        weak_case = {'equity_value_low': cons_fin, 'equity_value_high': cons_fin, 'owner_earnings': oe_fin,
+                     'conditions': '零增长保守估值基线'} if cons_fin is not None else None
+        normal_case = {'equity_value_low': cons_fin, 'equity_value_high': base_fin, 'owner_earnings': oe_fin,
+                       'conditions': '基准情景估值区间'} if (cons_fin is not None and base_fin is not None) else None
+        strong_case = None
+        summary = val_conc.get('text') or ''
+        err_note = None
+        drivers = []
+    else:
+        reliability = vr['reliability']
+        weak_case = vr['weak_case']
+        normal_case = vr['normal_case']
+        strong_case = vr['strong_case']
+        summary = vr['summary']
+        err_note = vr['error_tolerance_note']
+        drivers = vr['key_drivers']
+
+    moat_ok = moat_judgement['status'] == 'CREDIBLE'
+    moat_labels = {
+        'CONTESTED': '护城河存在实质分歧',
+        'WEAK': '护城河偏弱或已被削弱',
+        'INSUFFICIENT_EVIDENCE': '护城河证据不足',
+        'UNRESEARCHED': '护城河尚未深挖核实',
+    }
+
+    sec_rows = []
+    for v in valuations:
+        ccy = v['currency']
+        fx = v.get('fx')
+        if fin_ccy and fin_ccy != ccy:
+            rate = float(fx['fx_rate']) if fx and fx.get('fx_rate') else None
+        else:
+            rate = 1.0
+        price = v['price']
+        price_date = v['price_date']
+        val_mc_sec = valuation_market_cap({'price': price}, total_shares) if (price and total_shares) else None
+        val_mc_fin = (val_mc_sec / rate) if (val_mc_sec is not None and rate) else None
+
+        weak_ps = _band_per_share(weak_case, rate, total_shares)
+        norm_ps = _band_per_share(normal_case, rate, total_shares)
+        strong_ps = _band_per_share(strong_case, rate, total_shares)
+        norm_oe = (normal_case or {}).get('owner_earnings')
+        implied_yield = round(norm_oe / val_mc_fin, 6) if (norm_oe is not None and val_mc_fin and val_mc_fin > 0) else None
+        yield_txt = f"{implied_yield * 100:.1f}%" if implied_yield is not None else '—'
+
+        if val_mc_fin is None or price is None:
+            verdict = 'UNRELIABLE' if reliability == 'UNRELIABLE' else 'MOAT_UNCLEAR' if not moat_ok else 'UNRESEARCHED'
+            note = f"{v['ticker']} 缺少可用现价、汇率或全公司总股本（{total_shares_reason or 'missing_data'}），无法对当前价格作犯错空间反推。"
+        elif not moat_ok:
+            verdict = 'MOAT_UNCLEAR'
+            note = (f"{v['ticker']} 现价 {price} {ccy}（{price_date}），对应全公司市值 {_fmt_amt(val_mc_fin, fin_ccy)}。"
+                    f"因{moat_labels.get(moat_judgement['status'], '护城河未查实')}，即使看起来便宜也不列为发现。")
+        elif reliability == 'UNRELIABLE' or not normal_case or normal_case.get('equity_value_low') is None or normal_case.get('equity_value_high') is None:
+            verdict = 'UNRELIABLE'
+            note = (f"{v['ticker']} 现价 {price} {ccy}（{price_date}），对应全公司市值 {_fmt_amt(val_mc_fin, fin_ccy)}。"
+                    "护城河判断与估值状态分立展示：因关键假设区间过宽或缺乏可靠锚点，目前无法可靠估值。")
+        else:
+            n_lo = normal_case['equity_value_low']
+            n_hi = normal_case['equity_value_high']
+            w_hi = weak_case.get('equity_value_high') if weak_case else None
+            s_lo = strong_case.get('equity_value_low') if strong_case else None
+            if (w_hi is not None and val_mc_fin <= w_hi) or val_mc_fin <= n_lo * 0.85:
+                verdict = 'ATTRACTIVE_MARGIN'
+                note = (f"{v['ticker']} 现价 {price} {ccy}（{price_date}），全公司市值 {_fmt_amt(val_mc_fin, fin_ccy)}"
+                        f"（常态所有者收益隐含回报 {yield_txt}），低于常态区间下限 {_fmt_amt(n_lo, fin_ccy)}；"
+                        "即使常态假设小幅落空仍留有实质犯错空间。")
+            elif val_mc_fin < n_lo:
+                verdict = 'FAIR_TIGHT'
+                note = (f"{v['ticker']} 现价 {price} {ccy}（{price_date}），全公司市值 {_fmt_amt(val_mc_fin, fin_ccy)}"
+                        f"（常态所有者收益隐含回报 {yield_txt}），小幅低于常态区间下限 {_fmt_amt(n_lo, fin_ccy)}（尚未达到 15% 以上显着折扣门槛）；"
+                        "若常态假设小幅走弱，犯错空间仍有限。")
+            elif val_mc_fin <= n_hi:
+                verdict = 'FAIR_TIGHT'
+                note = (f"{v['ticker']} 现价 {price} {ccy}（{price_date}），全公司市值 {_fmt_amt(val_mc_fin, fin_ccy)}"
+                        f"（常态所有者收益隐含回报 {yield_txt}），处于常态区间 {_fmt_amt(n_lo, fin_ccy)}–{_fmt_amt(n_hi, fin_ccy)} 内；"
+                        "价格要求维持常态表现，犯错空间有限。")
+            else:
+                verdict = 'WATCH_EXPENSIVE'
+                if s_lo is not None and val_mc_fin >= s_lo:
+                    note = (f"{v['ticker']} 现价 {price} {ccy}（{price_date}），全公司市值 {_fmt_amt(val_mc_fin, fin_ccy)}"
+                            f"（常态所有者收益隐含回报 {yield_txt}），已高于常态上限 {_fmt_amt(n_hi, fin_ccy)} 并触及或超出偏强下限 {_fmt_amt(s_lo, fin_ccy)}。"
+                            "生意好，但价格已经押注了好结局，列为观察。")
+                else:
+                    note = (f"{v['ticker']} 现价 {price} {ccy}（{price_date}），全公司市值 {_fmt_amt(val_mc_fin, fin_ccy)}"
+                            f"（常态所有者收益隐含回报 {yield_txt}），高于常态区间上限 {_fmt_amt(n_hi, fin_ccy)}。"
+                            "好生意但太贵，当前价格要求高于常态的持续增长或利润率改善，列为观察。")
+
+        sec_rows.append({
+            'ticker': v['ticker'],
+            'exchange': v['exchange'],
+            'market': v['market'],
+            'currency': ccy,
+            'price': price,
+            'price_date': price_date,
+            'total_shares': total_shares,
+            'valuation_market_cap': val_mc_sec,
+            'fx_rate': rate if (fin_ccy and fin_ccy != ccy) else None,
+            'fx_date': (fx or {}).get('fx_date') if (fin_ccy and fin_ccy != ccy) else None,
+            'weak_per_share': weak_ps,
+            'normal_per_share': norm_ps,
+            'strong_per_share': strong_ps,
+            'implied_owner_earnings_yield': implied_yield,
+            'verdict': verdict,
+            'implied_expectation_note': note,
+        })
+
+    return {
+        'status': reliability,
+        'research_id': valued_research['research_id'],
+        'decision_as_of': valued_research['decision_as_of'],
+        'period': period,
+        'financial_currency': fin_ccy,
+        'summary': summary,
+        'error_tolerance_note': err_note,
+        'key_drivers': drivers,
+        'weak_case': weak_case,
+        'normal_case': normal_case,
+        'strong_case': strong_case,
+        'securities': sec_rows,
+    }
 
 
 def _curated_tier(tier: dict, price: float | None, total_shares: float | None, *, include_details: bool = False) -> dict:
@@ -545,6 +807,7 @@ def build(s: Snapshot, *,
                  if quality['passed'] else not_evaluated_trend(quality))
 
         total_shares, total_shares_reason = resolve_total_shares(issuer, securities, s.prices)
+        valued_research = latest_approved(issuer_reports, s.reviews, lens='VALUATION')
         valuations = []
         for security in securities:
             quote = s.prices.get(security['ticker'])
@@ -552,7 +815,6 @@ def build(s: Snapshot, *,
                                       total_shares=total_shares,
                                       total_shares_reason=total_shares_reason,
                                       screen_formula=screen_formula)
-            valued_research = latest_approved(issuer_reports, s.reviews, lens='VALUATION') if quality['passed'] else None
             research = None
             if valued_research and fin:
                 research = research_valuation(valued_research, quote, security, fin['currency'],
@@ -584,6 +846,21 @@ def build(s: Snapshot, *,
 
         pub_curated, idx_curated = _build_curated_blocks(curated_map.get(issuer_id), s.prices)
         latest_scan = _latest_scan_by_issuer(s, research_status).get(issuer_id)
+        moat_judgement = _build_moat_judgement(current_durability, disputed, dispute_reason)
+        valuation_judgement = _build_valuation_judgement(
+            valued_research, moat_judgement, valuations, fin,
+            total_shares, total_shares_reason, issuer['is_financial_or_reit'],
+        )
+        verdict_rank = {
+            'ATTRACTIVE_MARGIN': 0,
+            'FAIR_TIGHT': 1,
+            'WATCH_EXPENSIVE': 2,
+            'UNRELIABLE': 3,
+            'MOAT_UNCLEAR': 4,
+            'UNRESEARCHED': 5,
+        }
+        sec_verdicts = [row['verdict'] for row in valuation_judgement['securities']]
+        best_verdict = min(sec_verdicts, key=lambda vd: verdict_rank.get(vd, 9)) if sec_verdicts else 'UNRESEARCHED'
 
         public_issuers.append({
             'schema_version': '3.0',
@@ -617,6 +894,8 @@ def build(s: Snapshot, *,
             'one_sentence_thesis': _published_thesis(current_any),
             'curated': pub_curated,
             'latest_scan': latest_scan,
+            'moat_judgement': moat_judgement,
+            'valuation_judgement': valuation_judgement,
         })
 
         index_entries.append({
@@ -626,6 +905,7 @@ def build(s: Snapshot, *,
             'sector': issuer['sector'],
             'track': max((sec['track'] for sec in securities), key=lambda t: TRACK_RANK[t]),
             'is_financial_or_reit': issuer['is_financial_or_reit'],
+            'latest_gross_margin': years[-1].get('gross_margin') if years else None,
             'quality_gate': quality,
             'marginal_trend': trend['marginal_trend'],
             'trend_score': trend['score'],
@@ -638,6 +918,8 @@ def build(s: Snapshot, *,
             'excellence_counter': counter,
             'excellence_research_id': current_durability['research_id'] if current_durability else None,
             'scan_status': latest_scan['status'] if latest_scan else None,
+            'moat_status': moat_judgement['status'],
+            'valuation_verdict': best_verdict,
             'curated': idx_curated,
             'securities': [_security_row(v) for v in valuations],
         })

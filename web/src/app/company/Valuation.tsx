@@ -100,7 +100,7 @@ function Assumptions({ screen, security, issuer }: {
   };
   const fx = security.fx;
   return (
-    <section className="sheet-panel panel">
+    <div className="mt-5 border-t border-line pt-4">
       <div className="sheet-heading">
         <h2><SlidersHorizontal />初筛假设</h2>
         <span className="text-xs text-muted">{[screen.period, screen.method, screen.formula ?? 'qb-dcf-v1'].filter(Boolean).join(' · ')}</span>
@@ -121,7 +121,7 @@ function Assumptions({ screen, security, issuer }: {
           ) : <>缺少 {issuer.financial_currency} → {security.currency} 可用汇率，不能比较异币种金额。</>
         ) : <>财报与交易币种一致，均为 {security.currency}。估值数字来自初筛，不是研究结论。</>}
       </p>
-    </section>
+    </div>
   );
 }
 

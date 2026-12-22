@@ -1,11 +1,11 @@
 .company-table { width: 100%; text-align: left; font-size: 13px; color: var(--color-secondary); }
-.company-table th, .company-table td { padding: 16px 10px; vertical-align: middle; }
+.company-table th, .company-table td { padding: 14px 10px; vertical-align: middle; }
 .company-table th { color: var(--color-muted); font-weight: 520; white-space: nowrap; background: #f9fafc; }
-.company-table td { border-top: 1px solid var(--color-line); overflow-wrap: anywhere; }
-.company-table :is(td, th):first-child { padding-left: 24px; }
+.company-table td { border-top: 1px solid var(--color-line); }
+.company-table :is(td, th):first-child { padding-left: 24px; min-width: 170px; }
 .company-table :is(td, th):last-child { padding: 0 12px 0 0; width: 44px; }
-.company-table td:nth-child(3) { max-width: 146px; }
-.company-table td:nth-last-child(2) { max-width: 180px; }
+.company-table.directory td:nth-child(3) { max-width: 160px; }
+.company-table td:nth-last-child(2) { min-width: 150px; max-width: 240px; }
 .company-table .name-link { color: var(--color-ink); }
 .company-table .name-link:hover { color: #946000; }
 .company-table tr:hover td { background: #fffbef; }

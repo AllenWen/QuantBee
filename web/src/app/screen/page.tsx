@@ -97,7 +97,7 @@ function Radar({ index }: { index: MarketIndex }) {
           </Empty>
         </div>
       ) : table ? (
-        <div className="panel overflow-hidden">
+        <div className="panel overflow-x-auto">
           <CompanyTable rows={visible} threshold={index.thresholds.deep_value} />
         </div>
       ) : (
@@ -173,7 +173,7 @@ function RadarCard({ company: c }: { company: Entry }) {
         <div><dt>当前市值</dt><dd><Money value={c.market_cap} currency={c.currency} /></dd></div>
         {excluded ? <div className="col-span-2"><dt>不适用原因</dt><dd className="issue-text">{issue}</dd></div> : <>
           <div><dt>保守估值</dt><dd><Money value={c.conservative_dcf} currency={c.currency} /></dd></div>
-          <div><dt>基准估值</dt><dd><Money value={c.base_dcf} currency={c.currency} /></dd></div>
+          <div><dt>基准估值 · 毛利率</dt><dd><Money value={c.base_dcf} currency={c.currency} /><span className="metric-note">毛利率 {percent(c.latest_gross_margin)}</span></dd></div>
         </>}
       </dl>
       {issue && !excluded && <p className="mb-4 text-[13px] text-muted">无法计算安全边际：{issue}</p>}

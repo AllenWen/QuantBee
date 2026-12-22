@@ -96,6 +96,66 @@ export interface CuratedCase extends Omit<CuratedIndexSummary, 'securities'> {
   valuations: CuratedSecurityValuation[];
 }
 
+export type MoatStatus = 'CREDIBLE' | 'CONTESTED' | 'WEAK' | 'INSUFFICIENT_EVIDENCE' | 'UNRESEARCHED';
+export type MoatTrend = 'WIDENING' | 'STABLE' | 'NARROWING' | 'UNCERTAIN';
+export type ValuationVerdict =
+  | 'ATTRACTIVE_MARGIN' | 'FAIR_TIGHT' | 'WATCH_EXPENSIVE'
+  | 'UNRELIABLE' | 'MOAT_UNCLEAR' | 'UNRESEARCHED';
+
+export interface MoatJudgement {
+  status: MoatStatus;
+  moat_trend: MoatTrend | null;
+  research_id: string | null;
+  decision_as_of: string | null;
+  summary: string;
+  why_customers_pay?: string | null;
+  mechanism_framework?: string | null;
+  competing_explanation?: string | null;
+  buffett_cash_test?: string | null;
+  counter_evidence: string;
+}
+
+export interface ScenarioBand {
+  equity_value_low: Metric;
+  equity_value_high: Metric;
+  owner_earnings: Metric;
+  conditions: string;
+}
+
+export interface ValuationSecurityJudgement {
+  ticker: string;
+  exchange: string;
+  market: string;
+  currency: string;
+  price: Metric;
+  price_date: string | null;
+  total_shares?: Metric;
+  valuation_market_cap?: Metric;
+  fx_rate?: Metric;
+  fx_date?: string | null;
+  weak_per_share?: [number, number] | null;
+  normal_per_share?: [number, number] | null;
+  strong_per_share?: [number, number] | null;
+  implied_owner_earnings_yield?: Metric;
+  verdict: ValuationVerdict;
+  implied_expectation_note: string;
+}
+
+export interface ValuationJudgement {
+  status: 'RELIABLE' | 'WIDE_RANGE' | 'UNRELIABLE' | 'INSUFFICIENT_EVIDENCE' | 'UNRESEARCHED';
+  research_id: string | null;
+  decision_as_of: string | null;
+  period?: string | null;
+  financial_currency?: string | null;
+  summary: string;
+  error_tolerance_note?: string | null;
+  key_drivers?: { name: string; link_to_moat: string; sensitivity: string }[];
+  weak_case?: ScenarioBand | null;
+  normal_case?: ScenarioBand | null;
+  strong_case?: ScenarioBand | null;
+  securities: ValuationSecurityJudgement[];
+}
+
 /** 索引里的发行主体条目：同一公司多个上市地点只出现一次。 */
 export interface IssuerEntry {
   issuer_id: string;
@@ -117,6 +177,9 @@ export interface IssuerEntry {
   excellence_counter: string | null;
   excellence_research_id: string | null;
   scan_status?: ScanStatus | null;
+  latest_gross_margin?: Metric;
+  moat_status?: MoatStatus | null;
+  valuation_verdict?: ValuationVerdict | null;
   curated?: CuratedIndexSummary | null;
   securities: Quote[];
 }
@@ -163,6 +226,7 @@ export interface FiscalYear {
   available_on: string;
   revenue?: Metric;
   net_income?: Metric;
+  deduct_net_income?: Metric;
   ocf?: Metric;
   capex?: Metric;
   ebit?: Metric;
@@ -170,7 +234,10 @@ export interface FiscalYear {
   net_cash?: Metric;
   buyback?: Metric;
   dividends_paid?: Metric;
+  gross_margin?: Metric;
   net_margin?: Metric;
+  roic?: Metric;
+  roe?: Metric;
   [key: string]: Metric | string | number | undefined;
 }
 
@@ -397,6 +464,8 @@ export interface PublicIssuer {
   one_sentence_thesis: string;
   curated?: CuratedCase | null;
   latest_scan?: LatestScan | null;
+  moat_judgement?: MoatJudgement | null;
+  valuation_judgement?: ValuationJudgement | null;
 }
 
 export type ScanStatus = 'SKIP' | 'INSUFFICIENT_DATA' | 'TO_DEEP_DIVE' | 'PENDING_REVIEW' | 'REVIEWED';

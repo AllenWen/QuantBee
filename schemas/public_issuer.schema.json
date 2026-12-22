@@ -243,6 +243,18 @@
           "reviews": {
             "type": "array"
           },
+          "moat_assessment": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "valuation_range": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "review_state": {
             "description": "UNREVIEWED / NEEDS_WORK / APPROVED / DISPUTED，只统计内容哈希仍然有效的复核",
             "enum": [
@@ -720,6 +732,88 @@
               "locator": { "type": "string" },
               "disclosed_on": { "type": "string" },
               "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "moat_judgement": {
+      "type": ["object", "null"],
+      "description": "护城河独立判断（已通过独立复核的研究，与估值判断分开展示、绝不合并打分）",
+      "additionalProperties": false,
+      "required": ["status", "moat_trend", "research_id", "decision_as_of", "summary", "counter_evidence"],
+      "properties": {
+        "status": {
+          "enum": ["CREDIBLE", "CONTESTED", "WEAK", "INSUFFICIENT_EVIDENCE", "UNRESEARCHED"]
+        },
+        "moat_trend": {
+          "type": ["string", "null"],
+          "enum": ["WIDENING", "STABLE", "NARROWING", "UNCERTAIN", null]
+        },
+        "research_id": { "type": ["string", "null"] },
+        "decision_as_of": { "type": ["string", "null"] },
+        "summary": { "type": "string" },
+        "why_customers_pay": { "type": ["string", "null"] },
+        "mechanism_framework": { "type": ["string", "null"] },
+        "competing_explanation": { "type": ["string", "null"] },
+        "buffett_cash_test": { "type": ["string", "null"] },
+        "counter_evidence": { "type": "string" }
+      }
+    },
+    "valuation_judgement": {
+      "type": ["object", "null"],
+      "description": "估值与现价独立判断（含情景区间、现价反推及按证券拆分的犯错空间）",
+      "additionalProperties": false,
+      "required": ["status", "research_id", "decision_as_of", "summary", "securities"],
+      "properties": {
+        "status": {
+          "enum": ["RELIABLE", "WIDE_RANGE", "UNRELIABLE", "INSUFFICIENT_EVIDENCE", "UNRESEARCHED"]
+        },
+        "research_id": { "type": ["string", "null"] },
+        "decision_as_of": { "type": ["string", "null"] },
+        "period": { "type": ["string", "null"] },
+        "financial_currency": { "type": ["string", "null"] },
+        "summary": { "type": "string" },
+        "error_tolerance_note": { "type": ["string", "null"] },
+        "key_drivers": { "type": "array" },
+        "weak_case": { "type": ["object", "null"] },
+        "normal_case": { "type": ["object", "null"] },
+        "strong_case": { "type": ["object", "null"] },
+        "securities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ticker", "exchange", "market", "currency", "price", "price_date",
+              "verdict", "implied_expectation_note"
+            ],
+            "properties": {
+              "ticker": { "type": "string" },
+              "exchange": { "type": "string" },
+              "market": { "type": "string" },
+              "currency": { "type": "string" },
+              "price": { "type": ["number", "null"] },
+              "price_date": { "type": ["string", "null"] },
+              "total_shares": { "type": ["number", "null"] },
+              "valuation_market_cap": { "type": ["number", "null"] },
+              "fx_rate": { "type": ["number", "null"] },
+              "fx_date": { "type": ["string", "null"] },
+              "weak_per_share": { "type": ["array", "null"] },
+              "normal_per_share": { "type": ["array", "null"] },
+              "strong_per_share": { "type": ["array", "null"] },
+              "implied_owner_earnings_yield": { "type": ["number", "null"] },
+              "verdict": {
+                "enum": [
+                  "ATTRACTIVE_MARGIN",
+                  "FAIR_TIGHT",
+                  "WATCH_EXPENSIVE",
+                  "UNRELIABLE",
+                  "MOAT_UNCLEAR",
+                  "UNRESEARCHED"
+                ]
+              },
+              "implied_expectation_note": { "type": "string" }
             }
           }
         }

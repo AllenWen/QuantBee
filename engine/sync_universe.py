@@ -1068,7 +1068,13 @@ def fetch_a_bulk_financials(universe: dict[str, dict], *, refresh: bool = False)
             balance = parts.get("RPT_DMSK_FN_BALANCE") or {}
             if not inc or not cash:
                 continue
-            revenue = _to_float(inc.get("TOTAL_OPERATE_INCOME"))
+            revenue = _to_float(inc.get("OPERATE_INCOME")) or _to_float(inc.get("TOTAL_OPERATE_INCOME"))
+            operate_cost = _to_float(inc.get("OPERATE_COST"))
+            gross_margin = (
+                round((revenue - operate_cost) / revenue, 6)
+                if (revenue and revenue > 0 and operate_cost is not None)
+                else None
+            )
             ni = _to_float(inc.get("PARENT_NETPROFIT"))
             pbt = _to_float(inc.get("TOTAL_PROFIT"))
             finance_exp = _to_float(inc.get("FINANCE_EXPENSE"))
@@ -1099,6 +1105,7 @@ def fetch_a_bulk_financials(universe: dict[str, dict], *, refresh: bool = False)
                 "ebit": ebit, "tax_rate": round(tax_rate, 6) if tax_rate is not None else None,
                 "ocf": ocf, "capex": capex, "da": None, "working_capital": wc,
                 "invested_capital": ic, "equity": equity, "net_cash": net_cash,
+                "gross_margin": gross_margin,
                 "net_margin": ni / revenue if ni is not None and revenue else None,
                 "roe": roe / 100.0 if roe is not None else None,
             })
@@ -1161,6 +1168,12 @@ def fetch_hk_bulk_financials(universe: dict[str, dict], *, refresh: bool = False
         roic, roe = _to_float(item.get("ROIC_YEARLY")), _to_float(item.get("ROE_AVG"))
         tax = _to_float(item.get("TAX_EBT"))
         revenue, ni = _to_float(item.get("OPERATE_INCOME")), _to_float(item.get("HOLDER_PROFIT"))
+        gm_ratio = _to_float(item.get("GROSS_PROFIT_RATIO"))
+        gp = _to_float(item.get("GROSS_PROFIT"))
+        gross_margin = (
+            round(gm_ratio / 100.0, 6) if gm_ratio is not None
+            else (round(gp / revenue, 6) if gp is not None and revenue and revenue > 0 else None)
+        )
         grouped.setdefault(ticker, []).append({
             "year": int(period[:4]), "period_end": period,
             "revenue": revenue, "net_income": ni,
@@ -1171,6 +1184,7 @@ def fetch_hk_bulk_financials(universe: dict[str, dict], *, refresh: bool = False
             "capex": None, "da": None,
             "working_capital": None, "invested_capital": None,
             "equity": _to_float(item.get("TOTAL_PARENT_EQUITY")), "net_cash": net_cash,
+            "gross_margin": gross_margin,
             "net_margin": ni / revenue if ni is not None and revenue else None,
             "roic": roic / 100.0 if roic is not None else None,
             "roe": roe / 100.0 if roe is not None else None,

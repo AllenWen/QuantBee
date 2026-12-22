@@ -913,3 +913,105 @@ def test_p1_curated_cases_published_as_separate_layer_with_ah_currency_separatio
     gwm_idx = next(c for c in idx["companies"] if c["issuer_id"] == "601633-sh")
     assert gwm_idx["curated"]["is_cautionary"] is True
     assert gwm_idx["quality_gate"]["status"] == "FAIL"
+
+
+def test_moat_and_valuation_judgements_separate_and_per_security_ah(world):
+    from tests.test_records import durability_claims
+    write(world / "securities" / "00001.HK.json", {
+        "issuer_id": "alpha", "ticker": "00001.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "OTHER",
+    })
+    write(world / "prices" / "00001.HK" / "2026-12-18.json", {
+        "ticker": "00001.HK", "currency": "HKD", "price_date": "2026-12-18",
+        "price": 7.0, "shares_outstanding": 100.0, "total_shares": 100.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.1688, "fx_date": "2026-12-18", "fx_source": "test_fx"},
+    })
+    write(world / "prices" / "000001.SZ" / "2026-12-18.json", {
+        "ticker": "000001.SZ", "currency": "CNY", "price_date": "2026-12-18",
+        "price": 15.0, "shares_outstanding": 100.0, "total_shares": 100.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    report = draft(
+        world, lens="BOTH",
+        values={"ocf": 140.0, "capex": 20.0},
+        claims=durability_claims(),
+        conclusions={
+            "DURABILITY": {"status": "SUPPORTED", "text": "经复核确认客户留存高且现金流充沛。"},
+            "VALUATION": {"status": "SUPPORTED", "text": "常态估值区间 1000–1300 元，存在显着 A/H 价差。"},
+        },
+    )
+    report["moat_assessment"] = {
+        "credibility": "CREDIBLE",
+        "moat_trend": "STABLE",
+        "why_customers_pay": "认证壁垒与停机损失极高，客户不因小幅折价切换。",
+        "mechanism_framework": "工业品认证壁垒与非对称停机成本。",
+        "competing_explanation": "已排除单纯周期顺风解释，下行期仍保持高回款。",
+        "buffett_cash_test": "不依赖补贴和扩产即可稳定留下自由现金流。",
+        "summary": "工业耗材认证壁垒支撑长期高回款；最强反证为下游大客户自建产能。",
+    }
+    report["valuation_range"] = {
+        "reliability": "RELIABLE",
+        "key_drivers": [
+            {"name": "客户续约率", "link_to_moat": "直接由认证停机成本锁定", "sensitivity": "高"},
+        ],
+        "weak_case": {"equity_value_low": 750.0, "equity_value_high": 900.0, "owner_earnings": 90.0, "conditions": "下游需求偏弱"},
+        "normal_case": {"equity_value_low": 1000.0, "equity_value_high": 1300.0, "owner_earnings": 120.0, "conditions": "维持常态盈利与资本开支"},
+        "strong_case": {"equity_value_low": 1400.0, "equity_value_high": 1600.0, "owner_earnings": 145.0, "conditions": "出海放量且毛利率扩张"},
+        "error_tolerance_note": "750 元以下市值可承受偏弱情景假设落空。",
+        "summary": "常态估值区间 1,000–1,300 元。",
+    }
+    records.submit(world, "report", report, "agent-a")
+    records.submit(world, "review", review_for(world, report), "agent-b")
+    assert run(world) == 0
+
+    pub = load(world / "public" / "companies" / "alpha.json")
+    assert pub["moat_judgement"]["status"] == "CREDIBLE"
+    assert pub["valuation_judgement"]["status"] == "RELIABLE"
+    by_t = {row["ticker"]: row for row in pub["valuation_judgement"]["securities"]}
+    assert by_t["00001.HK"]["verdict"] == "ATTRACTIVE_MARGIN"
+    assert by_t["000001.SZ"]["verdict"] == "WATCH_EXPENSIVE"
+    assert "生意好，但价格已经押注了好结局" in by_t["000001.SZ"]["implied_expectation_note"]
+
+
+def test_verified_moat_with_unreliable_valuation_stays_separate(world):
+    from tests.test_records import durability_claims
+    report = draft(
+        world, lens="BOTH",
+        values={"ocf": 140.0, "capex": 20.0},
+        claims=durability_claims(),
+        conclusions={
+            "DURABILITY": {"status": "SUPPORTED", "text": "护城河可信。"},
+            "VALUATION": {"status": "INSUFFICIENT_EVIDENCE", "text": "商业模式转型期区间过宽，目前无法可靠估值。"},
+        },
+    )
+    report["moat_assessment"] = {
+        "credibility": "CREDIBLE",
+        "moat_trend": "STABLE",
+        "why_customers_pay": "习惯与渠道便利持续锁定终端复购。",
+        "mechanism_framework": "高频日用消费品习惯与终端密度。",
+        "competing_explanation": "已核对提价后销量未出现持续滑坡。",
+        "buffett_cash_test": "无需额外补贴即可持续产出充沛现金流。",
+        "summary": "护城河可信但估值区间过宽。",
+    }
+    report["valuation_range"] = {
+        "reliability": "UNRELIABLE",
+        "key_drivers": [
+            {"name": "新业务资本开支", "link_to_moat": "决定扩张期现金留存", "sensitivity": "极高"},
+        ],
+        "weak_case": {"equity_value_low": None, "equity_value_high": None, "owner_earnings": None, "conditions": "区间过宽无法锚定"},
+        "normal_case": {"equity_value_low": None, "equity_value_high": None, "owner_earnings": None, "conditions": "目前无法可靠估值"},
+        "strong_case": {"equity_value_low": None, "equity_value_high": None, "owner_earnings": None, "conditions": "区间过宽无法锚定"},
+        "error_tolerance_note": "区间跨度过大，不输出安全边际百分比。",
+        "summary": "护城河已查实，但因关键再投资周期不确定，目前无法可靠估值。",
+    }
+    records.submit(world, "report", report, "agent-a")
+    records.submit(world, "review", review_for(world, report), "agent-b")
+    assert run(world) == 0
+
+    pub = load(world / "public" / "companies" / "alpha.json")
+    assert pub["moat_judgement"]["status"] == "CREDIBLE"
+    assert pub["valuation_judgement"]["status"] == "UNRELIABLE"
+    assert pub["valuation_judgement"]["securities"][0]["verdict"] == "UNRELIABLE"
+    assert "目前无法可靠估值" in pub["valuation_judgement"]["securities"][0]["implied_expectation_note"]
+

@@ -81,7 +81,7 @@ function Card({ item }: { item: Entry }) {
     <article className="panel p-5" aria-label={`${item.name} 证据状态`}>
       <div className="flex items-center gap-3">
         <Mark company={item} />
-        <div className="min-w-0">
+        <div className="min-w-0 grow">
           <h3 className="text-lg"><a className="hover:underline" href={companyUrl(item.ticker)}>{item.name}</a></h3>
           <div className="mt-0.5 truncate text-xs text-muted">{item.ticker} · {item.sector}</div>
         </div>

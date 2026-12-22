@@ -11,6 +11,15 @@ import { amount, companyUrl, lenses, number, percent, tone } from '@/lib/format'
 import { AsOf, Empty, LoadError, Loading, Mark, ResearchStatus } from '@/components/Common';
 import type { IssuerEntry, MarketIndex, PublicScans, PublicTask, PublishedScanRecord } from '@/lib/types';
 
+const verdictOrder: Record<string, number> = {
+  ATTRACTIVE_MARGIN: 0,
+  FAIR_TIGHT: 1,
+  WATCH_EXPENSIVE: 2,
+  UNRELIABLE: 3,
+  MOAT_UNCLEAR: 4,
+  UNRESEARCHED: 5,
+};
+
 export default function QualitativeHomePage() {
   const indexState = useIndex();
   const tasksState = useTasks();
@@ -44,9 +53,16 @@ function Home({ index, tasks, scans }: { index: MarketIndex; tasks: PublicTask[]
   const cautionaryCases = curatedIssuers.filter(c => c.curated?.is_cautionary);
   const benchmarkCases = curatedIssuers.filter(c => !c.curated?.is_cautionary);
   const reviewedCompanies = useMemo(
-    () => index.companies.filter(c => c.research_status === 'RESEARCHED'),
+    () => index.companies
+      .filter(c => c.research_status === 'RESEARCHED')
+      .sort((a, b) =>
+        (verdictOrder[a.valuation_verdict ?? 'UNRESEARCHED'] ?? 9)
+        - (verdictOrder[b.valuation_verdict ?? 'UNRESEARCHED'] ?? 9)
+        || a.issuer_id.localeCompare(b.issuer_id)),
     [index],
   );
+  const credibleCount = reviewedCompanies.filter(c => c.moat_status === 'CREDIBLE').length;
+  const attractiveCount = reviewedCompanies.filter(c => c.valuation_verdict === 'ATTRACTIVE_MARGIN').length;
 
   return (
     <div className="space-y-8">
@@ -60,19 +76,19 @@ function Home({ index, tasks, scans }: { index: MarketIndex; tasks: PublicTask[]
           <div className="text-[#c5ccd5]"><AsOf date={as_of} /></div>
         </div>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#d2d8e2]">
-          从 A 到 Z 逐家翻查发行主体名册，寻找被忽略的好商业模式。首页优先展示值得点开的商业发现：
-          <strong className="text-white">已复核发现</strong>与<strong className="text-white">待核实线索</strong>严格分开；
-          略过理由与逐家翻查进度收拢在<Link href="/scans/" prefetch={false} className="underline text-[#ffcb44] mx-1">翻查记录</Link>，不占首页。
+          从 A 到 Z 逐家翻查发行主体名册，寻找被忽略的好商业模式。首页优先展示经独立复核的
+          <strong className="text-white">层 C 已确认研究</strong>，其下展示<strong className="text-white">待核实翻查线索</strong>；
+          略过理由与逐家进度收拢在<Link href="/scans/" prefetch={false} className="underline text-[#ffcb44] mx-1">翻查记录</Link>。
         </p>
 
         <dl className="mt-6 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-white/15 bg-white/5 px-4 py-3.5">
             <dt className="flex items-center gap-1.5 text-xs text-[#52d7b3]">
-              <FileCheck2 size={15} />层 C · 已复核发现（主结论）
+              <FileCheck2 size={15} />层 C · 已复核研究（主结论）
             </dt>
             <dd className="mt-1.5 text-2xl font-bold">{number(researchedCount, 0)} 家</dd>
             <p className="mt-1 text-xs text-[#bac4d1]">
-              开放任务 {number(counts.open_tasks ?? openTasks.length, 0)} 个 · 长期卓越候选 {number(candidateCount, 0)} 家
+              护城河可信 {number(credibleCount, 0)} 家 · 具犯错空间 {number(attractiveCount, 0)} 家 · 开放任务 {number(counts.open_tasks ?? openTasks.length, 0)} 个
             </p>
           </div>
           <div className="rounded-xl border border-white/15 bg-white/5 px-4 py-3.5">
@@ -88,9 +104,9 @@ function Home({ index, tasks, scans }: { index: MarketIndex; tasks: PublicTask[]
             <dt className="flex items-center gap-1.5 text-xs text-[#9fb1c9]">
               <ScanSearch size={15} />层 A · 数学初筛（二级入口）
             </dt>
-            <dd className="mt-1.5 text-2xl font-bold">{number(counts.deep_value_securities ?? 0, 0)} 只</dd>
+            <dd className="mt-1.5 text-2xl font-bold">{number(counts.good_business_deep_value_securities ?? 0, 0)} 只</dd>
             <p className="mt-1 text-xs text-[#bac4d1]">
-              仅供候选发现，非研究结论、非推荐
+              变好/走平深折好生意 · 全市场深折 {number(counts.deep_value_securities ?? 0, 0)} 只
             </p>
           </div>
         </dl>
@@ -102,44 +118,16 @@ function Home({ index, tasks, scans }: { index: MarketIndex; tasks: PublicTask[]
         </div>
       </section>
 
-      {/* 待核实新发现：A->Z 翻查线索（最值得点开） */}
-      <section className="space-y-4" aria-label="A 到 Z 翻查新发现">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <span className="badge bg-[#e6f7f2] text-[#0b6b53]">待核实线索 · 尚未独立复核 · 不构成已确认好生意</span>
-            <h2 className="mt-1.5 text-xl font-bold text-ink">
-              值得点开的商业发现（A→Z 翻查线索 {number(discoveries.length, 0)} 家）
-            </h2>
-            <p className="mt-0.5 text-[13px] text-muted">
-              每一条线索都先回答三件事：为什么容易被忽略、靠什么持续赚钱、最可能看错什么。点进公司页可查原文定位。
-            </p>
-          </div>
-          <Link href="/scans/" prefetch={false} className="text-link text-sm">
-            全部翻查记录与略过台账 <ArrowRight size={15} />
-          </Link>
-        </div>
-
-        {discoveries.length === 0 ? (
-          <div className="panel p-5">
-            <Empty title="本轮暂未发现值得深挖的线索">
-              <Link href="/scans/" prefetch={false} className="btn">查看翻查台账与断点</Link>
-            </Empty>
-          </div>
-        ) : (
-          <div className="grid gap-4 md:grid-cols-3">
-            {discoveries.map(item => <DiscoveryCard key={item.issuer_id} item={item} />)}
-          </div>
-        )}
-      </section>
-
-      {/* 层 C：已复核发现与开放任务 */}
+      {/* 层 C：已复核发现与开放任务（首页首位） */}
       <section className="space-y-4" aria-label="层 C 已复核发现与开放任务">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span className="badge bg-gain-soft text-gain">层 C · 已复核发现（主结论层）</span>
-            <h2 className="mt-1.5 text-xl font-bold text-ink">已复核研究与开放研究任务</h2>
+            <span className="badge bg-gain-soft text-gain">层 C · 已复核研究（主结论层）</span>
+            <h2 className="mt-1.5 text-xl font-bold text-ink">
+              已复核公司判断（{number(reviewedCompanies.length, 0)} 家 · 护城河与现价严格分列）
+            </h2>
             <p className="mt-0.5 text-[13px] text-muted">
-              只有挂接一手披露原文 SHA-256 并经另一名审阅 Agent 独立复核（APPROVE）的报告，才可标为已确认发现。
+              只有挂接一手披露原文 SHA-256 并经另一名审阅 Agent 独立复核（APPROVE）的报告，才可标为已确认发现；好生意与是否便宜分开判断。
             </p>
           </div>
           <div className="flex flex-wrap gap-3 text-sm">
@@ -147,7 +135,7 @@ function Home({ index, tasks, scans }: { index: MarketIndex; tasks: PublicTask[]
               <Gem size={15} />长期卓越候选 ({number(candidateCount, 0)})
             </Link>
             <Link href="/tasks/" prefetch={false} className="text-link">
-              <ClipboardList size={15} />全部研究任务 ({number(tasks.length || (counts.open_tasks ?? 0), 0)})
+              <ClipboardList size={15} />全部研究任务 ({number(tasks.length || ((counts.open_tasks ?? 0) + (counts.completed_tasks ?? 0)), 0)})
             </Link>
           </div>
         </div>
@@ -162,7 +150,7 @@ function Home({ index, tasks, scans }: { index: MarketIndex; tasks: PublicTask[]
                 </p>
                 <p className="text-sm leading-relaxed text-secondary">
                   仓库内现有 {number(index.rejected.length, 0)} 份被拒草稿（缺本地归档 SHA-256 原文），
-                  {number(disputedCount, 0)} 家存在未解决实质分歧。上方翻查线索在完成独立复核前，绝不标成已确认好生意。
+                  {number(disputedCount, 0)} 家存在未解决实质分歧。下方翻查线索在完成独立复核前，绝不标成已确认好生意。
                 </p>
               </div>
               <Link href="/tasks/" prefetch={false} className="btn shrink-0">
@@ -172,18 +160,67 @@ function Home({ index, tasks, scans }: { index: MarketIndex; tasks: PublicTask[]
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
-            {reviewedCompanies.map(c => (
-              <article key={c.issuer_id} className="panel p-5">
-                <div className="flex items-center gap-3">
-                  <Mark company={{ name: c.name, ticker: c.securities[0].ticker }} />
-                  <div className="min-w-0">
-                    <h3 className="font-bold"><Link href={companyUrl(c.securities[0].ticker)} className="hover:underline">{c.name}</Link></h3>
-                    <ResearchStatus status={c.research_status} />
+            {reviewedCompanies.map(c => {
+              const moatCls = c.moat_status === 'CREDIBLE' ? 'bg-gain-soft text-gain'
+                : c.moat_status === 'WEAK' || c.moat_status === 'CONTESTED' ? 'bg-[#fde8e9] text-loss'
+                : 'bg-[#fdf3dc] text-[#8b5b00]';
+              const valCls = c.valuation_verdict === 'ATTRACTIVE_MARGIN' ? 'bg-gain-soft text-gain'
+                : c.valuation_verdict === 'WATCH_EXPENSIVE' || c.valuation_verdict === 'UNRELIABLE' ? 'bg-[#fdf3dc] text-[#8b5b00]'
+                : c.valuation_verdict === 'MOAT_UNCLEAR' ? 'bg-[#fde8e9] text-loss'
+                : 'bg-[#eef2ff] text-[#35469c]';
+              const moatText: Record<string, string> = {
+                CREDIBLE: '护城河可信', CONTESTED: '有分歧', WEAK: '护城河偏弱',
+                INSUFFICIENT_EVIDENCE: '证据不足', UNRESEARCHED: '尚未深挖',
+              };
+              const valText: Record<string, string> = {
+                ATTRACTIVE_MARGIN: '具犯错空间', FAIR_TIGHT: '常态区间',
+                WATCH_EXPENSIVE: '好生意但太贵·观察', UNRELIABLE: '目前无法可靠估值',
+                MOAT_UNCLEAR: '护城河未清·不作发现', UNRESEARCHED: '尚未估值',
+              };
+              return (
+                <article key={c.issuer_id} className="panel flex flex-col justify-between p-5">
+                  <div>
+                    <div className="flex items-start gap-3">
+                      <Mark company={{ name: c.name, ticker: c.securities[0].ticker }} />
+                      <div className="min-w-0 grow">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h3 className="text-base font-bold">
+                            <Link href={companyUrl(c.securities[0].ticker)} prefetch={false} className="hover:underline">
+                              {c.name}
+                            </Link>
+                          </h3>
+                          <span className="text-xs text-muted">{c.sector} · 毛利率 {percent(c.latest_gross_margin)}</span>
+                        </div>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                          <ResearchStatus status={c.research_status} />
+                          {c.moat_status && <span className={`badge ${moatCls}`}>{moatText[c.moat_status] ?? c.moat_status}</span>}
+                          {c.valuation_verdict && <span className={`badge ${valCls}`}>{valText[c.valuation_verdict] ?? c.valuation_verdict}</span>}
+                        </div>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-secondary">{c.one_sentence_thesis}</p>
+                    {c.kill_switch && <p className="mt-2 text-xs leading-relaxed text-loss">最强反证：{c.kill_switch}</p>}
                   </div>
-                </div>
-                <p className="mt-3 text-sm text-secondary">{c.one_sentence_thesis}</p>
-              </article>
-            ))}
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs">
+                    <div className="flex flex-wrap gap-3 text-muted">
+                      {c.securities.map(s => (
+                        <Link key={s.ticker} href={companyUrl(s.ticker)} prefetch={false} className="hover:text-ink hover:underline">
+                          <strong className="text-ink">{s.ticker}</strong> {number(s.price)} {s.currency}
+                          {s.research_margin_of_safety != null && (
+                            <span className={`ml-1 font-semibold ${tone(s.research_margin_of_safety)}`}>
+                              ({percent(s.research_margin_of_safety, true)})
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                    <Link href={companyUrl(c.securities[0].ticker)} prefetch={false} className="text-link">
+                      完整研究 <ArrowRight size={13} />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
 
@@ -205,6 +242,36 @@ function Home({ index, tasks, scans }: { index: MarketIndex; tasks: PublicTask[]
         )}
       </section>
 
+      {/* 待核实新发现：A->Z 翻查线索（精选前 6 家，全部见 /scans/） */}
+      <section className="space-y-4" aria-label="A 到 Z 翻查新发现">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="badge bg-[#e6f7f2] text-[#0b6b53]">待核实线索 · 尚未独立复核 · 不构成已确认好生意</span>
+            <h2 className="mt-1.5 text-xl font-bold text-ink">
+              A→Z 待深挖商业线索（共 {number(discoveries.length, 0)} 家 · 首页精选 {number(Math.min(6, discoveries.length), 0)} 家）
+            </h2>
+            <p className="mt-0.5 text-[13px] text-muted">
+              每一条线索都先回答三件事：为什么容易被忽略、靠什么持续赚钱、最可能看错什么。点进公司页可查原文定位。
+            </p>
+          </div>
+          <Link href="/scans/?status=TO_DEEP_DIVE" prefetch={false} className="text-link text-sm">
+            查看全部 {number(discoveries.length, 0)} 家待深挖线索 <ArrowRight size={15} />
+          </Link>
+        </div>
+
+        {discoveries.length === 0 ? (
+          <div className="panel p-5">
+            <Empty title="本轮暂未发现值得深挖的线索">
+              <Link href="/scans/" prefetch={false} className="btn">查看翻查台账与断点</Link>
+            </Empty>
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-3">
+            {discoveries.slice(0, 6).map(item => <DiscoveryCard key={item.issuer_id} item={item} />)}
+          </div>
+        )}
+      </section>
+
       {/* 层 B：人工定性深度案例 */}
       <section className="space-y-4" aria-label="层 B 人工假设深度案例">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -218,7 +285,7 @@ function Home({ index, tasks, scans }: { index: MarketIndex; tasks: PublicTask[]
             </p>
           </div>
           <Link href="/cases/" prefetch={false} className="text-link text-sm">
-            浏览全部 16 家案例 <ArrowRight size={15} />
+            浏览全部 {number(curatedIssuers.length, 0)} 家案例 <ArrowRight size={15} />
           </Link>
         </div>
 

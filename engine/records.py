@@ -488,6 +488,18 @@ def audit_report(s: Snapshot, report: dict) -> None:
                     f"相反事实，缺少反方或正方事实的类别：{missing}；"
                     "数据不足时应给出 INSUFFICIENT_EVIDENCE 并写明缺口")
 
+    if report.get('moat_assessment') is not None:
+        require(lens in ('DURABILITY', 'BOTH'),
+                f"{report['research_id']}: 非 DURABILITY/BOTH 研究不得填写 moat_assessment")
+    if vr := report.get('valuation_range'):
+        require(lens in ('VALUATION', 'BOTH'),
+                f"{report['research_id']}: 非 VALUATION/BOTH 研究不得填写 valuation_range")
+        for key in ('weak_case', 'normal_case', 'strong_case'):
+            band = vr.get(key)
+            if band and band.get('equity_value_low') is not None and band.get('equity_value_high') is not None:
+                require(band['equity_value_low'] <= band['equity_value_high'],
+                        f"{report['research_id']}: {key} 估值区间下限不得高于上限")
+
     row = None
     if lens in ('VALUATION', 'BOTH'):
         if not s.issuers[cid]['is_financial_or_reit']:

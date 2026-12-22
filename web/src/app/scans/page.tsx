@@ -1,7 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import {
   ArrowRight, BookmarkCheck, Compass, ExternalLink, FileSearch, Filter, Search, ShieldAlert,
 } from 'lucide-react';
@@ -19,14 +20,25 @@ export const scanStatusLabels: Record<ScanStatus, { label: string; badge: string
 };
 
 export default function ScansPage() {
+  return (
+    <Suspense fallback={<Loading label="正在读取 A→Z 翻查记录" />}>
+      <ScansPageInner />
+    </Suspense>
+  );
+}
+
+function ScansPageInner() {
+  const params = useSearchParams();
+  const initialStatus = params.get('status') ?? '';
+  const validInitial = initialStatus in scanStatusLabels ? initialStatus : '';
   const { data, error, retry } = useScans();
   if (error) return <LoadError retry={retry} />;
   if (!data) return <Loading label="正在读取 A→Z 翻查记录" />;
-  return <ScansView scans={data} />;
+  return <ScansView scans={data} initialStatus={validInitial} />;
 }
 
-function ScansView({ scans }: { scans: PublicScans }) {
-  const [status, setStatus] = useState<string>('');
+function ScansView({ scans, initialStatus }: { scans: PublicScans; initialStatus: string }) {
+  const [status, setStatus] = useState<string>(initialStatus);
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const pageSize = 25;
