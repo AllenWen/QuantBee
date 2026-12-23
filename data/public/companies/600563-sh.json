@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600563-sh",
+            "name": "法拉电子",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600563.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600563-sh",
+            "name": "法拉电子",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600563.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600563.SH",
+        "total_shares": 225000000,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 998996662.85,
       "ebit": 1185158232.91,
       "equity": 4754966574.43,
+      "gross_margin": 0.385532,
       "invested_capital": 4161733254.4500003,
       "net_cash": 593233319.98,
       "net_income": 1024049476.14,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1023830576.68,
       "ebit": 1200681014.25,
       "equity": 5348290825.56,
+      "gross_margin": 0.333749,
       "invested_capital": 5021217279.280001,
       "net_cash": 327073546.28,
       "net_income": 1039196100.11,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1128326066.75,
       "ebit": 1375665144.93,
       "equity": 6030250862.95,
+      "gross_margin": 0.321196,
       "invested_capital": 5758753866.9,
       "net_cash": 271496996.05,
       "net_income": 1192180340.23,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600563-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "下游新能源车与光伏行业内卷引发的年度年降压价压力，以及聚丙烯基膜上游原材料价格波动。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-03-28",
+        "locator": "利润分配预案每10股派23元及财务报表 (2026-03-28披露), CNINFO PDF",
+        "title": "法拉电子 2025年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225040778.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/600563-sh.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (600563-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "依靠自研金属化镀膜与卷绕设备技术，为全球新能源整车、光伏逆变器与工业变频器供应长寿命高耐压薄膜电容，实现远超同行的22%净利率。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "全球薄膜电容器龙头，2025年营收53.3亿元、归母净利11.92亿元、净利率22.4%、ROE 21.5%、OCF 12.73亿元，拟每10股派23元(分红率43.4%)。",
+    "why_overlooked": "身处不起眼的被动电子元器件行业，但在新能源车电控与光伏/风电逆变器薄膜电容领域具备全球第一成本与一致性优势。"
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "法拉电子",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.221033,
       "average_roe": 0.221033,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.225429,
       "cumulative_deduct_net_income": 3151153306.28,
       "cumulative_fcf": 2248208720.11,
       "cumulative_net_income": 3255425916.48,
       "cumulative_ocf": 3655917696.01,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.211814,
+      "latest_returns": 0.2149,
       "ocf_to_net_income": 1.123023,
       "return_metric": "ROE",
       "window_years": 3
@@ -181,6 +275,39 @@
       "previous": 0.382495
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 114.64,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600563.SH",
+        "total_shares": 225000000.0,
+        "valuation_market_cap": 25794000000.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -198,6 +325,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 7007443123.94,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 31.1442,
         "margin_of_safety": -2.680943,
         "method": "ocf_minus_capex",
@@ -206,6 +334,9 @@
         "normalized_owner_earnings": 606235151.51,
         "owner_earnings": 606235151.51,
         "period": "FY2025",
+        "profit_anchor": 1128326066.75,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 606235151.51,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 728069687.55,
@@ -215,7 +346,9 @@
         "valuation_market_cap": 25794000000.0,
         "wc_delta": -121834536.04,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.067489,
           "reason": null,
           "wc_delta_to_ocf": 0.095734

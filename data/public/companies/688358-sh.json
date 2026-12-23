@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688358-sh",
+            "name": "祥生医疗",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688358.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688358-sh",
+            "name": "祥生医疗",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688358.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688358.SH",
+        "total_shares": 112125613,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 137213022.1,
       "ebit": 162194100.52,
       "equity": 1369068613.1,
+      "gross_margin": 0.580838,
       "invested_capital": 680295773.81,
       "net_cash": 688772839.29,
       "net_income": 146480687.41,
@@ -60,6 +111,7 @@
       "deduct_net_income": 127117573.54,
       "ebit": 156846222.87,
       "equity": 1420586554.05,
+      "gross_margin": 0.589539,
       "invested_capital": 434969892.12,
       "net_cash": 985616661.93,
       "net_income": 140505142.58,
@@ -80,6 +132,7 @@
       "deduct_net_income": 103042247.43,
       "ebit": 128647523.71,
       "equity": 1383488706.23,
+      "gross_margin": 0.590981,
       "invested_capital": 373890622.20000005,
       "net_cash": 1009598084.03,
       "net_income": 116499752.06,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688358-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/688358-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (688358-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0014",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（医疗器械，2025年营收4.36亿元、ROE 8.3%、净利率26.7%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "祥生医疗",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0979,
       "average_roe": 0.0979,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.264611,
       "cumulative_deduct_net_income": 367372843.07,
       "cumulative_fcf": 276489293.46,
       "cumulative_net_income": 403485582.05,
       "cumulative_ocf": 333759328.01,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.236439,
+      "latest_returns": 0.0829,
       "ocf_to_net_income": 0.82719,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +267,39 @@
       "previous": 0.441734
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 24.88,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688358.SH",
+        "total_shares": 112125613.0,
+        "valuation_market_cap": 2789685251.44,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +317,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 2304039773.59,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 20.5487,
         "margin_of_safety": -0.21078,
         "method": "ocf_minus_capex",
@@ -204,6 +326,9 @@
         "normalized_owner_earnings": 116499752.06,
         "owner_earnings": 116499752.06,
         "period": "FY2025",
+        "profit_anchor": 103042247.43,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 116499752.06,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 92761108.57,
@@ -213,7 +338,9 @@
         "valuation_market_cap": 2789685251.44,
         "wc_delta": 45367854.67,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.919901,
           "reason": null,
           "wc_delta_to_ocf": 0.423333

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000096-sz",
+            "name": "广聚能源",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000096.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000096-sz",
+            "name": "广聚能源",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000096.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000096.SZ",
+        "total_shares": 528000000,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 70059307.83,
       "ebit": 127268927.41,
       "equity": 2736168672.2,
+      "gross_margin": 0.073533,
       "invested_capital": 1741107547.8799996,
       "net_cash": 995061124.32,
       "net_income": 88145803.49,
@@ -60,6 +111,7 @@
       "deduct_net_income": 84603925.04,
       "ebit": 128221364.63,
       "equity": 2809887864.03,
+      "gross_margin": 0.090908,
       "invested_capital": 2018603154.2800002,
       "net_cash": 791284709.75,
       "net_income": 96956971.85,
@@ -80,6 +132,7 @@
       "deduct_net_income": 102284278.11,
       "ebit": 140424982.49,
       "equity": 2750255686.39,
+      "gross_margin": 0.1254,
       "invested_capital": 2248795200.72,
       "net_cash": 501460485.67,
       "net_income": 114791143.74,
@@ -94,23 +147,57 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000096-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/000096-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "广聚能源 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "区域成品油贸易及仓储，营收由 25.5 亿连降至 13.7 亿，三年 ROE 仅 3.3%–4.1%。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "广聚能源",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.036633,
       "average_roe": 0.036633,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.043576,
       "cumulative_deduct_net_income": 256947510.98,
       "cumulative_fcf": -87382874.92,
       "cumulative_net_income": 299893919.08,
@@ -119,6 +206,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.074863,
+      "latest_returns": 0.0414,
       "ocf_to_net_income": 0.322331,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -136,6 +225,13 @@
       "FY2025"
     ],
     "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.4%（要求 ≥ 5.0%）或最新年度 7.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.043576
+      },
       {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
@@ -160,7 +256,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 32.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -87,382,874.92 元 ≤ 0。；近三年平均 ROE = 3.7%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.4%（要求 ≥ 5.0%）或最新年度 7.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 32.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -87,382,874.92 元 ≤ 0。；近三年平均 ROE = 3.7%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -180,14 +276,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 32.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -87,382,874.92 元 ≤ 0。；近三年平均 ROE = 3.7%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.4%（要求 ≥ 5.0%）或最新年度 7.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 32.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -87,382,874.92 元 ≤ 0。；近三年平均 ROE = 3.7%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 6.7,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000096.SZ",
+        "total_shares": 528000000.0,
+        "valuation_market_cap": 3537600000.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -212,8 +341,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 32.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -87,382,874.92 元 ≤ 0。；近三年平均 ROE = 3.7%，低于 8%。",
-        "reason": "LOW_CASH_CONVERSION",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 4.4%（要求 ≥ 5.0%）或最新年度 7.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 32.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -87,382,874.92 元 ≤ 0。；近三年平均 ROE = 3.7%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 528059701.4925374,

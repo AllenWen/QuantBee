@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "605228-sh",
+            "name": "神通科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "605228.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "605228-sh",
+            "name": "神通科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "605228.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "605228.SH",
+        "total_shares": 479663319,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 53666191.39,
       "ebit": 57585600.94,
       "equity": 1579835877.03,
+      "gross_margin": 0.194126,
       "invested_capital": 497189144.6600001,
       "net_cash": 1082646732.37,
       "net_income": 54774183.65,
@@ -60,6 +111,7 @@
       "deduct_net_income": -36080168.72,
       "ebit": -29004339.8,
       "equity": 1493307034.83,
+      "gross_margin": 0.185259,
       "invested_capital": 702211059.54,
       "net_cash": 791095975.29,
       "net_income": -31979688.13,
@@ -80,6 +132,7 @@
       "deduct_net_income": 126531316.36,
       "ebit": 180267765.15,
       "equity": 1696732957.33,
+      "gross_margin": 0.231899,
       "invested_capital": 766041639.6199999,
       "net_cash": 930691317.71,
       "net_income": 132986884.78,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "605228-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/605228-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (605228-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（汽车零部件，2025年营收18.84亿元、扣非1.27亿元、OCF 3.99亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "神通科技",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0328,
       "average_roe": 0.0328,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.029346,
       "cumulative_deduct_net_income": 144117339.03,
       "cumulative_fcf": 220637981.63,
       "cumulative_net_income": 155781380.3,
       "cumulative_ocf": 920114185.94,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.067146,
+      "latest_returns": 0.083,
       "ocf_to_net_income": 5.906445,
       "return_metric": "ROE",
       "window_years": 3
@@ -129,6 +217,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.9%（要求 ≥ 5.0%）或最新年度 6.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.029346
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 3.3%，低于 8%。",
@@ -138,7 +233,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 3.3%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 2.9%（要求 ≥ 5.0%）或最新年度 6.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 3.3%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -158,14 +253,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年平均 ROE = 3.3%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 2.9%（要求 ≥ 5.0%）或最新年度 6.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 3.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 10.17,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "605228.SH",
+        "total_shares": 479663319.0,
+        "valuation_market_cap": 4878175954.23,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -190,8 +318,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年平均 ROE = 3.3%，低于 8%。",
-        "reason": "LOW_AVERAGE_RETURNS",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 2.9%（要求 ≥ 5.0%）或最新年度 6.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 3.3%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 479646017.69911504,

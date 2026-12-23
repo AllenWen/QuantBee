@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601019-sh",
+            "name": "山东出版",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601019.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601019-sh",
+            "name": "山东出版",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601019.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "601019.SH",
+        "total_shares": 2086900000,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1574324082.61,
       "ebit": 2097581162.69,
       "equity": 14862503102.39,
+      "gross_margin": 0.371111,
       "invested_capital": 7991768448.549999,
       "net_cash": 6870734653.84,
       "net_income": 2375839127.88,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1418280697.55,
       "ebit": 1542789839.25,
       "equity": 14926763852.63,
+      "gross_margin": 0.372039,
       "invested_capital": 8880110683.15,
       "net_cash": 6046653169.48,
       "net_income": 1270019388.82,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1074338773.12,
       "ebit": 1172617520.54,
       "equity": 15374997126.39,
+      "gross_margin": 0.364976,
       "invested_capital": 9074003252.32,
       "net_cash": 6300993874.07,
       "net_income": 1173941035.16,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "601019-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/601019-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (601019-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（出版，2025年营收111.80亿元、ROE 7.8%、净利率10.5%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "山东出版",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.109967,
       "average_roe": 0.109967,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.116021,
       "cumulative_deduct_net_income": 4066943553.28,
       "cumulative_fcf": 3830871858.34,
       "cumulative_net_income": 4819799551.86,
       "cumulative_ocf": 4884757124.02,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.096096,
+      "latest_returns": 0.0775,
       "ocf_to_net_income": 1.013477,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +268,39 @@
       "previous": 0.054507
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 7.21,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "601019.SH",
+        "total_shares": 2086900000.0,
+        "valuation_market_cap": 15046549000.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +318,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 21182030645.63,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 10.15,
         "margin_of_safety": 0.289655,
         "method": "ocf_minus_capex",
@@ -205,6 +327,9 @@
         "normalized_owner_earnings": 1339293309.44,
         "owner_earnings": 1339293309.44,
         "period": "FY2025",
+        "profit_anchor": 1074338773.12,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 1339293309.44,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1365758615.87,
@@ -214,7 +339,9 @@
         "valuation_market_cap": 15046549000.0,
         "wc_delta": -26465306.43,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.363508,
           "reason": null,
           "wc_delta_to_ocf": 0.016534

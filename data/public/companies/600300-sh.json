@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600300-sh",
+            "name": "维维股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600300.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600300-sh",
+            "name": "维维股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600300.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600300.SH",
+        "total_shares": 1617142180,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 168011769.97,
       "ebit": 320437528.33000004,
       "equity": 3222734550.6,
+      "gross_margin": 0.221991,
       "invested_capital": 2561356293.72,
       "net_cash": 661378256.88,
       "net_income": 209490367.71,
@@ -60,6 +111,7 @@
       "deduct_net_income": 334769873.05,
       "ebit": 553665450.88,
       "equity": 3544965162.82,
+      "gross_margin": 0.270079,
       "invested_capital": 2711217159.9700003,
       "net_cash": 833748002.85,
       "net_income": 411142986.1,
@@ -80,6 +132,7 @@
       "deduct_net_income": 308648146.69,
       "ebit": 433715889.93,
       "equity": 3673894989.3,
+      "gross_margin": 0.284351,
       "invested_capital": 2025190820.67,
       "net_cash": 1648704168.63,
       "net_income": 334542281.33,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600300-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/600300-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600300-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（饮料乳品，2025年营收33.49亿元、ROE 9.5%、净利率10.0%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "维维股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.095467,
       "average_roe": 0.095467,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.073494,
       "cumulative_deduct_net_income": 811429789.71,
       "cumulative_fcf": 1741143155.45,
       "cumulative_net_income": 955175635.14,
       "cumulative_ocf": 1854477344.56,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.092171,
+      "latest_returns": 0.0947,
       "ocf_to_net_income": 1.941504,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +267,39 @@
       "previous": 0.175133
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 3.1,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600300.SH",
+        "total_shares": 1617142180.0,
+        "valuation_market_cap": 5013140758.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -191,31 +312,37 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 12392552384.57,
+        "base_dcf": null,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 8602651233.96,
+        "conservative_dcf": null,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 5.3197,
-        "margin_of_safety": 0.417256,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": null,
+        "margin_of_safety": null,
         "method": "ocf_minus_capex",
         "net_cash": 1648704168.63,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 625855235.88,
-        "owner_earnings": 625855235.88,
+        "owner_earnings": 870770499.55,
         "period": "FY2025",
+        "profit_anchor": 308648146.69,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 385810183.36,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 870770499.55,
-        "reason": null,
-        "status": "OK",
+        "reason": "CASHFLOW_PROFIT_DIVERGENCE",
+        "status": "INSUFFICIENT_DATA",
         "total_shares": 1617142180.0,
-        "valuation_market_cap": 5013140758.0,
+        "valuation_market_cap": null,
         "wc_delta": -244915263.67,
         "wc_distortion": {
-          "distorted": false,
+          "cashflow_profit_diverged": true,
+          "distorted": true,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 2.668107,
-          "reason": null,
+          "reason": "CASHFLOW_PROFIT_DIVERGENCE",
           "wc_delta_to_ocf": 0.274386
         }
       },

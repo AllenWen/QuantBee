@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300517-sz",
   "issuer_name": "海波重科",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.007833,
       "average_roe": 0.007833,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.009112,
       "cumulative_deduct_net_income": 9736532.68,
       "cumulative_fcf": 302662479.47,
       "cumulative_net_income": 30832012.78,
       "cumulative_ocf": 308582921.34,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.017574,
+      "latest_returns": 0.0017,
       "ocf_to_net_income": 10.008523,
       "return_metric": "ROE",
       "window_years": 3
@@ -43,6 +46,20 @@
     ],
     "reasons": [
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -4,108,129.27 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -4108129.27
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 0.9%（要求 ≥ 5.0%）或最新年度 -1.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.017574
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 0.8%，低于 8%。",
@@ -52,7 +69,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 0.8%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -4,108,129.27 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 0.9%（要求 ≥ 5.0%）或最新年度 -1.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 0.8%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -62,6 +79,6 @@
   "ticker": "300517.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_AVERAGE_RETURNS",
+  "valuation_reason": "LATEST_DEDUCT_LOSS",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

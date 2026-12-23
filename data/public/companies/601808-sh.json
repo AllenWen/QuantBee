@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,87 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601808-sh",
+            "name": "中海油服",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02883.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601808-sh",
+            "name": "中海油服",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02883.HK"
+          }
+        },
+        "listing_shares": 1811124000.0,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "02883.HK",
+        "total_shares": 4771592000,
+        "trading_status": "TRADING"
+      },
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601808-sh",
+            "name": "中海油服",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601808.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601808-sh",
+            "name": "中海油服",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601808.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "601808.SH",
+        "total_shares": 4771592000,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +122,7 @@
       "deduct_net_income": 2897800000.0,
       "ebit": 5095675574.0,
       "equity": 42256106393.0,
+      "gross_margin": 0.158811,
       "invested_capital": 35717029855.0,
       "net_cash": 6539076538.0,
       "net_income": 3013254837.0,
@@ -60,6 +143,7 @@
       "deduct_net_income": 3229000000.0,
       "ebit": 5291521944.0,
       "equity": 44424535904.0,
+      "gross_margin": 0.156918,
       "invested_capital": 38450406127.0,
       "net_cash": 5974129777.0,
       "net_income": 3136991876.0,
@@ -80,6 +164,7 @@
       "deduct_net_income": 3885763529.0,
       "ebit": 6109982153.0,
       "equity": 47151052140.0,
+      "gross_margin": 0.173866,
       "invested_capital": 39572919778.0,
       "net_cash": 7578132362.0,
       "net_income": 3841740965.0,
@@ -94,29 +179,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "601808-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/601808-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (601808-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（油服工程，2025年营收502.82亿元、ROE 8.5%、净利率7.6%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "中海油服",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.077833,
       "average_roe": 0.077833,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.070169,
       "cumulative_deduct_net_income": 10012563529.0,
       "cumulative_fcf": 14007358171.0,
       "cumulative_net_income": 9991987678.0,
       "cumulative_ocf": 35402465374.0,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.077279,
+      "latest_returns": 0.0854,
       "ocf_to_net_income": 3.543085,
       "return_metric": "ROE",
       "window_years": 3
@@ -146,6 +266,13 @@
   "sector": "油服工程",
   "securities": [
     {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "02883.HK",
+      "track": "OTHER"
+    },
+    {
       "currency": "CNY",
       "exchange": "SSE",
       "market": "A_SHARE",
@@ -158,7 +285,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -167,15 +294,71 @@
     "summary": "极速跳过：近三年平均 ROE = 7.8%，低于 8%。",
     "working_capital_to_revenue": null
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 7.26,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "02883.HK",
+        "total_shares": 4771592000.0,
+        "valuation_market_cap": 34641757920.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      },
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 13.03,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "601808.SH",
+        "total_shares": 4771592000.0,
+        "valuation_market_cap": 62173843760.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
-      "currency": "CNY",
-      "exchange": "SSE",
-      "fx": null,
-      "market": "A_SHARE",
-      "market_cap": 60790000000.0,
-      "price": 12.74,
-      "price_date": "2026-12-21",
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": {
+        "from_currency": "CNY",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "fx_source": "frankfurter.app (ECB)"
+      },
+      "market": "HK_CONNECT",
+      "market_cap": 13148760240.0,
+      "price": 7.26,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -194,7 +377,36 @@
         "reason": "LOW_AVERAGE_RETURNS",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 4771585557.299843,
+      "shares_outstanding": 1811124000.0,
+      "ticker": "02883.HK"
+    },
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 62173843760.0,
+      "price": 13.03,
+      "price_date": "2026-12-23",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年平均 ROE = 7.8%，低于 8%。",
+        "reason": "LOW_AVERAGE_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 4771592000.0,
       "ticker": "601808.SH"
     }
   ]

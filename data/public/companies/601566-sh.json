@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601566-sh",
+            "name": "九牧王",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601566.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601566-sh",
+            "name": "九牧王",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601566.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "601566.SH",
+        "total_shares": 574637150,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 241423700.0,
       "ebit": 253989978.89,
       "equity": 3884546128.46,
+      "gross_margin": 0.635645,
       "invested_capital": 2818463828.01,
       "net_cash": 1066082300.45,
       "net_income": 191238329.22,
@@ -60,6 +111,7 @@
       "deduct_net_income": 201061400.0,
       "ebit": 186694433.14999998,
       "equity": 3906244815.41,
+      "gross_margin": 0.649813,
       "invested_capital": 3140152037.37,
       "net_cash": 766092778.04,
       "net_income": 176205284.43,
@@ -80,6 +132,7 @@
       "deduct_net_income": 133363846.13,
       "ebit": 341691554.82,
       "equity": 4008346917.43,
+      "gross_margin": 0.655908,
       "invested_capital": 3680250744.62,
       "net_cash": 328096172.81,
       "net_income": 294436853.8,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "601566-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/601566-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (601566-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（服装家纺，2025年营收29.75亿元、ROE 7.4%、净利率9.9%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "九牧王",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.056167,
       "average_roe": 0.056167,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.062515,
       "cumulative_deduct_net_income": 575848946.13,
       "cumulative_fcf": 1122385955.25,
       "cumulative_net_income": 661880467.45,
       "cumulative_ocf": 1274667226.49,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.044827,
+      "latest_returns": 0.0737,
       "ocf_to_net_income": 1.925827,
       "return_metric": "ROE",
       "window_years": 3
@@ -158,7 +246,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -166,6 +254,39 @@
     "score": null,
     "summary": "极速跳过：近三年平均 ROE = 5.6%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 8.11,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "601566.SH",
+        "total_shares": 574637150.0,
+        "valuation_market_cap": 4660307286.5,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

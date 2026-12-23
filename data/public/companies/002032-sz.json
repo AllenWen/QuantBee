@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002032-sz",
+            "name": "苏泊尔",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002032.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002032-sz",
+            "name": "苏泊尔",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002032.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002032.SZ",
+        "total_shares": 797176772,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1994465695.85,
       "ebit": 2684718454.7,
       "equity": 6381833057.37,
+      "gross_margin": 0.252794,
       "invested_capital": 2833555614.93,
       "net_cash": 3548277442.44,
       "net_income": 2179798147.27,
@@ -60,6 +111,7 @@
       "deduct_net_income": 2064698793.08,
       "ebit": 2732357095.86,
       "equity": 6461527323.28,
+      "gross_margin": 0.246532,
       "invested_capital": 3981520004.5899997,
       "net_cash": 2480007318.69,
       "net_income": 2244444529.35,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1914413282.07,
       "ebit": 2587527158.14,
       "equity": 6318732884.85,
+      "gross_margin": 0.248668,
       "invested_capital": 4335587529.040001,
       "net_cash": 1983145355.81,
       "net_income": 2096720231.52,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002032-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "核心反证：对控股股东SEB集团关联销售达63亿-73亿元量级（约占营收三成），外销定价公允性与订单依赖度偏高，叠加国内小家电内卷压制净利。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-03",
+        "locator": "毕马威无保留审计意见与SEB关联交易披露 (2026-04-03披露), CNINFO PDF",
+        "title": "苏泊尔 2025年审计报告及业绩快报",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-03/1225077883.pdf"
+      },
+      {
+        "disclosed_on": "2026-10-23",
+        "locator": "data/financials/002032-sz.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (002032-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "国内依托“苏泊尔”品牌覆盖商超/电商明火炊具与刚需小家电，海外承接控股股东法国SEB集团稳定OEM外销订单。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "炊具与小家电双寡头，2025年营收227.72亿元、归母净利20.97亿元(-6.58%)、ROE 35.1%、ROIC 50.4%、OCF 26.46亿元。",
+    "why_overlooked": "国内厨房小家电需求平淡导致2025年利润微降，市场忽略其超35%ROE与50%ROIC的资本效率，且高比例现金分红已成常态。"
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "苏泊尔",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.356567,
       "average_roe": 0.356567,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.089824,
       "cumulative_deduct_net_income": 5973577771.0,
       "cumulative_fcf": 6717928662.6,
       "cumulative_net_income": 6520962908.14,
       "cumulative_ocf": 7264192784.08,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.08407,
+      "latest_returns": 0.3508,
       "ocf_to_net_income": 1.113975,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +274,39 @@
       "previous": 0.09338
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 55.27,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002032.SZ",
+        "total_shares": 797176772.0,
+        "valuation_market_cap": 44059960188.44,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +324,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 24321197223.48,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 30.5092,
         "margin_of_safety": -0.811587,
         "method": "ocf_minus_capex",
@@ -205,6 +333,9 @@
         "normalized_owner_earnings": 2010424668.09,
         "owner_earnings": 2010424668.09,
         "period": "FY2025",
+        "profit_anchor": 1914413282.07,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 2010424668.09,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 2445208971.68,
@@ -214,7 +345,9 @@
         "valuation_market_cap": 44059960188.44,
         "wc_delta": -434784303.59,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.261867,
           "reason": null,
           "wc_delta_to_ocf": 0.164331

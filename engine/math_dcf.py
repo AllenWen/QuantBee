@@ -61,6 +61,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 FORMULA_VERSION = "qb-dcf-v1"
+SCREEN_FORMULA_VERSION = "qb-dcf-v2"
 BUILD_FORMULA_VERSION = "qb-build-v1"
 TREND_METHOD = "qb-trend-v1"
 
@@ -73,19 +74,29 @@ WC_MATERIALITY = 0.02     # Δ(营运资本/营业收入) 的实质性阈值
 
 # 商业质量前置闸门：只做数学初筛，不含模型判断。
 # v1 为原始硬阈值；v2 在保留全部硬底线基础上，仅当高成长伴随稳定的 WC/Revenue 占比且 3 年 FCF>0 时，
-# 允许以比例化成长营运资金解释账面 OCF/NI < 70%。
+# 允许以比例化成长营运资金解释账面 OCF/NI < 70%；
+# v3 在 v2 基础上增加「最新年度扣非转亏」「近三年累计/最新年度扣非净利率过薄 (<5%/4%)」与
+# 「最新年度回报率过低 (<6%)」三道防周期塌陷护栏。
 QUALITY_METHOD_V1 = "qb-quality-gate-v1"
 QUALITY_METHOD_V2 = "qb-quality-gate-v2"
-QUALITY_METHOD = QUALITY_METHOD_V2
+QUALITY_METHOD_V3 = "qb-quality-gate-v3"
+QUALITY_METHOD = QUALITY_METHOD_V3
 QUALITY_WINDOW_YEARS = 3
 MIN_OCF_TO_NET_INCOME = 0.70
 MIN_AVERAGE_RETURNS = 0.08
+MIN_LATEST_RETURNS = 0.06
+MIN_CUMULATIVE_DEDUCT_MARGIN = 0.05
+MIN_LATEST_DEDUCT_MARGIN = 0.04
 MIN_GROWTH_WC_REVENUE_GROWTH = 0.20
 MAX_GROWTH_WC_INTENSITY_DRIFT = 0.05
 
-# 营运资金畸变归一化与防护阈值（初筛所有者收益防护）
+# 营运资金畸变归一化与防护阈值（初筛所有者收益防护 · qb-dcf-v2）
 WC_DISTORTION_OCF_TO_NI_RATIO = 2.0
 WC_DISTORTION_SHARE_OF_OCF = 0.30
+PROFIT_CAP_MULTIPLE = 1.25
+DIVERGENCE_OCF_TO_PROFIT_RATIO = 2.5
+DIVERGENCE_OE_TO_PROFIT_RATIO = 2.0
+NEG_WC_FLOAT_TO_PROFIT_RATIO = 1.0
 SPECIAL_INDUSTRY_KEYWORDS = (
     "银行", "保险", "证券", "券商", "信托", "期货", "多元金融", "资本市场服务",
     "货币金融服务", "房地产开发", "房地产", "REIT",
@@ -131,8 +142,10 @@ def normalize_owner_earnings(
     ocf: float,
     capex: float,
     net_income: float | None = None,
+    deduct_net_income: float | None = None,
     working_capital_current: float | None = None,
     working_capital_previous: float | None = None,
+    strict_profit_guard: bool = True,
 ) -> dict[str, Any]:
     """对 OCF − CapEx 做营运资金变动归一化与畸变防护，同时保留原始值与归一化依据。
 
@@ -142,12 +155,17 @@ def normalize_owner_earnings(
       全额扣减 ``wc_delta``（``raw + wc_delta``），剥离一次性浮存金。
     * 当 ``wc_delta >= 0``（营运资金净占用增加）：
       仅在 ``0 < raw < net_income`` 时回补至多不超过 ``net_income``，防止高现金流企业被反向虚增。
-    * 当 ``net_income > 0``、``ocf >= 2 × net_income`` 且 ``|wc_delta| >= 30% × ocf`` 时，
-      标记 ``wc_distorted = True``（``WORKING_CAPITAL_DISTORTED``），阻止初筛输出假性极高安全边际。
+    * 极端失真/背离防护（``wc_distorted = True``）：
+      1) ``net_income > 0``、``ocf >= 2 × net_income`` 且 ``|wc_delta| >= 30% × ocf``；
+      2) 负营运资本占款浮存风险：``wc_cur < 0``、``|wc_cur| >= 1.0 × profit_anchor`` 且 ``ocf >= 2.0 × profit_anchor``；
+      3) 现金流与利润严重背离：``ocf >= 2.5 × profit_anchor`` 且 ``raw >= 2.0 × profit_anchor``。
+    * 利润锚封顶（``qb-dcf-v2``）：``profit_anchor = min(net_income, deduct_net_income)``（两者均为正时），
+      初筛可分配所有者收益封顶于 ``1.25 × profit_anchor``，防止折旧或临时停建 CapEx 放大永续基数。
     """
     ocf_n = float(ocf)
     capex_n = float(capex)
     ni_n = _num(net_income)
+    dni_n = _num(deduct_net_income)
     wc_cur = _num(working_capital_current)
     wc_prev = _num(working_capital_previous)
     raw = owner_earnings_from_ocf(ocf_n, capex_n)
@@ -166,21 +184,59 @@ def normalize_owner_earnings(
         normalized = raw
         basis = "raw_ocf_minus_capex"
 
+    if ni_n is not None and ni_n > 0 and dni_n is not None and dni_n > 0:
+        profit_anchor: float | None = min(ni_n, dni_n)
+    elif ni_n is not None and ni_n > 0:
+        profit_anchor = ni_n
+    elif dni_n is not None and dni_n > 0:
+        profit_anchor = dni_n
+    else:
+        profit_anchor = None
+
+    norm_rounded = round(normalized, 2)
+    profit_cap_limit = round(PROFIT_CAP_MULTIPLE * profit_anchor, 2) if profit_anchor is not None else None
+    profit_capped = min(norm_rounded, profit_cap_limit) if profit_cap_limit is not None else norm_rounded
+    profit_cap_applied = bool(profit_cap_limit is not None and norm_rounded > profit_cap_limit)
+
     ocf_to_ni = (ocf_n / ni_n) if (ni_n is not None and ni_n > 0) else None
     wc_share_of_ocf = (abs(wc_delta) / ocf_n) if (wc_delta is not None and ocf_n > 0) else None
-    distorted = bool(
+    wc_delta_distorted = bool(
         ni_n is not None and ni_n > 0
         and ocf_n >= WC_DISTORTION_OCF_TO_NI_RATIO * ni_n
         and wc_delta is not None
         and abs(wc_delta) >= WC_DISTORTION_SHARE_OF_OCF * ocf_n
     )
+    negative_wc_float_risk = bool(
+        wc_cur is not None and wc_cur < 0
+        and profit_anchor is not None and profit_anchor > 0
+        and abs(wc_cur) >= NEG_WC_FLOAT_TO_PROFIT_RATIO * profit_anchor
+        and ocf_n >= WC_DISTORTION_OCF_TO_NI_RATIO * profit_anchor
+    )
+    cashflow_profit_diverged = bool(
+        profit_anchor is not None and profit_anchor > 0
+        and ocf_n >= DIVERGENCE_OCF_TO_PROFIT_RATIO * profit_anchor
+        and raw >= DIVERGENCE_OE_TO_PROFIT_RATIO * profit_anchor
+    )
+    distorted = wc_delta_distorted or (strict_profit_guard and (negative_wc_float_risk or cashflow_profit_diverged))
+    if wc_delta_distorted or (strict_profit_guard and negative_wc_float_risk):
+        distortion_reason: str | None = "WORKING_CAPITAL_DISTORTED"
+    elif strict_profit_guard and cashflow_profit_diverged:
+        distortion_reason = "CASHFLOW_PROFIT_DIVERGENCE"
+    else:
+        distortion_reason = None
+
     return {
         "raw_owner_earnings": round(raw, 2),
-        "normalized_owner_earnings": round(normalized, 2),
+        "normalized_owner_earnings": norm_rounded,
+        "profit_anchor": round(profit_anchor, 2) if profit_anchor is not None else None,
+        "profit_capped_owner_earnings": profit_capped,
+        "profit_cap_applied": profit_cap_applied,
         "wc_delta": round(wc_delta, 2) if wc_delta is not None else None,
         "normalization_basis": basis,
         "wc_distorted": distorted,
-        "wc_distortion_reason": "WORKING_CAPITAL_DISTORTED" if distorted else None,
+        "wc_distortion_reason": distortion_reason,
+        "negative_wc_float_risk": negative_wc_float_risk,
+        "cashflow_profit_diverged": cashflow_profit_diverged,
         "ocf_to_net_income": _round(ocf_to_ni),
         "wc_delta_to_ocf": _round(wc_share_of_ocf),
     }
@@ -308,7 +364,7 @@ def assess_business_quality(issuer: Mapping[str, Any], financials_doc: Mapping[s
     允许以按期初强度比例化的成长营运资金解释账面 OCF/NI < 70%（标为 GROWTH_WORKING_CAPITAL）；
     数据缺失或回款恶化时绝不放松。
     """
-    if method not in (QUALITY_METHOD_V1, QUALITY_METHOD_V2):
+    if method not in (QUALITY_METHOD_V1, QUALITY_METHOD_V2, QUALITY_METHOD_V3):
         raise ValueError(f"不支持的质量闸门版本: {method}")
     rows = sorted((financials_doc or {}).get("financials") or [], key=lambda r: r["period_end"])
     if as_of:
@@ -376,6 +432,26 @@ def assess_business_quality(issuer: Mapping[str, Any], financials_doc: Mapping[s
                 reasons.append({"code": "CUMULATIVE_DEDUCT_LOSS", "category": "survival_loss",
                                 "detail": f"近三年扣非累计 {sum(deduct_vals):,.2f} 元为负。",
                                 "value": round(sum(deduct_vals), 2)})
+            elif method == QUALITY_METHOD_V3 and deduct_vals[-1] <= 0:
+                reasons.append({"code": "LATEST_DEDUCT_LOSS", "category": "survival_loss",
+                                "detail": f"最新年度扣非净利润 {deduct_vals[-1]:,.2f} ≤ 0（核心主业转亏）。",
+                                "value": round(deduct_vals[-1], 2), "threshold": 0})
+            if method == QUALITY_METHOD_V3:
+                rev_vals = [_num(r.get("revenue")) for r in recent]
+                if all(v is not None and v > 0 for v in rev_vals):
+                    cum_margin = sum(deduct_vals) / sum(rev_vals)
+                    latest_margin = deduct_vals[-1] / rev_vals[-1]
+                    metrics["cumulative_deduct_margin"] = _round(cum_margin)
+                    metrics["latest_deduct_margin"] = _round(latest_margin)
+                    if cum_margin < MIN_CUMULATIVE_DEDUCT_MARGIN or latest_margin < MIN_LATEST_DEDUCT_MARGIN:
+                        reasons.append({
+                            "code": "THIN_CORE_MARGIN",
+                            "category": "profitability",
+                            "detail": (f"近三年累计扣非净利率 {cum_margin:.1%}（要求 ≥ 5.0%）或最新年度 "
+                                       f"{latest_margin:.1%}（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。"),
+                            "value": _round(min(cum_margin, latest_margin)),
+                            "threshold": MIN_LATEST_DEDUCT_MARGIN,
+                        })
 
         if not any("现金流序列" in gap or "资本开支序列" in gap for gap in gaps):
             ocf_sum, fcf_sum = sum(ocf_vals), sum(v - c for v, c in zip(ocf_vals, capex_vals))
@@ -386,10 +462,10 @@ def assess_business_quality(issuer: Mapping[str, Any], financials_doc: Mapping[s
                 metrics["ocf_to_net_income"] = _round(ratio)
                 if ratio >= MIN_OCF_TO_NET_INCOME:
                     metrics["cash_conversion_basis"] = "raw_ocf"
-                    if method == QUALITY_METHOD_V2:
+                    if method in (QUALITY_METHOD_V2, QUALITY_METHOD_V3):
                         metrics["growth_wc_status"] = "NOT_NEEDED"
                 else:
-                    if method == QUALITY_METHOD_V2:
+                    if method in (QUALITY_METHOD_V2, QUALITY_METHOD_V3):
                         gwc = _evaluate_growth_wc(recent, ocf_sum, sum(ni_vals), fcf_sum)
                         metrics.update(gwc)
                         if gwc["growth_wc_eligible"]:
@@ -414,20 +490,29 @@ def assess_business_quality(issuer: Mapping[str, Any], financials_doc: Mapping[s
         by_year = {r["year"]: r for r in rows}
         roic_vals = [_annual_roic(r, by_year.get(r["year"] - 1)) for r in recent]
         roe_vals = [_num(r.get("roe")) for r in recent]
+        latest_return: float | None = None
         if all(v is not None for v in roic_vals):
             metrics["return_metric"] = "ROIC"
             metrics["average_roic"] = _round(sum(roic_vals) / len(roic_vals))
             metrics["average_returns"] = metrics["average_roic"]
+            latest_return = roic_vals[-1]
         elif all(v is not None for v in roe_vals):
             metrics["return_metric"] = "ROE"
             metrics["average_roe"] = _round(sum(roe_vals) / len(roe_vals))
             metrics["average_returns"] = metrics["average_roe"]
+            latest_return = roe_vals[-1]
         else:
             gaps.append("近三年 ROIC 与 ROE 均不完整。")
+        if latest_return is not None:
+            metrics["latest_returns"] = _round(latest_return)
         if metrics["average_returns"] is not None and metrics["average_returns"] < MIN_AVERAGE_RETURNS:
             reasons.append({"code": "LOW_AVERAGE_RETURNS", "category": "returns",
                             "detail": f"近三年平均 {metrics['return_metric']} = {metrics['average_returns']:.1%}，低于 8%。",
                             "value": metrics["average_returns"], "threshold": MIN_AVERAGE_RETURNS})
+        elif method == QUALITY_METHOD_V3 and latest_return is not None and latest_return < MIN_LATEST_RETURNS:
+            reasons.append({"code": "LOW_LATEST_RETURNS", "category": "returns",
+                            "detail": f"最新年度 {metrics['return_metric']} = {latest_return:.1%}，低于 6%。",
+                            "value": _round(latest_return), "threshold": MIN_LATEST_RETURNS})
 
     status = "FAIL" if reasons else ("INSUFFICIENT_DATA" if gaps else "PASS")
     if status == "PASS":

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,121 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "面向大湾区把育肥猪或仔猪卖给下游买方。卖一头猪前先投入饲料、猪舍和人手，仔猪与育肥猪的占栏时间和结算重量不同。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年销售生猪 231.29 万头，其中仔猪 32.42 万头，生猪销售收入 37.66 亿元；期末母猪 11.94 万头，含后备母猪 1.65 万头。",
+      "issuer_id": "000048-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "把混合销售额除以总头数，既不是每公斤价格，也看不出高层猪舍折旧负担。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000048-sz-20261223",
+      "reason": "先略过：需按仔猪、育肥猪分别对出售重量、饲料成本和折旧；猪价波动下的一年毛利不能当长期回报。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-10",
+        "id": "000048-sz-notes",
+        "issuer_id": "000048-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.10–11 生猪养殖业务、年度销售与母猪存栏",
+        "period_end": "2025-12-31",
+        "publisher": "深圳市京基智农时代股份有限公司",
+        "sha256": "00ea2b2e36632b63555e58be7f0117112408f5b948d5dcc09c62a849a1352aad",
+        "title": "深圳市京基智农时代股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225089773.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-10",
+            "category": "MISSING",
+            "issuer_id": "000048-sz",
+            "name": "京基智农",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000048.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-10",
+            "category": "THRESHOLD",
+            "issuer_id": "000048-sz",
+            "name": "京基智农",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "普通股 NCAV 非正"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000048.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000048.SZ",
+        "total_shares": 530202750,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-10",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.66 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.61 合并报表，流动资产合计",
+          "equity": "PDF p.63 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.63 合并报表，少数股东权益",
+          "ocf": "PDF p.68 合并报表，经营活动产生的现金流量净额",
+          "senior_claims_ex_liabilities": "PDF p.62、63 权益段：合并总权益 − 归母普通股权益 4,080,421,652.73 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.62 合并报表，负债合计"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-10",
+          "id": "000048-sz-fy2025",
+          "issuer_id": "000048-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.61、62、63、66、68 合并资产负债表、利润表及现金流量表当期列，人民币元",
+          "period_end": "2025-12-31",
+          "publisher": "深圳市京基智农时代股份有限公司",
+          "sha256": "00ea2b2e36632b63555e58be7f0117112408f5b948d5dcc09c62a849a1352aad",
+          "title": "深圳市京基智农时代股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225089773.PDF"
+        },
+        "statement_id": "fs-000048-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": 156194192.76,
+          "current_assets": 2389899888.83,
+          "equity": 4141374430.76,
+          "minority_interest": 60952778.03,
+          "ocf": 597311894.42,
+          "senior_claims_ex_liabilities": 60952778.03,
+          "total_liabilities": 5951816914.55
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +156,7 @@
       "deduct_net_income": 1729480945.03,
       "ebit": 2583478375.08,
       "equity": 3907055167.93,
+      "gross_margin": 0.387221,
       "invested_capital": 2800325443.97,
       "net_cash": 1106729723.96,
       "net_income": 1746300186.67,
@@ -60,6 +177,7 @@
       "deduct_net_income": 785517962.54,
       "ebit": 899876974.05,
       "equity": 4352215410.78,
+      "gross_margin": 0.280431,
       "invested_capital": 3478155422.0,
       "net_cash": 874059988.78,
       "net_income": 713795295.65,
@@ -80,6 +198,7 @@
       "deduct_net_income": 154060428.86,
       "ebit": 226341850.42000002,
       "equity": 4141374430.76,
+      "gross_margin": 0.1378,
       "invested_capital": 3644563054.9500003,
       "net_cash": 496811375.81,
       "net_income": 152808661.82,
@@ -94,23 +213,57 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000048-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/000048-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "京基智农 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "生猪养殖叠加地产余盘结算，强周期猪价波动使净利三年从 17.5 亿急跌至 1.5 亿（ROE 由 55% 跌至 3.6%）。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "京基智农",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.254867,
       "average_roe": 0.254867,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.114802,
       "cumulative_deduct_net_income": 2669059336.43,
       "cumulative_fcf": -231595972.46,
       "cumulative_net_income": 2612904144.14,
@@ -119,6 +272,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.031623,
+      "latest_returns": 0.0363,
       "ocf_to_net_income": 0.451647,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -137,6 +292,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 11.5%（要求 ≥ 5.0%）或最新年度 3.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.031623
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = 45.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。",
@@ -149,11 +311,18 @@
         "detail": "近三年累计自由现金流 -231,595,972.46 元 ≤ 0。",
         "threshold": 0,
         "value": -231595972.46
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 3.6%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0363
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 45.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -231,595,972.46 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 11.5%（要求 ≥ 5.0%）或最新年度 3.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 45.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -231,595,972.46 元 ≤ 0。；最新年度 ROE = 3.6%，低于 6%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -173,14 +342,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 45.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -231,595,972.46 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 11.5%（要求 ≥ 5.0%）或最新年度 3.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 45.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -231,595,972.46 元 ≤ 0。；最新年度 ROE = 3.6%，低于 6%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 9.81,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000048.SZ",
+        "total_shares": 530202750.0,
+        "valuation_market_cap": 5201288977.5,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -188,9 +390,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 5641000000.0,
-      "price": 10.64,
-      "price_date": "2026-12-21",
+      "market_cap": 5201288977.5,
+      "price": 9.81,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -205,11 +407,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 45.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -231,595,972.46 元 ≤ 0。",
-        "reason": "LOW_CASH_CONVERSION",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 11.5%（要求 ≥ 5.0%）或最新年度 3.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 45.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -231,595,972.46 元 ≤ 0。；最新年度 ROE = 3.6%，低于 6%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 530169172.9323308,
+      "shares_outstanding": 530202750.0,
       "ticker": "000048.SZ"
     }
   ]

@@ -4,7 +4,7 @@
   "currency": "HKD",
   "excellence_status": "NOT_TRACKED",
   "exchange": "HKEX",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "06979-hk",
   "issuer_name": "珍酒李渡",
@@ -21,17 +21,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.122356,
       "average_roe": null,
       "average_roic": 0.122356,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.23604,
       "cumulative_deduct_net_income": 4189174000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 4189174000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.147507,
+      "latest_returns": 0.038189,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -42,10 +45,18 @@
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "INSUFFICIENT_DATA",
-    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROIC = 3.8%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.038189
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：最新年度 ROIC = 3.8%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -55,6 +66,6 @@
   "ticker": "06979.HK",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "quality_data_insufficient",
-  "valuation_status": "INSUFFICIENT_DATA"
+  "valuation_reason": "LOW_LATEST_RETURNS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

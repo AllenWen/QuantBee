@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,53 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "600658-sh",
+            "name": "电子城",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600658.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "600658-sh",
+            "name": "电子城",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600658.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600658.SH",
+        "total_shares": 1118585045,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +88,7 @@
       "deduct_net_income": -250308741.3,
       "ebit": 189175093.2,
       "equity": 7743874767.83,
+      "gross_margin": 0.224753,
       "invested_capital": 5837387303.55,
       "net_cash": 1906487464.28,
       "net_income": -177281513.09,
@@ -60,6 +109,7 @@
       "deduct_net_income": -1604884383.07,
       "ebit": -821219838.28,
       "equity": 6159852818.29,
+      "gross_margin": 0.356889,
       "invested_capital": 4786808450.71,
       "net_cash": 1373044367.58,
       "net_income": -1579731673.8,
@@ -80,6 +130,7 @@
       "deduct_net_income": -1887233159.9,
       "ebit": -1635207383.44,
       "equity": 4555067832.84,
+      "gross_margin": 0.101397,
       "invested_capital": 3277035655.2400002,
       "net_cash": 1278032177.6,
       "net_income": -1848665575.69,
@@ -94,28 +145,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "600658-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/issuers/600658-sh.json & data/financials/600658-sh.json (is_financial_or_reit=true)",
+        "title": "QuantBee 标准化财务与主体档案 (600658-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属金融或REITs主体（房地产开发，2025年营收11.66亿元），资产负债表与杠杆结构适用监管资本框架，按统一标准略过非实体商业估值池。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "电子城",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.2142,
       "average_roe": -0.2142,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.613627,
       "cumulative_deduct_net_income": -3742426284.27,
       "cumulative_fcf": -832307241.74,
       "cumulative_net_income": -3605678762.58,
       "cumulative_ocf": -333052177.7,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -1.61807,
+      "latest_returns": -0.3784,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -139,6 +225,13 @@
         "value": -3742426284.27
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -61.4%（要求 ≥ 5.0%）或最新年度 -161.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -1.61807
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -832,307,241.74 元 ≤ 0。",
@@ -155,7 +248,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -3,742,426,284.27 元为负。；近三年累计自由现金流 -832,307,241.74 元 ≤ 0。；近三年平均 ROE = -21.4%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -3,742,426,284.27 元为负。；近三年累计扣非净利率 -61.4%（要求 ≥ 5.0%）或最新年度 -161.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -832,307,241.74 元 ≤ 0。；近三年平均 ROE = -21.4%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -175,14 +268,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -3,742,426,284.27 元为负。；近三年累计自由现金流 -832,307,241.74 元 ≤ 0。；近三年平均 ROE = -21.4%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -3,742,426,284.27 元为负。；近三年累计扣非净利率 -61.4%（要求 ≥ 5.0%）或最新年度 -161.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -832,307,241.74 元 ≤ 0。；近三年平均 ROE = -21.4%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 4.42,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600658.SH",
+        "total_shares": 1118585045.0,
+        "valuation_market_cap": 4944145898.9,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -207,7 +333,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -3,742,426,284.27 元为负。；近三年累计自由现金流 -832,307,241.74 元 ≤ 0。；近三年平均 ROE = -21.4%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -3,742,426,284.27 元为负。；近三年累计扣非净利率 -61.4%（要求 ≥ 5.0%）或最新年度 -161.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -832,307,241.74 元 ≤ 0。；近三年平均 ROE = -21.4%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },

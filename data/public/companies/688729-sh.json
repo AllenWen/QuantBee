@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688729-sh",
+            "name": "屹唐股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688729.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688729-sh",
+            "name": "屹唐股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688729.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688729.SH",
+        "total_shares": 2955560000,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 270108346.25,
       "ebit": 264822861.19,
       "equity": 5343142503.68,
+      "gross_margin": 0.350261,
       "invested_capital": 3900731830.96,
       "net_cash": 1442410672.72,
       "net_income": 309419319.41,
@@ -60,6 +111,7 @@
       "deduct_net_income": 484465205.09,
       "ebit": 512350239.97,
       "equity": 5914723200.11,
+      "gross_margin": 0.373882,
       "invested_capital": 3178268188.2899995,
       "net_cash": 2736455011.82,
       "net_income": 540802071.81,
@@ -80,6 +132,7 @@
       "deduct_net_income": 540706877.18,
       "ebit": 695649366.62,
       "equity": 8916417247.8,
+      "gross_margin": 0.382523,
       "invested_capital": 6654544420.529999,
       "net_cash": 2261872827.27,
       "net_income": 670779306.87,
@@ -94,23 +147,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688729-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/688729-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (688729-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0014",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2025年经营现金流净额为负或缺失（半导体，营收50.76亿元、扣非5.41亿元、OCF -2.95亿元），盈利未兑现为真实现金流入。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "屹唐股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0822,
       "average_roe": 0.0822,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.094957,
       "cumulative_deduct_net_income": 1295280428.52,
       "cumulative_fcf": -57135985.36,
       "cumulative_net_income": 1521000698.09,
@@ -119,6 +205,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.106516,
+      "latest_returns": 0.0905,
       "ocf_to_net_income": 0.648869,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -173,7 +261,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -181,6 +269,39 @@
     "score": null,
     "summary": "极速跳过：累计经营现金流 / 净利润 = 64.9%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -57,135,985.36 元 ≤ 0。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 28.42,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688729.SH",
+        "total_shares": 2955560000.0,
+        "valuation_market_cap": 83997015200.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600406-sh",
+            "name": "国电南瑞",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600406.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600406-sh",
+            "name": "国电南瑞",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600406.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600406.SH",
+        "total_shares": 8031756156,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 6960354657.26,
       "ebit": 8569287780.84,
       "equity": 50466478832.28,
+      "gross_margin": 0.267972,
       "invested_capital": 33716325980.28,
       "net_cash": 16750152852.0,
       "net_income": 7175185980.94,
@@ -60,6 +111,7 @@
       "deduct_net_income": 7388560296.53,
       "ebit": 9137066855.21,
       "equity": 52837334047.71,
+      "gross_margin": 0.265772,
       "invested_capital": 43803917001.17,
       "net_cash": 9033417046.54,
       "net_income": 7610235695.07,
@@ -80,6 +132,7 @@
       "deduct_net_income": 7982955643.59,
       "ebit": 9818913105.67,
       "equity": 56459444556.9,
+      "gross_margin": 0.258371,
       "invested_capital": 49136185218.380005,
       "net_cash": 7323259338.52,
       "net_income": 8278971723.32,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600406-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "高度依赖单一控股方国家电网系统的关联交易与网内招标预算节奏，以及IGBT等海外元器件供应约束。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-30",
+        "locator": "主要财务与2025分红回购合计54.30亿占65.58% (2026-04-30披露), CNINFO PDF",
+        "title": "国电南瑞 2025年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225257886.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/600406-sh.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (600406-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "向国家电网、南网及新能源发电厂提供电网调度自动化系统、继电保护与特高压核心控制装备，电力系统安全零容错要求锁定极高更换壁垒。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "国家电网调度自动化与特高压二次设备垄断龙头，2025年营收662.29亿元(+14.53%)、归母净利82.79亿元(+8.79%)、OCF 127.69亿元，现金分红+回购占65.58%。",
+    "why_overlooked": "常被当作慢速公用电力央企，但其电网调度系统软件算法、特高压柔性直流换流阀技术护城河极深且分红率稳步升至60%以上。"
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "国电南瑞",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1605,
       "average_roe": 0.1605,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.127093,
       "cumulative_deduct_net_income": 22331870597.38,
       "cumulative_fcf": 29221037212.66,
       "cumulative_net_income": 23064393399.33,
       "cumulative_ocf": 35133801282.46,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.120536,
+      "latest_returns": 0.1626,
       "ocf_to_net_income": 1.523292,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +273,39 @@
       "previous": 0.267074
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 24.59,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600406.SH",
+        "total_shares": 8031756156.0,
+        "valuation_market_cap": 197500883876.04,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -191,19 +318,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 190291552988.99,
+        "base_dcf": 178624182523.93,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 125749339371.19,
+        "conservative_dcf": 118197643277.3,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 15.6565,
-        "margin_of_safety": -0.570592,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 14.7163,
+        "margin_of_safety": -0.670938,
         "method": "ocf_minus_capex",
         "net_cash": 7323259338.52,
         "normalization_basis": "raw_ocf_minus_capex",
         "normalized_owner_earnings": 10658347202.94,
-        "owner_earnings": 10658347202.94,
+        "owner_earnings": 9978694554.49,
         "period": "FY2025",
+        "profit_anchor": 7982955643.59,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 9978694554.49,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 10658347202.94,
@@ -213,7 +344,9 @@
         "valuation_market_cap": 197500883876.04,
         "wc_delta": 1034677634.23,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.542305,
           "reason": null,
           "wc_delta_to_ocf": 0.081032

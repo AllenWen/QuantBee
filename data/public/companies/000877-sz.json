@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000877-sz",
+            "name": "ST天山",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000877.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000877-sz",
+            "name": "ST天山",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000877.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000877.SZ",
+        "total_shares": 7110491694,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 584508461.4,
       "ebit": 6869219006.07,
       "equity": 100541982451.57,
+      "gross_margin": 0.161914,
       "invested_capital": 85916433273.81001,
       "net_cash": 14625549177.76,
       "net_income": 1965141228.79,
@@ -60,6 +111,7 @@
       "deduct_net_income": -2262115735.44,
       "ebit": 3342256256.94,
       "equity": 99371322215.48,
+      "gross_margin": 0.167246,
       "invested_capital": 87279108366.23999,
       "net_cash": 12092213849.24,
       "net_income": -717316348.15,
@@ -80,6 +132,7 @@
       "deduct_net_income": -8151356225.53,
       "ebit": -3434125687.9199996,
       "equity": 91526481117.46,
+      "gross_margin": 0.17947,
       "invested_capital": 82620593009.86,
       "net_cash": 8905888107.6,
       "net_income": -7290861986.32,
@@ -94,28 +147,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000877-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/000877-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (000877-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属ST风险警示主体（水泥，2025年营收744.96亿元、扣非-81.51亿元、OCF 122.64亿元），经营持续性及退市风险偏高。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "ST天山",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.025767,
       "average_roe": -0.025767,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.036552,
       "cumulative_deduct_net_income": -9828963499.57,
       "cumulative_fcf": 16744260418.94,
       "cumulative_net_income": -6043037105.68,
       "cumulative_ocf": 41694069146.51,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.10942,
+      "latest_returns": -0.0923,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -139,6 +227,13 @@
         "value": -9828963499.57
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -3.7%（要求 ≥ 5.0%）或最新年度 -10.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.10942
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -2.6%，低于 8%。",
@@ -148,7 +243,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -9,828,963,499.57 元为负。；近三年平均 ROE = -2.6%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -9,828,963,499.57 元为负。；近三年累计扣非净利率 -3.7%（要求 ≥ 5.0%）或最新年度 -10.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -2.6%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -168,14 +263,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -9,828,963,499.57 元为负。；近三年平均 ROE = -2.6%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -9,828,963,499.57 元为负。；近三年累计扣非净利率 -3.7%（要求 ≥ 5.0%）或最新年度 -10.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -2.6%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 2.24,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000877.SZ",
+        "total_shares": 7110491694.0,
+        "valuation_market_cap": 15927501394.56,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -200,7 +328,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -9,828,963,499.57 元为负。；近三年平均 ROE = -2.6%，低于 8%。",
+        "quality_summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -9,828,963,499.57 元为负。；近三年累计扣非净利率 -3.7%（要求 ≥ 5.0%）或最新年度 -10.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -2.6%，低于 8%。",
         "reason": "ST_RISK",
         "status": "SKIPPED_QUALITY_GATE"
       },

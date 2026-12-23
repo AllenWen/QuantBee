@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,53 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "02799-hk",
+            "name": "中信金融资产",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02799.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "02799-hk",
+            "name": "中信金融资产",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02799.HK"
+          }
+        },
+        "listing_shares": 35362261280.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "02799.HK",
+        "total_shares": 80246679047,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +89,7 @@
       "deduct_net_income": null,
       "ebit": 3853554000.0,
       "equity": 59343872000.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": null,
       "net_income": 378475000.0,
@@ -61,6 +110,7 @@
       "deduct_net_income": null,
       "ebit": -37868690000.0,
       "equity": 49353461000.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": null,
       "net_income": -27587149000.0,
@@ -81,6 +131,7 @@
       "deduct_net_income": null,
       "ebit": 225032000.0,
       "equity": 47995361000.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": null,
       "net_income": 1766241000.0,
@@ -101,6 +152,7 @@
       "deduct_net_income": null,
       "ebit": -5806394000.0,
       "equity": 56495598000.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": null,
       "net_income": 9618368000.0,
@@ -121,6 +173,7 @@
       "deduct_net_income": null,
       "ebit": -10384976000.0,
       "equity": 62234474000.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": null,
       "net_income": 11085969000.0,
@@ -135,11 +188,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "02799-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/issuers/02799-hk.json & data/financials/02799-hk.json (is_financial_or_reit=true)",
+        "title": "QuantBee 标准化财务与主体档案 (02799-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0007",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属金融或REITs主体（其他金融，2025年营收616.99亿元），资产负债表与杠杆结构适用监管资本框架，按统一标准略过非实体商业估值池。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "中信金融资产",
   "name_en": "China CITIC Financial Asset Management Co., Ltd.",
   "one_sentence_thesis": "",
@@ -148,17 +233,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.008142,
       "average_roe": null,
       "average_roic": 0.008142,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.094277,
       "cumulative_deduct_net_income": 22470578000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 22470578000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.179678,
+      "latest_returns": 0.0117,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -205,7 +293,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -213,6 +301,39 @@
     "score": null,
     "summary": "极速跳过：特殊行业：其他金融，不使用通用 DCF。；近三年平均 ROIC = 0.8%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 0.53,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "02799.HK",
+        "total_shares": 80246679047.0,
+        "valuation_market_cap": 42530739894.91,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

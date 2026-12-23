@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603049-sh",
+            "name": "中策橡胶",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603049.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603049-sh",
+            "name": "中策橡胶",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603049.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603049.SH",
+        "total_shares": 874485598,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 2498292727.44,
       "ebit": 2949699755.54,
       "equity": 14183122163.96,
+      "gross_margin": 0.193451,
       "invested_capital": 11201454059.32,
       "net_cash": 2981668104.64,
       "net_income": 2637860145.54,
@@ -60,6 +111,7 @@
       "deduct_net_income": 3322191612.31,
       "ebit": 4039016353.05,
       "equity": 17477339372.89,
+      "gross_margin": 0.194836,
       "invested_capital": 13357919518.22,
       "net_cash": 4119419854.67,
       "net_income": 3787170437.31,
@@ -80,6 +132,7 @@
       "deduct_net_income": 4058044181.54,
       "ebit": 4768647342.91,
       "equity": 24812144523.81,
+      "gross_margin": 0.196579,
       "invested_capital": 19569818491.81,
       "net_cash": 5242326032.0,
       "net_income": 4147466448.15,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603049-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/603049-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603049-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（汽车零部件，2025年营收449.56亿元、OCF 19.04亿元 < CapEx 35.06亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "中策橡胶",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.212533,
       "average_roe": 0.212533,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.082691,
       "cumulative_deduct_net_income": 9878528521.29,
       "cumulative_fcf": 92382979.45,
       "cumulative_net_income": 10572497031.0,
       "cumulative_ocf": 7551569363.25,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.090267,
+      "latest_returns": 0.1932,
       "ocf_to_net_income": 0.714265,
       "return_metric": "ROE",
       "window_years": 3
@@ -182,6 +270,39 @@
       "previous": 0.156562
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 39.56,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603049.SH",
+        "total_shares": 874485598.0,
+        "valuation_market_cap": 34594650256.88,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -199,6 +320,7 @@
         "basis": "SCREEN",
         "conservative_dcf": null,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": null,
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
@@ -207,6 +329,9 @@
         "normalized_owner_earnings": -1602118329.32,
         "owner_earnings": -1602118329.32,
         "period": "FY2025",
+        "profit_anchor": 4058044181.54,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": -1602118329.32,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": -1602118329.32,
@@ -216,7 +341,9 @@
         "valuation_market_cap": null,
         "wc_delta": 2337338200.84,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.459038,
           "reason": null,
           "wc_delta_to_ocf": 1.227693

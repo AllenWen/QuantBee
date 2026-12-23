@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000895-sz",
+            "name": "双汇发展",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000895.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000895-sz",
+            "name": "双汇发展",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000895.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000895.SZ",
+        "total_shares": 3464661213,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 4732071610.46,
       "ebit": 6645123010.12,
       "equity": 21146286792.04,
+      "gross_margin": 0.173353,
       "invested_capital": 18312123793.31,
       "net_cash": 2834162998.73,
       "net_income": 5052741772.33,
@@ -60,6 +111,7 @@
       "deduct_net_income": 4812760810.76,
       "ebit": 6797050437.11,
       "equity": 21325379966.1,
+      "gross_margin": 0.179032,
       "invested_capital": 15575751526.399998,
       "net_cash": 5749628439.7,
       "net_income": 4989048074.6,
@@ -80,6 +132,7 @@
       "deduct_net_income": 4939376972.88,
       "ebit": 6759076096.169999,
       "equity": 21565754071.31,
+      "gross_margin": 0.183076,
       "invested_capital": 16596278654.68,
       "net_cash": 4969475416.63,
       "net_income": 5104609986.02,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000895-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "高温肉制品人均消费趋于饱和，叠加冻肉库存减值随猪价波动及控股股东高分红诉求下的再投资空间受限。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-03-25",
+        "locator": "主要财务指标与分红预案每10股派8.00元 (2026-03-25披露), CNINFO PDF",
+        "title": "双汇发展 2025年年度报告",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-25/1225028113.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/000895-sz.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (000895-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "凭借全国屠宰冷链网络与万洲国际全球生猪采购协同，在火腿肠及低温肉制品建立难以撼动的商超渠道壁垒与终端定价权，年自由现金流超64亿元。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "国内肉制品绝对龙头，2025年营收592.74亿元(-0.48%)、归母净资产213.63亿元、ROE 24.1%、OCF 73.52亿元，拟每10股派8.00元。",
+    "why_overlooked": "市场常将其归为低增长传统屠宰周期股，但实际上游屠宰只做走量引流，高毛利包装肉制品才是稳定ROE 24%与近全额派息的核心利润池。"
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "双汇发展",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.239133,
       "average_roe": 0.239133,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.080794,
       "cumulative_deduct_net_income": 14484209394.1,
       "cumulative_fcf": 14456524030.03,
       "cumulative_net_income": 15146399832.95,
       "cumulative_ocf": 19155920781.24,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.083071,
+      "latest_returns": 0.241,
       "ocf_to_net_income": 1.264718,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +273,39 @@
       "previous": 0.079047
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 26.77,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000895.SZ",
+        "total_shares": 3464661213.0,
+        "valuation_market_cap": 92748980672.01,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +323,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 63635972871.41,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 18.3672,
         "margin_of_safety": -0.457493,
         "method": "ocf_minus_capex",
@@ -204,6 +332,9 @@
         "normalized_owner_earnings": 5279984770.93,
         "owner_earnings": 5279984770.93,
         "period": "FY2025",
+        "profit_anchor": 4939376972.88,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 5279984770.93,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 6452264628.72,
@@ -213,7 +344,9 @@
         "valuation_market_cap": 92748980672.01,
         "wc_delta": -1172279857.79,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.440353,
           "reason": null,
           "wc_delta_to_ocf": 0.159441

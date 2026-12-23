@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688314-sh",
+            "name": "康拓医疗",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688314.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688314-sh",
+            "name": "康拓医疗",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688314.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688314.SH",
+        "total_shares": 81628272,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 68351368.41,
       "ebit": 91752465.3,
       "equity": 585510349.27,
+      "gross_margin": 0.811828,
       "invested_capital": 210390562.94,
       "net_cash": 375119786.33,
       "net_income": 75510975.16,
@@ -60,6 +111,7 @@
       "deduct_net_income": 74860873.86,
       "ebit": 106003950.77,
       "equity": 637848082.16,
+      "gross_margin": 0.799776,
       "invested_capital": 259315668.16999996,
       "net_cash": 378532413.99,
       "net_income": 88399138.29,
@@ -80,6 +132,7 @@
       "deduct_net_income": 91741398.31,
       "ebit": 115798709.76,
       "equity": 724040555.94,
+      "gross_margin": 0.786882,
       "invested_capital": 349969150.9800001,
       "net_cash": 374071404.96,
       "net_income": 98703534.38,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688314-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/688314-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (688314-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0014",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（医疗器械，2025年营收3.51亿元、扣非0.92亿元、ROE 14.7%、OCF 1.18亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "康拓医疗",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.141667,
       "average_roe": 0.141667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.247829,
       "cumulative_deduct_net_income": 234953640.58,
       "cumulative_fcf": 230512141.84,
       "cumulative_net_income": 262613647.83,
       "cumulative_ocf": 343520610.45,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.261315,
+      "latest_returns": 0.1467,
       "ocf_to_net_income": 1.308084,
       "return_metric": "ROE",
       "window_years": 3
@@ -181,6 +269,39 @@
       "previous": 0.014977
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 23.97,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688314.SH",
+        "total_shares": 81628272.0,
+        "valuation_market_cap": 1956629679.84,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -198,6 +319,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 1366392190.96,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 16.7392,
         "margin_of_safety": -0.431968,
         "method": "ocf_minus_capex",
@@ -206,6 +328,9 @@
         "normalized_owner_earnings": 89308870.74,
         "owner_earnings": 89308870.74,
         "period": "FY2025",
+        "profit_anchor": 91741398.31,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 89308870.74,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 66652345.3,
@@ -215,7 +340,9 @@
         "valuation_market_cap": 1956629679.84,
         "wc_delta": 22656525.44,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.195919,
           "reason": null,
           "wc_delta_to_ocf": 0.191937

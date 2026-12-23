@@ -43,12 +43,12 @@
     display: flex;
     align-items: center;
   }
-  .header-inner { height: 74px; }
-  .brand { gap: 8px; font-size: 25px; font-weight: 770; letter-spacing: -.055em; }
-  .primary-nav { gap: clamp(18px, 2.8vw, 44px); margin-left: clamp(32px, 5vw, 80px); height: 100%; }
+  .header-inner { min-height: 74px; gap: 12px; }
+  .brand { flex-shrink: 0; gap: 8px; font-size: 24px; font-weight: 770; letter-spacing: -.055em; white-space: nowrap; }
+  .primary-nav { gap: clamp(10px, 1.3vw, 22px); margin-left: clamp(14px, 2vw, 32px); height: 74px; }
   .primary-nav a {
-    position: relative; gap: 8px; height: 100%; padding: 0 2px;
-    font-size: 15px; font-weight: 510; color: var(--color-secondary);
+    position: relative; gap: 6px; height: 100%; padding: 0 2px; flex-shrink: 0; white-space: nowrap;
+    font-size: 14px; font-weight: 510; color: var(--color-secondary);
   }
   .primary-nav a::after {
     position: absolute; inset: auto 0 -1px; height: 4px; border-radius: 2px 2px 0 0;
@@ -57,18 +57,18 @@
   .primary-nav a:hover, .guide-button:hover { color: var(--color-ink); }
   .primary-nav a[aria-current] { color: var(--color-ink); font-weight: 660; }
   .primary-nav a[aria-current]::after { background: var(--color-gold); }
-  .header-tools { margin-left: auto; gap: 24px; }
+  .header-tools { margin-left: auto; gap: 16px; flex-shrink: 0; }
   .global-search {
-    gap: 9px; width: clamp(206px, 18vw, 248px); height: 38px; padding: 0 10px 0 13px;
+    gap: 8px; width: clamp(168px, 14.5vw, 214px); height: 38px; padding: 0 10px 0 12px;
     background: var(--color-canvas); color: var(--color-muted); border-radius: 9px;
-    font-size: 13px; border: 1px solid #edf0f4;
+    font-size: 13px; border: 1px solid #edf0f4; white-space: nowrap;
   }
   .global-search:hover { border-color: #b7c2cf; }
   .global-search kbd {
     margin-left: auto; padding: 0 6px; border: 1px solid var(--color-line); border-radius: 4px;
     background: white; font: 12px/19px var(--font-sans);
   }
-  .guide-button { font-size: 14px; color: var(--color-secondary); gap: 7px; font-weight: 500; }
+  .guide-button { font-size: 14px; color: var(--color-secondary); gap: 6px; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
   dialog { margin: auto; width: min(94%, 560px); max-height: 85dvh; border-radius: 18px; color: var(--color-ink); }
   dialog::backdrop { background: #0b122275; backdrop-filter: blur(4px); }
   .guide h3 { margin: 18px 0 5px; font-size: 15px; font-weight: 650; }
@@ -122,6 +122,14 @@
   .pagination button[aria-current] { color: var(--color-ink); background: var(--color-gold); font-weight: 650; }
 }
 
+@media (max-width: 1180px) {
+  .header-inner { flex-wrap: wrap; height: auto; padding-top: 12px; gap: 8px; }
+  .primary-nav {
+    order: 3; width: 100%; margin: 4px 0 0; height: 46px; gap: 18px;
+    overflow-x: auto; scrollbar-width: none; border-top: 1px solid #f0f2f6;
+  }
+  .primary-nav::-webkit-scrollbar { display: none; }
+}
 @media (max-width: 1030px) {
   .header-tools { gap: 12px; }
   .header-tools button { width: 36px; height: 36px; justify-content: center; padding: 0; background: none; border: none; }
@@ -131,10 +139,9 @@
 @media (max-width: 760px) {
   .shell { width: calc(100% - 32px); }
   .main-area { padding-block: 20px 28px; }
-  .header-inner { flex-wrap: wrap; height: auto; padding-top: 12px; }
   .brand { font-size: 22px; gap: 6px; }
   .brand img { width: 34px; }
-  .primary-nav { order: 3; width: 100%; justify-content: space-between; gap: 0; margin: 7px 0 0; height: 46px; }
+  .primary-nav { justify-content: flex-start; gap: 16px; margin: 4px 0 0; height: 44px; }
   .primary-nav a { gap: 5px; font-size: 14px; padding: 0; }
   .primary-nav svg { width: 16px; }
   .primary-nav a::after { height: 3px; }

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "605169-sh",
+            "name": "洪通燃气",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "605169.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "605169-sh",
+            "name": "洪通燃气",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "605169.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "605169.SH",
+        "total_shares": 293159970,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 152894224.66,
       "ebit": 188269045.58999997,
       "equity": 1875877308.05,
+      "gross_margin": 0.202946,
       "invested_capital": 1065702000.3199999,
       "net_cash": 810175307.73,
       "net_income": 153134166.36,
@@ -60,6 +111,7 @@
       "deduct_net_income": 166755269.16,
       "ebit": 218285034.72,
       "equity": 2008899577.68,
+      "gross_margin": 0.155507,
       "invested_capital": 1179484810.63,
       "net_cash": 829414767.05,
       "net_income": 173121918.61,
@@ -80,6 +132,7 @@
       "deduct_net_income": 119181087.49,
       "ebit": 150895764.82999998,
       "equity": 2078693648.85,
+      "gross_margin": 0.116051,
       "invested_capital": 1643352721.12,
       "net_cash": 435340927.73,
       "net_income": 121591386.06,
@@ -94,43 +147,86 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "605169-sh",
   "kill_switch": "",
-  "marginal_trend": "DETERIORATING",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/605169-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (605169-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（燃气Ⅱ，2025年营收31.27亿元、ROE 6.2%、净利率3.9%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
+  "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "洪通燃气",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.080567,
       "average_roe": 0.080567,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.056528,
       "cumulative_deduct_net_income": 438830581.31,
       "cumulative_fcf": 300005283.95,
       "cumulative_net_income": 447847471.03,
       "cumulative_ocf": 755198587.95,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.03811,
+      "latest_returns": 0.0619,
       "ocf_to_net_income": 1.686285,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 5.7%（要求 ≥ 5.0%）或最新年度 3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.03811
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 5.7%（要求 ≥ 5.0%）或最新年度 3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -146,38 +242,51 @@
     }
   ],
   "trend_signals": {
-    "current_period": "FY2025",
-    "flags": {
-      "fcf_turned_negative": false,
-      "gap_improving": false,
-      "gap_worsening": true,
-      "roic_strong": false,
-      "roic_weak": true,
-      "wc_deteriorating": false,
-      "wc_improving": false
-    },
-    "incremental_roic": -0.115944,
-    "marginal_trend": "DETERIORATING",
-    "method": "qb-trend-v1",
-    "negative_flags": [
-      "gap_worsening",
-      "roic_weak"
-    ],
-    "ocf_capex_gap": {
-      "current": 93081942.59,
-      "delta": -24578956.63,
-      "delta_pct_of_revenue": -0.007859,
-      "previous": 117660899.22
-    },
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v3",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
     "positive_flags": [],
-    "previous_period": "FY2024",
-    "score": -2,
-    "summary": "OCF−CapEx 剪刀差 0.9 亿（去年 1.2 亿，变化 -0.79pp 收入），营运资本占收入 -0.1%（+0.82pp），增量 ROIC -11.6%（折现率 9.0%），判定 DETERIORATING。",
-    "working_capital_to_revenue": {
-      "current": -0.00135,
-      "delta": 0.008167,
-      "previous": -0.009517
-    }
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年累计扣非净利率 5.7%（要求 ≥ 5.0%）或最新年度 3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+    "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 12.36,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "605169.SH",
+        "total_shares": 293159970.0,
+        "valuation_market_cap": 3623457229.2,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -191,33 +300,20 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 2410452251.52,
-        "base_growth_rate": 0.03,
+        "base_dcf": null,
+        "base_growth_rate": null,
         "basis": "SCREEN",
-        "conservative_dcf": 1713730134.06,
-        "discount_rate": 0.09,
-        "intrinsic_value_per_share": 5.8457,
-        "margin_of_safety": -1.114369,
-        "method": "ocf_minus_capex",
-        "net_cash": 435340927.73,
-        "normalization_basis": "wc_outflow_capped_at_net_income",
-        "normalized_owner_earnings": 115055028.57,
-        "owner_earnings": 115055028.57,
-        "period": "FY2025",
-        "quality_gate_status": "PASS",
-        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "raw_owner_earnings": 93081942.59,
-        "reason": null,
-        "status": "OK",
-        "total_shares": 293159970.0,
-        "valuation_market_cap": 3623457229.2,
-        "wc_delta": 21973085.98,
-        "wc_distortion": {
-          "distorted": false,
-          "ocf_to_net_income": 1.71831,
-          "reason": null,
-          "wc_delta_to_ocf": 0.105169
-        }
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 5.7%（要求 ≥ 5.0%）或最新年度 3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 293122977.3462783,
       "ticker": "605169.SH"

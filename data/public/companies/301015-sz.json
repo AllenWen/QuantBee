@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "301015-sz",
+            "name": "百洋制药",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "301015.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "301015-sz",
+            "name": "百洋制药",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "301015.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "301015.SZ",
+        "total_shares": 525624077,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 634532333.41,
       "ebit": 1093603441.3,
       "equity": 3119452619.76,
+      "gross_margin": 0.332951,
       "invested_capital": 1775008111.9600003,
       "net_cash": 1344444507.8,
       "net_income": 712060934.38,
@@ -60,6 +111,7 @@
       "deduct_net_income": 655947072.73,
       "ebit": 1037736227.76,
       "equity": 2604671605.63,
+      "gross_margin": 0.355033,
       "invested_capital": 1137268385.17,
       "net_cash": 1467403220.46,
       "net_income": 691593321.92,
@@ -80,6 +132,7 @@
       "deduct_net_income": 396268333.63,
       "ebit": 830606144.0,
       "equity": 2741848370.96,
+      "gross_margin": 0.374713,
       "invested_capital": 604402536.8400002,
       "net_cash": 2137445834.12,
       "net_income": 474685025.56,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "301015-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/301015-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (301015-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0009",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（医药商业，2025年营收75.07亿元、扣非3.96亿元、ROE 20.8%、OCF 9.34亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "百洋制药",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.249867,
       "average_roe": 0.249867,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.070703,
       "cumulative_deduct_net_income": 1686747739.77,
       "cumulative_fcf": 1769391639.08,
       "cumulative_net_income": 1878339281.86,
       "cumulative_ocf": 2547799025.19,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.05279,
+      "latest_returns": 0.2077,
       "ocf_to_net_income": 1.35641,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +267,39 @@
       "previous": 0.252978
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 24.93,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "301015.SZ",
+        "total_shares": 525624077.0,
+        "valuation_market_cap": 13103808239.61,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +317,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 4226724931.79,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 8.0413,
         "margin_of_safety": -2.100227,
         "method": "ocf_minus_capex",
@@ -204,6 +326,9 @@
         "normalized_owner_earnings": 188035118.79,
         "owner_earnings": 188035118.79,
         "period": "FY2025",
+        "profit_anchor": 396268333.63,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 188035118.79,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 645522779.99,
@@ -213,7 +338,9 @@
         "valuation_market_cap": 13103808239.61,
         "wc_delta": -457487661.2,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.968576,
           "reason": null,
           "wc_delta_to_ocf": 0.489578

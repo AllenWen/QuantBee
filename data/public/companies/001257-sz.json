@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "001257-sz",
+            "name": "盛龙股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "001257.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "001257-sz",
+            "name": "盛龙股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "001257.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "001257.SZ",
+        "total_shares": 1835950817,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 613880448.58,
       "ebit": 908380303.9200001,
       "equity": 3914401864.39,
+      "gross_margin": 0.598389,
       "invested_capital": 2908905326.0499997,
       "net_cash": 1005496538.34,
       "net_income": 619182340.5,
@@ -60,6 +111,7 @@
       "deduct_net_income": 751211376.17,
       "ebit": 1055636377.8499999,
       "equity": 4747737295.73,
+      "gross_margin": 0.509892,
       "invested_capital": 3630476530.3999996,
       "net_cash": 1117260765.33,
       "net_income": 756801759.69,
@@ -80,6 +132,7 @@
       "deduct_net_income": 870192432.49,
       "ebit": 1214709015.1299999,
       "equity": 5685472387.66,
+      "gross_margin": 0.482149,
       "invested_capital": 4423147625.5199995,
       "net_cash": 1262324762.14,
       "net_income": 883918343.8,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "001257-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/001257-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (001257-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（小金属，2025年营收35.03亿元、扣非8.70亿元、ROE 17.0%、OCF 9.09亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "盛龙股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.200367,
       "average_roe": 0.200367,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.268548,
       "cumulative_deduct_net_income": 2235284257.24,
       "cumulative_fcf": 817475802.01,
       "cumulative_net_income": 2259902443.99,
       "cumulative_ocf": 2428517847.75,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.248448,
+      "latest_returns": 0.17,
       "ocf_to_net_income": 1.074612,
       "return_metric": "ROE",
       "window_years": 3
@@ -181,6 +269,39 @@
       "previous": 0.185357
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 17.14,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "001257.SZ",
+        "total_shares": 1835950817.0,
+        "valuation_market_cap": 31468197003.38,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -198,6 +319,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 2984008089.92,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 1.6253,
         "margin_of_safety": -9.545614,
         "method": "ocf_minus_capex",
@@ -206,6 +328,9 @@
         "normalized_owner_earnings": 154951499.5,
         "owner_earnings": 154951499.5,
         "period": "FY2025",
+        "profit_anchor": 870192432.49,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 154951499.5,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 260406494.31,
@@ -215,7 +340,9 @@
         "valuation_market_cap": 31468197003.38,
         "wc_delta": -105454994.81,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.027913,
           "reason": null,
           "wc_delta_to_ocf": 0.116064

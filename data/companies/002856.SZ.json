@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002856-sz",
   "issuer_name": "*ST美芝",
@@ -21,17 +21,19 @@
     "gaps": [
       "近三年 ROIC 与 ROE 均不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": null,
       "average_roe": null,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.389943,
       "cumulative_deduct_net_income": -754310119.95,
       "cumulative_fcf": -253428795.23,
       "cumulative_net_income": -644198423.37,
       "cumulative_ocf": -244179290.87,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.752842,
       "ocf_to_net_income": null,
       "return_metric": null,
       "window_years": 3
@@ -55,6 +57,13 @@
         "value": -754310119.95
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -39.0%（要求 ≥ 5.0%）或最新年度 -75.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.752842
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -253,428,795.23 元 ≤ 0。",
@@ -64,7 +73,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -754,310,119.95 元为负。；近三年累计自由现金流 -253,428,795.23 元 ≤ 0。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -754,310,119.95 元为负。；近三年累计扣非净利率 -39.0%（要求 ≥ 5.0%）或最新年度 -75.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -253,428,795.23 元 ≤ 0。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

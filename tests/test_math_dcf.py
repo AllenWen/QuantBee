@@ -177,6 +177,28 @@ def test_normalize_owner_earnings_deducts_wc_float_and_flags_distortion():
     assert extreme_out["wc_distorted"] is True
 
 
+def test_normalize_owner_earnings_catches_negative_wc_float_and_cashflow_divergence():
+    # 长城汽车 FY2025：相邻年度 WC_delta 仅 +7.8 亿（占 OCF 1.9%），但存在 -101.3 亿负 WC 浮存且 OCF 达扣非 6.66x
+    gwm = dcf.normalize_owner_earnings(
+        ocf=403.6e8, capex=115.1e8, net_income=98.65e8, deduct_net_income=60.59e8,
+        working_capital_current=-101.3e8, working_capital_previous=-109.1e8,
+    )
+    assert gwm["raw_owner_earnings"] == pytest.approx(288.5e8)
+    assert gwm["wc_distorted"] is True
+    assert gwm["wc_distortion_reason"] == "WORKING_CAPITAL_DISTORTED"
+    assert gwm["profit_anchor"] == pytest.approx(60.59e8)
+    assert gwm["profit_capped_owner_earnings"] == pytest.approx(round(1.25 * 60.59e8, 2))
+
+    # 温和现金流领先净利润（如格力 1.6x）：不触发拒估，但初筛封顶在 1.25x 利润锚
+    gree = dcf.normalize_owner_earnings(
+        ocf=463.8e8, capex=17.1e8, net_income=290.0e8, deduct_net_income=277.1e8,
+        working_capital_current=20.7e8, working_capital_previous=15.0e8,
+    )
+    assert gree["wc_distorted"] is False
+    assert gree["profit_cap_applied"] is True
+    assert gree["profit_capped_owner_earnings"] == pytest.approx(round(1.25 * 277.1e8, 2))
+
+
 def _zhongji_build_payload(**overrides):
     """中际联合风格 10 年分部 + 存量维保 + 净现金 + 终局PE 测算输入。"""
     payload = {

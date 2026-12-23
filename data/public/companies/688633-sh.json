@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688633-sh",
+            "name": "星球石墨",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688633.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688633-sh",
+            "name": "星球石墨",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688633.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688633.SH",
+        "total_shares": 170400630,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 127690137.28,
       "ebit": 181020682.68,
       "equity": 1524301281.6,
+      "gross_margin": 0.369399,
       "invested_capital": 1025728368.8599999,
       "net_cash": 498572912.74,
       "net_income": 147696124.35,
@@ -60,6 +111,7 @@
       "deduct_net_income": 127272717.38,
       "ebit": 192677016.96,
       "equity": 1607730463.81,
+      "gross_margin": 0.43679,
       "invested_capital": 898734802.0799999,
       "net_cash": 708995661.73,
       "net_income": 148017227.54,
@@ -80,6 +132,7 @@
       "deduct_net_income": 151709666.49,
       "ebit": 220110792.81,
       "equity": 1728700769.23,
+      "gross_margin": 0.40758,
       "invested_capital": 1063656108.29,
       "net_cash": 665044660.94,
       "net_income": 169032542.44,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688633-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/688633-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (688633-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0014",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（专用设备，2025年营收8.06亿元、ROE 10.1%、净利率21.0%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "星球石墨",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0993,
       "average_roe": 0.0993,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.184029,
       "cumulative_deduct_net_income": 406672521.15,
       "cumulative_fcf": 430751486.45,
       "cumulative_net_income": 464745894.33,
       "cumulative_ocf": 537541262.85,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.188126,
+      "latest_returns": 0.1012,
       "ocf_to_net_income": 1.156635,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +268,39 @@
       "previous": 1.105538
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 18.62,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688633.SH",
+        "total_shares": 170400630.0,
+        "valuation_market_cap": 3172859730.6,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -192,19 +313,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 4067510646.3,
+        "base_dcf": 3920481254.33,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 2867288017.16,
+        "conservative_dcf": 2772123362.16,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 16.8267,
-        "margin_of_safety": -0.106572,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 16.2683,
+        "margin_of_safety": -0.144559,
         "method": "ocf_minus_capex",
         "net_cash": 665044660.94,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 198201902.06,
-        "owner_earnings": 198201902.06,
+        "owner_earnings": 189637083.11,
         "period": "FY2025",
+        "profit_anchor": 151709666.49,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 189637083.11,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 254716013.23,
@@ -214,7 +339,9 @@
         "valuation_market_cap": 3172859730.6,
         "wc_delta": -56514111.17,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.652521,
           "reason": null,
           "wc_delta_to_ocf": 0.20232

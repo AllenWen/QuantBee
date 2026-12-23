@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000554-sz",
+            "name": "泰山石油",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000554.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000554-sz",
+            "name": "泰山石油",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000554.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000554.SZ",
+        "total_shares": 477444918,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 40179566.58,
       "ebit": 64476295.34,
       "equity": 958794681.1,
+      "gross_margin": 0.105466,
       "invested_capital": 852007010.1600001,
       "net_cash": 106787670.94,
       "net_income": 34886564.34,
@@ -60,6 +111,7 @@
       "deduct_net_income": 108192810.61,
       "ebit": 135301171.07999998,
       "equity": 1038289741.34,
+      "gross_margin": 0.156031,
       "invested_capital": 689527210.19,
       "net_cash": 348762531.15,
       "net_income": 99329469.15,
@@ -80,6 +132,7 @@
       "deduct_net_income": 159988133.74,
       "ebit": 223733048.41,
       "equity": 1120200251.37,
+      "gross_margin": 0.168438,
       "invested_capital": 815637529.28,
       "net_cash": 304562722.09,
       "net_income": 154652880.62,
@@ -94,43 +147,86 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000554-sz",
   "kill_switch": "",
-  "marginal_trend": "DETERIORATING",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/000554-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (000554-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0003",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属炼化及贸易强周期或高资本开支资源/能源行业（2025年营收31.7亿、扣非1.60亿、OCF 1.23亿 vs CapEx 0.48亿），盈利高度锚定大宗商品价格或重资产折旧。",
+    "why_overlooked": null
+  },
+  "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "泰山石油",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.092967,
       "average_roe": 0.092967,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.030491,
       "cumulative_deduct_net_income": 308360510.93,
       "cumulative_fcf": 384279176.14,
       "cumulative_net_income": 288868914.11,
       "cumulative_ocf": 559218686.16,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.050529,
+      "latest_returns": 0.1422,
       "ocf_to_net_income": 1.935891,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 3.0%（要求 ≥ 5.0%）或最新年度 5.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.030491
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 3.0%（要求 ≥ 5.0%）或最新年度 5.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -146,40 +242,51 @@
     }
   ],
   "trend_signals": {
-    "current_period": "FY2025",
-    "flags": {
-      "fcf_turned_negative": false,
-      "gap_improving": false,
-      "gap_worsening": true,
-      "roic_strong": true,
-      "roic_weak": false,
-      "wc_deteriorating": true,
-      "wc_improving": false
-    },
-    "incremental_roic": 0.498594,
-    "marginal_trend": "DETERIORATING",
-    "method": "qb-trend-v1",
-    "negative_flags": [
-      "gap_worsening",
-      "wc_deteriorating"
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v3",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年累计扣非净利率 3.0%（要求 ≥ 5.0%）或最新年度 5.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+    "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 5.58,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000554.SZ",
+        "total_shares": 477444918.0,
+        "valuation_market_cap": 2664142642.44,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
     ],
-    "ocf_capex_gap": {
-      "current": 75395541.66,
-      "delta": -224096320.56,
-      "delta_pct_of_revenue": -0.070776,
-      "previous": 299491862.22
-    },
-    "positive_flags": [
-      "roic_strong"
-    ],
-    "previous_period": "FY2024",
-    "score": -1,
-    "summary": "OCF−CapEx 剪刀差 0.8 亿（去年 3.0 亿，变化 -7.08pp 收入），营运资本占收入 2.5%（+3.67pp），增量 ROIC 49.9%（折现率 9.0%），判定 DETERIORATING。",
-    "working_capital_to_revenue": {
-      "current": 0.024796,
-      "delta": 0.036688,
-      "previous": -0.011892
-    }
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -193,33 +300,20 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 2959437172.73,
-        "base_growth_rate": 0.03,
+        "base_dcf": null,
+        "base_growth_rate": null,
         "basis": "SCREEN",
-        "conservative_dcf": 2022928062.31,
-        "discount_rate": 0.09,
-        "intrinsic_value_per_share": 4.237,
-        "margin_of_safety": -0.316973,
-        "method": "ocf_minus_capex",
-        "net_cash": 304562722.09,
-        "normalization_basis": "wc_outflow_capped_at_net_income",
-        "normalized_owner_earnings": 154652880.62,
-        "owner_earnings": 154652880.62,
-        "period": "FY2025",
-        "quality_gate_status": "PASS",
-        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "raw_owner_earnings": 75395541.66,
-        "reason": null,
-        "status": "OK",
-        "total_shares": 477444918.0,
-        "valuation_market_cap": 2664142642.44,
-        "wc_delta": 117819892.85,
-        "wc_distortion": {
-          "distorted": false,
-          "ocf_to_net_income": 0.797619,
-          "reason": null,
-          "wc_delta_to_ocf": 0.955136
-        }
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 3.0%（要求 ≥ 5.0%）或最新年度 5.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 477419354.83870965,
       "ticker": "000554.SZ"

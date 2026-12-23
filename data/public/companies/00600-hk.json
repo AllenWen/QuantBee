@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00600-hk",
+            "name": "爱芯元智",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00600.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00600-hk",
+            "name": "爱芯元智",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00600.HK"
+          }
+        },
+        "listing_shares": 588936581.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "00600.HK",
+        "total_shares": 588936581,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": -481562000.0,
       "equity": -1079667000.0,
+      "gross_margin": 0.25869,
       "invested_capital": null,
       "net_cash": 670768000.0,
       "net_income": -611574000.0,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": -594223000.0,
       "equity": -1807178000.0,
+      "gross_margin": 0.25744,
       "invested_capital": null,
       "net_cash": 98853000.0,
       "net_income": -752788000.0,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": -656288000.0,
       "equity": -2610054000.0,
+      "gross_margin": 0.210202,
       "invested_capital": null,
       "net_cash": 431231000.0,
       "net_income": -860915000.0,
@@ -101,6 +154,7 @@
       "deduct_net_income": null,
       "ebit": -756062000.0,
       "equity": -5249238000.0,
+      "gross_margin": 0.215933,
       "invested_capital": null,
       "net_cash": -35015000.0,
       "net_income": -1149347000.0,
@@ -115,11 +169,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "00600-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/00600-hk.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (00600-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0006",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（半导体，2025年营收5.62亿元、扣非-11.49亿元、OCF -6.80亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "爱芯元智",
   "name_en": "Axera Semiconductor Co., Ltd.",
   "one_sentence_thesis": "",
@@ -128,17 +214,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.48424,
       "average_roe": null,
       "average_roic": -0.48424,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -2.184734,
       "cumulative_deduct_net_income": -2763050000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": -2763050000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": -2.046234,
+      "latest_returns": -0.487138,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -157,6 +246,13 @@
         "value": -2763050000.0
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -218.5%（要求 ≥ 5.0%）或最新年度 -204.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -2.184734
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROIC = -48.4%，低于 8%。",
@@ -166,7 +262,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -2,763,050,000.00 元为负。；近三年平均 ROIC = -48.4%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -2,763,050,000.00 元为负。；近三年累计扣非净利率 -218.5%（要求 ≥ 5.0%）或最新年度 -204.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = -48.4%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -186,14 +282,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -2,763,050,000.00 元为负。；近三年平均 ROIC = -48.4%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -2,763,050,000.00 元为负。；近三年累计扣非净利率 -218.5%（要求 ≥ 5.0%）或最新年度 -204.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = -48.4%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 14.3,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "00600.HK",
+        "total_shares": 588936581.0,
+        "valuation_market_cap": 8421793108.3,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -218,7 +347,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -2,763,050,000.00 元为负。；近三年平均 ROIC = -48.4%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -2,763,050,000.00 元为负。；近三年累计扣非净利率 -218.5%（要求 ≥ 5.0%）或最新年度 -204.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = -48.4%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603466-sh",
+            "name": "风语筑",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603466.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603466-sh",
+            "name": "风语筑",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603466.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603466.SH",
+        "total_shares": 594831964,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 214661505.23,
       "ebit": 317000454.36,
       "equity": 2462584616.31,
+      "gross_margin": 0.283898,
       "invested_capital": 725624114.0699999,
       "net_cash": 1736960502.24,
       "net_income": 282357198.46,
@@ -60,6 +111,7 @@
       "deduct_net_income": -116462803.11,
       "ebit": -156020848.27,
       "equity": 2211212802.7,
+      "gross_margin": 0.229837,
       "invested_capital": 646771046.3399999,
       "net_cash": 1564441756.36,
       "net_income": -135444608.36,
@@ -80,6 +132,7 @@
       "deduct_net_income": -19160931.61,
       "ebit": -13365369.519999998,
       "equity": 2073888060.22,
+      "gross_margin": 0.233396,
       "invested_capital": 705104433.1300001,
       "net_cash": 1368783627.09,
       "net_income": -18374866.92,
@@ -94,11 +147,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603466-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-17",
+        "locator": "data/financials/603466-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603466-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（数字媒体，2025年营收16.62亿元、扣非-0.19亿元、OCF 1.86亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "风语筑",
   "name_en": null,
   "one_sentence_thesis": "",
@@ -107,17 +192,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.018133,
       "average_roe": 0.018133,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.014668,
       "cumulative_deduct_net_income": 79037770.51,
       "cumulative_fcf": null,
       "cumulative_net_income": 128537723.18,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.011532,
+      "latest_returns": -0.0083,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -130,6 +218,20 @@
     ],
     "reasons": [
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -19,160,931.61 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -19160931.61
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 -1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.011532
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 1.8%，低于 8%。",
@@ -139,7 +241,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 1.8%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -19,160,931.61 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 -1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.8%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -159,14 +261,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年平均 ROE = 1.8%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -19,160,931.61 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 -1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.8%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 14.59,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603466.SH",
+        "total_shares": 594831964.0,
+        "valuation_market_cap": 8678598354.76,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -191,8 +326,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年平均 ROE = 1.8%，低于 8%。",
-        "reason": "LOW_AVERAGE_RETURNS",
+        "quality_summary": "极速跳过：最新年度扣非净利润 -19,160,931.61 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 -1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.8%，低于 8%。",
+        "reason": "LATEST_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 594859492.8032899,

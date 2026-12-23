@@ -1,9 +1,10 @@
-"""研究事实层的离线校验与追加式提交：issuer / security / financials / price / task / report / review。
+"""研究事实层的离线校验与追加式提交：主体身份、名册、原文阅读、财报补录、事项、研究与复核。
 
 职责边界
 --------
 * 本模块只维护**输入层**（data/ 下的 issuers、securities、financials、prices、
-  tasks、reports、reviews、sources）。公开结果一律由 engine.publish 生成。
+  identity、rosters、readings、statements、events、tasks、reports、reviews、sources）。
+  公开结果一律由 engine.publish 生成。
 * 研究报告与复核是追加式文件：submit 只能新建，不能覆盖（用硬链接实现“存在即拒绝”）。
 * 身份（author_agent / reviewer_agent）来自贡献记录（git 提交人），仅用于协作审计，
   不是身份认证。
@@ -28,6 +29,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
+from referencing import Registry, Resource
 
 from . import math_dcf
 from .citations import is_banned_citation_url
@@ -82,12 +84,25 @@ def digest(path: Path) -> str:
 
 
 @lru_cache
+def _schema_registry():
+    # All schema references are resolved locally, including on a disconnected research machine.
+    store = Registry()
+    for path in (ROOT / 'schemas').glob('*.schema.json'):
+        spec = read(path)
+        if '$id' in spec:
+            store = store.with_resource(spec['$id'], Resource.from_contents(spec))
+    return store
+
+
+@lru_cache
 def validator(kind: str):
     spec = read(ROOT / 'schemas' / f'{kind}.schema.json')
-    return Draft202012Validator(spec, format_checker=FormatChecker())
+    return Draft202012Validator(spec, format_checker=FormatChecker(), registry=_schema_registry())
 
 
 def validate(kind: str, obj: dict, label='') -> None:
+    if kind in ('report', 'review') and isinstance(obj, dict) and obj.get('schema_version') == '3.0':
+        kind = 'route_' + kind
     errors = [f'{e.json_path}: {e.message}' for e in validator(kind).iter_errors(obj)]
     require(not errors, f'{label or kind} schema: ' + '; '.join(errors))
 
@@ -146,8 +161,29 @@ class Snapshot:
     tasks: dict
     reports: dict
     reviews: dict
+    scans: dict = field(default_factory=dict)
     reports_raw: dict = field(default_factory=dict)
     rejected: dict = field(default_factory=dict)
+    rosters: dict = field(default_factory=dict)
+    readings: dict = field(default_factory=dict)
+    latest_reading: dict = field(default_factory=dict)
+    failed_readings: dict = field(default_factory=dict)
+    statements: dict = field(default_factory=dict)
+    events: dict = field(default_factory=dict)
+    route_reports: dict = field(default_factory=dict)
+    latest_route: dict = field(default_factory=dict)
+    route_reviews: dict = field(default_factory=dict)
+    blocked: set = field(default_factory=set)
+    register: str | None = None
+    registers: dict = field(default_factory=dict)
+    register_views: dict = field(default_factory=dict)
+    share_changes: dict = field(default_factory=dict)
+    source_origins: dict = field(default_factory=dict)
+    source_hashes: dict = field(default_factory=dict)
+    legacy_issuers: dict = field(default_factory=dict)
+    legacy_securities: dict = field(default_factory=dict)
+    temporary: dict = field(default_factory=dict)
+    unsupported_counters: dict = field(default_factory=dict)
 
 
 def _audit_base(s: Snapshot) -> None:
@@ -165,7 +201,6 @@ def _audit_base(s: Snapshot) -> None:
         require(stock['issuer_id'] in s.issuers, f'{ticker}: 证券未关联发行主体')
         market, exchange = MARKET_BY_SUFFIX[ticker[-2:]]
         require((stock['market'], stock['exchange']) == (market, exchange), f'{ticker}: 市场/交易所不匹配')
-    for ticker, stock in s.securities.items():
         if ticker not in s.prices:
             continue
         quote = s.prices[ticker]
@@ -175,7 +210,11 @@ def _audit_base(s: Snapshot) -> None:
             require(fx['from_currency'] == currency, f'{ticker}: 汇率币种错误')
 
 
-def _load_prices(root, securities, financials) -> dict:
+def _load_prices(s: Snapshot) -> dict:
+    root, securities, financials = s.root, s.securities, s.financials
+    # Historical FX belongs to the identity in effect on *its* observation date.
+    timeline = sorted(((day, s.register_views[key][1]) for key, day in s.registers.items()), reverse=True)
+    last_total = {}
     prices = {}
     for path in sorted((root / 'prices').rglob('*.json')):
         quote = read(path)
@@ -185,10 +224,20 @@ def _load_prices(root, securities, financials) -> dict:
         require(ticker in securities, f'{path}: 价格指向未知证券')
         require(day <= today(), f'{path}: 未来价格')
         if fx := quote.get('fx'):
-            cid = securities[ticker]['issuer_id']
+            historical = next((stocks for first, stocks in timeline if day >= first), s.legacy_securities)
+            cid = historical[ticker]['issuer_id']
             require(cid in financials, f'{path}: 缺少发行主体财务档案，无法核对汇率币种')
             require(fx['from_currency'] == financials[cid]['currency'] and fx['fx_date'] <= day,
                     f'{path}: 汇率币种或日期错误')
+            # An FX pair attached to an old, incorrect parent is not the new company's FX.
+            if financials.get(securities[ticker]['issuer_id'],{}).get('currency') != fx['from_currency']:
+                del quote['fx']
+        # Paths are validated and sorted per ticker/day. A change in the explicit
+        # total is a reason to recheck even if a corporate-action notice is still missing.
+        if quote.get('total_shares') is not None:
+            if ticker in last_total and last_total[ticker] != quote['total_shares']:
+                s.share_changes[ticker] = day
+            last_total[ticker] = quote['total_shares']
         if ticker not in prices or day > prices[ticker]['price_date']:
             prices[ticker] = quote
     return prices
@@ -220,7 +269,7 @@ def _evidence(s: Snapshot, report: dict, row: dict | None) -> dict:
         require(item['disclosed_on'] <= report['decision_as_of'], f'{key}: 引文披露晚于判断基准日')
         require(item['currency'] == s.financials[cid]['currency'], f'{key}: 财报币种不一致')
         source = s.root / 'sources' / f'{sha}.pdf'
-        require(source.is_file() and digest(source) == sha, f'{key}: 原文缺失或 SHA-256 不匹配')
+        require(source.is_file() and digest(source) == sha, f'{key}: 原文缺失或 SHA-256 不匹配，需 {sha}.pdf')
         if row is None:
             require(not item['values'], f'{key}: 非估值研究不得绑定原文金额，数字请写入判断陈述')
             continue
@@ -406,7 +455,10 @@ def _build_calculation(s: Snapshot, report: dict, values: dict) -> dict:
 
 
 def calculate(s: Snapshot, report: dict) -> dict | None:
-    """Program-owned valuation block for VALUATION research; None when the lens excludes it."""
+    """Program-owned calculation, including v3 route-specific unfused intervals."""
+    if report.get('schema_version') == '3.0':
+        from . import routes
+        return routes.calculate(s, report)
     if report['research_lens'] == 'DURABILITY':
         return None
     # A draft may omit the program-owned calculation block; it may never supply prices or a discount.
@@ -434,6 +486,9 @@ def calculate(s: Snapshot, report: dict) -> dict | None:
 
 def audit_report(s: Snapshot, report: dict) -> None:
     validate('report', report)
+    if report.get('schema_version') == '3.0':
+        from . import routes
+        return routes.audit_report(s, report)
     cid = report['issuer_id']
     require(cid in s.issuers, f"{report['research_id']}: 发行主体不存在")
     task = s.tasks.get(report['task_id'])
@@ -487,6 +542,18 @@ def audit_report(s: Snapshot, report: dict) -> None:
                     f"相反事实，缺少反方或正方事实的类别：{missing}；"
                     "数据不足时应给出 INSUFFICIENT_EVIDENCE 并写明缺口")
 
+    if report.get('moat_assessment') is not None:
+        require(lens in ('DURABILITY', 'BOTH'),
+                f"{report['research_id']}: 非 DURABILITY/BOTH 研究不得填写 moat_assessment")
+    if vr := report.get('valuation_range'):
+        require(lens in ('VALUATION', 'BOTH'),
+                f"{report['research_id']}: 非 VALUATION/BOTH 研究不得填写 valuation_range")
+        for key in ('weak_case', 'normal_case', 'strong_case'):
+            band = vr.get(key)
+            if band and band.get('equity_value_low') is not None and band.get('equity_value_high') is not None:
+                require(band['equity_value_low'] <= band['equity_value_high'],
+                        f"{report['research_id']}: {key} 估值区间下限不得高于上限")
+
     row = None
     if lens in ('VALUATION', 'BOTH'):
         if not s.issuers[cid]['is_financial_or_reit']:
@@ -534,6 +601,9 @@ def audit_report(s: Snapshot, report: dict) -> None:
 
 def audit_review(s: Snapshot, review: dict) -> None:
     validate('review', review)
+    if review.get('schema_version') == '3.0':
+        from . import routes
+        return routes.audit_review(s, review)
     rid = review['research_id']
     report = s.reports.get(rid)
     require(report is not None, f'{rid}: 复核指向的研究不存在或未通过校验')
@@ -559,14 +629,60 @@ def audit_review(s: Snapshot, review: dict) -> None:
         require(review['unresolved'], f'{rid}: 实质分歧必须写明未解决的争议点')
 
 
+def audit_scan_round(s: Snapshot, scan_round: dict) -> None:
+    validate('scan_round', scan_round)
+    rid = scan_round['round_id']
+    require(scan_round['scanned_on'] <= today(), f'{rid}: 翻查日期在未来')
+    known = s.issuers.keys() | s.legacy_issuers.keys()
+    require(scan_round['range_start'] in known and scan_round['range_end'] in known,
+            f'{rid}: 翻查范围发行主体不存在')
+    require(scan_round['range_start'] <= scan_round['range_end'], f'{rid}: range_start 不可晚于 range_end')
+    nxt = scan_round.get('next_issuer_id')
+    require(nxt is None or nxt in known, f'{rid}: 断点 next_issuer_id 不存在')
+    seen: set[str] = set()
+    for entry in scan_round['entries']:
+        iid = entry['issuer_id']
+        require(iid in known, f'{rid}/{iid}: 发行主体不存在')
+        require(iid not in seen, f'{rid}/{iid}: 同轮次内发行主体重复')
+        seen.add(iid)
+        require(entry['scanned_on'] <= today(), f'{rid}/{iid}: 翻查日期在未来')
+        for ref in entry['evidence_refs']:
+            require(ref['disclosed_on'] <= entry['scanned_on'], f'{rid}/{iid}: 一手出处披露晚于翻查日')
+            if url := ref.get('url'):
+                link = urlsplit(url)
+                require(not is_banned_citation_url(url) and not link.username and not link.password
+                        and link.port in (None, 80, 443) and '\\' not in url,
+                        f'{rid}/{iid}: 翻查出处命中禁止域名或非法 URL: {url}')
+        if entry['status'] in ('TO_DEEP_DIVE', 'PENDING_REVIEW', 'REVIEWED'):
+            for field_name in ('why_overlooked', 'how_it_makes_money', 'biggest_risk'):
+                require(bool((entry.get(field_name) or '').strip()),
+                        f'{rid}/{iid}: {entry["status"]} 必须填写 {field_name}')
+        if task_id := entry.get('linked_task_id'):
+            require(task_id in s.tasks, f'{rid}/{iid}: 关联任务 {task_id} 不存在')
+        if entry['status'] == 'REVIEWED':
+            linked_rid = entry.get('linked_research_id')
+            require(bool(linked_rid and linked_rid in s.reports),
+                    f'{rid}/{iid}: REVIEWED 必须关联已通过校验的正式研究报告')
+            has_approve = any(
+                rev['research_id'] == linked_rid and rev['verdict'] == 'APPROVE'
+                for rev in s.reviews.values()
+            )
+            require(has_approve, f'{rid}/{iid}: REVIEWED 必须已获得正式 APPROVE 独立复核')
+
+
 def collect(root: Path = DATA) -> Snapshot:
-    """读取并校验全部输入层。基础层与任务层损坏即失败；研究/复核逐文件容错并记录拒绝原因。"""
+    """读取并校验全部输入层。基础层与任务层损坏即失败；研究/复核/翻查逐文件容错并记录拒绝原因。"""
     issuers = _rows(root, 'issuers', 'issuer', 'issuer_id')
     securities = _rows(root, 'securities', 'security', 'ticker')
     financials = _rows(root, 'financials', 'financials', 'issuer_id')
-    prices = _load_prices(root, securities, financials)
     tasks = _rows(root, 'tasks', 'task', 'task_id')
-    s = Snapshot(root, issuers, securities, financials, prices, tasks, {}, {}, {})
+    s = Snapshot(root, issuers, securities, financials, {}, tasks, {}, {}, {})
+    _audit_base(s)
+    from . import identity
+
+    identity.apply(s)
+    s.prices = _load_prices(s)
+    s.financials = {i: f for i, f in financials.items() if i in s.issuers}
     _audit_base(s)
     for task_id, task in tasks.items():
         try:
@@ -574,36 +690,84 @@ def collect(root: Path = DATA) -> Snapshot:
         except ValueError as exc:
             raise ValueError(f'tasks/{task_id}.json: {exc}') from exc
 
-    rejected: dict[str, str] = {}
-    reports_raw = {}
+    from . import reading
+
+    reading.collect(s)
+    rejected = s.rejected
+    s.blocked.update(rejected)
+    pending = {}
     for path in sorted((root / 'reports').glob('*.json')):
+        rel = str(path.relative_to(root))
         try:
-            reports_raw[path.name.removesuffix('.json')] = read(path)
-        except ValueError as exc:
-            rejected[str(path.relative_to(root))] = str(exc)
-    s.reports_raw = reports_raw
-    reports = {}
-    for rid, report in reports_raw.items():
+            report = read(path)
+            require(
+                isinstance(report, dict) and report.get('research_id') == path.stem,
+                f'{path}: 文件名必须匹配 research_id',
+            )
+            if report.get('schema_version') == '3.0':
+                validate('route_report', report)
+                pending[path.stem] = report
+            else:
+                s.reports_raw[path.stem] = report
+        except (OSError, ValueError) as exc:
+            rejected[rel] = str(exc)
+            s.blocked.add(rel)
+    for rid, report in s.reports_raw.items():
         try:
             audit_report(s, report)
-        except ValueError as exc:
+            s.reports[rid] = report
+        except (ValueError, OSError) as exc:
             rejected[f'reports/{rid}.json'] = str(exc)
-            continue
-        reports[rid] = report
-    s.reports = reports
+    for rid, report in reading.chain(pending, 'parent_research_id'):
+        try:
+            audit_report(s, report)
+            for src in report['evidence']:
+                reading.remember_source(s, src)
+            s.route_reports[rid] = report
+            s.latest_route[(report['issuer_id'], report['route'])] = report
+        except (ValueError, OSError, ArithmeticError) as exc:
+            rejected[f'reports/{rid}.json'] = str(exc)
+            s.blocked.add(f'reports/{rid}.json')
 
-    reviews = {}
     for path in sorted((root / 'reviews').glob('*.json')):
-        review_id = path.name.removesuffix('.json')
+        rel = str(path.relative_to(root))
+        review = None
         try:
             review = read(path)
-            validate('review', review)
+            require(
+                isinstance(review, dict) and review.get('review_id') == path.stem,
+                f'{path}: 文件名必须匹配 review_id',
+            )
             audit_review(s, review)
+            dest = s.route_reviews if review.get('schema_version') == '3.0' else s.reviews
+            dest[path.stem] = review
         except (ValueError, OSError) as exc:
-            rejected[f'reviews/{review_id}.json'] = str(exc)
-            continue
-        reviews[review_id] = review
-    s.reviews = reviews
+            rejected[rel] = str(exc)
+            if (
+                not isinstance(review, dict)
+                or review.get('schema_version') == '3.0'
+                or review.get('research_id') in pending
+            ):
+                s.blocked.add(rel)
+
+    scans = {}
+    scans_dir = root / 'scans'
+    if scans_dir.is_dir():
+        for path in sorted(scans_dir.glob('*.json')):
+            round_id = path.name.removesuffix('.json')
+            try:
+                scan_round = read(path)
+                require(
+                    isinstance(scan_round, dict) and scan_round.get('round_id') == round_id,
+                    f'{path}: 文件名必须匹配 round_id',
+                )
+                audit_scan_round(s, scan_round)
+            except (ValueError, OSError) as exc:
+                rejected[f'scans/{round_id}.json'] = str(exc)
+                continue
+            scans[round_id] = scan_round
+    s.scans = scans
+
     s.rejected = rejected
     return s
 
@@ -611,20 +775,78 @@ def collect(root: Path = DATA) -> Snapshot:
 def load(root: Path = DATA) -> Snapshot:
     """严格读取：任何输入层文件损坏都抛错。供提交入口与全量体检使用。"""
     s = collect(root)
-    require(not s.rejected, '存在被拒绝的研究或复核:\n' + '\n'.join(f'  {k}: {v}' for k, v in sorted(s.rejected.items())))
+    require(
+        not s.rejected,
+        '存在被拒绝的研究或复核:\n' + '\n'.join(f'  {k}: {v}' for k, v in sorted(s.rejected.items())),
+    )
     return s
 
 
+INPUTS = {
+    'report': ('author_agent', 'reports', 'research_id'),
+    'review': ('reviewer_agent', 'reviews', 'review_id'),
+    'scan_round': ('agent', 'scans', 'round_id'),
+    'reading': ('agent', 'readings', 'reading_id'),
+    'statement': ('agent', 'statements', 'statement_id'),
+    'event': ('agent', 'events', 'event_id'),
+}
+COMMANDS = {'submit-' + ('scan' if k == 'scan_round' else k): k for k in INPUTS}
+
+
+def submit_batch(root, kind, records, agent):
+    """Validate a packet under one lock. A partial I/O retry is an idempotent replay."""
+    from . import reading
+
+    require(kind in ('reading', 'statement', 'event'), '仅原文阅读、财报补录或事项支持成包追加')
+    identity, folder, key = INPUTS[kind]
+    paths = {}
+    with locked(root):
+        s = load(root)
+        for record in records:
+            validate(kind, record)
+            require(record[identity] == agent, f'{identity} 与提交人不一致')
+            path = root / folder / f"{record[key]}.json"
+            payload = encode(record)
+            if path.exists() or path in paths:
+                if (paths[path] if path in paths else path.read_bytes()) != payload:
+                    raise FileExistsError(path)
+            else:
+                if kind == 'reading':
+                    frozen = s.rosters.get(record['roster_version'])
+                    require(
+                        frozen
+                        and frozen.get('register_sha256') == s.register
+                        and frozen['issuer_ids'] == sorted(s.issuers),
+                        '请按当前身份表与已冻结名册执行',
+                    )
+                reading.accept(s, kind, record)
+            paths[path] = payload
+        for path, payload in paths.items():
+            save(path, payload, append=True)
+    return list(paths)
+
+
 def submit(root: Path, kind: str, record: dict, agent: str) -> Path:
+    if kind in ('reading', 'statement', 'event'):
+        return submit_batch(root, kind, [record], agent)[0]
     validate(kind, record)
-    identity = 'author_agent' if kind == 'report' else 'reviewer_agent'
+    identity, folder, key = INPUTS[kind]
     require(record[identity] == agent, f'{identity} 与提交人不一致')
-    folder = {'report': 'reports', 'review': 'reviews'}[kind]
-    key = {'report': 'research_id', 'review': 'review_id'}[kind]
     path = root / folder / f"{record[key]}.json"
     with locked(root):
         s = collect(root)
-        (audit_report if kind == 'report' else audit_review)(s, record)
+        if record.get('schema_version') == '3.0':
+            require(not s.rejected, '体检未通过，暂停追加：请先恢复原件并运行 check')
+            if path.exists():
+                if path.read_bytes() == encode(record):
+                    return path  # idempotent replay of an already audited immutable input
+                raise FileExistsError(path)
+        if kind == 'report':
+            audit_report(s, record)
+        elif kind == 'review':
+            audit_review(s, record)
+        elif kind == 'scan_round':
+            audit_scan_round(s, record)
         save(path, encode(record), append=True)
     return path
 
@@ -633,25 +855,55 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data-dir', type=Path, default=DATA)
     commands = parser.add_subparsers(dest='action', required=True)
-    commands.add_parser('check', help='全量体检：基础层必须通过，研究/复核逐文件报告拒绝原因')
+    commands.add_parser('check', help='全量体检：基础层必须通过，研究/复核/翻查逐文件报告拒绝原因')
     commands.add_parser('calculate', help='研究草稿复算，不写入任何文件').add_argument('path', type=Path)
-    for kind in ('report', 'review'):
-        command = commands.add_parser('submit-' + kind, help='检查并追加文件，不发布')
-        command.add_argument('path', type=Path)
+    plan = commands.add_parser('plan', help='只读：重放名册，列出不重叠工作包和最早未读断点')
+    plan.add_argument('--as-of')
+    plan.add_argument('--package')
+    plan.add_argument('--roster-version', help='按已冻结版本复看只读工作包')
+    freeze = commands.add_parser('freeze-roster', help='通过体检后追加冻结全量名册，供外部 Agent 分包执行')
+    freeze.add_argument('--as-of', required=True)
+    for action_name in COMMANDS:
+        command = commands.add_parser(action_name, help='检查并追加文件，不发布')
+        if COMMANDS[action_name] in ('reading', 'statement', 'event'):
+            command.add_argument('path', type=Path, nargs='+')
+        else:
+            command.add_argument('path', type=Path)
         command.add_argument('--agent', required=True)
     args = parser.parse_args(argv)
     try:
         if args.action == 'check':
             s = collect(args.data_dir)
-            print(f'输入通过：{len(s.issuers)} 家发行主体，{len(s.securities)} 只证券，{len(s.tasks)} 个任务，'
-                  f'{len(s.reports)} 份研究，{len(s.reviews)} 份复核')
+            print(
+                f'校验结果：{len(s.issuers)} 家发行主体，{len(s.securities)} 只证券，{len(s.tasks)} 个任务，'
+                f'{len(s.reports) + len(s.route_reports)} 份研究，{len(s.reviews) + len(s.route_reviews)} 份复核，'
+                f'{len(s.scans)} 轮旧扫描，{len(s.readings)} 条阅读记录，{len(s.statements)} 份财报补录'
+            )
             for key, reason in sorted(s.rejected.items()):
                 print(f'  拒绝 {key}: {reason}', file=sys.stderr)
             return 1 if s.rejected else 0
+        elif args.action == 'plan':
+            from . import reading
+
+            print(
+                encode(
+                    reading.plan(collect(args.data_dir), args.as_of, args.package, args.roster_version)
+                ).decode(),
+                end='',
+            )
+        elif args.action == 'freeze-roster':
+            from . import reading
+
+            print(reading.freeze(args.data_dir, args.as_of)['roster_version'])
         elif args.action == 'calculate':
             print(encode(calculate(collect(args.data_dir), read(args.path))).decode(), end='')
+        elif isinstance(args.path, list):
+            for path in submit_batch(
+                args.data_dir, COMMANDS[args.action], map(read, args.path), args.agent
+            ):
+                print(path, digest(path))
         else:
-            path = submit(args.data_dir, args.action.removeprefix('submit-'), read(args.path), args.agent)
+            path = submit(args.data_dir, COMMANDS[args.action], read(args.path), args.agent)
             print(path, digest(path))
         return 0
     except (OSError, ValueError, ArithmeticError) as exc:

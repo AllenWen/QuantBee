@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002021-sz",
   "issuer_name": "中捷资源",
@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 1.241933,
       "average_roe": 1.241933,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": -0.0099,
       "cumulative_deduct_net_income": -24495440.62,
       "cumulative_fcf": -212066968.98,
       "cumulative_net_income": 608661292.74,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": -0.006017,
+      "latest_returns": -0.0059,
       "ocf_to_net_income": -0.256099,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -57,6 +60,13 @@
         "value": -24495440.62
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -1.0%（要求 ≥ 5.0%）或最新年度 -0.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.0099
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = -25.6%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。",
@@ -69,11 +79,18 @@
         "detail": "近三年累计自由现金流 -212,066,968.98 元 ≤ 0。",
         "threshold": 0,
         "value": -212066968.98
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = -0.6%，低于 6%。",
+        "threshold": 0.06,
+        "value": -0.0059
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -24,495,440.62 元为负。；累计经营现金流 / 净利润 = -25.6%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -212,066,968.98 元 ≤ 0。",
+    "summary": "极速跳过：近三年扣非累计 -24,495,440.62 元为负。；近三年累计扣非净利率 -1.0%（要求 ≥ 5.0%）或最新年度 -0.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -25.6%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -212,066,968.98 元 ≤ 0。；最新年度 ROE = -0.6%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

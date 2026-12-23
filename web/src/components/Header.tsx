@@ -5,37 +5,47 @@ import { usePathname, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Activity, ArrowUpRight, BookOpen, ClipboardList, Gem, Layers3, Radar, Search, X,
+  Activity, ArrowUpRight, BookOpen, BookMarked, ClipboardList, FolderOpen, Gem, Layers3, Radar, Search, X,
 } from 'lucide-react';
 import { flatten, useIndex } from '@/lib/data';
 import { companyUrl, matches, percent } from '@/lib/format';
 import { Empty, LoadError, Loading, Mark } from './Common';
 
 const links = [
-  { href: '/', name: '低估雷达', icon: Radar },
-  { href: '/universe/', name: '全市场目录', icon: Layers3 },
-  { href: '/trends/', name: '经营边际', icon: Activity },
+  { href: '/', name: '研究首页' },
+  { href: '/graham/', name: '格雷厄姆因子榜' },
+  { href: '/buffett/', name: '巴菲特因子榜' },
+  { href: '/ledger/', name: '研究台账' },
+];
+const archive = [
+  { href: '/archive/', name: '历史翻查记录', icon: BookMarked },
+  { href: '/cases/', name: '深度案例', icon: Layers3 },
   { href: '/excellence/', name: '长期卓越', icon: Gem },
   { href: '/tasks/', name: '研究任务', icon: ClipboardList },
+  { href: '/screen/', name: '数学初筛', icon: Radar },
+  { href: '/universe/', name: '全市场', icon: Layers3 },
+  { href: '/trends/', name: '经营边际', icon: Activity },
 ];
 
-type DialogKind = 'search' | 'guide';
+type DialogKind = 'search' | 'guide' | 'archive';
 
-export function Header() {
+export function Header({ unavailable = false }: { unavailable?: boolean }) {
   const path = usePathname();
   const [dialog, setDialog] = useState<DialogKind | null>(null);
   const modal = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    if (unavailable) { setDialog(null); return; }
     if (!dialog) return;
     const node = modal.current!;
     node.showModal();
     node.querySelector('input')?.focus();
     return () => node.close();
-  }, [dialog]);
+  }, [dialog, unavailable]);
 
   useEffect(() => {
     function hotkey(event: KeyboardEvent) {
+      if (unavailable) return;
       if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return;
       if (event.key === '/' || ((event.metaKey || event.ctrlKey) && event.key === 'k')) {
         event.preventDefault();
@@ -44,7 +54,7 @@ export function Header() {
     }
     window.addEventListener('keydown', hotkey);
     return () => window.removeEventListener('keydown', hotkey);
-  }, []);
+  }, [unavailable]);
 
   const close = () => setDialog(null);
   return (
@@ -54,28 +64,41 @@ export function Header() {
           <Image src="/quantbee.svg" alt="" width={39} height={39} unoptimized />QuantBee
         </Link>
         <nav className="primary-nav" aria-label="主导航">
-          {links.map(({ href, name, icon: Icon }) => (
+          {links.map(({ href, name }) => (
             <Link key={href} href={href} prefetch={false}
-              aria-current={path === href || `${path}/` === href ? 'page' : undefined}>
-              <Icon size={18} />{name}
+              aria-current={path === href || (href === '/ledger/' && path.startsWith('/scans')) || `${path}/` === href ? 'page' : undefined}>
+              {name}
             </Link>
           ))}
         </nav>
         <div className="header-tools">
-          <button className="global-search" aria-label="搜索公司或代码" onClick={() => setDialog('search')}>
+          <button disabled={unavailable} className="global-search" aria-label="搜索公司或代码" onClick={() => setDialog('search')}>
             <Search size={17} /><span>搜索公司或代码</span><kbd>/</kbd>
           </button>
-          <button className="guide-button" aria-label="指标说明" onClick={() => setDialog('guide')}>
+          <button disabled={unavailable} className="guide-button" aria-label="资料库" onClick={() => setDialog('archive')}>
+            <FolderOpen size={18} /><span>资料库</span>
+          </button>
+          <button disabled={unavailable} className="guide-button" aria-label="指标说明" onClick={() => setDialog('guide')}>
             <BookOpen size={18} /><span>指标说明</span>
           </button>
         </div>
       </div>
       {dialog && (
-        <dialog ref={modal} aria-label={dialog === 'search' ? '搜索公司' : '指标说明'}
+        <dialog ref={modal} aria-label={dialog === 'search' ? '搜索公司' : dialog === 'archive' ? '资料库' : '指标说明'}
           onCancel={close} onClick={e => { if (e.target === modal.current) close(); }}>
           <section>
             <button className="icon-button absolute top-4 right-4" onClick={close} aria-label="关闭"><X size={19} /></button>
-            {dialog === 'search' ? <SearchPanel close={close} /> : <Guide />}
+            {dialog === 'search' ? <SearchPanel close={close} /> : dialog === 'archive' ? (
+              <div className="p-6 sm:p-8">
+                <h2 className="text-xl font-bold">资料库</h2>
+                <p className="my-4 text-sm text-secondary">历史研究和辅助工具单独保留，不作本轮阅读进度或准入依据。</p>
+                <nav className="grid sm:grid-cols-2 gap-2" aria-label="资料库">
+                  {archive.map(({ href, name, icon: Icon }) => <Link key={href} href={href} prefetch={false} onClick={close}
+                    className="flex gap-2 rounded-lg border border-line items-center p-3 text-sm hover:bg-canvas">
+                    <Icon size={16} />{name}<ArrowUpRight size={15} className="ml-auto" /></Link>)}
+                </nav>
+              </div>
+            ) : <Guide />}
           </section>
         </dialog>
       )}
@@ -88,7 +111,7 @@ function SearchPanel({ close }: { close: () => void }) {
   const { data, error, retry } = useIndex();
   const [query, setQuery] = useState('');
   const [current, setCurrent] = useState(0);
-  const results = (data ? flatten(data) : []).filter(c => matches(c, query)).slice(0, 8);
+  const results = (data && query.trim() ? flatten(data) : []).filter(c => matches(c, query)).slice(0, 8);
   return (
     <>
       <div className="flex items-center gap-3 border-b border-line py-5 pr-16 pl-6 text-muted">
@@ -107,7 +130,7 @@ function SearchPanel({ close }: { close: () => void }) {
             }
           }} />
       </div>
-      {error ? <LoadError retry={retry} /> : !data ? <Loading /> : !results.length ? (
+      {error ? <LoadError retry={retry} /> : !data ? <Loading /> : !query.trim() ? <p className="p-6 text-sm text-muted">输入公司名称或代码，按回车打开公司研究。</p> : !results.length ? (
         <Empty title="未找到匹配的公司，请检查名称或代码。" />
       ) : (
         <div className="p-3">
@@ -131,7 +154,11 @@ function Guide() {
   return (
     <div className="guide p-6 sm:p-8">
       <h2 className="mb-6 flex items-center gap-2 text-xl font-bold"><BookOpen size={21} />指标说明</h2>
-      <h3>安全边际（折价率）</h3>
+      <h3>研究名单 · 每股下限折价</h3>
+      <p>1 − 证券现价 ÷ 同币种每股保守下限。按发行主体总股本换算。资产回收与股东现金两条路线分别复核，不平均区间。复看价不是买卖指令。</p>
+      <h3>因子榜 · 研究顺序</h3>
+      <p>格雷厄姆榜看正的账面净流动资产，巴菲特榜看三年经营质量和正常化企业自由现金流。都不替代研究或复核。</p>
+      <h3>历史数学初筛 · 安全边际（折价率）</h3>
       <p>1 − 当前市值 ÷ 保守股权价值。正值表示折价，负值表示溢价。{data && `达到 ${percent(data.thresholds.deep_value, false, '%', 0)} 即进入深度低估初筛。`}空值不参与排名。</p>
       <h3>保守估值与基准估值</h3>
       <p>保守估值按零增长计算，即所有者收益 ÷ 折现率 + 净现金调整。基准估值使用温和永续增长假设，增长率至少比折现率低 0.5 个百分点。</p>

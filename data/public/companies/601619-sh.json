@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601619-sh",
+            "name": "XD嘉泽新",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601619.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601619-sh",
+            "name": "XD嘉泽新",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601619.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "601619.SH",
+        "total_shares": 3011336508,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 809088756.13,
       "ebit": 1382214945.19,
       "equity": 6446945852.38,
+      "gross_margin": 0.622192,
       "invested_capital": 5941062199.47,
       "net_cash": 505883652.91,
       "net_income": 803061866.09,
@@ -60,6 +111,7 @@
       "deduct_net_income": 642643329.15,
       "ebit": 1274343757.51,
       "equity": 6813086370.6,
+      "gross_margin": 0.613789,
       "invested_capital": 6390610236.4800005,
       "net_cash": 422476134.12,
       "net_income": 630123882.82,
@@ -80,6 +132,7 @@
       "deduct_net_income": 723852933.4,
       "ebit": 1304564583.84,
       "equity": 7953923082.25,
+      "gross_margin": 0.573835,
       "invested_capital": 6817945759.34,
       "net_cash": 1135977322.91,
       "net_income": 714231358.07,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "601619-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/601619-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (601619-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（电力，2025年营收24.99亿元、ROE 10.0%、净利率28.6%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "XD嘉泽新",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.107967,
       "average_roe": 0.107967,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.297031,
       "cumulative_deduct_net_income": 2175585018.68,
       "cumulative_fcf": 2172755632.81,
       "cumulative_net_income": 2147417106.98,
       "cumulative_ocf": 6018429940.12,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.289603,
+      "latest_returns": 0.0999,
       "ocf_to_net_income": 2.802637,
       "return_metric": "ROE",
       "window_years": 3
@@ -181,6 +269,39 @@
       "previous": 0.82374
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 3.27,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "601619.SH",
+        "total_shares": 3011336508.0,
+        "valuation_market_cap": 9847070381.16,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -193,19 +314,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 20417886950.87,
+        "base_dcf": 16462191881.54,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 13616177729.35,
+        "conservative_dcf": 11055857296.13,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 4.5216,
-        "margin_of_safety": 0.276811,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 3.6714,
+        "margin_of_safety": 0.109335,
         "method": "ocf_minus_capex",
         "net_cash": 1135977322.91,
         "normalization_basis": "raw_ocf_minus_capex",
         "normalized_owner_earnings": 1123218036.58,
-        "owner_earnings": 1123218036.58,
+        "owner_earnings": 892789197.59,
         "period": "FY2025",
+        "profit_anchor": 714231358.07,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 892789197.59,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1123218036.58,
@@ -215,7 +340,9 @@
         "valuation_market_cap": 9847070381.16,
         "wc_delta": 174980279.09,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 3.850124,
           "reason": null,
           "wc_delta_to_ocf": 0.063632

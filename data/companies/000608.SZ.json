@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "000608-sz",
   "issuer_name": "阳光股份",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.080033,
       "average_roe": -0.080033,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.529388,
       "cumulative_deduct_net_income": -610553669.44,
       "cumulative_fcf": 479911031.0,
       "cumulative_net_income": -574592290.08,
       "cumulative_ocf": 499722890.12,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.659738,
+      "latest_returns": -0.0991,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -53,6 +56,13 @@
         "value": -610553669.44
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -52.9%（要求 ≥ 5.0%）或最新年度 -66.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.659738
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -8.0%，低于 8%。",
@@ -62,7 +72,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -610,553,669.44 元为负。；近三年平均 ROE = -8.0%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -610,553,669.44 元为负。；近三年累计扣非净利率 -52.9%（要求 ≥ 5.0%）或最新年度 -66.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -8.0%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

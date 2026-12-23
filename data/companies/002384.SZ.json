@@ -1,15 +1,15 @@
 {
-  "base_dcf": 31444428621.21,
-  "conservative_dcf": 23051024681.99,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002384-sz",
   "issuer_name": "东山精密",
-  "margin_of_safety": -5.606021,
-  "marginal_trend": "DETERIORATING",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 152276000000.0,
   "price": 78.21,
@@ -19,32 +19,43 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.080533,
       "average_roe": 0.080533,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.031472,
       "cumulative_deduct_net_income": 3479156571.34,
       "cumulative_fcf": 3823318577.73,
       "cumulative_net_income": 4436233823.1,
       "cumulative_ocf": 15465579905.67,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.024075,
+      "latest_returns": 0.0689,
       "ocf_to_net_income": 3.486196,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 3.1%（要求 ≥ 5.0%）或最新年度 2.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.024075
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 3.1%（要求 ≥ 5.0%）或最新年度 2.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +65,6 @@
   "ticker": "002384.SZ",
   "track": "GIANT",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

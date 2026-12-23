@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002030-sz",
   "issuer_name": "达安基因",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.066233,
       "average_roe": -0.066233,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.701579,
       "cumulative_deduct_net_income": -1958516002.84,
       "cumulative_fcf": 413748174.21,
       "cumulative_net_income": -1564889142.43,
       "cumulative_ocf": 1399933074.66,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -1.018976,
+      "latest_returns": -0.0991,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,6 +51,13 @@
         "value": -1958516002.84
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -70.2%（要求 ≥ 5.0%）或最新年度 -101.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -1.018976
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -6.6%，低于 8%。",
@@ -57,7 +67,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -1,958,516,002.84 元为负。；近三年平均 ROE = -6.6%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -1,958,516,002.84 元为负。；近三年累计扣非净利率 -70.2%（要求 ≥ 5.0%）或最新年度 -101.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -6.6%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

@@ -175,7 +175,8 @@ export function LoadError({ retry, message = '无法读取市场索引，请检�
   return <Empty title={message}><button className="btn" onClick={retry}>重新加载</button></Empty>;
 }
 
-export function Pagination({ page, total, pageSize, onPage, onSize }: {
+export function Pagination({ page, total, pageSize, onPage, onSize, unit = '家' }: {
+  unit?: string;
   page: number; total: number; pageSize: number;
   onPage: (page: number) => void; onSize?: (pageSize: number) => void;
 }) {
@@ -185,10 +186,10 @@ export function Pagination({ page, total, pageSize, onPage, onSize }: {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted">
       <div className="flex items-center gap-3">
-        <span aria-live="polite">共 {number(total, 0)} 家</span>
+        <span aria-live="polite">共 {number(total, 0)} {unit}</span>
         {onSize && (
           <Select label="每页显示数量" value={String(pageSize)} onChange={n => onSize(Number(n))} className="page-size">
-            {[10, 20, 50, 100].map(n => <option key={n} value={n}>{n} 家 / 页</option>)}
+            {[10, 20, 50, 100].map(n => <option key={n} value={n}>{n} {unit} / 页</option>)}
           </Select>
         )}
       </div>

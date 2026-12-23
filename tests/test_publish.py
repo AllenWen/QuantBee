@@ -31,8 +31,8 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def run(world):
-    return publish.main(["--data-dir", str(world)])
+def run(world, *extra_args: str):
+    return publish.main(["--data-dir", str(world), *extra_args])
 
 
 # ---------------------------------------------------------------------------
@@ -218,7 +218,7 @@ def test_two_listings_one_issuer_valuations_per_security(world):
         "fx": {"from_currency": "CNY", "fx_rate": 1.2, "fx_date": "2026-12-17",
                "fx_source": "test_fx"},
     })
-    assert run(world) == 0
+    assert run(world, "--screen-formula", "qb-dcf-v1") == 0
 
     index = load(world / "index.json")
     entries = [item for item in index["companies"] if item["issuer_id"] == "alpha"]
@@ -283,7 +283,7 @@ def test_ah_seres_like_h_share_does_not_produce_99_percent_illusion(tmp_path):
         "price_unit": "PER_SHARE", "share_unit": "SHARE",
         "fx": {"from_currency": "CNY", "fx_rate": 1.1688, "fx_date": "2026-12-18", "fx_source": "test_fx"},
     })
-    assert run(tmp_path) == 0
+    assert run(tmp_path, "--quality-method", "qb-quality-gate-v2", "--screen-formula", "qb-dcf-v1") == 0
     public = load(tmp_path / "public" / "companies" / "seres.json")
     by_t = {v["ticker"]: v for v in public["valuations"]}
     # 关键断言：09927.HK 不再是 99.3%，而是按总股本 17.42 亿股算得约 88.8%
@@ -334,7 +334,7 @@ def test_seres_working_capital_distortion_blocks_false_high_mos_in_publish(tmp_p
         "price_unit": "PER_SHARE", "share_unit": "SHARE",
         "fx": {"from_currency": "CNY", "fx_rate": 1.1688, "fx_date": "2026-12-18", "fx_source": "test_fx"},
     })
-    assert run(tmp_path) == 0
+    assert run(tmp_path, "--quality-method", "qb-quality-gate-v2") == 0
     public = load(tmp_path / "public" / "companies" / "seres.json")
     for val in public["valuations"]:
         assert val["screen"]["status"] == "INSUFFICIENT_DATA"
@@ -376,7 +376,7 @@ def test_zhongji_style_growth_wc_passes_quality_gate_and_screens_in_publish(tmp_
         "price": 30.0, "shares_outstanding": 212520000.0, "total_shares": 212520000.0,
         "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
     })
-    assert run(tmp_path) == 0
+    assert run(tmp_path, "--quality-method", "qb-quality-gate-v2") == 0
     public = load(tmp_path / "public" / "companies" / "zhongji.json")
     assert public["quality_gate"]["method"] == "qb-quality-gate-v2"
     assert public["quality_gate"]["status"] == "PASS"
@@ -747,3 +747,271 @@ def test_publish_qb_build_v1_research_valuation_and_idempotency(world):
     assert by_t["000001.SZ"]["research"]["margin_of_safety"] == pytest.approx(
         by_t["07001.HK"]["research"]["margin_of_safety"], abs=1e-6
     )
+
+
+def test_p0_great_wall_motor_style_blocked_and_screen_profit_cap_applied(tmp_path):
+    """P0: 长城汽车式薄净利率/负营运资本占款/扣非塌陷不得进入 DEEP_VALUE；温和现金流溢价按 1.25x 利润锚封顶。"""
+    base_world(tmp_path)
+    # 1) 长城汽车样本：FY2025 营收 2228.2 亿、归母 98.65 亿、扣非 60.59 亿 (2.7%)、OCF 403.6 亿、CapEx 115.1 亿、WC -101.3 亿
+    write(tmp_path / "issuers" / "601633-sh.json", {
+        "issuer_id": "601633-sh", "name": "长城汽车样本", "name_en": None, "sector": "汽车",
+        "is_financial_or_reit": False, "ir_hosts": [], "total_shares": 8578203824.0,
+    })
+    write(tmp_path / "securities" / "601633.SH.json", {
+        "issuer_id": "601633-sh", "ticker": "601633.SH", "exchange": "SSE",
+        "market": "A_SHARE", "currency": "CNY", "track": "GIANT",
+    })
+    write(tmp_path / "securities" / "02333.HK.json", {
+        "issuer_id": "601633-sh", "ticker": "02333.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "GIANT",
+    })
+    write(tmp_path / "financials" / "601633-sh.json", {
+        "issuer_id": "601633-sh", "currency": "CNY", "unit": "UNIT",
+        "financials": [
+            {"year": 2023, "period_end": "2023-12-31", "available_on": "2024-04-20",
+             "revenue": 1732.1e8, "ocf": 177.5e8, "capex": 90.0e8, "net_income": 70.22e8,
+             "deduct_net_income": 48.34e8, "roe": 0.105, "net_cash": 150.0e8, "working_capital": -120.0e8},
+            {"year": 2024, "period_end": "2024-12-31", "available_on": "2025-04-20",
+             "revenue": 2021.9e8, "ocf": 277.8e8, "capex": 102.0e8, "net_income": 126.92e8,
+             "deduct_net_income": 97.06e8, "roe": 0.165, "net_cash": 210.0e8, "working_capital": -109.1e8},
+            {"year": 2025, "period_end": "2025-12-31", "available_on": "2026-04-20",
+             "revenue": 2228.2e8, "ocf": 403.6e8, "capex": 115.1e8, "net_income": 98.65e8,
+             "deduct_net_income": 60.59e8, "roe": 0.132, "net_cash": 288.46e8, "working_capital": -101.3e8},
+        ],
+        "data_quality": {"sources": ["test"], "synced_at": "2026-12-01T00:00:00Z"},
+    })
+    write(tmp_path / "prices" / "601633.SH" / "2026-12-21.json", {
+        "ticker": "601633.SH", "currency": "CNY", "price_date": "2026-12-21",
+        "price": 12.18, "shares_outstanding": 8578203824.0, "total_shares": 8578203824.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    write(tmp_path / "prices" / "02333.HK" / "2026-12-21.json", {
+        "ticker": "02333.HK", "currency": "HKD", "price_date": "2026-12-21",
+        "price": 5.785, "shares_outstanding": 2295000000.0, "listing_shares": 2295000000.0,
+        "total_shares": 8578203824.0, "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.1688, "fx_date": "2026-12-18", "fx_source": "test_fx"},
+    })
+
+    # 2) 优质但 OCF-CapEx 高于净利润 1.6x 的公司（如格力）：通过 v3 且初筛 OE 封顶于 1.25x 利润锚
+    write(tmp_path / "issuers" / "quality-cap.json", {
+        "issuer_id": "quality-cap", "name": "优质高分红样本", "name_en": None, "sector": "家电",
+        "is_financial_or_reit": False, "ir_hosts": [], "total_shares": 1000.0,
+    })
+    write(tmp_path / "securities" / "000651.SZ.json", {
+        "issuer_id": "quality-cap", "ticker": "000651.SZ", "exchange": "SZSE",
+        "market": "A_SHARE", "currency": "CNY", "track": "GIANT",
+    })
+    write(tmp_path / "financials" / "quality-cap.json", {
+        "issuer_id": "quality-cap", "currency": "CNY", "unit": "UNIT",
+        "financials": [
+            {"year": 2023, "period_end": "2023-12-31", "available_on": "2024-04-20",
+             "revenue": 10000.0, "ocf": 1800.0, "capex": 100.0, "net_income": 1200.0,
+             "deduct_net_income": 1150.0, "roic": 0.22, "net_cash": 1000.0, "working_capital": 200.0},
+            {"year": 2024, "period_end": "2024-12-31", "available_on": "2025-04-20",
+             "revenue": 10500.0, "ocf": 1900.0, "capex": 100.0, "net_income": 1250.0,
+             "deduct_net_income": 1200.0, "roic": 0.22, "net_cash": 1100.0, "working_capital": 210.0},
+            {"year": 2025, "period_end": "2025-12-31", "available_on": "2026-04-20",
+             "revenue": 11000.0, "ocf": 2000.0, "capex": 100.0, "net_income": 1220.0,
+             "deduct_net_income": 1160.0, "roic": 0.22, "net_cash": 1200.0, "working_capital": 220.0},
+        ],
+        "data_quality": {"sources": ["test"], "synced_at": "2026-12-01T00:00:00Z"},
+    })
+    write(tmp_path / "prices" / "000651.SZ" / "2026-12-21.json", {
+        "ticker": "000651.SZ", "currency": "CNY", "price_date": "2026-12-21",
+        "price": 10.0, "shares_outstanding": 1000.0, "total_shares": 1000.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+
+    assert run(tmp_path) == 0
+    gwm_pub = load(tmp_path / "public" / "companies" / "601633-sh.json")
+    assert gwm_pub["quality_gate"]["method"] == "qb-quality-gate-v3"
+    assert gwm_pub["quality_gate"]["status"] == "FAIL"
+    assert any(r["code"] == "THIN_CORE_MARGIN" for r in gwm_pub["quality_gate"]["reasons"])
+    for val in gwm_pub["valuations"]:
+        assert val["screen"]["status"] == "SKIPPED_QUALITY_GATE"
+        assert val["screen"]["margin_of_safety"] is None
+
+    cap_pub = load(tmp_path / "public" / "companies" / "quality-cap.json")
+    assert cap_pub["quality_gate"]["status"] == "PASS"
+    cap_screen = cap_pub["valuations"][0]["screen"]
+    assert cap_screen["status"] == "OK"
+    assert cap_screen["formula"] == "qb-dcf-v2"
+    assert cap_screen["raw_owner_earnings"] == pytest.approx(1900.0)
+    assert cap_screen["owner_earnings"] == pytest.approx(1.25 * 1160.0)
+    assert cap_screen["profit_cap_applied"] is True
+
+
+def test_p1_curated_cases_published_as_separate_layer_with_ah_currency_separation(tmp_path):
+    """P1: analysis/buffett_maogugu_results.json 作为层 B 发布到 public/index，不伪装成已复核研究且 A/H 分币种。"""
+    base_world(tmp_path)
+    write(tmp_path / "issuers" / "601633-sh.json", {
+        "issuer_id": "601633-sh", "name": "长城汽车", "name_en": None, "sector": "汽车",
+        "is_financial_or_reit": False, "ir_hosts": [], "total_shares": 8578203824.0,
+    })
+    write(tmp_path / "securities" / "601633.SH.json", {
+        "issuer_id": "601633-sh", "ticker": "601633.SH", "exchange": "SSE",
+        "market": "A_SHARE", "currency": "CNY", "track": "GIANT",
+    })
+    write(tmp_path / "securities" / "02333.HK.json", {
+        "issuer_id": "601633-sh", "ticker": "02333.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "GIANT",
+    })
+    write(tmp_path / "financials" / "601633-sh.json", {
+        "issuer_id": "601633-sh", "currency": "CNY", "unit": "UNIT",
+        "financials": [
+            {"year": 2023, "period_end": "2023-12-31", "available_on": "2024-04-20",
+             "revenue": 1732.1e8, "ocf": 177.5e8, "capex": 90.0e8, "net_income": 70.22e8,
+             "deduct_net_income": 48.34e8, "roe": 0.105, "net_cash": 150.0e8, "working_capital": -120.0e8},
+            {"year": 2024, "period_end": "2024-12-31", "available_on": "2025-04-20",
+             "revenue": 2021.9e8, "ocf": 277.8e8, "capex": 102.0e8, "net_income": 126.92e8,
+             "deduct_net_income": 97.06e8, "roe": 0.165, "net_cash": 210.0e8, "working_capital": -109.1e8},
+            {"year": 2025, "period_end": "2025-12-31", "available_on": "2026-04-20",
+             "revenue": 2228.2e8, "ocf": 403.6e8, "capex": 115.1e8, "net_income": 98.65e8,
+             "deduct_net_income": 60.59e8, "roe": 0.132, "net_cash": 288.46e8, "working_capital": -101.3e8},
+        ],
+        "data_quality": {"sources": ["test"], "synced_at": "2026-12-01T00:00:00Z"},
+    })
+    write(tmp_path / "prices" / "601633.SH" / "2026-12-21.json", {
+        "ticker": "601633.SH", "currency": "CNY", "price_date": "2026-12-21",
+        "price": 12.18, "shares_outstanding": 8578203824.0, "total_shares": 8578203824.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    write(tmp_path / "prices" / "02333.HK" / "2026-12-21.json", {
+        "ticker": "02333.HK", "currency": "HKD", "price_date": "2026-12-21",
+        "price": 5.785, "shares_outstanding": 2295000000.0, "listing_shares": 2295000000.0,
+        "total_shares": 8578203824.0, "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.1688, "fx_date": "2026-12-18", "fx_source": "test_fx"},
+    })
+    curated_file = Path(__file__).resolve().parents[1] / "analysis" / "buffett_maogugu_results.json"
+    assert run(tmp_path, "--curated-path", str(curated_file)) == 0
+    first_pub = (tmp_path / "public" / "companies" / "601633-sh.json").read_bytes()
+    first_idx = (tmp_path / "index.json").read_bytes()
+    assert run(tmp_path, "--curated-path", str(curated_file)) == 0
+    assert (tmp_path / "public" / "companies" / "601633-sh.json").read_bytes() == first_pub
+    assert (tmp_path / "index.json").read_bytes() == first_idx
+
+    gwm = json.loads(first_pub.decode("utf-8"))
+    assert gwm["research_status"] == "UNRESEARCHED"
+    assert gwm["assessments"] == []
+    curated = gwm["curated"]
+    assert curated is not None
+    assert curated["is_cautionary"] is True
+    assert "未独立复核" in curated["disclaimer"]
+    by_t = {v["ticker"]: v for v in curated["valuations"]}
+    assert by_t["601633.SH"]["currency"] == "CNY"
+    assert by_t["601633.SH"]["cgb_1_5pct"]["intrinsic_value_per_share"] == pytest.approx(8.7739, abs=1e-3)
+    assert by_t["601633.SH"]["cgb_1_5pct"]["margin_of_safety"] == pytest.approx(-0.3882, abs=1e-3)
+    assert by_t["601633.SH"]["stress_8pct"]["intrinsic_value_per_share"] == pytest.approx(6.3819, abs=1e-3)
+    assert by_t["02333.HK"]["currency"] == "HKD"
+    assert by_t["02333.HK"]["cgb_1_5pct"]["intrinsic_value_per_share"] == pytest.approx(10.2549, abs=1e-3)
+    assert by_t["02333.HK"]["cgb_1_5pct"]["margin_of_safety"] == pytest.approx(0.4359, abs=1e-3)
+    assert by_t["02333.HK"]["stress_8pct"]["intrinsic_value_per_share"] == pytest.approx(7.4592, abs=1e-3)
+
+    idx = json.loads(first_idx.decode("utf-8"))
+    assert idx["counts"]["curated_cases"] == 1
+    assert idx["counts"]["curated_cautionary"] == 1
+    gwm_idx = next(c for c in idx["companies"] if c["issuer_id"] == "601633-sh")
+    assert gwm_idx["curated"]["is_cautionary"] is True
+    assert gwm_idx["quality_gate"]["status"] == "FAIL"
+
+
+def test_moat_and_valuation_judgements_separate_and_per_security_ah(world):
+    from tests.test_records import durability_claims
+    write(world / "securities" / "00001.HK.json", {
+        "issuer_id": "alpha", "ticker": "00001.HK", "exchange": "HKEX",
+        "market": "HK_CONNECT", "currency": "HKD", "track": "OTHER",
+    })
+    write(world / "prices" / "00001.HK" / "2026-12-18.json", {
+        "ticker": "00001.HK", "currency": "HKD", "price_date": "2026-12-18",
+        "price": 7.0, "shares_outstanding": 100.0, "total_shares": 100.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+        "fx": {"from_currency": "CNY", "fx_rate": 1.1688, "fx_date": "2026-12-18", "fx_source": "test_fx"},
+    })
+    write(world / "prices" / "000001.SZ" / "2026-12-18.json", {
+        "ticker": "000001.SZ", "currency": "CNY", "price_date": "2026-12-18",
+        "price": 15.0, "shares_outstanding": 100.0, "total_shares": 100.0,
+        "price_source": "test_qt", "price_unit": "PER_SHARE", "share_unit": "SHARE",
+    })
+    report = draft(
+        world, lens="BOTH",
+        values={"ocf": 140.0, "capex": 20.0},
+        claims=durability_claims(),
+        conclusions={
+            "DURABILITY": {"status": "SUPPORTED", "text": "经复核确认客户留存高且现金流充沛。"},
+            "VALUATION": {"status": "SUPPORTED", "text": "常态估值区间 1000–1300 元，存在显着 A/H 价差。"},
+        },
+    )
+    report["moat_assessment"] = {
+        "credibility": "CREDIBLE",
+        "moat_trend": "STABLE",
+        "why_customers_pay": "认证壁垒与停机损失极高，客户不因小幅折价切换。",
+        "mechanism_framework": "工业品认证壁垒与非对称停机成本。",
+        "competing_explanation": "已排除单纯周期顺风解释，下行期仍保持高回款。",
+        "buffett_cash_test": "不依赖补贴和扩产即可稳定留下自由现金流。",
+        "summary": "工业耗材认证壁垒支撑长期高回款；最强反证为下游大客户自建产能。",
+    }
+    report["valuation_range"] = {
+        "reliability": "RELIABLE",
+        "key_drivers": [
+            {"name": "客户续约率", "link_to_moat": "直接由认证停机成本锁定", "sensitivity": "高"},
+        ],
+        "weak_case": {"equity_value_low": 750.0, "equity_value_high": 900.0, "owner_earnings": 90.0, "conditions": "下游需求偏弱"},
+        "normal_case": {"equity_value_low": 1000.0, "equity_value_high": 1300.0, "owner_earnings": 120.0, "conditions": "维持常态盈利与资本开支"},
+        "strong_case": {"equity_value_low": 1400.0, "equity_value_high": 1600.0, "owner_earnings": 145.0, "conditions": "出海放量且毛利率扩张"},
+        "error_tolerance_note": "750 元以下市值可承受偏弱情景假设落空。",
+        "summary": "常态估值区间 1,000–1,300 元。",
+    }
+    records.submit(world, "report", report, "agent-a")
+    records.submit(world, "review", review_for(world, report), "agent-b")
+    assert run(world) == 0
+
+    pub = load(world / "public" / "companies" / "alpha.json")
+    assert pub["moat_judgement"]["status"] == "CREDIBLE"
+    assert pub["valuation_judgement"]["status"] == "RELIABLE"
+    by_t = {row["ticker"]: row for row in pub["valuation_judgement"]["securities"]}
+    assert by_t["00001.HK"]["verdict"] == "ATTRACTIVE_MARGIN"
+    assert by_t["000001.SZ"]["verdict"] == "WATCH_EXPENSIVE"
+    assert "生意好，但价格已经押注了好结局" in by_t["000001.SZ"]["implied_expectation_note"]
+
+
+def test_verified_moat_with_unreliable_valuation_stays_separate(world):
+    from tests.test_records import durability_claims
+    report = draft(
+        world, lens="BOTH",
+        values={"ocf": 140.0, "capex": 20.0},
+        claims=durability_claims(),
+        conclusions={
+            "DURABILITY": {"status": "SUPPORTED", "text": "护城河可信。"},
+            "VALUATION": {"status": "INSUFFICIENT_EVIDENCE", "text": "商业模式转型期区间过宽，目前无法可靠估值。"},
+        },
+    )
+    report["moat_assessment"] = {
+        "credibility": "CREDIBLE",
+        "moat_trend": "STABLE",
+        "why_customers_pay": "习惯与渠道便利持续锁定终端复购。",
+        "mechanism_framework": "高频日用消费品习惯与终端密度。",
+        "competing_explanation": "已核对提价后销量未出现持续滑坡。",
+        "buffett_cash_test": "无需额外补贴即可持续产出充沛现金流。",
+        "summary": "护城河可信但估值区间过宽。",
+    }
+    report["valuation_range"] = {
+        "reliability": "UNRELIABLE",
+        "key_drivers": [
+            {"name": "新业务资本开支", "link_to_moat": "决定扩张期现金留存", "sensitivity": "极高"},
+        ],
+        "weak_case": {"equity_value_low": None, "equity_value_high": None, "owner_earnings": None, "conditions": "区间过宽无法锚定"},
+        "normal_case": {"equity_value_low": None, "equity_value_high": None, "owner_earnings": None, "conditions": "目前无法可靠估值"},
+        "strong_case": {"equity_value_low": None, "equity_value_high": None, "owner_earnings": None, "conditions": "区间过宽无法锚定"},
+        "error_tolerance_note": "区间跨度过大，不输出安全边际百分比。",
+        "summary": "护城河已查实，但因关键再投资周期不确定，目前无法可靠估值。",
+    }
+    records.submit(world, "report", report, "agent-a")
+    records.submit(world, "review", review_for(world, report), "agent-b")
+    assert run(world) == 0
+
+    pub = load(world / "public" / "companies" / "alpha.json")
+    assert pub["moat_judgement"]["status"] == "CREDIBLE"
+    assert pub["valuation_judgement"]["status"] == "UNRELIABLE"
+    assert pub["valuation_judgement"]["securities"][0]["verdict"] == "UNRELIABLE"
+    assert "目前无法可靠估值" in pub["valuation_judgement"]["securities"][0]["implied_expectation_note"]
+

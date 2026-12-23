@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000788-sz",
+            "name": "北大医药",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000788.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000788-sz",
+            "name": "北大医药",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000788.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000788.SZ",
+        "total_shares": 595987425,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 39637905.22,
       "ebit": 75081860.32000001,
       "equity": 1421411139.12,
+      "gross_margin": 0.324524,
       "invested_capital": 964157874.03,
       "net_cash": 457253265.09,
       "net_income": 44356578.25,
@@ -60,6 +111,7 @@
       "deduct_net_income": 127259270.95,
       "ebit": 172353051.82,
       "equity": 1514108699.56,
+      "gross_margin": 0.268189,
       "invested_capital": 896777635.88,
       "net_cash": 617331063.68,
       "net_income": 137992604.73,
@@ -80,6 +132,7 @@
       "deduct_net_income": 100844196.13,
       "ebit": 102666136.51,
       "equity": 1561232411.85,
+      "gross_margin": 0.280333,
       "invested_capital": 651932930.6499999,
       "net_cash": 909299481.2,
       "net_income": 82882957.79,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000788-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/000788-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (000788-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（化学制药，2025年营收14.82亿元、ROE 5.4%、净利率5.6%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "北大医药",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.059567,
       "average_roe": 0.059567,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.046676,
       "cumulative_deduct_net_income": 267741372.3,
       "cumulative_fcf": 705554509.59,
       "cumulative_net_income": 265232140.77,
       "cumulative_ocf": 856888762.36,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.068029,
+      "latest_returns": 0.0538,
       "ocf_to_net_income": 3.230712,
       "return_metric": "ROE",
       "window_years": 3
@@ -129,6 +217,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.7%（要求 ≥ 5.0%）或最新年度 6.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.046676
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 6.0%，低于 8%。",
@@ -138,7 +233,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 6.0%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.7%（要求 ≥ 5.0%）或最新年度 6.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 6.0%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -158,14 +253,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年平均 ROE = 6.0%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.7%（要求 ≥ 5.0%）或最新年度 6.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 6.0%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 5.76,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000788.SZ",
+        "total_shares": 595987425.0,
+        "valuation_market_cap": 3432887568.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -190,8 +318,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年平均 ROE = 6.0%，低于 8%。",
-        "reason": "LOW_AVERAGE_RETURNS",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 4.7%（要求 ≥ 5.0%）或最新年度 6.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 6.0%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 596006944.4444444,

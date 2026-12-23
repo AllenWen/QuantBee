@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "301061-sz",
+            "name": "匠心家居",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "301061.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "301061-sz",
+            "name": "匠心家居",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "301061.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "301061.SZ",
+        "total_shares": 285796051,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 356187923.26,
       "ebit": 479128505.96,
       "equity": 3003714384.43,
+      "gross_margin": 0.336105,
       "invested_capital": 2137691915.25,
       "net_cash": 866022469.18,
       "net_income": 407391497.05,
@@ -60,6 +111,7 @@
       "deduct_net_income": 614328626.0,
       "ebit": 805493378.37,
       "equity": 3574934854.43,
+      "gross_margin": 0.39354,
       "invested_capital": 1438373717.6499999,
       "net_cash": 2136561136.78,
       "net_income": 682935697.75,
@@ -80,6 +132,7 @@
       "deduct_net_income": 814466784.62,
       "ebit": 969743303.51,
       "equity": 4212713662.44,
+      "gross_margin": 0.392901,
       "invested_capital": 1946112176.87,
       "net_cash": 2266601485.57,
       "net_income": 857479611.12,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "301061-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/301061-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (301061-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0009",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（家居用品，2025年营收33.79亿元、扣非8.14亿元、ROE 22.0%、OCF 7.89亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "匠心家居",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1896,
       "average_roe": 0.1896,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.227417,
       "cumulative_deduct_net_income": 1784983333.88,
       "cumulative_fcf": 1655583082.45,
       "cumulative_net_income": 1947806805.92,
       "cumulative_ocf": 1814282964.87,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.241031,
+      "latest_returns": 0.2196,
       "ocf_to_net_income": 0.931449,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +268,39 @@
       "previous": 0.197751
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 53.05,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "301061.SZ",
+        "total_shares": 285796051.0,
+        "valuation_market_cap": 15161480505.55,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +318,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 10931695812.35,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 38.25,
         "margin_of_safety": -0.386929,
         "method": "ocf_minus_capex",
@@ -205,6 +327,9 @@
         "normalized_owner_earnings": 779858489.41,
         "owner_earnings": 779858489.41,
         "period": "FY2025",
+        "profit_anchor": 814466784.62,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 779858489.41,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 704671229.49,
@@ -214,7 +339,9 @@
         "valuation_market_cap": 15161480505.55,
         "wc_delta": 75187259.92,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.920048,
           "reason": null,
           "wc_delta_to_ocf": 0.095304

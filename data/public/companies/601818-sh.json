@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,87 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "601818-sh",
+            "name": "光大银行",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "06818.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "601818-sh",
+            "name": "光大银行",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "06818.HK"
+          }
+        },
+        "listing_shares": 12678735500.0,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "06818.HK",
+        "total_shares": 59085551061,
+        "trading_status": "TRADING"
+      },
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "601818-sh",
+            "name": "光大银行",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601818.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "601818-sh",
+            "name": "光大银行",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601818.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "601818.SH",
+        "total_shares": 59085551061,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +122,7 @@
       "deduct_net_income": 40652000000.0,
       "ebit": 49757000000.0,
       "equity": 554785000000.0,
+      "gross_margin": null,
       "invested_capital": 205601000000.0,
       "net_cash": 349184000000.0,
       "net_income": 40792000000.0,
@@ -60,6 +143,7 @@
       "deduct_net_income": 41886000000.0,
       "ebit": 51474000000.0,
       "equity": 590231000000.0,
+      "gross_margin": null,
       "invested_capital": 306965000000.0,
       "net_cash": 283266000000.0,
       "net_income": 41696000000.0,
@@ -80,6 +164,7 @@
       "deduct_net_income": 39181000000.0,
       "ebit": 49687000000.0,
       "equity": 607442000000.0,
+      "gross_margin": null,
       "invested_capital": 268210000000.0,
       "net_cash": 339232000000.0,
       "net_income": 38826000000.0,
@@ -94,23 +179,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "601818-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/issuers/601818-sh.json & data/financials/601818-sh.json (2025年报口径同 06818-hk)",
+        "title": "QuantBee 标准化财务与证券映射 (601818-sh / 06818-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "A/H 同一发行主体去重：光大银行 与先序已核查的 06818-hk（中国光大银行）属同一法律主体，按名册单次核查规则不重复录入，详见 06818-hk 记录。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "光大银行",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0777,
       "average_roe": 0.0777,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.298762,
       "cumulative_deduct_net_income": 121719000000.0,
       "cumulative_fcf": -67575000000.0,
       "cumulative_net_income": 121314000000.0,
@@ -119,6 +237,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.310195,
+      "latest_returns": 0.07,
       "ocf_to_net_income": -0.375134,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -173,6 +293,13 @@
   "sector": "银行Ⅱ",
   "securities": [
     {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "06818.HK",
+      "track": "GIANT"
+    },
+    {
       "currency": "CNY",
       "exchange": "SSE",
       "market": "A_SHARE",
@@ -185,7 +312,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -194,15 +321,71 @@
     "summary": "极速跳过：特殊行业：银行Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = -37.5%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -67,575,000,000.00 元 ≤ 0。；近三年平均 ROE = 7.8%，低于 8%。",
     "working_capital_to_revenue": null
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 2.925,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "06818.HK",
+        "total_shares": 59085551061.0,
+        "valuation_market_cap": 172825236853.42,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      },
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 3.22,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "601818.SH",
+        "total_shares": 59085551061.0,
+        "valuation_market_cap": 190255474416.42,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
-      "currency": "CNY",
-      "exchange": "SSE",
-      "fx": null,
-      "market": "A_SHARE",
-      "market_cap": 186710000000.0,
-      "price": 3.16,
-      "price_date": "2026-12-21",
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": {
+        "from_currency": "CNY",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "fx_source": "frankfurter.app (ECB)"
+      },
+      "market": "HK_CONNECT",
+      "market_cap": 37085301337.5,
+      "price": 2.925,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -221,7 +404,36 @@
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 59085443037.97468,
+      "shares_outstanding": 12678735500.0,
+      "ticker": "06818.HK"
+    },
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 190255474416.42,
+      "price": 3.22,
+      "price_date": "2026-12-23",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：特殊行业：银行Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = -37.5%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -67,575,000,000.00 元 ≤ 0。；近三年平均 ROE = 7.8%，低于 8%。",
+        "reason": "SPECIAL_INDUSTRY",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 59085551061.0,
       "ticker": "601818.SH"
     }
   ]

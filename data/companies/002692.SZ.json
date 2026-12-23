@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002692-sz",
   "issuer_name": "远程股份",
@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0365,
       "average_roe": 0.0365,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.004897,
       "cumulative_deduct_net_income": 59219722.77,
       "cumulative_fcf": -189796025.78,
       "cumulative_net_income": 123111631.07,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": -0.005202,
+      "latest_returns": 0.0015,
       "ocf_to_net_income": 0.007915,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -50,6 +53,20 @@
       "FY2025"
     ],
     "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -23,115,457.41 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -23115457.41
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 0.5%（要求 ≥ 5.0%）或最新年度 -0.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.005202
+      },
       {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
@@ -74,7 +91,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 0.8%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -189,796,025.78 元 ≤ 0。；近三年平均 ROE = 3.6%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -23,115,457.41 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 0.5%（要求 ≥ 5.0%）或最新年度 -0.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 0.8%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -189,796,025.78 元 ≤ 0。；近三年平均 ROE = 3.6%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -84,6 +101,6 @@
   "ticker": "002692.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_reason": "LATEST_DEDUCT_LOSS",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

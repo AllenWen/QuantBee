@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603600-sh",
+            "name": "永艺股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603600.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603600-sh",
+            "name": "永艺股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603600.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603600.SH",
+        "total_shares": 330433170,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 208956492.32,
       "ebit": 339384278.74,
       "equity": 2170096940.0,
+      "gross_margin": 0.228792,
       "invested_capital": 1506152819.88,
       "net_cash": 663944120.12,
       "net_income": 297877855.34,
@@ -60,6 +111,7 @@
       "deduct_net_income": 292681410.27,
       "ebit": 326446226.49,
       "equity": 2250562295.97,
+      "gross_margin": 0.216352,
       "invested_capital": 1215297039.8899999,
       "net_cash": 1035265256.08,
       "net_income": 296204118.4,
@@ -80,6 +132,7 @@
       "deduct_net_income": 214249852.94,
       "ebit": 246055279.14,
       "equity": 2308657164.97,
+      "gross_margin": 0.204451,
       "invested_capital": 1306523991.2199998,
       "net_cash": 1002133173.75,
       "net_income": 232775965.77,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603600-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-23",
+        "locator": "data/financials/603600-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603600-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（家居用品，2025年营收48.82亿元、ROE 10.3%、净利率4.8%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "永艺股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.130867,
       "average_roe": 0.130867,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.054359,
       "cumulative_deduct_net_income": 715887755.53,
       "cumulative_fcf": 175211993.05,
       "cumulative_net_income": 826857939.51,
       "cumulative_ocf": 1054840240.63,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.043886,
+      "latest_returns": 0.103,
       "ocf_to_net_income": 1.275721,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +268,39 @@
       "previous": 0.08778
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 12.16,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603600.SH",
+        "total_shares": 330433170.0,
+        "valuation_market_cap": 4018067347.2,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -192,19 +313,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 5645098057.15,
+        "base_dcf": 5599577934.84,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 4007288438.08,
+        "conservative_dcf": 3977825575.75,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 12.1274,
-        "margin_of_safety": -0.00269,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 12.0382,
+        "margin_of_safety": -0.010117,
         "method": "ocf_minus_capex",
         "net_cash": 1002133173.75,
         "normalization_basis": "raw_ocf_minus_capex",
         "normalized_owner_earnings": 270463973.79,
-        "owner_earnings": 270463973.79,
+        "owner_earnings": 267812316.18,
         "period": "FY2025",
+        "profit_anchor": 214249852.94,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 267812316.18,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 270463973.79,
@@ -214,7 +339,9 @@
         "valuation_market_cap": 4018067347.2,
         "wc_delta": 3667600.48,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.634277,
           "reason": null,
           "wc_delta_to_ocf": 0.009641

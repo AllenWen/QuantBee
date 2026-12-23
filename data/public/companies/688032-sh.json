@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688032-sh",
+            "name": "禾迈股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688032.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688032-sh",
+            "name": "禾迈股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688032.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688032.SH",
+        "total_shares": 124073545,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 526955304.03,
       "ebit": 592979779.72,
       "equity": 6379166882.13,
+      "gross_margin": 0.425639,
       "invested_capital": 1535868042.0100002,
       "net_cash": 4843298840.12,
       "net_income": 511854469.16,
@@ -60,6 +111,7 @@
       "deduct_net_income": 294410060.45,
       "ebit": 353360837.71,
       "equity": 6356869728.35,
+      "gross_margin": 0.42364,
       "invested_capital": 2247762942.1200004,
       "net_cash": 4109106786.23,
       "net_income": 344217452.08,
@@ -80,6 +132,7 @@
       "deduct_net_income": -185012526.3,
       "ebit": -233874369.4,
       "equity": 5726093866.1,
+      "gross_margin": 0.251902,
       "invested_capital": 2155611313.5800004,
       "net_cash": 3570482552.52,
       "net_income": -161123253.66,
@@ -94,23 +147,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688032-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/688032-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (688032-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（光伏设备，2025年营收19.32亿元、扣非-1.85亿元、OCF -2.87亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "禾迈股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.035933,
       "average_roe": 0.035933,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.106932,
       "cumulative_deduct_net_income": 636352838.18,
       "cumulative_fcf": -1728191005.87,
       "cumulative_net_income": 694948667.58,
@@ -119,6 +205,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": -0.09576,
+      "latest_returns": -0.0267,
       "ocf_to_net_income": -0.257504,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -136,6 +224,20 @@
       "FY2025"
     ],
     "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -185,012,526.30 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -185012526.3
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 10.7%（要求 ≥ 5.0%）或最新年度 -9.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.09576
+      },
       {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
@@ -160,7 +262,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = -25.8%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -1,728,191,005.87 元 ≤ 0。；近三年平均 ROE = 3.6%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -185,012,526.30 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 10.7%（要求 ≥ 5.0%）或最新年度 -9.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -25.8%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -1,728,191,005.87 元 ≤ 0。；近三年平均 ROE = 3.6%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -180,14 +282,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = -25.8%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -1,728,191,005.87 元 ≤ 0。；近三年平均 ROE = 3.6%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -185,012,526.30 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 10.7%（要求 ≥ 5.0%）或最新年度 -9.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -25.8%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -1,728,191,005.87 元 ≤ 0。；近三年平均 ROE = 3.6%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 57.93,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688032.SH",
+        "total_shares": 124073545.0,
+        "valuation_market_cap": 7187580461.85,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -212,8 +347,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = -25.8%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -1,728,191,005.87 元 ≤ 0。；近三年平均 ROE = 3.6%，低于 8%。",
-        "reason": "LOW_CASH_CONVERSION",
+        "quality_summary": "极速跳过：最新年度扣非净利润 -185,012,526.30 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 10.7%（要求 ≥ 5.0%）或最新年度 -9.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -25.8%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -1,728,191,005.87 元 ≤ 0。；近三年平均 ROE = 3.6%，低于 8%。",
+        "reason": "LATEST_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 124080787.15691352,

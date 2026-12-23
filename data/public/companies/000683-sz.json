@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000683-sz",
+            "name": "博源化工",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000683.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000683-sz",
+            "name": "博源化工",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000683.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000683.SZ",
+        "total_shares": 3716831560,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 2414042576.66,
       "ebit": 2968671727.76,
       "equity": 17930984636.68,
+      "gross_margin": 0.410936,
       "invested_capital": 14362899718.16,
       "net_cash": 3568084918.52,
       "net_income": 1409917321.19,
@@ -60,6 +111,7 @@
       "deduct_net_income": 2071861888.77,
       "ebit": 3776215926.68,
       "equity": 19622258436.42,
+      "gross_margin": 0.409204,
       "invested_capital": 15822474803.969997,
       "net_cash": 3799783632.45,
       "net_income": 1811195127.71,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1215647993.63,
       "ebit": 2172654320.5,
       "equity": 16561766912.38,
+      "gross_margin": 0.304607,
       "invested_capital": 15283456149.33,
       "net_cash": 1278310763.05,
       "net_income": 942169508.9,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000683-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/000683-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (000683-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（化学原料，2025年营收120.75亿元、OCF 25.60亿元 < CapEx 33.84亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "博源化工",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.101967,
       "average_roe": 0.101967,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.152521,
       "cumulative_deduct_net_income": 5701552459.06,
       "cumulative_fcf": 1804186789.35,
       "cumulative_net_income": 4163281957.8,
       "cumulative_ocf": 10207033577.35,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.100678,
+      "latest_returns": 0.066,
       "ocf_to_net_income": 2.45168,
       "return_metric": "ROE",
       "window_years": 3
@@ -181,6 +269,39 @@
       "previous": -0.1777
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 6.49,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000683.SZ",
+        "total_shares": 3716831560.0,
+        "valuation_market_cap": 24122236824.4,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -198,6 +319,7 @@
         "basis": "SCREEN",
         "conservative_dcf": null,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": null,
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
@@ -206,6 +328,9 @@
         "normalized_owner_earnings": -1733080764.58,
         "owner_earnings": -823855848.46,
         "period": "FY2025",
+        "profit_anchor": 942169508.9,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": -1733080764.58,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": -823855848.46,
@@ -215,7 +340,9 @@
         "valuation_market_cap": null,
         "wc_delta": -909224916.12,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": true,
+          "negative_wc_float_risk": true,
           "ocf_to_net_income": 2.716968,
           "reason": "WORKING_CAPITAL_DISTORTED",
           "wc_delta_to_ocf": 0.355188

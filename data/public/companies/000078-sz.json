@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000078-sz",
+            "name": "ST海王",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000078.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000078-sz",
+            "name": "ST海王",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000078.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000078.SZ",
+        "total_shares": 2631123257,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -1740312675.82,
       "ebit": -514853579.61000013,
       "equity": 4217445261.75,
+      "gross_margin": 0.097569,
       "invested_capital": 737044274.1100001,
       "net_cash": 3480400987.64,
       "net_income": -1689944687.46,
@@ -60,6 +111,7 @@
       "deduct_net_income": -1237948388.86,
       "ebit": -275412183.0300001,
       "equity": 2843763513.56,
+      "gross_margin": 0.094751,
       "invested_capital": -612510120.1500001,
       "net_cash": 3456273633.71,
       "net_income": -1193414955.25,
@@ -80,6 +132,7 @@
       "deduct_net_income": -614786658.22,
       "ebit": 114369224.98000002,
       "equity": 2176511581.79,
+      "gross_margin": 0.092175,
       "invested_capital": -804237091.29,
       "net_cash": 2980748673.08,
       "net_income": -563060359.37,
@@ -94,28 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000078-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/000078-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "ST海王 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "风险警示（ST）医药商业分销企业，高杠杆与应收减值拖累下连续三年巨额亏损（-17.4 / -12.4 / -6.2 亿元）。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "ST海王",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.4393,
       "average_roe": -0.4393,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.038468,
       "cumulative_deduct_net_income": -3593047722.9,
       "cumulative_fcf": -582023851.14,
       "cumulative_net_income": -3446420002.08,
       "cumulative_ocf": -266258076.42,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.023054,
+      "latest_returns": -0.3714,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -139,6 +228,13 @@
         "value": -3593047722.9
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -3.8%（要求 ≥ 5.0%）或最新年度 -2.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.038468
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -582,023,851.14 元 ≤ 0。",
@@ -155,7 +251,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -3,593,047,722.90 元为负。；近三年累计自由现金流 -582,023,851.14 元 ≤ 0。；近三年平均 ROE = -43.9%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -3,593,047,722.90 元为负。；近三年累计扣非净利率 -3.8%（要求 ≥ 5.0%）或最新年度 -2.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -582,023,851.14 元 ≤ 0。；近三年平均 ROE = -43.9%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -175,14 +271,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -3,593,047,722.90 元为负。；近三年累计自由现金流 -582,023,851.14 元 ≤ 0。；近三年平均 ROE = -43.9%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -3,593,047,722.90 元为负。；近三年累计扣非净利率 -3.8%（要求 ≥ 5.0%）或最新年度 -2.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -582,023,851.14 元 ≤ 0。；近三年平均 ROE = -43.9%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 0.76,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000078.SZ",
+        "total_shares": 2631123257.0,
+        "valuation_market_cap": 1999653675.32,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -207,7 +336,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -3,593,047,722.90 元为负。；近三年累计自由现金流 -582,023,851.14 元 ≤ 0。；近三年平均 ROE = -43.9%，低于 8%。",
+        "quality_summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -3,593,047,722.90 元为负。；近三年累计扣非净利率 -3.8%（要求 ≥ 5.0%）或最新年度 -2.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -582,023,851.14 元 ≤ 0。；近三年平均 ROE = -43.9%，低于 8%。",
         "reason": "ST_RISK",
         "status": "SKIPPED_QUALITY_GATE"
       },

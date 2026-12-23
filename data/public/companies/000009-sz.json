@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,130 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "旗下贝特瑞把负极材料卖给电池产业客户。每多卖一吨先投生产线、备料，再等采购方付款；急着收钱还得把应收打折卖给银行。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年贝特瑞销售公司把对松下采购（中国）的应收无追索转给三井住友银行（中国），终止确认约 4.22 亿元，损失约 693 万元。集团合并净利中约 2.03 亿元归母，11.47 亿元归少数股东。",
+      "issuer_id": "000009-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "应收下降可能是花钱提前收款；子公司扩产的利润也不全属于上市公司普通股。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000009-sz-20261223",
+      "reason": "深挖：核印尼二期投产后每吨材料扣能耗与保理损失的现金，再跟踪贝特瑞实际汇给母公司的股息。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-25",
+        "id": "000009-sz-notes",
+        "issuer_id": "000009-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.13 贝特瑞经营情况；p.67 合并利润表；p.121 附注六、4 应收账款终止确认；p.193 重要非全资子公司",
+        "period_end": "2025-12-31",
+        "publisher": "中国宝安集团股份有限公司",
+        "sha256": "a72585593e269cc1d4ea07f7fe4199e405ab2f6f64a470344fedfbd642b221d4",
+        "title": "中国宝安集团股份有限公司 2025 年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225191885.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-25",
+            "category": "MISSING",
+            "issuer_id": "000009-sz",
+            "name": "中国宝安",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "待深挖",
+            "ticker": "000009.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-25",
+            "category": "THRESHOLD",
+            "issuer_id": "000009-sz",
+            "name": "中国宝安",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "普通股 NCAV 非正"
+            ],
+            "research_state": "待深挖",
+            "ticker": "000009.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "待深挖",
+        "routes": [],
+        "ticker": "000009.SZ",
+        "total_shares": 2579213965,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-25",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "capex": "PDF p.68 合并口径，购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.67 合并口径，合并净利润（不是归母）",
+          "current_assets": "PDF p.65 合并口径，流动资产合计",
+          "equity": "PDF p.66 合并口径，股东或所有者权益合计",
+          "inventories": "PDF p.65 合并口径，存货",
+          "minority_interest": "PDF p.66 合并口径，少数股东权益",
+          "ocf": "PDF p.68 合并口径，经营活动产生的现金流量净额",
+          "receivables": "PDF p.65 合并口径，应收账款账面额（限该行，其他应收列入其余流动资产）",
+          "senior_claims_ex_liabilities": "PDF p.66 合并权益减归母权益 10005232657.51 元，差额与少数股东权益核平；权益段无另列优先股或永续债余额。已列负债不重扣。仅作表内筛查，未核表外安排。",
+          "total_liabilities": "PDF p.66 合并口径，负债合计（流动及非流动）"
+        },
+        "risk_notes": [
+          "松下采购应收转让发生折损；少数权益与归母差异大。"
+        ],
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-25",
+          "id": "000009-sz-fy2025",
+          "issuer_id": "000009-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.65、66、66、67、68 合并报表（人民币元）；p.121 终止确认；p.193 重要非全资子公司",
+          "period_end": "2025-12-31",
+          "publisher": "中国宝安集团股份有限公司",
+          "sha256": "a72585593e269cc1d4ea07f7fe4199e405ab2f6f64a470344fedfbd642b221d4",
+          "title": "中国宝安集团股份有限公司 2025 年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225191885.PDF"
+        },
+        "statement_id": "fs-000009-sz-fy2025-01",
+        "values": {
+          "capex": 2483140639.97,
+          "consolidated_net_income": 1350316848.0,
+          "current_assets": 31166233509.66,
+          "equity": 22865738322.97,
+          "inventories": 12859145403.54,
+          "minority_interest": 12860505665.46,
+          "ocf": 1161546515.34,
+          "receivables": 5505763067.94,
+          "senior_claims_ex_liabilities": 12860505665.46,
+          "total_liabilities": 33990849197.09
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +165,7 @@
       "deduct_net_income": 667591931.61,
       "ebit": 2638961782.1,
       "equity": 21023156168.81,
+      "gross_margin": 0.208078,
       "invested_capital": 11577617667.86,
       "net_cash": 9445538500.95,
       "net_income": 756459343.67,
@@ -60,6 +186,7 @@
       "deduct_net_income": 29665846.39,
       "ebit": 1735225155.4499998,
       "equity": 21715811028.71,
+      "gross_margin": 0.272871,
       "invested_capital": 14250554736.22,
       "net_cash": 7465256292.49,
       "net_income": 172625210.4,
@@ -80,6 +207,7 @@
       "deduct_net_income": -71596493.11,
       "ebit": 2362487256.18,
       "equity": 22865738322.97,
+      "gross_margin": 0.258185,
       "invested_capital": 15918664238.16,
       "net_cash": 6947074084.81,
       "net_income": 203041725.86,
@@ -94,29 +222,65 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000009-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/000009-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "中国宝安 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "多元控股平台，FY2025 扣非转亏（-0.72 亿）且合并 CapEx 持续吞噬 OCF、盈利高度集中于非全资子公司。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "中国宝安",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.038933,
       "average_roe": 0.038933,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.008458,
       "cumulative_deduct_net_income": 625661284.89,
       "cumulative_fcf": -513501688.38,
       "cumulative_net_income": 1132126279.93,
       "cumulative_ocf": 8785640264.47,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.003108,
+      "latest_returns": 0.0204,
       "ocf_to_net_income": 7.760301,
       "return_metric": "ROE",
       "window_years": 3
@@ -128,6 +292,20 @@
       "FY2025"
     ],
     "reasons": [
+      {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -71,596,493.11 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -71596493.11
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 0.8%（要求 ≥ 5.0%）或最新年度 -0.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.003108
+      },
       {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
@@ -145,7 +323,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -513,501,688.38 元 ≤ 0。；近三年平均 ROE = 3.9%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -71,596,493.11 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 0.8%（要求 ≥ 5.0%）或最新年度 -0.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -513,501,688.38 元 ≤ 0。；近三年平均 ROE = 3.9%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -165,14 +343,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年累计自由现金流 -513,501,688.38 元 ≤ 0。；近三年平均 ROE = 3.9%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -71,596,493.11 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 0.8%（要求 ≥ 5.0%）或最新年度 -0.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -513,501,688.38 元 ≤ 0。；近三年平均 ROE = 3.9%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 6.12,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000009.SZ",
+        "total_shares": 2579213965.0,
+        "valuation_market_cap": 15784789465.8,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -180,9 +391,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 15914000000.0,
-      "price": 6.17,
-      "price_date": "2026-12-21",
+      "market_cap": 15784789465.8,
+      "price": 6.12,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -197,11 +408,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年累计自由现金流 -513,501,688.38 元 ≤ 0。；近三年平均 ROE = 3.9%，低于 8%。",
-        "reason": "NON_POSITIVE_CUMULATIVE_FCF",
+        "quality_summary": "极速跳过：最新年度扣非净利润 -71,596,493.11 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 0.8%（要求 ≥ 5.0%）或最新年度 -0.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -513,501,688.38 元 ≤ 0。；近三年平均 ROE = 3.9%，低于 8%。",
+        "reason": "LATEST_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 2579254457.050243,
+      "shares_outstanding": 2579213965.0,
       "ticker": "000009.SZ"
     }
   ]

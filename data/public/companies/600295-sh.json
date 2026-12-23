@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600295-sh",
+            "name": "鄂尔多斯",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600295.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600295-sh",
+            "name": "鄂尔多斯",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600295.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600295.SH",
+        "total_shares": 2798776254,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 2870269277.4,
       "ebit": 4318601910.38,
       "equity": 26393775333.33,
+      "gross_margin": 0.22631,
       "invested_capital": 20483213742.910004,
       "net_cash": 5910561590.42,
       "net_income": 2903681828.5,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1622849701.38,
       "ebit": 2487841617.0699997,
       "equity": 25523562285.46,
+      "gross_margin": 0.206496,
       "invested_capital": 18264761185.47,
       "net_cash": 7258801099.99,
       "net_income": 1846937908.62,
@@ -80,6 +132,7 @@
       "deduct_net_income": 2173432573.91,
       "ebit": 3316653179.46,
       "equity": 26572175001.11,
+      "gross_margin": 0.253052,
       "invested_capital": 21141749966.99,
       "net_cash": 5430425034.12,
       "net_income": 2362771161.71,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600295-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/600295-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600295-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（冶钢原料，2025年营收257.41亿元、ROE 11.1%、净利率9.2%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "鄂尔多斯",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1125,
       "average_roe": 0.1125,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.078709,
       "cumulative_deduct_net_income": 6666551552.69,
       "cumulative_fcf": 12841827469.96,
       "cumulative_net_income": 7113390898.83,
       "cumulative_ocf": 15541174840.06,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.084434,
+      "latest_returns": 0.1106,
       "ocf_to_net_income": 2.184777,
       "return_metric": "ROE",
       "window_years": 3
@@ -178,6 +266,39 @@
       "previous": -0.122164
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 14.76,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600295.SH",
+        "total_shares": 2798776254.0,
+        "valuation_market_cap": 41309937509.04,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -190,31 +311,37 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 68007168262.63,
+        "base_dcf": null,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 45933171460.34,
+        "conservative_dcf": null,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 16.4119,
-        "margin_of_safety": 0.100651,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": null,
+        "margin_of_safety": null,
         "method": "ocf_minus_capex",
         "net_cash": 5430425034.12,
         "normalization_basis": "raw_ocf_minus_capex",
         "normalized_owner_earnings": 3645247178.36,
         "owner_earnings": 3645247178.36,
         "period": "FY2025",
+        "profit_anchor": 2173432573.91,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 2716790717.39,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 3645247178.36,
-        "reason": null,
-        "status": "OK",
+        "reason": "WORKING_CAPITAL_DISTORTED",
+        "status": "INSUFFICIENT_DATA",
         "total_shares": 2798776254.0,
-        "valuation_market_cap": 41309937509.04,
+        "valuation_market_cap": null,
         "wc_delta": 609640951.39,
         "wc_distortion": {
-          "distorted": false,
+          "cashflow_profit_diverged": false,
+          "distorted": true,
+          "negative_wc_float_risk": true,
           "ocf_to_net_income": 1.911992,
-          "reason": null,
+          "reason": "WORKING_CAPITAL_DISTORTED",
           "wc_delta_to_ocf": 0.134948
         }
       },

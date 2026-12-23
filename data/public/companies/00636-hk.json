@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00636-hk",
+            "name": "KLN Logistics Group Limited",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00636.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00636-hk",
+            "name": "KLN Logistics Group Limited",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00636.HK"
+          }
+        },
+        "listing_shares": 1807429342.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "00636.HK",
+        "total_shares": 1807429342,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": 4625208168.0,
       "equity": 17205482011.2,
+      "gross_margin": 0.114039,
       "invested_capital": null,
       "net_cash": 2909291425.5999994,
       "net_income": 6490642692.8,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": 5490032060.38,
       "equity": 16462156797.38,
+      "gross_margin": 0.096384,
       "invested_capital": null,
       "net_cash": 148145256.42000008,
       "net_income": 3197183944.57,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": 2073454015.5,
       "equity": 15937129283.6,
+      "gross_margin": 0.103383,
       "invested_capital": null,
       "net_cash": -2093078209.6000004,
       "net_income": 716969546.3,
@@ -101,6 +154,7 @@
       "deduct_net_income": null,
       "ebit": 2606001575.4,
       "equity": 15516498434.16,
+      "gross_margin": 0.096905,
       "invested_capital": null,
       "net_cash": -2441411856.0,
       "net_income": 1427512884.96,
@@ -121,6 +175,7 @@
       "deduct_net_income": null,
       "ebit": 2524395126.48,
       "equity": 16003781246.92,
+      "gross_margin": 0.104567,
       "invested_capital": null,
       "net_cash": -2439503285.12,
       "net_income": 1274376581.72,
@@ -135,11 +190,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "00636-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/00636-hk.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (00636-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0006",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（工用运输，2025年营收508.84亿元、ROE 8.2%、净利率2.5%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "KLN Logistics Group Limited",
   "name_en": "KLN Logistics Group Limited",
   "one_sentence_thesis": "",
@@ -148,17 +235,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.036985,
       "average_roe": null,
       "average_roic": 0.036985,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.02313,
       "cumulative_deduct_net_income": 3418859012.98,
       "cumulative_fcf": null,
       "cumulative_net_income": 3418859012.98,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.025045,
+      "latest_returns": 0.041008,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -171,6 +261,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 2.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.02313
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROIC = 3.7%，低于 8%。",
@@ -180,7 +277,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROIC = 3.7%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 2.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = 3.7%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -200,14 +297,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年平均 ROIC = 3.7%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 2.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = 3.7%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 4.935,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "00636.HK",
+        "total_shares": 1807429342.0,
+        "valuation_market_cap": 8919663802.77,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -232,8 +362,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年平均 ROIC = 3.7%，低于 8%。",
-        "reason": "LOW_AVERAGE_RETURNS",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 2.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = 3.7%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 1807429342.0,

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603983-sh",
+            "name": "丸美生物",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603983.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603983-sh",
+            "name": "丸美生物",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603983.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603983.SH",
+        "total_shares": 401000000,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 187834455.27,
       "ebit": 317086270.16,
       "equity": 3418545755.23,
+      "gross_margin": 0.706945,
       "invested_capital": 2341819562.46,
       "net_cash": 1076726192.77,
       "net_income": 259417875.91,
@@ -60,6 +111,7 @@
       "deduct_net_income": 326575322.45,
       "ebit": 380656508.96,
       "equity": 3446503497.76,
+      "gross_margin": 0.737007,
       "invested_capital": 1414374934.5200002,
       "net_cash": 2032128563.24,
       "net_income": 341628707.73,
@@ -80,6 +132,7 @@
       "deduct_net_income": 231225157.4,
       "ebit": 295731444.58,
       "equity": 3394175244.87,
+      "gross_margin": 0.742863,
       "invested_capital": 2143764778.2199998,
       "net_cash": 1250410466.65,
       "net_income": 247239140.99,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603983-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/603983-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603983-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（化妆品，2025年营收34.59亿元、ROE 7.3%、净利率7.1%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "丸美生物",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.084333,
       "average_roe": 0.084333,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.086154,
       "cumulative_deduct_net_income": 745634935.12,
       "cumulative_fcf": 136758154.57,
       "cumulative_net_income": 848285724.63,
       "cumulative_ocf": 912425754.23,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.066841,
+      "latest_returns": 0.0728,
       "ocf_to_net_income": 1.075611,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +268,39 @@
       "previous": -0.031849
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 28.55,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603983.SH",
+        "total_shares": 401000000.0,
+        "valuation_market_cap": 11448550000.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +318,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 2557387464.76,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 6.3775,
         "margin_of_safety": -3.476658,
         "method": "ocf_minus_capex",
@@ -205,6 +327,9 @@
         "normalized_owner_earnings": 117627929.83,
         "owner_earnings": 117627929.83,
         "period": "FY2025",
+        "profit_anchor": 231225157.4,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 117627929.83,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 68628635.12,
@@ -214,7 +339,9 @@
         "valuation_market_cap": 11448550000.0,
         "wc_delta": 48999294.71,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.107739,
           "reason": null,
           "wc_delta_to_ocf": 0.17891

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "01779-hk",
+            "name": "天辰生物－Ｂ",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01779.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "01779-hk",
+            "name": "天辰生物－Ｂ",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01779.HK"
+          }
+        },
+        "listing_shares": 75059218.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "01779.HK",
+        "total_shares": 76322100,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": -79222000.0,
       "equity": -193689000.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": 104226000.0,
       "net_income": -95778000.0,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": -106328000.0,
       "equity": -330284000.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": 68842000.0,
       "net_income": -137321000.0,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": -158725000.0,
       "equity": 140515000.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": 155262000.0,
       "net_income": -175583000.0,
@@ -95,11 +148,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "01779-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/01779-hk.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (01779-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0006",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（药品及生物科技，2025年营收缺失、扣非-1.76亿元、OCF -1.21亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "天辰生物－Ｂ",
   "name_en": "Longbio Pharma (Suzhou) Co., Ltd.",
   "one_sentence_thesis": "",
@@ -108,7 +193,7 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -2.503365,
       "average_roe": null,
@@ -119,6 +204,7 @@
       "cumulative_net_income": -408682000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_returns": -1.63492,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -166,7 +252,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -174,6 +260,39 @@
     "score": null,
     "summary": "极速跳过：近三年扣非累计 -408,682,000.00 元为负。；近三年平均 ROIC = -250.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 35.54,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "01779.HK",
+        "total_shares": 76322100.0,
+        "valuation_market_cap": 2712487434.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

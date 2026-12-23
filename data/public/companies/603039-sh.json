@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603039-sh",
+            "name": "泛微网络",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603039.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603039-sh",
+            "name": "泛微网络",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603039.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603039.SH",
+        "total_shares": 307639146,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 147731785.92,
       "ebit": 172810769.04,
       "equity": 2079487083.62,
+      "gross_margin": 0.939358,
       "invested_capital": 645792733.77,
       "net_cash": 1433694349.85,
       "net_income": 178682564.54,
@@ -60,6 +111,7 @@
       "deduct_net_income": 166987661.58,
       "ebit": 213347824.11,
       "equity": 2160540599.62,
+      "gross_margin": 0.932457,
       "invested_capital": 1533828696.96,
       "net_cash": 626711902.66,
       "net_income": 202944976.68,
@@ -80,6 +132,7 @@
       "deduct_net_income": 268044780.5,
       "ebit": 290645939.58,
       "equity": 2425766710.81,
+      "gross_margin": 0.937454,
       "invested_capital": 1570006128.12,
       "net_cash": 855760582.69,
       "net_income": 288691788.84,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603039-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/603039-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603039-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（软件开发，2025年营收22.87亿元、扣非2.68亿元、ROE 12.6%、OCF 2.83亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "泛微网络",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.102933,
       "average_roe": 0.102933,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.082757,
       "cumulative_deduct_net_income": 582764228.0,
       "cumulative_fcf": 517401255.32,
       "cumulative_net_income": 670319330.06,
       "cumulative_ocf": 816127733.14,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.117211,
+      "latest_returns": 0.1255,
       "ocf_to_net_income": 1.217521,
       "return_metric": "ROE",
       "window_years": 3
@@ -178,6 +266,39 @@
       "previous": -0.107029
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 34.62,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603039.SH",
+        "total_shares": 307639146.0,
+        "valuation_market_cap": 10650467234.52,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -195,6 +316,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 3019919801.8,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 9.8164,
         "margin_of_safety": -2.526738,
         "method": "ocf_minus_capex",
@@ -203,6 +325,9 @@
         "normalized_owner_earnings": 194774329.72,
         "owner_earnings": 194774329.72,
         "period": "FY2025",
+        "profit_anchor": 268044780.5,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 194774329.72,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 191471642.26,
@@ -212,7 +337,9 @@
         "valuation_market_cap": 10650467234.52,
         "wc_delta": 3302687.46,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.98018,
           "reason": null,
           "wc_delta_to_ocf": 0.011672

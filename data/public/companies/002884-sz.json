@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002884-sz",
+            "name": "凌霄泵业",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002884.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002884-sz",
+            "name": "凌霄泵业",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002884.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002884.SZ",
+        "total_shares": 357682509,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 374493635.37,
       "ebit": 443647327.68,
       "equity": 2237862736.39,
+      "gross_margin": 0.379077,
       "invested_capital": 638240646.28,
       "net_cash": 1599622090.11,
       "net_income": 383698819.49,
@@ -60,6 +111,7 @@
       "deduct_net_income": 429820458.16,
       "ebit": 515348685.57,
       "equity": 2318727032.7,
+      "gross_margin": 0.365317,
       "invested_capital": 1895764229.5399997,
       "net_cash": 422962803.16,
       "net_income": 442410514.25,
@@ -80,6 +132,7 @@
       "deduct_net_income": 437645006.01,
       "ebit": 529648924.72,
       "equity": 2415886016.98,
+      "gross_margin": 0.356653,
       "invested_capital": 1246029417.71,
       "net_cash": 1169856599.27,
       "net_income": 454912381.56,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002884-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "塑料卫浴泵高度依赖欧美地产与耐用品消费周期，需跟踪2025年完整年报披露前外销订单与关税敞口。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2025-08-29",
+        "locator": "分产品营收结构及现金流表 (2025-08-29披露), CNINFO PDF",
+        "title": "凌霄泵业 2025年半年度报告及2024年报摘要",
+        "url": "http://static.cninfo.com.cn/finalpage/2025-08-29/1224614203.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/002884-sz.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (002884-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "向欧美康体SPA浴缸厂商及工业供水配套商供应高可靠性定制塑料卫浴泵与不锈钢离心泵，精细化成本管控叠加极低资本开支实现超高现金转化。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0006",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "民用离心泵与卫浴SPA泵隐形冠军，2025年营收17.2亿元、扣非净利4.38亿元、净利率26.4%、ROE 19.5%、FCF 4.36亿元，长期近100%分红。",
+    "why_overlooked": "地处广东阳春的传统水泵小市值制造业，几乎零券商吹捧，却在塑料卫浴泵与不锈钢工业泵细分领域做出26%净利率和近100%自由现金流转换率。"
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "凌霄泵业",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.188767,
       "average_roe": 0.188767,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.268251,
       "cumulative_deduct_net_income": 1241959099.54,
       "cumulative_fcf": 1242652562.63,
       "cumulative_net_income": 1281021715.3,
       "cumulative_ocf": 1319912450.77,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.254122,
+      "latest_returns": 0.1946,
       "ocf_to_net_income": 1.030359,
       "return_metric": "ROE",
       "window_years": 3
@@ -178,6 +272,39 @@
       "previous": 0.227176
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 16.9,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002884.SZ",
+        "total_shares": 357682509.0,
+        "valuation_market_cap": 6044834402.1,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -195,6 +322,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 6006011901.71,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 16.7915,
         "margin_of_safety": -0.006464,
         "method": "ocf_minus_capex",
@@ -203,6 +331,9 @@
         "normalized_owner_earnings": 435253977.22,
         "owner_earnings": 435253977.22,
         "period": "FY2025",
+        "profit_anchor": 437645006.01,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 435253977.22,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 436005872.86,
@@ -212,7 +343,9 @@
         "valuation_market_cap": 6044834402.1,
         "wc_delta": -751895.64,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.009055,
           "reason": null,
           "wc_delta_to_ocf": 0.001638

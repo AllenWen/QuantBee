@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002656-sz",
+            "name": "摩登大道",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002656.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002656-sz",
+            "name": "摩登大道",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002656.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002656.SZ",
+        "total_shares": 712519844,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -106999892.54,
       "ebit": -86555673.55000001,
       "equity": 372329864.05,
+      "gross_margin": 0.702491,
       "invested_capital": 258583155.78000003,
       "net_cash": 113746708.27,
       "net_income": -89050478.0,
@@ -60,6 +111,7 @@
       "deduct_net_income": -57991104.28,
       "ebit": -62245497.81,
       "equity": 336014183.2,
+      "gross_margin": 0.685812,
       "invested_capital": 200294345.26,
       "net_cash": 135719837.94,
       "net_income": -62098314.49,
@@ -80,6 +132,7 @@
       "deduct_net_income": -62742088.08,
       "ebit": -45806550.21,
       "equity": 414932528.62,
+      "gross_margin": 0.266331,
       "invested_capital": 107056179.94999999,
       "net_cash": 307876348.67,
       "net_income": -44911278.2,
@@ -94,28 +147,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002656-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/002656-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (002656-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0005",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（服装家纺，2025年营收6.03亿元、扣非-0.63亿元、OCF -0.84亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "摩登大道",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.171533,
       "average_roe": -0.171533,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.205255,
       "cumulative_deduct_net_income": -227733084.9,
       "cumulative_fcf": -81544681.43,
       "cumulative_net_income": -196060070.69,
       "cumulative_ocf": -35737622.94,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.103969,
+      "latest_returns": -0.1433,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +222,13 @@
         "value": -227733084.9
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -20.5%（要求 ≥ 5.0%）或最新年度 -10.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.205255
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -81,544,681.43 元 ≤ 0。",
@@ -150,7 +245,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -227,733,084.90 元为负。；近三年累计自由现金流 -81,544,681.43 元 ≤ 0。；近三年平均 ROE = -17.2%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -227,733,084.90 元为负。；近三年累计扣非净利率 -20.5%（要求 ≥ 5.0%）或最新年度 -10.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -81,544,681.43 元 ≤ 0。；近三年平均 ROE = -17.2%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -170,14 +265,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -227,733,084.90 元为负。；近三年累计自由现金流 -81,544,681.43 元 ≤ 0。；近三年平均 ROE = -17.2%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -227,733,084.90 元为负。；近三年累计扣非净利率 -20.5%（要求 ≥ 5.0%）或最新年度 -10.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -81,544,681.43 元 ≤ 0。；近三年平均 ROE = -17.2%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 2.22,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002656.SZ",
+        "total_shares": 712519844.0,
+        "valuation_market_cap": 1581794053.68,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -202,7 +330,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -227,733,084.90 元为负。；近三年累计自由现金流 -81,544,681.43 元 ≤ 0。；近三年平均 ROE = -17.2%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -227,733,084.90 元为负。；近三年累计扣非净利率 -20.5%（要求 ≥ 5.0%）或最新年度 -10.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -81,544,681.43 元 ≤ 0。；近三年平均 ROE = -17.2%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

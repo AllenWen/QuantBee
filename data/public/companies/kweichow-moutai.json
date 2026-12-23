@@ -1,5 +1,189 @@
 {
-  "assessments": [],
+  "assessments": [
+    {
+      "author_agent": "deeparena-research",
+      "calculation": {
+        "base_dcf": 1002440806252.14,
+        "conservative_dcf": 648829000810.44,
+        "currency": "CNY",
+        "formula": "qb-dcf-v1",
+        "owner_earnings": 58394610072.94,
+        "unit": "UNIT"
+      },
+      "claims": [
+        {
+          "claim_id": "mt-25-ocf-drop",
+          "evidence_ids": [
+            "mt-annual-2025"
+          ],
+          "kind": "HISTORICAL_FACT",
+          "period": "FY2025",
+          "statement": "2025 年合并经营活动产生的现金流量净额 61,522,204,989.35 元，较上年 92,463,692,168.43 元下降 33.46%（上年数取自 2025 年年报比较数据，第 6 页）。归母净利润 82,320,067,101.68 元。"
+        },
+        {
+          "claim_id": "mt-25-cash-received",
+          "evidence_ids": [
+            "mt-annual-2025"
+          ],
+          "kind": "HISTORICAL_FACT",
+          "period": "FY2025",
+          "statement": "销售商品、提供劳务收到的现金 183,990,403,487.80 元，较上年 182,645,203,339.89 元略增，未与经营现金净额同步下降（第 64–65 页合并现金流量表）。"
+        },
+        {
+          "claim_id": "mt-25-channels",
+          "evidence_ids": [
+            "mt-annual-2025"
+          ],
+          "kind": "HISTORICAL_FACT",
+          "period": "FY2025",
+          "statement": "公司通过经销商和直销（含 i 茅台）渠道销售酒类，生产包括贮存和勾兑；茅台酒毛利率 93.53%，直销收入增长 12.96%，批发代理收入下降 12.05%（第 8、10 页经营模式及分渠道收入）。"
+        },
+        {
+          "claim_id": "mt-25-deposits",
+          "evidence_ids": [
+            "mt-annual-2025"
+          ],
+          "kind": "HISTORICAL_FACT",
+          "period": "FY2025",
+          "statement": "客户存款和同业存放款项净增加额由正转负；公司称系财务子公司成员单位存款减少、不可随时支取的同业存款增加。该解释是公司陈述，尚需其他披露独立验证（第 64–65、115 页）。"
+        },
+        {
+          "claim_id": "mt-25-restricted-cash",
+          "evidence_ids": [
+            "mt-annual-2025"
+          ],
+          "kind": "HISTORICAL_FACT",
+          "period": "FY2025",
+          "statement": "期末货币资金中含 7,254,499,309.26 元法定存款准备金，为受限资金，不能把全部货币资金当成可分配净现金（第 56–59、102 页）。"
+        },
+        {
+          "claim_id": "mt-25-baseline",
+          "evidence_ids": [
+            "mt-annual-2025"
+          ],
+          "kind": "CURRENT_JUDGEMENT",
+          "period": "FY2025",
+          "statement": "以未调整的单年经营现金净额减全部购建长期资产付现作为压力情景：所有者收益 58,394,610,072.94 元，零增长估值基线 648,829,000,810.44 元（qb-dcf-v1，折现率 9%、净现金不加入）。在拆清财务子公司及少数权益前，不把该情景当作可持续归母现金流。"
+        }
+      ],
+      "conclusions": {
+        "DURABILITY": null,
+        "VALUATION": {
+          "status": "INSUFFICIENT_EVIDENCE",
+          "text": "本期销售收现并未与经营现金净额同步下降，不能据此断言酒类回款已恶化。未调整的单年现金流只适合作压力情景；在拆清财务子公司及少数权益前，不把该情景当作可持续归母现金流，也尚不足以支持或否定保守折现下的便宜判断。"
+        }
+      },
+      "counter_evidence": {
+        "evidence_ids": [
+          "mt-annual-2025"
+        ],
+        "statement": "合并经营现金净额同比下降 33.46%，且客户存款和同业存放款项净增加额由正转负，与「主业回款相对稳定」的判断方向相反；公司的财务子公司解释来自管理层陈述，未经独立证实。存货上升、预收货款下降也需继续跟踪。"
+      },
+      "created_on": "2026-12-17",
+      "decision_as_of": "2026-04-17",
+      "evidence": [
+        {
+          "currency": "CNY",
+          "disclosed_on": "2026-04-17",
+          "doc_type": "annual_report",
+          "id": "mt-annual-2025",
+          "locator": "第 6 页主要会计数据；第 8、10 页经营模式及分渠道收入；第 56–59 页合并资产负债表；第 64–65 页合并现金流量表；第 102 页附注 27、29；第 115 页现金流量表补充资料。",
+          "note": "均取 2025 年合并口径。net_income 为归母净利润，不是补充资料中的合并净利润。capex 仅指购建固定资产、无形资产和其他长期资产支付的现金，不含投资支付的现金。",
+          "period": "FY2025",
+          "publisher": "贵州茅台酒股份有限公司",
+          "sha256": "474905deeaf0f875fc0a1b097a626c0c7852c427faadc5d7fc7816cbf45ea288",
+          "title": "贵州茅台酒股份有限公司 2025 年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225114741.PDF",
+          "values": {
+            "capex": 3127594916.41,
+            "net_income": 82320067101.68,
+            "ocf": 61522204989.35,
+            "revenue": 168838102514.79
+          }
+        }
+      ],
+      "falsification_conditions": [
+        {
+          "condition": "下一份年度报告中，合并现金流量表「销售商品、提供劳务收到的现金」较 2025 年的 183,990,403,487.80 元下降至少 10%，则撤回「主业回款相对稳定」的假设，重新估计可持续现金流。",
+          "next_check": "贵州茅台下一份年度报告（预计 2027 年 4 月前披露）合并现金流量表及附注。"
+        }
+      ],
+      "knowledge_scope": {
+        "saw_other_agents": null,
+        "saw_price": null,
+        "saw_prior_research": null,
+        "statement": "按 AGENTS.md 盲测流程先冻结判断与假设、之后再读取行情字段；本仓库无法由程序证明作者未接触价格、旧索引或他人判断，此声明仅为作者自述，不构成程序保证。"
+      },
+      "moat_assessment": null,
+      "parent_research_id": null,
+      "question": "只看 2025 年年报，合并经营现金流下降是否说明酒类主业回款恶化？若不将财务公司资金变动加回，可以得到怎样的零增长估值基线？",
+      "research_id": "mt-fy2025-cash-01",
+      "research_lens": "VALUATION",
+      "review_state": "UNREVIEWED",
+      "reviews": [],
+      "task_id": "task-0001",
+      "valuation_range": null
+    }
+  ],
+  "curated": {
+    "business_thesis": "中国高端社交与礼赠液态黄金。段永平常说买茅台就像拿着一张永续免税牌照。\n• 物理量价拆解：2025年茅台酒营收1,465亿（约4.68万吨，综合出厂+直营均价~313万/吨），系列酒222.8亿（约3.84万吨，~58万/吨）。受宏观政商需求与批价回归影响，假设2026-2027年经历2年盘整（销量微增、吨价持平），此后随着产能基酒释放（10年后茅台酒销量缓慢升至5.6万吨）叠加i茅台/直营占比维持，出厂均价年复合仅按1.5%极保守温和上移（远低于通胀/历史提价幅度）。\n• 现金牛本质：年CapEx仅30多亿，净利润几乎92%以上可转化为自由现金流并分红/回购返还股东。\n• 终局倍数：即便进入完全零增长的成熟消费垄断期，品牌护城河仍配得上16x成熟PE（对应6.25%永久收益率）。",
+    "category": "顶级消费垄断 (研究任务 task-0001/0003)",
+    "disclaimer": "人工假设案例 · 未独立复核 · 不构成研究结论/投资建议",
+    "formula": "qb-build-v1",
+    "fy2025_summary": "总营收1,720.54亿(-1.2%)，归母净利823.20亿(-4.5%)，毛利率91.18%，CapEx仅31.3亿（占净利3.8%），分红650.3亿(79%)+回购约60亿。",
+    "is_cautionary": false,
+    "net_cash_note": "2025年末合并广义现金储备1,876.51亿（货币516.9亿+拆出资金991.0亿+一年内到期存单268.7亿+买入返售88.8亿+债权11.1亿），剔除财务公司吸收集团成员存款180.38亿并按归母比例折算≈1,610亿（无任何外部有息负债）；若仅看财报“货币资金”会低估1,093亿。",
+    "reported_cash_only_cny": 51691000000.0,
+    "risk_factors": "高端白酒消费场景受经济周期和商务宴请萎缩冲击；批价下跌压缩渠道囤货需求（金融属性褪去）；财务公司大量资金存放同业/集团成员单位需持续跟踪关联交易透明度。",
+    "segments": [
+      {
+        "fcf_conversion": 0.92,
+        "mode": "unit_economics",
+        "name": "茅台酒(基酒放量4.68→5.60万吨,均价313→355万/吨)"
+      },
+      {
+        "fcf_conversion": 0.9,
+        "mode": "unit_economics",
+        "name": "系列酒(3.84→4.50万吨,均价58→64万/吨)"
+      }
+    ],
+    "short_category": "顶级消费垄断 (研究任务 task-0001/0003)",
+    "terminal_pe": 16.0,
+    "true_net_cash_cny": 161000000000.0,
+    "valuations": [
+      {
+        "cgb_1_5pct": {
+          "conservative_dcf": 2532712329555.09,
+          "discount_rate": 0.015033,
+          "equity_value": 2532712329555.09,
+          "intrinsic_value_per_share": 2026.0376,
+          "margin_of_safety": 0.25918,
+          "net_cash": 161000000000.0,
+          "pv_cash_flows": 822125113449.0,
+          "pv_terminal_value": 1549587216106.09
+        },
+        "currency": "CNY",
+        "fx_rate": null,
+        "market": "A_SHARE",
+        "price": 1500.93,
+        "stress_5pct": {
+          "conservative_dcf": 1947475715339.22,
+          "discount_rate": 0.05,
+          "intrinsic_value_per_share": 1557.8789,
+          "margin_of_safety": 0.036555
+        },
+        "stress_8pct": {
+          "conservative_dcf": 1582421913930.99,
+          "discount_rate": 0.08,
+          "intrinsic_value_per_share": 1265.8549,
+          "margin_of_safety": -0.185705
+        },
+        "ticker": "600519.SH",
+        "total_shares": 1250081601.0
+      }
+    ]
+  },
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +208,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "kweichow-moutai",
+            "name": "贵州茅台",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600519.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "kweichow-moutai",
+            "name": "贵州茅台",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600519.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600519.SH",
+        "total_shares": 1250081601,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +274,7 @@
       "deduct_net_income": 74752564425.52,
       "ebit": 103662553689.81,
       "equity": 223656469294.82,
+      "gross_margin": 0.921179,
       "invested_capital": 154586332918.7,
       "net_cash": 69070136376.12,
       "net_income": 74734071550.75,
@@ -61,6 +295,7 @@
       "deduct_net_income": 86240905977.42,
       "ebit": 119638578194.46,
       "equity": 242011315120.6,
+      "gross_margin": 0.920816,
       "invested_capital": 182715492163.71002,
       "net_cash": 59295822956.89,
       "net_income": 86228146421.62,
@@ -81,6 +316,7 @@
       "deduct_net_income": 82293107655.25,
       "ebit": 114755261605.08,
       "equity": 253959253909.07,
+      "gross_margin": 0.913444,
       "invested_capital": 202268642962.57,
       "net_cash": 51690610946.5,
       "net_income": 82320067101.68,
@@ -95,29 +331,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "kweichow-moutai",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "核心反证：2025年营收同比微降1.21%且销售费用大增28.62%至72.53亿元，需审慎核查飞天茅台渠道社会库存与金融收藏属性去化节奏。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-17",
+        "locator": "主要会计数据与分红总额350.33亿预案 (2026-04-17披露), CNINFO PDF",
+        "title": "贵州茅台 2025年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225114741.PDF"
+      },
+      {
+        "disclosed_on": "2026-04-17",
+        "locator": "data/financials/kweichow-moutai.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (kweichow-moutai)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "依托茅台镇不可复制的地理微生物环境与长期基酒储藏壁垒，向高净值政务/商务/收藏群体销售高溢价酱香酒，毛利率超91%。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0014",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "超高端酱香白酒绝对定价权垄断者，2025年营收1688.38亿元(-1.21%)、扣非净利822.93亿元、ROE 32.5%、ROIC 44.3%，拟派现350.33亿元。",
+    "why_overlooked": "全市场人尽皆知，但2025年营收罕见微降1.21%且销售费用大增28.62%，正考验市场对其周期防御属性与批价护城河的真实定价。"
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "贵州茅台",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.342467,
       "average_roe": 0.342467,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.49912,
       "cumulative_deduct_net_income": 243286578058.19,
       "cumulative_fcf": 210153082020.11,
       "cumulative_net_income": 243282285074.05,
       "cumulative_ocf": 220579144878.87,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.487408,
+      "latest_returns": 0.3253,
       "ocf_to_net_income": 0.90668,
       "return_metric": "ROE",
       "window_years": 3
@@ -181,6 +458,39 @@
       "previous": 0.297528
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 1500.93,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600519.SH",
+        "total_shares": 1250081601.0,
+        "valuation_market_cap": 1876284977388.93,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -198,6 +508,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 773579963700.17,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 618.8236,
         "margin_of_safety": -1.425457,
         "method": "ocf_minus_capex",
@@ -206,6 +517,9 @@
         "normalized_owner_earnings": 64970041747.83,
         "owner_earnings": 64970041747.83,
         "period": "FY2025",
+        "profit_anchor": 82293107655.25,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 64970041747.83,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 58394610072.94,
@@ -215,7 +529,9 @@
         "valuation_market_cap": 1876284977388.93,
         "wc_delta": 6575431674.89,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.747354,
           "reason": null,
           "wc_delta_to_ocf": 0.106879

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000596-sz",
+            "name": "古井贡酒",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000596.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000596-sz",
+            "name": "古井贡酒",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000596.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000596.SZ",
+        "total_shares": 528600000,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 4495219187.57,
       "ebit": 6332145832.55,
       "equity": 22414272962.08,
+      "gross_margin": 0.790661,
       "invested_capital": 6447901217.890001,
       "net_cash": 15966371744.19,
       "net_income": 4589164052.8,
@@ -60,6 +111,7 @@
       "deduct_net_income": 5457155276.12,
       "ebit": 7795587209.4,
       "equity": 25693786723.33,
+      "gross_margin": 0.799047,
       "invested_capital": 9799682256.800001,
       "net_cash": 15894104466.53,
       "net_income": 5517251073.1,
@@ -80,6 +132,7 @@
       "deduct_net_income": 3489463594.3,
       "ebit": 5084148233.15,
       "equity": 26103999364.08,
+      "gross_margin": 0.79256,
       "invested_capital": 11916535634.270002,
       "net_cash": 14187463729.81,
       "net_income": 3549108530.34,
@@ -94,29 +147,65 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000596-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "deeparena-research",
+    "biggest_risk": "次高端白酒价格带竞争恶化、合同负债持续缩水（2026 Q3 降 37%）与高CapEx吞噬现金流。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-29",
+        "locator": "2025 年报 P7/56/64；2026 三季报主要数据",
+        "note": "2025 归母净利 35.49 亿（-35.67%），OCF 19.47 亿（-58.81%），2026 Q1-Q3 净利 22.6 亿（-42.94%）。",
+        "title": "古井贡酒 2025 年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225237594.PDF"
+      }
+    ],
+    "how_it_makes_money": "年份原浆系列区域白酒经销销售，高度依赖安徽省内外终端营销费投拉动。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0017",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "区域次高端白酒承压明显且自由现金流弱于头部：2025 年营收 -20.13% 至 188.32 亿、归母净利 -35.67% 至 35.49 亿、OCF -58.81% 至 19.47 亿（扣除 16.63 亿 CapEx 后 FCF 仅 2.84 亿），2026 Q1–Q3 净利续跌 42.94% 且销售费用率仍处于高位，现价约 558 亿缺乏足够安全边际。",
+    "why_overlooked": "账面 141.87 亿货币资金与高毛利率（79.26%）看上去较扎实，但销售费率高企且实际自由现金流在扩产及下行期急剧萎缩。"
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "古井贡酒",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.203633,
       "average_roe": 0.203633,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.214508,
       "cumulative_deduct_net_income": 13441838057.99,
       "cumulative_fcf": 4699505120.72,
       "cumulative_net_income": 13655523656.24,
       "cumulative_ocf": 11171071885.27,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.185295,
+      "latest_returns": 0.1428,
       "ocf_to_net_income": 0.818063,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +269,39 @@
       "previous": 0.271088
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 105.52,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000596.SZ",
+        "total_shares": 528600000.0,
+        "valuation_market_cap": 55777872000.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +319,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 40668453897.81,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 76.9362,
         "margin_of_safety": -0.371527,
         "method": "ocf_minus_capex",
@@ -205,6 +328,9 @@
         "normalized_owner_earnings": 2383289115.12,
         "owner_earnings": 2383289115.12,
         "period": "FY2025",
+        "profit_anchor": 3489463594.3,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 2383289115.12,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 284087304.21,
@@ -214,7 +340,9 @@
         "valuation_market_cap": 55777872000.0,
         "wc_delta": 2099201810.91,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.548648,
           "reason": null,
           "wc_delta_to_ocf": 1.078055

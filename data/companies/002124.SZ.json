@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002124-sz",
   "issuer_name": "天邦食品",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.367267,
       "average_roe": -0.367267,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.143535,
       "cumulative_deduct_net_income": -4100004439.97,
       "cumulative_fcf": -1014201056.21,
       "cumulative_net_income": -2734167548.84,
       "cumulative_ocf": 211206449.61,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.157659,
+      "latest_returns": -0.4335,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,6 +51,13 @@
         "value": -4100004439.97
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -14.4%（要求 ≥ 5.0%）或最新年度 -15.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.157659
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -1,014,201,056.21 元 ≤ 0。",
@@ -64,7 +74,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -4,100,004,439.97 元为负。；近三年累计自由现金流 -1,014,201,056.21 元 ≤ 0。；近三年平均 ROE = -36.7%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -4,100,004,439.97 元为负。；近三年累计扣非净利率 -14.4%（要求 ≥ 5.0%）或最新年度 -15.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,014,201,056.21 元 ≤ 0。；近三年平均 ROE = -36.7%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

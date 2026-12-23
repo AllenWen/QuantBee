@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600429-sh",
   "issuer_name": "三元股份",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.004037,
       "average_roe": 0.004037,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": -0.010022,
       "cumulative_deduct_net_income": -212540892.9,
       "cumulative_fcf": 536658723.6,
       "cumulative_net_income": 72154029.43,
       "cumulative_ocf": 931158564.39,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.03868,
+      "latest_returns": -0.04653,
       "ocf_to_net_income": 12.90515,
       "return_metric": "ROE",
       "window_years": 3
@@ -49,6 +52,13 @@
         "value": -212540892.9
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -1.0%（要求 ≥ 5.0%）或最新年度 -3.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.03868
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 0.4%，低于 8%。",
@@ -58,7 +68,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -212,540,892.90 元为负。；近三年平均 ROE = 0.4%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -212,540,892.90 元为负。；近三年累计扣非净利率 -1.0%（要求 ≥ 5.0%）或最新年度 -3.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 0.4%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

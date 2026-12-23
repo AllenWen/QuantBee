@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "01999-hk",
+            "name": "敏华控股",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01999.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "01999-hk",
+            "name": "敏华控股",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01999.HK"
+          }
+        },
+        "listing_shares": 3843951200.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "01999.HK",
+        "total_shares": 3843951200,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": 2071242902.54,
       "equity": 9078358979.76,
+      "gross_margin": 0.360781,
       "invested_capital": null,
       "net_cash": 66713438.11999941,
       "net_income": 1626559897.34,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": 2343437725.3,
       "equity": 9496686230.03,
+      "gross_margin": 0.367059,
       "invested_capital": null,
       "net_cash": -905982515.0399995,
       "net_income": 1822737675.91,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": 2197046240.94,
       "equity": 10116918153.57,
+      "gross_margin": 0.38489,
       "invested_capital": null,
       "net_cash": -82802405.6699996,
       "net_income": 1676334864.74,
@@ -101,6 +154,7 @@
       "deduct_net_income": null,
       "ebit": 2774878839.1,
       "equity": 10954193578.3,
+      "gross_margin": 0.393675,
       "invested_capital": null,
       "net_cash": -538452624.9000001,
       "net_income": 2087209897.3,
@@ -121,6 +175,7 @@
       "deduct_net_income": null,
       "ebit": 2606429978.04,
       "equity": 11729774676.48,
+      "gross_margin": 0.404917,
       "invested_capital": null,
       "net_cash": -124278438.9300003,
       "net_income": 1903444846.11,
@@ -135,11 +190,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "01999-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/01999-hk.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (01999-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0007",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（家庭电器及用品，2025年营收155.98亿元、扣非19.03亿元、ROE 16.6%、OCF 30.67亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "敏华控股",
   "name_en": "Man Wah Holdings Limited",
   "one_sentence_thesis": "",
@@ -148,17 +235,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.135699,
       "average_roe": null,
       "average_roic": 0.135699,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.11936,
       "cumulative_deduct_net_income": 5666989608.15,
       "cumulative_fcf": null,
       "cumulative_net_income": 5666989608.15,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.122029,
+      "latest_returns": 0.134723,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -192,7 +282,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -200,6 +290,39 @@
     "score": null,
     "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 1.96,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "01999.HK",
+        "total_shares": 3843951200.0,
+        "valuation_market_cap": 7534144352.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

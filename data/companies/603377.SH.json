@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603377-sh",
   "issuer_name": "ST东时",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.736633,
       "average_roe": -0.736633,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.672833,
       "cumulative_deduct_net_income": -1660353981.66,
       "cumulative_fcf": 448252775.35,
       "cumulative_net_income": -2009724894.36,
       "cumulative_ocf": 604713856.24,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -1.099947,
+      "latest_returns": -1.3562,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -53,6 +56,13 @@
         "value": -1660353981.66
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -67.3%（要求 ≥ 5.0%）或最新年度 -110.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -1.099947
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -73.7%，低于 8%。",
@@ -62,7 +72,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -1,660,353,981.66 元为负。；近三年平均 ROE = -73.7%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -1,660,353,981.66 元为负。；近三年累计扣非净利率 -67.3%（要求 ≥ 5.0%）或最新年度 -110.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -73.7%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

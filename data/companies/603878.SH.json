@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603878-sh",
   "issuer_name": "武进不锈",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.069767,
       "average_roe": 0.069767,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.057044,
       "cumulative_deduct_net_income": 485001228.03,
       "cumulative_fcf": 876693853.09,
       "cumulative_net_income": 556949938.7,
       "cumulative_ocf": 1094634071.6,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.024668,
+      "latest_returns": 0.0305,
       "ocf_to_net_income": 1.965408,
       "return_metric": "ROE",
       "window_years": 3
@@ -43,6 +46,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 5.7%（要求 ≥ 5.0%）或最新年度 2.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.024668
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 7.0%，低于 8%。",
@@ -52,7 +62,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 7.0%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 5.7%（要求 ≥ 5.0%）或最新年度 2.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 7.0%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -62,6 +72,6 @@
   "ticker": "603878.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_AVERAGE_RETURNS",
+  "valuation_reason": "THIN_CORE_MARGIN",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

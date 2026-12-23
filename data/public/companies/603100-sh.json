@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603100-sh",
+            "name": "川仪股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603100.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603100-sh",
+            "name": "川仪股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603100.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603100.SH",
+        "total_shares": 511539166,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 645124900.0,
       "ebit": 816581941.65,
       "equity": 3971609993.07,
+      "gross_margin": 0.340219,
       "invested_capital": 1436158702.9300003,
       "net_cash": 2535451290.14,
       "net_income": 743829755.13,
@@ -60,6 +111,7 @@
       "deduct_net_income": 642588400.0,
       "ebit": 863519345.89,
       "equity": 4369975818.15,
+      "gross_margin": 0.330889,
       "invested_capital": 1685835899.5599995,
       "net_cash": 2684139918.59,
       "net_income": 778051518.24,
@@ -80,6 +132,7 @@
       "deduct_net_income": 586116980.53,
       "ebit": 716541424.99,
       "equity": 4753337240.42,
+      "gross_margin": 0.343126,
       "invested_capital": 1750947014.8600001,
       "net_cash": 3002390225.56,
       "net_income": 642546680.53,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603100-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/603100-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603100-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（通用设备，2025年营收68.05亿元、扣非5.86亿元、ROE 14.1%、OCF 6.10亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "川仪股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.177133,
       "average_roe": 0.177133,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.085926,
       "cumulative_deduct_net_income": 1873830280.53,
       "cumulative_fcf": 1420865533.74,
       "cumulative_net_income": 2164427953.9,
       "cumulative_ocf": 1800315294.66,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.086131,
+      "latest_returns": 0.1413,
       "ocf_to_net_income": 0.831774,
       "return_metric": "ROE",
       "window_years": 3
@@ -181,6 +269,39 @@
       "previous": 0.232356
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 19.25,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603100.SH",
+        "total_shares": 511539166.0,
+        "valuation_market_cap": 9847128945.5,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -198,6 +319,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 9059911873.89,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 17.7111,
         "margin_of_safety": -0.08689,
         "method": "ocf_minus_capex",
@@ -206,6 +328,9 @@
         "normalized_owner_earnings": 545176948.35,
         "owner_earnings": 545176948.35,
         "period": "FY2025",
+        "profit_anchor": 586116980.53,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 545176948.35,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 458938009.87,
@@ -215,7 +340,9 @@
         "valuation_market_cap": 9847128945.5,
         "wc_delta": 86238938.48,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.948891,
           "reason": null,
           "wc_delta_to_ocf": 0.141443

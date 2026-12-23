@@ -131,7 +131,7 @@ def test_v2_growth_working_capital_zhongji_style_passes():
     assert v1["status"] == "FAIL"
     assert "LOW_CASH_CONVERSION" in codes(v1)
 
-    v2 = dcf.assess_business_quality(ISSUER, fin(rows))
+    v2 = dcf.assess_business_quality(ISSUER, fin(rows), method="qb-quality-gate-v2")
     assert v2["method"] == "qb-quality-gate-v2"
     assert v2["status"] == "PASS"
     assert v2["passed"] is True
@@ -183,6 +183,65 @@ def test_v2_non_positive_fcf_still_fails_even_with_growth_wc():
         {**row(2024, ni=120, deduct=115, ocf=70, capex=80, roic=0.15), "revenue": 1200.0, "working_capital": 240.0},
         {**row(2025, ni=150, deduct=145, ocf=80, capex=80, roic=0.15), "revenue": 1500.0, "working_capital": 300.0},
     ]
-    v2 = dcf.assess_business_quality(ISSUER, fin(rows))
+    v2 = dcf.assess_business_quality(ISSUER, fin(rows), method="qb-quality-gate-v2")
     assert v2["status"] == "FAIL"
     assert "NON_POSITIVE_CUMULATIVE_FCF" in codes(v2)
+
+
+def test_v3_great_wall_motor_style_thin_core_margin_fails():
+    """长城汽车风格：高营收低扣非净利率（2.7%）+ 盈利塌陷，v2 误放行但 v3 必须判 FAIL。"""
+    rows = [
+        {**row(2023, ni=70.22e8, deduct=48.34e8, ocf=177.5e8, capex=90.0e8, roic=None, roe=0.105),
+         "revenue": 1732.1e8, "working_capital": -120.0e8},
+        {**row(2024, ni=126.92e8, deduct=97.06e8, ocf=277.8e8, capex=102.0e8, roic=None, roe=0.165),
+         "revenue": 2021.9e8, "working_capital": -109.1e8},
+        {**row(2025, ni=98.65e8, deduct=60.59e8, ocf=403.6e8, capex=115.1e8, roic=None, roe=0.132),
+         "revenue": 2228.2e8, "working_capital": -101.3e8},
+    ]
+    v2 = dcf.assess_business_quality(ISSUER, fin(rows), method="qb-quality-gate-v2")
+    assert v2["status"] == "PASS"
+
+    v3 = dcf.assess_business_quality(ISSUER, fin(rows), method="qb-quality-gate-v3")
+    assert v3["method"] == "qb-quality-gate-v3"
+    assert v3["status"] == "FAIL"
+    assert v3["passed"] is False
+    assert "THIN_CORE_MARGIN" in codes(v3)
+    assert v3["metrics"]["latest_deduct_margin"] == pytest.approx(60.59 / 2228.2, abs=1e-4)
+
+
+def test_v3_latest_deduct_loss_and_low_latest_returns_fail():
+    """最新年度扣非转亏或最新回报率跌破 6%，即使前两年拉高均值也必须判 FAIL。"""
+    loss_rows = [
+        {**row(2023, ni=80, deduct=80, ocf=100, capex=10, roic=0.18), "revenue": 500.0},
+        {**row(2024, ni=60, deduct=60, ocf=90, capex=10, roic=0.14), "revenue": 500.0},
+        {**row(2025, ni=5, deduct=-10, ocf=70, capex=10, roic=0.08), "revenue": 500.0},
+    ]
+    res_loss = dcf.assess_business_quality(ISSUER, fin(loss_rows), method="qb-quality-gate-v3")
+    assert res_loss["status"] == "FAIL"
+    assert "LATEST_DEDUCT_LOSS" in codes(res_loss)
+
+    low_ret_rows = [
+        {**row(2023, ni=80, deduct=80, ocf=100, capex=10, roic=0.18), "revenue": 500.0},
+        {**row(2024, ni=70, deduct=70, ocf=90, capex=10, roic=0.12), "revenue": 500.0},
+        {**row(2025, ni=35, deduct=35, ocf=70, capex=10, roic=0.055), "revenue": 500.0},
+    ]
+    res_ret = dcf.assess_business_quality(ISSUER, fin(low_ret_rows), method="qb-quality-gate-v3")
+    assert res_ret["status"] == "FAIL"
+    assert "LOW_LATEST_RETURNS" in codes(res_ret)
+
+
+def test_v3_high_quality_companies_pass_and_missing_data_never_fakes_pass():
+    """贵州茅台 / 中际联合式高净利率好生意通过 v3，数据缺失仍为 INSUFFICIENT_DATA。"""
+    moutai_rows = [
+        {**row(2023, ni=747.3e8, deduct=747.5e8, ocf=665.9e8, capex=35.0e8, roic=0.35), "revenue": 1505.6e8},
+        {**row(2024, ni=862.3e8, deduct=862.4e8, ocf=924.6e8, capex=40.0e8, roic=0.36), "revenue": 1741.4e8},
+        {**row(2025, ni=900.0e8, deduct=900.0e8, ocf=950.0e8, capex=42.0e8, roic=0.36), "revenue": 1850.0e8},
+    ]
+    res = dcf.assess_business_quality(ISSUER, fin(moutai_rows))
+    assert res["method"] == "qb-quality-gate-v3"
+    assert res["status"] == "PASS"
+    assert res["metrics"]["cumulative_deduct_margin"] > 0.45
+
+    missing = dcf.assess_business_quality(ISSUER, fin(moutai_rows[:2]))
+    assert missing["status"] == "INSUFFICIENT_DATA"
+    assert missing["passed"] is False

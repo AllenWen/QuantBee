@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002273-sz",
+            "name": "水晶光电",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002273.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002273-sz",
+            "name": "水晶光电",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002273.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002273.SZ",
+        "total_shares": 1390432221,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 522539751.11,
       "ebit": 665688844.51,
       "equity": 8972755704.53,
+      "gross_margin": 0.278089,
       "invested_capital": 6551914260.130001,
       "net_cash": 2420841444.4,
       "net_income": 600247982.89,
@@ -60,6 +111,7 @@
       "deduct_net_income": 955391955.79,
       "ebit": 1176437128.8,
       "equity": 9383342222.35,
+      "gross_margin": 0.310949,
       "invested_capital": 7321351080.66,
       "net_cash": 2061991141.69,
       "net_income": 1029847627.58,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1044024360.85,
       "ebit": 1329832208.26,
       "equity": 10118847208.19,
+      "gross_margin": 0.31287,
       "invested_capital": 8788424992.11,
       "net_cash": 1330422216.08,
       "net_income": 1172419600.48,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002273-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/002273-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (002273-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0005",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（光学光电子，2025年营收69.28亿元、扣非10.44亿元、ROE 12.4%、OCF 13.47亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "水晶光电",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.104667,
       "average_roe": 0.104667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.137944,
       "cumulative_deduct_net_income": 2521956067.75,
       "cumulative_fcf": 1587612309.43,
       "cumulative_net_income": 2802515210.95,
       "cumulative_ocf": 4364178603.92,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.150686,
+      "latest_returns": 0.1245,
       "ocf_to_net_income": 1.557236,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +268,39 @@
       "previous": 0.090257
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 22.94,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002273.SZ",
+        "total_shares": 1390432221.0,
+        "valuation_market_cap": 31896515149.74,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +318,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 10053590018.41,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 7.2306,
         "margin_of_safety": -2.172649,
         "method": "ocf_minus_capex",
@@ -205,6 +327,9 @@
         "normalized_owner_earnings": 785085102.21,
         "owner_earnings": 785085102.21,
         "period": "FY2025",
+        "profit_anchor": 1044024360.85,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 785085102.21,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 600453958.2,
@@ -214,7 +339,9 @@
         "valuation_market_cap": 31896515149.74,
         "wc_delta": 184631144.01,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.149026,
           "reason": null,
           "wc_delta_to_ocf": 0.137054

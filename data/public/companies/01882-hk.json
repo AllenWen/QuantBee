@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "01882-hk",
+            "name": "海天国际",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01882.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "01882-hk",
+            "name": "海天国际",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01882.HK"
+          }
+        },
+        "listing_shares": 1596000000.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "01882.HK",
+        "total_shares": 1596000000,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": 3596659000.0,
       "equity": 15934377000.0,
+      "gross_margin": 0.321575,
       "invested_capital": null,
       "net_cash": 8270016000.0,
       "net_income": 3051968000.0,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": 2632358000.0,
       "equity": 17011117000.0,
+      "gross_margin": 0.318286,
       "invested_capital": null,
       "net_cash": 8330722000.0,
       "net_income": 2264668000.0,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": 2788096000.0,
       "equity": 18816089000.0,
+      "gross_margin": 0.321385,
       "invested_capital": null,
       "net_cash": 8148871000.0,
       "net_income": 2491528000.0,
@@ -101,6 +154,7 @@
       "deduct_net_income": null,
       "ebit": 3533878000.0,
       "equity": 20845030000.0,
+      "gross_margin": 0.324632,
       "invested_capital": null,
       "net_cash": 6620541000.0,
       "net_income": 3080332000.0,
@@ -121,6 +175,7 @@
       "deduct_net_income": null,
       "ebit": 3848840000.0,
       "equity": 23047580000.0,
+      "gross_margin": 0.327021,
       "invested_capital": null,
       "net_cash": 10760438000.0,
       "net_income": 3301137000.0,
@@ -135,11 +190,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "01882-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/01882-hk.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (01882-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0007",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（工业工程，2025年营收177.33亿元、扣非33.01亿元、ROE 15.0%、OCF 34.80亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "海天国际",
   "name_en": "Haitian International Holdings Limited",
   "one_sentence_thesis": "",
@@ -148,17 +235,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.121596,
       "average_roe": null,
       "average_roic": 0.121596,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.189066,
       "cumulative_deduct_net_income": 8872997000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 8872997000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.186156,
+      "latest_returns": 0.116471,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -192,7 +282,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -200,6 +290,39 @@
     "score": null,
     "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 17.06,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "01882.HK",
+        "total_shares": 1596000000.0,
+        "valuation_market_cap": 27227760000.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

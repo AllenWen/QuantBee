@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688563-sh",
+            "name": "航材股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688563.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688563-sh",
+            "name": "航材股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688563.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688563.SH",
+        "total_shares": 449359548,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 565940739.09,
       "ebit": 646043781.51,
       "equity": 10013075609.85,
+      "gross_margin": 0.315517,
       "invested_capital": 5931493045.8,
       "net_cash": 4081582564.05,
       "net_income": 576213558.58,
@@ -60,6 +111,7 @@
       "deduct_net_income": 513517232.99,
       "ebit": 651202883.57,
       "equity": 10652709888.27,
+      "gross_margin": 0.302755,
       "invested_capital": 7317449327.130001,
       "net_cash": 3335260561.14,
       "net_income": 587608772.63,
@@ -80,6 +132,7 @@
       "deduct_net_income": 488741209.46,
       "ebit": 599110436.14,
       "equity": 10413743256.16,
+      "gross_margin": 0.305516,
       "invested_capital": 7385808436.25,
       "net_cash": 3027934819.91,
       "net_income": 536203630.05,
@@ -94,23 +147,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688563-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/688563-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (688563-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0014",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（航空装备Ⅱ，2025年营收28.58亿元、ROE 5.0%、净利率18.8%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "航材股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0692,
       "average_roe": 0.0692,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.182499,
       "cumulative_deduct_net_income": 1568199181.54,
       "cumulative_fcf": 165034620.17,
       "cumulative_net_income": 1700025961.26,
@@ -119,6 +205,8 @@
       "growth_wc_allowance": 35766443.14,
       "growth_wc_eligible": false,
       "growth_wc_status": "NO_MATERIAL_REVENUE_GROWTH",
+      "latest_deduct_margin": 0.171002,
+      "latest_returns": 0.0499,
       "ocf_to_net_income": 0.506198,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.019781,
@@ -173,7 +261,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -181,6 +269,39 @@
     "score": null,
     "summary": "极速跳过：累计经营现金流 / 净利润 = 50.6%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；近三年平均 ROE = 6.9%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 46.6,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688563.SH",
+        "total_shares": 449359548.0,
+        "valuation_market_cap": 20940154936.8,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

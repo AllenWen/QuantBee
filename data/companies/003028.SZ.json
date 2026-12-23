@@ -1,15 +1,15 @@
 {
-  "base_dcf": 1623073020.41,
-  "conservative_dcf": 1186442456.08,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "003028-sz",
   "issuer_name": "振邦智能",
-  "margin_of_safety": -1.953153,
-  "marginal_trend": "STABLE",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 3504000000.0,
   "price": 24.18,
@@ -19,32 +19,43 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.101067,
       "average_roe": 0.101067,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.116527,
       "cumulative_deduct_net_income": 465514696.84,
       "cumulative_fcf": 265079401.14,
       "cumulative_net_income": 484708600.77,
       "cumulative_ocf": 777090208.37,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.052862,
+      "latest_returns": 0.0419,
       "ocf_to_net_income": 1.603211,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 4.2%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0419
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：最新年度 ROE = 4.2%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +65,6 @@
   "ticker": "003028.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "LOW_LATEST_RETURNS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

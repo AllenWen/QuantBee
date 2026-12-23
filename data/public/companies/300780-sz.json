@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300780-sz",
+            "name": "德恩精工",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300780.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300780-sz",
+            "name": "德恩精工",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300780.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "300780.SZ",
+        "total_shares": 146670000,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -41936960.78,
       "ebit": 9039536.820000002,
       "equity": 1194268114.92,
+      "gross_margin": 0.225556,
       "invested_capital": 1072525077.33,
       "net_cash": 121743037.59,
       "net_income": -8123281.84,
@@ -60,6 +111,7 @@
       "deduct_net_income": -147914958.58,
       "ebit": -101243227.59,
       "equity": 1069785165.19,
+      "gross_margin": 0.132312,
       "invested_capital": 918516915.22,
       "net_cash": 151268249.97,
       "net_income": -130754177.77,
@@ -80,6 +132,7 @@
       "deduct_net_income": -60375052.54,
       "ebit": -41878765.43,
       "equity": 1023857358.23,
+      "gross_margin": 0.11042,
       "invested_capital": 854027701.65,
       "net_cash": 169829656.58,
       "net_income": -47479852.54,
@@ -94,28 +147,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300780-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/300780-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (300780-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0009",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（通用设备，2025年营收6.04亿元、扣非-0.60亿元、OCF 0.66亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "德恩精工",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.056467,
       "average_roe": -0.056467,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.155059,
       "cumulative_deduct_net_income": -250226971.9,
       "cumulative_fcf": 23075452.95,
       "cumulative_net_income": -186357312.15,
       "cumulative_ocf": 190929407.5,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.099984,
+      "latest_returns": -0.046,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +222,13 @@
         "value": -250226971.9
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -15.5%（要求 ≥ 5.0%）或最新年度 -10.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.155059
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -5.6%，低于 8%。",
@@ -143,7 +238,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -250,226,971.90 元为负。；近三年平均 ROE = -5.6%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -250,226,971.90 元为负。；近三年累计扣非净利率 -15.5%（要求 ≥ 5.0%）或最新年度 -10.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -5.6%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -163,14 +258,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -250,226,971.90 元为负。；近三年平均 ROE = -5.6%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -250,226,971.90 元为负。；近三年累计扣非净利率 -15.5%（要求 ≥ 5.0%）或最新年度 -10.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -5.6%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 15.37,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "300780.SZ",
+        "total_shares": 146670000.0,
+        "valuation_market_cap": 2254317900.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -195,7 +323,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -250,226,971.90 元为负。；近三年平均 ROE = -5.6%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -250,226,971.90 元为负。；近三年累计扣非净利率 -15.5%（要求 ≥ 5.0%）或最新年度 -10.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -5.6%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

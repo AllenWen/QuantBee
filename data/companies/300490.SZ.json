@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300490-sz",
   "issuer_name": "华自科技",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.1113,
       "average_roe": -0.1113,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.135417,
       "cumulative_deduct_net_income": -885926602.76,
       "cumulative_fcf": -1038767013.84,
       "cumulative_net_income": -827061284.46,
       "cumulative_ocf": -330559261.65,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.115563,
+      "latest_returns": -0.1124,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,6 +51,13 @@
         "value": -885926602.76
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -13.5%（要求 ≥ 5.0%）或最新年度 -11.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.135417
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -1,038,767,013.84 元 ≤ 0。",
@@ -64,7 +74,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -885,926,602.76 元为负。；近三年累计自由现金流 -1,038,767,013.84 元 ≤ 0。；近三年平均 ROE = -11.1%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -885,926,602.76 元为负。；近三年累计扣非净利率 -13.5%（要求 ≥ 5.0%）或最新年度 -11.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,038,767,013.84 元 ≤ 0。；近三年平均 ROE = -11.1%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

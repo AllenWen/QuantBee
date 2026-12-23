@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000953-sz",
   "issuer_name": "中哲精化",
@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.208333,
       "average_roe": 0.208333,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": -0.003374,
       "cumulative_deduct_net_income": -1952296.98,
       "cumulative_fcf": 8584087.11,
       "cumulative_net_income": 74218591.18,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": 0.0,
       "growth_wc_eligible": false,
       "growth_wc_status": "NO_MATERIAL_REVENUE_GROWTH",
+      "latest_deduct_margin": 0.034418,
+      "latest_returns": 0.0438,
       "ocf_to_net_income": 0.603808,
       "return_metric": "ROE",
       "revenue_growth_2y": -0.041689,
@@ -57,16 +60,30 @@
         "value": -1952296.98
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -0.3%（要求 ≥ 5.0%）或最新年度 3.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.003374
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = 60.4%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
         "threshold": 0.7,
         "value": 0.603808
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 4.4%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0438
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -1,952,296.98 元为负。；累计经营现金流 / 净利润 = 60.4%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
+    "summary": "极速跳过：近三年扣非累计 -1,952,296.98 元为负。；近三年累计扣非净利率 -0.3%（要求 ≥ 5.0%）或最新年度 3.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 60.4%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；最新年度 ROE = 4.4%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000088-sz",
+            "name": "盐田港",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000088.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000088-sz",
+            "name": "盐田港",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000088.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000088.SZ",
+        "total_shares": 5199483346,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 560754424.38,
       "ebit": 1240864874.58,
       "equity": 14758231474.01,
+      "gross_margin": 0.29272,
       "invested_capital": 11052805905.16,
       "net_cash": 3705425568.85,
       "net_income": 1108328112.53,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1167166019.37,
       "ebit": 1452166694.66,
       "equity": 19393528466.48,
+      "gross_margin": 0.243441,
       "invested_capital": 13308196211.49,
       "net_cash": 6085332254.99,
       "net_income": 1349328627.36,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1437145430.31,
       "ebit": 1550455935.49,
       "equity": 19696304693.69,
+      "gross_margin": 0.309192,
       "invested_capital": 18585703595.48,
       "net_cash": 1110601098.21,
       "net_income": 1447533202.29,
@@ -94,23 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000088-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "deeparena-research",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-23",
+        "locator": "2025 年报摘要 P1-4 主要会计数据及利润分配预案",
+        "note": "营收 8.58 亿元，归母净利润 14.48 亿元，经营现金流 4.04 亿元。",
+        "title": "深圳市盐田港股份有限公司 2025 年年度报告摘要",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225152141.PDF"
+      },
+      {
+        "disclosed_on": "2026-05-07",
+        "locator": "P1 问答 1（投资收益 13.82 亿元）及问答 2（50% 分红规划）",
+        "note": "确认参股企业权益法投资收益占利润绝对主体。",
+        "title": "盐田港 2026-05-07 投资者关系活动记录表（2026-2）",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-05-07/1225282377.PDF"
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0015",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2025 年营业收入 8.58 亿元、归母净利润 14.48 亿元中高达 13.82 亿元（95%+）来自权益法核算参股港口投资收益，合并经营现金流净额仅 4.04 亿元（ROE 8.05%）且缺乏控股现金支配权，重资产吞吐成长受限，略过。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "盐田港",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.087467,
       "average_roe": 0.087467,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 1.243587,
       "cumulative_deduct_net_income": 3165065874.06,
       "cumulative_fcf": -1463254250.3,
       "cumulative_net_income": 3905189942.18,
@@ -119,6 +213,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 1.674341,
+      "latest_returns": 0.0802,
       "ocf_to_net_income": 0.2968,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -173,7 +269,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -181,6 +277,39 @@
     "score": null,
     "summary": "极速跳过：累计经营现金流 / 净利润 = 29.7%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -1,463,254,250.30 元 ≤ 0。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 4.82,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000088.SZ",
+        "total_shares": 5199483346.0,
+        "valuation_market_cap": 25061509727.72,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

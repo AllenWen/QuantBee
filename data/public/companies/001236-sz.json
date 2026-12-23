@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,91 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "001236-sz",
+            "name": "弘业期货",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "001236.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "001236-sz",
+            "name": "弘业期货",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "001236.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "001236.SZ",
+        "total_shares": 1007777778,
+        "trading_status": "UNKNOWN"
+      },
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "001236-sz",
+            "name": "弘业期货",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "03678.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "001236-sz",
+            "name": "弘业期货",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "03678.HK"
+          }
+        },
+        "listing_shares": 249700000.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "03678.HK",
+        "total_shares": 1007777778,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +126,7 @@
       "deduct_net_income": 4508087.36,
       "ebit": 10472052.21,
       "equity": 1847493305.5,
+      "gross_margin": null,
       "invested_capital": -2993330408.83,
       "net_cash": 4840823714.33,
       "net_income": 7791496.31,
@@ -60,6 +147,7 @@
       "deduct_net_income": 26539025.23,
       "ebit": 38288952.28,
       "equity": 1876778653.33,
+      "gross_margin": null,
       "invested_capital": -5332025455.88,
       "net_cash": 7208804109.21,
       "net_income": 29826197.5,
@@ -80,6 +168,7 @@
       "deduct_net_income": 4184768.14,
       "ebit": 4342342.31,
       "equity": 1864885825.77,
+      "gross_margin": null,
       "invested_capital": -6125572209.110001,
       "net_cash": 7990458034.88,
       "net_income": 3992694.29,
@@ -94,29 +183,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "001236-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/issuers/001236-sz.json & data/financials/001236-sz.json (is_financial_or_reit=true)",
+        "title": "QuantBee 标准化财务与主体档案 (001236-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属金融或REITs主体（其他金融，2025年营收2.88亿元），资产负债表与杠杆结构适用监管资本框架，按统一标准略过非实体商业估值池。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "弘业期货",
   "name_en": "Soho Holly Futures Co., Ltd.",
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.007433,
       "average_roe": 0.007433,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.013589,
       "cumulative_deduct_net_income": 35231880.73,
       "cumulative_fcf": 1450449214.32,
       "cumulative_net_income": 41610388.1,
       "cumulative_ocf": 1503240857.44,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.014553,
+      "latest_returns": 0.0021,
       "ocf_to_net_income": 36.126576,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +258,13 @@
         "detail": "特殊行业：其他金融，不使用通用 DCF。"
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 1.4%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.013589
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 0.7%，低于 8%。",
@@ -143,7 +274,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：其他金融，不使用通用 DCF。；近三年平均 ROE = 0.7%，低于 8%。",
+    "summary": "极速跳过：特殊行业：其他金融，不使用通用 DCF。；近三年累计扣非净利率 1.4%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 0.7%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -170,14 +301,65 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：其他金融，不使用通用 DCF。；近三年平均 ROE = 0.7%，低于 8%。",
+    "summary": "极速跳过：特殊行业：其他金融，不使用通用 DCF。；近三年累计扣非净利率 1.4%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 0.7%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 6.46,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "001236.SZ",
+        "total_shares": 1007777778.0,
+        "valuation_market_cap": 6510244445.88,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      },
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": "2026-12-18",
+        "fx_rate": 1.1688,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 1.68,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "03678.HK",
+        "total_shares": 1007777778.0,
+        "valuation_market_cap": 1693066667.04,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -202,7 +384,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：其他金融，不使用通用 DCF。；近三年平均 ROE = 0.7%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：其他金融，不使用通用 DCF。；近三年累计扣非净利率 1.4%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 0.7%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },
@@ -236,7 +418,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：其他金融，不使用通用 DCF。；近三年平均 ROE = 0.7%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：其他金融，不使用通用 DCF。；近三年累计扣非净利率 1.4%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 0.7%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },

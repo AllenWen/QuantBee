@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000099-sz",
+            "name": "中信海直",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000099.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000099-sz",
+            "name": "中信海直",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000099.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000099.SZ",
+        "total_shares": 775770137,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 210533964.89,
       "ebit": 342703090.70000005,
       "equity": 5229565815.55,
+      "gross_margin": 0.211585,
       "invested_capital": 3994065167.7000003,
       "net_cash": 1235500647.85,
       "net_income": 239123149.46,
@@ -60,6 +111,7 @@
       "deduct_net_income": 301257490.3,
       "ebit": 405099652.0,
       "equity": 5435216121.34,
+      "gross_margin": 0.23042,
       "invested_capital": 3967159547.8500004,
       "net_cash": 1468056573.49,
       "net_income": 303229956.33,
@@ -80,6 +132,7 @@
       "deduct_net_income": 283686107.26,
       "ebit": 440438023.74,
       "equity": 5590964688.11,
+      "gross_margin": 0.237776,
       "invested_capital": 3431402679.2,
       "net_cash": 2159562008.91,
       "net_income": 308669167.81,
@@ -94,29 +147,65 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000099-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-03-17",
+        "locator": "主要会计数据和财务指标",
+        "note": "CNINFO 2025 年报全文",
+        "title": "中信海直 2025 年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-17/1225012497.PDF"
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "海上油气直升机飞行服务细分龙头但高度重资产、依赖中海油单一核心客户，FY2025 扣非净利 2.84 亿（-5.83%）、加权 ROE 长期仅 4.77%–5.82%。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "中信海直",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0543,
       "average_roe": 0.0543,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.12491,
       "cumulative_deduct_net_income": 795477562.45,
       "cumulative_fcf": 1514954292.12,
       "cumulative_net_income": 851022273.6,
       "cumulative_ocf": 2184209972.44,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.126907,
+      "latest_returns": 0.057,
       "ocf_to_net_income": 2.566572,
       "return_metric": "ROE",
       "window_years": 3
@@ -158,7 +247,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -166,6 +255,39 @@
     "score": null,
     "summary": "极速跳过：近三年平均 ROE = 5.4%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 11.44,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000099.SZ",
+        "total_shares": 775770137.0,
+        "valuation_market_cap": 8874810367.28,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300772-sz",
+            "name": "运达股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300772.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300772-sz",
+            "name": "运达股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300772.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "300772.SZ",
+        "total_shares": 786847705,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 310789413.04,
       "ebit": 422469401.12,
       "equity": 5297829659.33,
+      "gross_margin": 0.104068,
       "invested_capital": -36779901.190000534,
       "net_cash": 5334609560.52,
       "net_income": 414145079.72,
@@ -60,6 +111,7 @@
       "deduct_net_income": 352743328.65,
       "ebit": 521146158.78,
       "equity": 5805530107.18,
+      "gross_margin": 0.089998,
       "invested_capital": -1034116387.4899998,
       "net_cash": 6839646494.67,
       "net_income": 464827466.76,
@@ -80,6 +132,7 @@
       "deduct_net_income": 293206466.45,
       "ebit": 338883645.44,
       "equity": 8343256804.62,
+      "gross_margin": 0.075643,
       "invested_capital": -961302358.250001,
       "net_cash": 9304559162.87,
       "net_income": 339933208.64,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300772-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/300772-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (300772-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0008",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（风电设备，2025年营收294.02亿元、OCF 5.59亿元 < CapEx 30.99亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "运达股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0733,
       "average_roe": 0.0733,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.013604,
       "cumulative_deduct_net_income": 956739208.14,
       "cumulative_fcf": -1901941745.36,
       "cumulative_net_income": 1218905755.12,
       "cumulative_ocf": 4366170548.45,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.009972,
+      "latest_returns": 0.053,
       "ocf_to_net_income": 3.582041,
       "return_metric": "ROE",
       "window_years": 3
@@ -128,6 +216,13 @@
       "FY2025"
     ],
     "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 1.4%（要求 ≥ 5.0%）或最新年度 1.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.009972
+      },
       {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
@@ -145,7 +240,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -1,901,941,745.36 元 ≤ 0。；近三年平均 ROE = 7.3%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 1.4%（要求 ≥ 5.0%）或最新年度 1.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,901,941,745.36 元 ≤ 0。；近三年平均 ROE = 7.3%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -165,14 +260,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年累计自由现金流 -1,901,941,745.36 元 ≤ 0。；近三年平均 ROE = 7.3%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 1.4%（要求 ≥ 5.0%）或最新年度 1.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,901,941,745.36 元 ≤ 0。；近三年平均 ROE = 7.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 8.18,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "300772.SZ",
+        "total_shares": 786847705.0,
+        "valuation_market_cap": 6436414226.9,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -197,8 +325,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年累计自由现金流 -1,901,941,745.36 元 ≤ 0。；近三年平均 ROE = 7.3%，低于 8%。",
-        "reason": "NON_POSITIVE_CUMULATIVE_FCF",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 1.4%（要求 ≥ 5.0%）或最新年度 1.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,901,941,745.36 元 ≤ 0。；近三年平均 ROE = 7.3%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 786797066.0146699,

@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "301636-sz",
   "issuer_name": "泽润新能",
@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.2025,
       "average_roe": 0.2025,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.099036,
       "cumulative_deduct_net_income": 252566175.56,
       "cumulative_fcf": -38283375.95,
       "cumulative_net_income": 284675422.18,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.024169,
+      "latest_returns": 0.0381,
       "ocf_to_net_income": 0.305698,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -51,6 +54,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 9.9%（要求 ≥ 5.0%）或最新年度 2.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.024169
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = 30.6%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。",
@@ -63,11 +73,18 @@
         "detail": "近三年累计自由现金流 -38,283,375.95 元 ≤ 0。",
         "threshold": 0,
         "value": -38283375.95
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 3.8%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0381
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 30.6%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -38,283,375.95 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 9.9%（要求 ≥ 5.0%）或最新年度 2.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 30.6%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -38,283,375.95 元 ≤ 0。；最新年度 ROE = 3.8%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -77,6 +94,6 @@
   "ticker": "301636.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_reason": "THIN_CORE_MARGIN",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

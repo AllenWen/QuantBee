@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,53 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000935-sz",
+            "name": "四川双马",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000935.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000935-sz",
+            "name": "四川双马",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000935.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000935.SZ",
+        "total_shares": 763440333,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +88,7 @@
       "deduct_net_income": 938711142.26,
       "ebit": 1129629871.75,
       "equity": 7458596134.66,
+      "gross_margin": 0.507694,
       "invested_capital": 6992893384.4,
       "net_cash": 465702750.26,
       "net_income": 985473578.62,
@@ -60,6 +109,7 @@
       "deduct_net_income": 60529601.91,
       "ebit": 285044847.48,
       "equity": 7553067181.89,
+      "gross_margin": 0.458795,
       "invested_capital": 7222924494.780001,
       "net_cash": 330142687.11,
       "net_income": 309381386.88,
@@ -80,6 +130,7 @@
       "deduct_net_income": 341533816.21,
       "ebit": 370556183.56,
       "equity": 7851211284.02,
+      "gross_margin": 0.382223,
       "invested_capital": 7369628151.660001,
       "net_cash": 481583132.36,
       "net_income": 298276450.6,
@@ -94,23 +145,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "000935-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/issuers/000935-sz.json & data/financials/000935-sz.json (is_financial_or_reit=true)",
+        "title": "QuantBee 标准化财务与主体档案 (000935-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属金融或REITs主体（多元金融，2025年营收12.06亿元），资产负债表与杠杆结构适用监管资本框架，按统一标准略过非实体商业估值池。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "四川双马",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.073933,
       "average_roe": 0.073933,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.383143,
       "cumulative_deduct_net_income": 1340774560.38,
       "cumulative_fcf": 945100813.31,
       "cumulative_net_income": 1593131416.1,
@@ -119,6 +203,8 @@
       "growth_wc_allowance": 0.0,
       "growth_wc_eligible": false,
       "growth_wc_status": "NO_MATERIAL_REVENUE_GROWTH",
+      "latest_deduct_margin": 0.283311,
+      "latest_returns": 0.0391,
       "ocf_to_net_income": 0.686504,
       "return_metric": "ROE",
       "revenue_growth_2y": -0.011346,
@@ -178,7 +264,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -186,6 +272,39 @@
     "score": null,
     "summary": "极速跳过：特殊行业：多元金融，不使用通用 DCF。；累计经营现金流 / 净利润 = 68.7%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；近三年平均 ROE = 7.4%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 15.63,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000935.SZ",
+        "total_shares": 763440333.0,
+        "valuation_market_cap": 11932572404.79,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

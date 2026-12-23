@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688197-sh",
+            "name": "首药控股",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688197.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688197-sh",
+            "name": "首药控股",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688197.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688197.SH",
+        "total_shares": 148719343,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -199363149.97,
       "ebit": -185571695.88,
       "equity": 1020952158.19,
+      "gross_margin": 0.978714,
       "invested_capital": 490611762.89000005,
       "net_cash": 530340395.3,
       "net_income": -185571695.88,
@@ -60,6 +111,7 @@
       "deduct_net_income": -234963393.2,
       "ebit": -211939045.25,
       "equity": 809013112.94,
+      "gross_margin": 0.989561,
       "invested_capital": 786278370.6600001,
       "net_cash": 22734742.28,
       "net_income": -211939045.25,
@@ -80,6 +132,7 @@
       "deduct_net_income": -207318892.2,
       "ebit": -128834243.41,
       "equity": 680178869.53,
+      "gross_margin": 0.969299,
       "invested_capital": 662589253.1,
       "net_cash": 17589616.43,
       "net_income": -128834243.41,
@@ -94,28 +147,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688197-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/688197-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (688197-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0014",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（化学制药，2025年营收0.09亿元、扣非-2.07亿元、OCF -1.58亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "首药控股",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.1904,
       "average_roe": -0.1904,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -35.96919,
       "cumulative_deduct_net_income": -641645435.37,
       "cumulative_fcf": -549760514.01,
       "cumulative_net_income": -526344984.54,
       "cumulative_ocf": -534161377.03,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -23.918905,
+      "latest_returns": -0.173,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +222,13 @@
         "value": -641645435.37
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -3596.9%（要求 ≥ 5.0%）或最新年度 -2391.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -35.96919
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -549,760,514.01 元 ≤ 0。",
@@ -150,7 +245,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -641,645,435.37 元为负。；近三年累计自由现金流 -549,760,514.01 元 ≤ 0。；近三年平均 ROE = -19.0%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -641,645,435.37 元为负。；近三年累计扣非净利率 -3596.9%（要求 ≥ 5.0%）或最新年度 -2391.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -549,760,514.01 元 ≤ 0。；近三年平均 ROE = -19.0%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -170,14 +265,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -641,645,435.37 元为负。；近三年累计自由现金流 -549,760,514.01 元 ≤ 0。；近三年平均 ROE = -19.0%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -641,645,435.37 元为负。；近三年累计扣非净利率 -3596.9%（要求 ≥ 5.0%）或最新年度 -2391.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -549,760,514.01 元 ≤ 0。；近三年平均 ROE = -19.0%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 29.66,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688197.SH",
+        "total_shares": 148719343.0,
+        "valuation_market_cap": 4411015713.38,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -202,7 +330,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -641,645,435.37 元为负。；近三年累计自由现金流 -549,760,514.01 元 ≤ 0。；近三年平均 ROE = -19.0%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -641,645,435.37 元为负。；近三年累计扣非净利率 -3596.9%（要求 ≥ 5.0%）或最新年度 -2391.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -549,760,514.01 元 ≤ 0。；近三年平均 ROE = -19.0%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

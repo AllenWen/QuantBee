@@ -39,21 +39,55 @@ test.afterEach(async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('雷达按索引降序展示，并支持赛道、趋势与列表切换', async ({ page }) => {
+test('首页只列两张研究名单，旧扫描与深度案例可回看但不挪作新进度', async ({ page }) => {
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: '公司研究台' })).toBeVisible();
+  await expect(page.getByRole('region', {name:'安全边际够'})).toBeVisible();
+  await expect(page.getByRole('region', {name:'值得跟踪'})).toBeVisible();
+  await expect(page.getByText(/待核实线索|反面警示|数学初筛/)).toHaveCount(0);
+  await page.getByRole('link', {name:'查看准入规则'}).click();
+  await expect(page.getByText(/30% 是准入政策，不是收益承诺/)).toBeVisible();
+  await page.getByRole('button', {name:'资料库'}).click();
+  await page.getByRole('link', {name:'历史翻查记录'}).click();
+  await expect(page.getByRole('heading', { name: '历史翻查记录（不计本轮进度）' })).toBeVisible();
+  await expect(page.getByText('00012-hk').first()).toBeVisible();
+
+  await page.goto('/company/?id=000088.SZ');
+  await page.locator('.legacy-dossier > summary').click();
+  await expect(page.getByRole('heading', { name: '商业翻查与初研记录' })).toBeVisible();
+  await expect(page.getByText(/未经独立复核，不标成已确认的好生意/)).toBeVisible();
+
+  await page.goto('/cases/');
+  await expect(page.getByRole('heading', { name: /人工定性「毛估估」研究案例/ })).toBeVisible();
+  await expect(page.getByText('长城汽车').first()).toBeVisible();
+  await expect(page.getByText('8.77').first()).toBeVisible();
+  await expect(page.getByText('10.25').first()).toBeVisible();
+  await expect(page.getByText('-38.82%').first()).toBeVisible();
+  await expect(page.getByText('+43.59%').first()).toBeVisible();
+});
+
+test('数学初筛页(/screen/)按索引降序展示，并支持赛道、趋势与列表切换', async ({ page }) => {
+  await page.goto('/screen/');
+  const passRows = rows.filter(r => r.quality_gate.status === 'PASS')
+    .sort((a, b) => ((b.margin_of_safety ?? -999) - (a.margin_of_safety ?? -999)) || a.ticker.localeCompare(b.ticker));
   const cards = page.locator('main article');
-  await expect(cards).toHaveCount(Math.min(10, rows.length));
-  await expect(cards.first()).toContainText(quote.ticker);
+  await expect(cards).toHaveCount(Math.min(10, passRows.length));
+  if (passRows.length > 0) {
+    await expect(cards.first()).toContainText(passRows[0].ticker);
+  }
+  await expect(page.getByText('数学初筛 · 仅供候选发现 · 非研究结论 · 非推荐').first()).toBeVisible();
   await expect(page.getByText('最近价格日')).toBeVisible();
   await expect(page.getByText(/最近研究截止/)).toBeVisible();
   await page.getByRole('button', { name: '阳光巨头' }).click();
   await page.getByLabel('经营趋势', { exact: true }).selectOption('IMPROVING');
-  const matches = rows.filter(c => c.track === 'GIANT' && c.marginal_trend === 'IMPROVING');
+  const matches = passRows.filter(c => c.track === 'GIANT' && c.marginal_trend === 'IMPROVING');
   await expect(cards).toHaveCount(Math.min(10, matches.length));
   await page.getByRole('button', { name: '全部赛道' }).click();
   await page.getByLabel('经营趋势', { exact: true }).selectOption('');
   await page.getByRole('button', { name: '列表视图' }).click();
-  await expect(page.locator('tbody tr').first()).toContainText(quote.ticker);
+  if (passRows.length > 0) {
+    await expect(page.locator('tbody tr').first()).toContainText(passRows[0].ticker);
+  }
   await page.getByRole('button', { name: '指标说明' }).click();
   await expect(page.getByRole('dialog')).toContainText('保守股权价值');
   await page.keyboard.press('Escape');
@@ -114,13 +148,15 @@ test('经营边际分栏与全局搜索打开同一个详情路由', async ({ pa
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(`/company/?id=${quote.ticker}`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(issuer.name);
+  await expect(page.getByRole('heading', { name: '这家公司怎么赚钱' })).toBeVisible();
+  await page.locator('.legacy-dossier > summary').click();
   await expect(page.getByRole('heading', { name: /估值桥接/ })).toBeVisible();
   // 未研究公司如实展示空结论，不伪造研究叙述。
   await expect(page.getByText('尚未形成经复核的一句话结论。')).toBeVisible();
   await expect(page.getByText(/尚无研究报告/)).toBeVisible();
 });
 
-test('详情页只请求证券指针与公开档案，估值不适用时不画估值条，证据链接可打开', async ({ page, context }) => {
+test('详情页校验发布状态后只请求证券指针与公开档案，估值不适用时不画估值条，证据链接可打开', async ({ page, context }) => {
   const pointer: SecurityPointer = JSON.parse(readFileSync(`../data/companies/${quote.ticker}.json`, 'utf8'));
   const profile: PublicIssuer = JSON.parse(readFileSync(
     `../data/public/companies/${issuer.issuer_id}.json`, 'utf8'));
@@ -131,6 +167,7 @@ test('详情页只请求证券指针与公开档案，估值不适用时不画�
   const issuerFile = `/data/public/companies/${issuer.issuer_id}.json`;
   await page.route('**/data/**', route => {
     const path = new URL(route.request().url()).pathname;
+    if (path === '/data/status.json') return route.continue();
     requests.push(path);
     if (path === issuerFile) {
       return route.fulfill({ json: {
@@ -144,6 +181,7 @@ test('详情页只请求证券指针与公开档案，估值不适用时不画�
     return route.fulfill({ json: pointer });
   });
   await page.goto(`/company/?id=${quote.ticker}`);
+  await page.locator('.legacy-dossier > summary').click();
   await expect(page.getByText('金融、地产或 REIT 行业不适用现金流折现估值').first()).toBeVisible();
   await expect(page.locator('.value-bars')).toHaveCount(0);
   expect(requests).toEqual([pointerFile, issuerFile]);

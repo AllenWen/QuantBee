@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002178-sz",
   "issuer_name": "延华智能",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.007933,
       "average_roe": 0.007933,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": -0.047099,
       "cumulative_deduct_net_income": -77726120.96,
       "cumulative_fcf": -84882195.1,
       "cumulative_net_income": 10160026.92,
       "cumulative_ocf": 10386882.12,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.02461,
+      "latest_returns": 0.0207,
       "ocf_to_net_income": 1.022328,
       "return_metric": "ROE",
       "window_years": 3
@@ -49,6 +52,13 @@
         "value": -77726120.96
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -4.7%（要求 ≥ 5.0%）或最新年度 -2.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.047099
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -84,882,195.10 元 ≤ 0。",
@@ -65,7 +75,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -77,726,120.96 元为负。；近三年累计自由现金流 -84,882,195.10 元 ≤ 0。；近三年平均 ROE = 0.8%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -77,726,120.96 元为负。；近三年累计扣非净利率 -4.7%（要求 ≥ 5.0%）或最新年度 -2.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -84,882,195.10 元 ≤ 0。；近三年平均 ROE = 0.8%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

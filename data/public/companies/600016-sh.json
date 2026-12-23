@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,91 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "600016-sh",
+            "name": "民生银行",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01988.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "600016-sh",
+            "name": "民生银行",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01988.HK"
+          }
+        },
+        "listing_shares": 8320295289.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "01988.HK",
+        "total_shares": 43782418502,
+        "trading_status": "UNKNOWN"
+      },
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "600016-sh",
+            "name": "民生银行",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600016.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "600016-sh",
+            "name": "民生银行",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600016.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600016.SH",
+        "total_shares": 43782418502,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +126,7 @@
       "deduct_net_income": 35708000000.0,
       "ebit": 37358000000.0,
       "equity": 637801000000.0,
+      "gross_margin": null,
       "invested_capital": 247434000000.0,
       "net_cash": 390367000000.0,
       "net_income": 35823000000.0,
@@ -60,6 +147,7 @@
       "deduct_net_income": 32279000000.0,
       "ebit": 34085000000.0,
       "equity": 656568000000.0,
+      "gross_margin": null,
       "invested_capital": 371119000000.0,
       "net_cash": 285449000000.0,
       "net_income": 32296000000.0,
@@ -80,6 +168,7 @@
       "deduct_net_income": 30926000000.0,
       "ebit": 32259000000.0,
       "equity": 703197000000.0,
+      "gross_margin": null,
       "invested_capital": 448443000000.0,
       "net_cash": 254754000000.0,
       "net_income": 30563000000.0,
@@ -94,23 +183,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "600016-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/issuers/600016-sh.json & data/financials/600016-sh.json (is_financial_or_reit=true)",
+        "title": "QuantBee 标准化财务与主体档案 (600016-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属金融或REITs主体（银行Ⅱ，2025年营收1428.65亿元），资产负债表与杠杆结构适用监管资本框架，按统一标准略过非实体商业估值池。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "民生银行",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.054033,
       "average_roe": 0.054033,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.235523,
       "cumulative_deduct_net_income": 98913000000.0,
       "cumulative_fcf": -343121000000.0,
       "cumulative_net_income": 98682000000.0,
@@ -119,6 +241,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.21647,
+      "latest_returns": 0.0493,
       "ocf_to_net_income": -3.19651,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -192,7 +316,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -200,6 +324,57 @@
     "score": null,
     "summary": "极速跳过：特殊行业：银行Ⅱ，不使用通用 DCF。；累计经营现金流 / 净利润 = -319.7%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -343,121,000,000.00 元 ≤ 0。；近三年平均 ROE = 5.4%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": "2026-12-18",
+        "fx_rate": 1.1688,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 3.005,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "01988.HK",
+        "total_shares": 43782418502.0,
+        "valuation_market_cap": 131566167598.51,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      },
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 3.43,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600016.SH",
+        "total_shares": 43782418502.0,
+        "valuation_market_cap": 150173695461.86,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

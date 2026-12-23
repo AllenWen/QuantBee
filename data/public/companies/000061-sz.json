@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,121 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "农批市场把卖家和采购车队集中起来，商户需要摊位、卸货和结算服务。一个车次少排多久、少搬几次，比菜本身的售价更能解释商户愿付的费用。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年在 22 家市场使用聚合交易支付系统，全年累计交易额超 500 亿元；天津海吉星试行三方协作运营转运载具，广西用托管模式。同期定增募集 19.64 亿元。",
+      "issuer_id": "000061-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "支付流水不是收费收入，募集资金扩建也可能只做大总量而摊薄原有每股收益。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000061-sz-20261223",
+      "reason": "深挖：对照两地载具周转、商户续摊和车队改场成本，把新募资金对应的增量现金换算到摊薄后每股。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-28",
+        "id": "000061-sz-notes",
+        "issuer_id": "000061-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.12 扣非和回款变动说明；p.20 聚合交易系统、转运载具；p.21 定增",
+        "period_end": "2025-12-31",
+        "publisher": "深圳市农产品集团股份有限公司",
+        "sha256": "57046bbee8ecac88bcf25d8ed221d9011299b78804438e9b5ab45b301740403d",
+        "title": "深圳市农产品集团股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225214296.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-28",
+            "category": "MISSING",
+            "issuer_id": "000061-sz",
+            "name": "农产品",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "待深挖",
+            "ticker": "000061.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-28",
+            "category": "THRESHOLD",
+            "issuer_id": "000061-sz",
+            "name": "农产品",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "普通股 NCAV 非正"
+            ],
+            "research_state": "待深挖",
+            "ticker": "000061.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "待深挖",
+        "routes": [],
+        "ticker": "000061.SZ",
+        "total_shares": 1984961198,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-28",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.112 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.108 合并报表，流动资产合计",
+          "equity": "PDF p.109 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.109 合并报表，少数股东权益",
+          "ocf": "PDF p.114 合并报表，经营活动产生的现金流量净额",
+          "senior_claims_ex_liabilities": "PDF p.109 权益段：合并总权益 − 归母普通股权益 8,509,188,492.71 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.109 合并报表，负债合计"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-28",
+          "id": "000061-sz-fy2025",
+          "issuer_id": "000061-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.108、109、112、114 合并资产负债表、利润表及现金流量表当期列，人民币元",
+          "period_end": "2025-12-31",
+          "publisher": "深圳市农产品集团股份有限公司",
+          "sha256": "57046bbee8ecac88bcf25d8ed221d9011299b78804438e9b5ab45b301740403d",
+          "title": "深圳市农产品集团股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225214296.PDF"
+        },
+        "statement_id": "fs-000061-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": 526252486.52,
+          "current_assets": 5798710986.85,
+          "equity": 11192204129.02,
+          "minority_interest": 2683015636.31,
+          "ocf": 907421666.37,
+          "senior_claims_ex_liabilities": 2683015636.31,
+          "total_liabilities": 13011106230.56
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +156,7 @@
       "deduct_net_income": 306954785.99,
       "ebit": 968357161.34,
       "equity": 7915116421.7,
+      "gross_margin": 0.282143,
       "invested_capital": 6316244788.28,
       "net_cash": 1598871633.42,
       "net_income": 448938961.24,
@@ -60,6 +177,7 @@
       "deduct_net_income": 292323053.81,
       "ebit": 950484725.3499999,
       "equity": 8001938339.28,
+      "gross_margin": 0.261965,
       "invested_capital": 6350133865.07,
       "net_cash": 1651804474.21,
       "net_income": 385673796.12,
@@ -80,6 +198,7 @@
       "deduct_net_income": 209792871.16,
       "ebit": 936161354.3,
       "equity": 11192204129.02,
+      "gross_margin": 0.222844,
       "invested_capital": 9331305215.75,
       "net_cash": 1860898913.27,
       "net_income": 372470153.54,
@@ -94,29 +213,65 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000061-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/000061-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "农产品 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "重资产农批市场投资与运营，三年累计 CapEx 28.4 亿大于 OCF 24.2 亿，ROE 逐年下滑至 5.38%。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "农产品",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.063467,
       "average_roe": 0.063467,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.045518,
       "cumulative_deduct_net_income": 809070710.96,
       "cumulative_fcf": -415881762.64,
       "cumulative_net_income": 1207082910.9,
       "cumulative_ocf": 2421361680.66,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.032136,
+      "latest_returns": 0.0538,
       "ocf_to_net_income": 2.005961,
       "return_metric": "ROE",
       "window_years": 3
@@ -128,6 +283,13 @@
       "FY2025"
     ],
     "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.6%（要求 ≥ 5.0%）或最新年度 3.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.032136
+      },
       {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
@@ -145,7 +307,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -415,881,762.64 元 ≤ 0。；近三年平均 ROE = 6.3%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.6%（要求 ≥ 5.0%）或最新年度 3.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -415,881,762.64 元 ≤ 0。；近三年平均 ROE = 6.3%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -165,14 +327,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年累计自由现金流 -415,881,762.64 元 ≤ 0。；近三年平均 ROE = 6.3%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.6%（要求 ≥ 5.0%）或最新年度 3.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -415,881,762.64 元 ≤ 0。；近三年平均 ROE = 6.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 5.28,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000061.SZ",
+        "total_shares": 1984961198.0,
+        "valuation_market_cap": 10480595125.44,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -180,9 +375,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 10659000000.0,
-      "price": 5.37,
-      "price_date": "2026-12-21",
+      "market_cap": 10480595125.44,
+      "price": 5.28,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -197,11 +392,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年累计自由现金流 -415,881,762.64 元 ≤ 0。；近三年平均 ROE = 6.3%，低于 8%。",
-        "reason": "NON_POSITIVE_CUMULATIVE_FCF",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 4.6%（要求 ≥ 5.0%）或最新年度 3.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -415,881,762.64 元 ≤ 0。；近三年平均 ROE = 6.3%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1984916201.1173184,
+      "shares_outstanding": 1984961198.0,
       "ticker": "000061.SZ"
     }
   ]

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,91 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000776-sz",
+            "name": "广发证券",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000776.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000776-sz",
+            "name": "广发证券",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000776.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000776.SZ",
+        "total_shares": 7824845511,
+        "trading_status": "UNKNOWN"
+      },
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000776-sz",
+            "name": "广发证券",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01776.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000776-sz",
+            "name": "广发证券",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01776.HK"
+          }
+        },
+        "listing_shares": 1920796200.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "01776.HK",
+        "total_shares": 7824845511,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +126,7 @@
       "deduct_net_income": 6507614316.81,
       "ebit": 8744435954.21,
       "equity": 140675710016.6,
+      "gross_margin": null,
       "invested_capital": 44513502720.100006,
       "net_cash": 96162207296.5,
       "net_income": 6977799497.16,
@@ -60,6 +147,7 @@
       "deduct_net_income": 8914536987.76,
       "ebit": 11852139233.96,
       "equity": 153085381308.3,
+      "gross_margin": null,
       "invested_capital": -1704389315.460022,
       "net_cash": 154789770623.76,
       "net_income": 9636829949.09,
@@ -80,6 +168,7 @@
       "deduct_net_income": 14256968585.2,
       "ebit": 17972815670.77,
       "equity": 162457851455.41,
+      "gross_margin": null,
       "invested_capital": -9893869990.920013,
       "net_cash": 172351721446.33002,
       "net_income": 13701548267.44,
@@ -94,23 +183,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "000776-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/issuers/000776-sz.json & data/financials/000776-sz.json (is_financial_or_reit=true)",
+        "title": "QuantBee 标准化财务与主体档案 (000776-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属金融或REITs主体（其他金融，2025年营收354.93亿元），资产负债表与杠杆结构适用监管资本框架，按统一标准略过非实体商业估值池。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "广发证券",
   "name_en": "GF Securities Co., Ltd.",
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.077533,
       "average_roe": 0.077533,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.348288,
       "cumulative_deduct_net_income": 29679119889.77,
       "cumulative_fcf": -29133672147.19,
       "cumulative_net_income": 30316177713.69,
@@ -119,6 +241,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.401686,
+      "latest_returns": 0.1016,
       "ocf_to_net_income": -0.881679,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -192,7 +316,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -200,6 +324,57 @@
     "score": null,
     "summary": "极速跳过：特殊行业：其他金融，不使用通用 DCF。；累计经营现金流 / 净利润 = -88.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -29,133,672,147.19 元 ≤ 0。；近三年平均 ROE = 7.8%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 19.08,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000776.SZ",
+        "total_shares": 7824845511.0,
+        "valuation_market_cap": 149298052349.88,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      },
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": "2026-12-18",
+        "fx_rate": 1.1688,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 15.4,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "01776.HK",
+        "total_shares": 7824845511.0,
+        "valuation_market_cap": 120502620869.4,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

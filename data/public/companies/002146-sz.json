@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,53 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "002146-sz",
+            "name": "荣盛发展",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002146.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "002146-sz",
+            "name": "荣盛发展",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002146.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002146.SZ",
+        "total_shares": 4348163851,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +88,7 @@
       "deduct_net_income": 319170239.55,
       "ebit": 4916316050.54,
       "equity": 26368437878.65,
+      "gross_margin": 0.178633,
       "invested_capital": 21137554006.100002,
       "net_cash": 5230883872.55,
       "net_income": 385019315.14,
@@ -60,6 +109,7 @@
       "deduct_net_income": -8049806783.58,
       "ebit": -5152194088.309999,
       "equity": 17326573980.62,
+      "gross_margin": 0.090593,
       "invested_capital": 14519705007.439999,
       "net_cash": 2806868973.18,
       "net_income": -8443756752.13,
@@ -80,6 +130,7 @@
       "deduct_net_income": -8943385464.66,
       "ebit": -6771403885.099998,
       "equity": 8228386444.35,
+      "gross_margin": 0.082355,
       "invested_capital": 6219995184.870001,
       "net_cash": 2008391259.48,
       "net_income": -9427545118.94,
@@ -94,28 +145,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "002146-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/issuers/002146-sz.json & data/financials/002146-sz.json (is_financial_or_reit=true)",
+        "title": "QuantBee 标准化财务与主体档案 (002146-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属金融或REITs主体（房地产开发，2025年营收267.15亿元），资产负债表与杠杆结构适用监管资本框架，按统一标准略过非实体商业估值池。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "荣盛发展",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.447467,
       "average_roe": -0.447467,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.134811,
       "cumulative_deduct_net_income": -16674022008.69,
       "cumulative_fcf": -4019557061.02,
       "cumulative_net_income": -17486282555.93,
       "cumulative_ocf": -3869150544.84,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.334774,
+      "latest_returns": -0.9195,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -139,6 +225,13 @@
         "value": -16674022008.69
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -13.5%（要求 ≥ 5.0%）或最新年度 -33.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.334774
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -4,019,557,061.02 元 ≤ 0。",
@@ -155,7 +248,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -16,674,022,008.69 元为负。；近三年累计自由现金流 -4,019,557,061.02 元 ≤ 0。；近三年平均 ROE = -44.7%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -16,674,022,008.69 元为负。；近三年累计扣非净利率 -13.5%（要求 ≥ 5.0%）或最新年度 -33.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -4,019,557,061.02 元 ≤ 0。；近三年平均 ROE = -44.7%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -175,14 +268,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -16,674,022,008.69 元为负。；近三年累计自由现金流 -4,019,557,061.02 元 ≤ 0。；近三年平均 ROE = -44.7%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -16,674,022,008.69 元为负。；近三年累计扣非净利率 -13.5%（要求 ≥ 5.0%）或最新年度 -33.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -4,019,557,061.02 元 ≤ 0。；近三年平均 ROE = -44.7%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 0.61,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002146.SZ",
+        "total_shares": 4348163851.0,
+        "valuation_market_cap": 2652379949.11,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -207,7 +333,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -16,674,022,008.69 元为负。；近三年累计自由现金流 -4,019,557,061.02 元 ≤ 0。；近三年平均 ROE = -44.7%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -16,674,022,008.69 元为负。；近三年累计扣非净利率 -13.5%（要求 ≥ 5.0%）或最新年度 -33.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -4,019,557,061.02 元 ≤ 0。；近三年平均 ROE = -44.7%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },

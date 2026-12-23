@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300760-sz",
+            "name": "迈瑞医疗",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300760.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300760-sz",
+            "name": "迈瑞医疗",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300760.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "300760.SZ",
+        "total_shares": 1211799431,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 11433734957.0,
       "ebit": 13010930027.0,
       "equity": 33346039764.0,
+      "gross_margin": 0.641785,
       "invested_capital": 14558859576.0,
       "net_cash": 18787180188.0,
       "net_income": 11582226085.0,
@@ -60,6 +111,7 @@
       "deduct_net_income": 11442036083.0,
       "ebit": 13019696199.0,
       "equity": 40758177564.0,
+      "gross_margin": 0.631117,
       "invested_capital": 24114111278.0,
       "net_cash": 16644066286.0,
       "net_income": 11668487164.0,
@@ -80,6 +132,7 @@
       "deduct_net_income": 8068550808.0,
       "ebit": 9673965739.0,
       "equity": 43011320053.0,
+      "gross_margin": 0.603156,
       "invested_capital": 25320947745.0,
       "net_cash": 17690372308.0,
       "net_income": 8135775409.0,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300760-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "国内公立医院预算与DRG控费恢复慢于预期，及海外集采与地缘采购限制影响高毛利产线。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-03-31",
+        "locator": "2025主要经营数据: 营收332.82亿/海外占比53% (2026-03-31披露), CNINFO PDF",
+        "title": "迈瑞医疗 2025年年度报告摘要",
+        "url": "http://static.cninfo.com.cn/finalpage/2026-03-31/1225059011.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/300760-sz.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (300760-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "向全球医院销售监护、IVD检验试剂与医学影像设备，凭借“设备装机+耗材试剂+信息系统”高转换成本稳固护城河，ROE仍达21.6%。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0008",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "国产医疗器械平台绝对龙头，2025年营收332.82亿元(-9.38%)、归母净利81.36亿元(-30.28%)、OCF 101.45亿元、海外收入增7.4%占53%。",
+    "why_overlooked": "受国内医疗设备招标延迟与反腐拖累导致2025年业绩罕见下滑三成，但海外业务已超半壁江山且“瑞智”生态高端装机突破全球顶级医院。"
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "迈瑞医疗",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.292667,
       "average_roe": 0.292667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.294877,
       "cumulative_deduct_net_income": 30944321848.0,
       "cumulative_fcf": 26953174730.0,
       "cumulative_net_income": 31386488658.0,
       "cumulative_ocf": 33639035111.0,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.242429,
+      "latest_returns": 0.2158,
       "ocf_to_net_income": 1.071768,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +273,39 @@
       "previous": 0.14116
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 182.0,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "300760.SZ",
+        "total_shares": 1211799431.0,
+        "valuation_market_cap": 220547496442.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +323,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 107607980630.22,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 88.8002,
         "margin_of_safety": -1.049546,
         "method": "ocf_minus_capex",
@@ -204,6 +332,9 @@
         "normalized_owner_earnings": 8092584749.0,
         "owner_earnings": 8092584749.0,
         "period": "FY2025",
+        "profit_anchor": 8068550808.0,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 8092584749.0,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 8107224398.0,
@@ -213,7 +344,9 @@
         "valuation_market_cap": 220547496442.0,
         "wc_delta": -14639649.0,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.246958,
           "reason": null,
           "wc_delta_to_ocf": 0.001443

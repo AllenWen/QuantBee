@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603177-sh",
+            "name": "德创环保",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603177.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603177-sh",
+            "name": "德创环保",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603177.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603177.SH",
+        "total_shares": 204192000,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -55574357.59,
       "ebit": -24595599.22,
       "equity": 400033484.46,
+      "gross_margin": 0.208089,
       "invested_capital": 225036290.29,
       "net_cash": 174997194.17,
       "net_income": -48424784.68,
@@ -60,6 +111,7 @@
       "deduct_net_income": 6116103.71,
       "ebit": 52286994.55,
       "equity": 403271385.48,
+      "gross_margin": 0.235289,
       "invested_capital": 198669287.01000002,
       "net_cash": 204602098.47,
       "net_income": 22865543.56,
@@ -80,6 +132,7 @@
       "deduct_net_income": -40806155.92,
       "ebit": 2860306.25,
       "equity": 383108425.44,
+      "gross_margin": 0.196615,
       "invested_capital": 100719580.75,
       "net_cash": 282388844.69,
       "net_income": -30430404.73,
@@ -94,28 +147,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603177-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/603177-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603177-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（环境治理，2025年营收10.74亿元、扣非-0.41亿元、OCF 0.50亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "德创环保",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.0527,
       "average_roe": -0.0527,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.032366,
       "cumulative_deduct_net_income": -90264409.8,
       "cumulative_fcf": 63607035.47,
       "cumulative_net_income": -55989645.85,
       "cumulative_ocf": 228927785.19,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.037981,
+      "latest_returns": -0.0855,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +222,13 @@
         "value": -90264409.8
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -3.2%（要求 ≥ 5.0%）或最新年度 -3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.037981
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -5.3%，低于 8%。",
@@ -143,7 +238,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -90,264,409.80 元为负。；近三年平均 ROE = -5.3%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -90,264,409.80 元为负。；近三年累计扣非净利率 -3.2%（要求 ≥ 5.0%）或最新年度 -3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -5.3%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -163,14 +258,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -90,264,409.80 元为负。；近三年平均 ROE = -5.3%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -90,264,409.80 元为负。；近三年累计扣非净利率 -3.2%（要求 ≥ 5.0%）或最新年度 -3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -5.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 7.99,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603177.SH",
+        "total_shares": 204192000.0,
+        "valuation_market_cap": 1631494080.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -195,7 +323,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -90,264,409.80 元为负。；近三年平均 ROE = -5.3%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -90,264,409.80 元为负。；近三年累计扣非净利率 -3.2%（要求 ≥ 5.0%）或最新年度 -3.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -5.3%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

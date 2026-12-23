@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "公开发行的商业翻查进度与线索汇总（由 engine.publish 生成）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "order",
+    "total_issuers",
+    "scanned_count",
+    "counts_by_status",
+    "checkpoint",
+    "rounds",
+    "discoveries",
+    "records"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "generated_at": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "order": { "const": "issuer_id_asc" },
+    "total_issuers": { "type": "integer", "minimum": 0 },
+    "scanned_count": { "type": "integer", "minimum": 0 },
+    "counts_by_status": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "last_round_id",
+        "last_scanned_on",
+        "last_issuer_id",
+        "next_issuer_id",
+        "progress_pct"
+      ],
+      "properties": {
+        "last_round_id": { "type": ["string", "null"] },
+        "last_scanned_on": { "type": ["string", "null"] },
+        "last_issuer_id": { "type": ["string", "null"] },
+        "next_issuer_id": { "type": ["string", "null"] },
+        "progress_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "round_id",
+          "agent",
+          "scanned_on",
+          "range_start",
+          "range_end",
+          "next_issuer_id",
+          "count",
+          "discoveries_count",
+          "notes"
+        ],
+        "properties": {
+          "round_id": { "type": "string" },
+          "agent": { "type": "string" },
+          "scanned_on": { "type": "string" },
+          "range_start": { "type": "string" },
+          "range_end": { "type": "string" },
+          "next_issuer_id": { "type": ["string", "null"] },
+          "count": { "type": "integer", "minimum": 0 },
+          "discoveries_count": { "type": "integer", "minimum": 0 },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "discoveries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/published_scan_record" }
+    },
+    "records": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/published_scan_record" }
+    }
+  },
+  "$defs": {
+    "published_scan_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issuer_id",
+        "name",
+        "primary_ticker",
+        "sector",
+        "round_id",
+        "agent",
+        "scanned_on",
+        "status",
+        "research_status",
+        "summary",
+        "evidence_refs"
+      ],
+      "properties": {
+        "issuer_id": { "type": "string" },
+        "name": { "type": "string" },
+        "primary_ticker": { "type": ["string", "null"] },
+        "sector": { "type": "string" },
+        "round_id": { "type": "string" },
+        "agent": { "type": "string" },
+        "scanned_on": { "type": "string" },
+        "status": {
+          "enum": ["SKIP", "INSUFFICIENT_DATA", "TO_DEEP_DIVE", "PENDING_REVIEW", "REVIEWED"]
+        },
+        "research_status": {
+          "enum": ["UNRESEARCHED", "RESEARCHED", "DISPUTED"]
+        },
+        "summary": { "type": "string" },
+        "why_overlooked": { "type": ["string", "null"] },
+        "how_it_makes_money": { "type": ["string", "null"] },
+        "biggest_risk": { "type": ["string", "null"] },
+        "linked_task_id": { "type": ["string", "null"] },
+        "linked_research_id": { "type": ["string", "null"] },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "locator", "disclosed_on"],
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": ["string", "null"] },
+              "locator": { "type": "string" },
+              "disclosed_on": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,24 +1,30 @@
 # QuantBee 静态站
 
-需要 Node.js 20.9+、npm 和 Python 3.11+。从仓库根目录执行，使用已入库的档案即可，不必联网抓取行情：
+需要 Node.js 20.9+、npm 和 Python 3.11+。从仓库根目录执行，先按 [根目录说明](../README.md) 补齐本地原件。不要用旧公开数据绕过复核：
 
 ```bash
 # 首次安装 Python 依赖（建议在虚拟环境里）
 python3 -m pip install -e '.[dev]'
-python3 -m engine.build_index --check
-# 档案有变更时，先运行 python3 -m engine.build_index 刷新索引
+python3 -m engine.records check && python3 -m engine.publish --check
+python3 -m engine.publish && python3 -m engine.publish --web-status
 cd web
 npm ci
 npm run build
 npm run preview
 ```
 
-打开 `http://localhost:4173/`。`npm run dev` 和 `npm run build` 都会先清理 `public/data/`，再从 `../data/` 复制索引和公司 JSON。仅部署 `out/` 的内容到静态站点根路径，保留 `_next/` 下的资源、路由目录、JSON 和 `.txt` 文件。无需 Node 服务端，不要用 `file://` 直接打开 HTML。
+打开 `http://localhost:4173/`。`npm run dev` 和 `npm run build` 都会先清理 `public/data/`，再运行 `engine.publish --web-status`，核验后才从 `../data/` 复制索引、公开档案和公司 JSON。验证失败或快照非当日时只复制诊断，不显示旧名单。跨 UTC 日需重新发布并构建。仅部署 `out/` 的内容到静态站点根路径，保留 `_next/` 下的资源、路由目录、JSON 和 `.txt` 文件。无需 Node 服务端，不要用 `file://` 直接打开 HTML。
 
-- `/`：安全边际排序，空值排在最后。卡片只为当前页读取财年数据；紧凑列表只用索引。
-- `/universe/`：代码、名称、市场、行业、研究状态、筛选原因和分页。
-- `/trends/`：从索引分栏，按页取档案中的财报币种、剪刀差、营运资本及增量 ROIC。
-- `/company/?id=00700.HK`：仅一个详情页模板，按查询参数读取对应档案，可打印或下载 JSON。
+- `/`：安全边际够 / 值得跟踪。每只证券最多出现一次，两条独立的论证并列，不合并估值。
+- `/graham/`、`/buffett/`：账面 NCAV、正常化 FCFF / EV 线索，含覆盖、门槛、风险和排除明细，不代表研究结论。
+- `/ledger/`（兼容 `/scans/`）：名册、阅读记录、缺件和真实断点。`/archive/` 仅回看历史扫描，不计已读。
+- `/company/?id=000019.SZ`：经营机制、反面解释、逐证券定价与暂停理由、报表摘录、修订及复核。历史工具折叠保存。
+- `/cases/`：16 家人工假设「毛估估」深度研究案例（含反面警示对照，不按安全边际推荐排序）。
+- `/excellence/`：长期卓越候选与证据状态（无目标价、无综合评分）。
+- `/tasks/`：开放研究任务清单。
+- `/screen/`：数学初筛候选（`qb-quality-gate-v3` + `qb-dcf-v2`，仅供候选发现 · 非研究结论 · 非推荐）。
+- `/universe/`：全市场目录（代码、名称、市场、行业、研究状态、质量闸门与分页）。
+- `/trends/`：经营边际雷达（自由现金流剪刀差、营运资本占用率及增量 ROIC）。
 
 估值和趋势来自 Python 引擎；前端只格式化数据，不另算估值。研究更新流程见 [AGENTS.md](../AGENTS.md)。
 

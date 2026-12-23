@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002368-sz",
   "issuer_name": "太极股份",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.016167,
       "average_roe": -0.016167,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.01104,
       "cumulative_deduct_net_income": -270910158.98,
       "cumulative_fcf": -1475939306.12,
       "cumulative_net_income": -204302060.72,
       "cumulative_ocf": -677108998.17,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.100306,
+      "latest_returns": -0.1689,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,6 +51,13 @@
         "value": -270910158.98
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -1.1%（要求 ≥ 5.0%）或最新年度 -10.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.100306
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -1,475,939,306.12 元 ≤ 0。",
@@ -64,7 +74,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -270,910,158.98 元为负。；近三年累计自由现金流 -1,475,939,306.12 元 ≤ 0。；近三年平均 ROE = -1.6%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -270,910,158.98 元为负。；近三年累计扣非净利率 -1.1%（要求 ≥ 5.0%）或最新年度 -10.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,475,939,306.12 元 ≤ 0。；近三年平均 ROE = -1.6%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

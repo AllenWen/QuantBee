@@ -1,184 +1,108 @@
 'use client';
 
-import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
-  Activity, ArrowDownWideNarrow, ArrowRight, ArrowUpWideNarrow, CircleHelp,
-  LayoutGrid, List, ShieldAlert,
-} from 'lucide-react';
-import { flatten, useCompany, useIndex } from '@/lib/data';
-import { companyUrl, margin, notApplicable, number, percent, qualitySkipped, tone, tracks, trends, valuationIssue } from '@/lib/format';
-import type { Entry, MarketIndex, Track } from '@/lib/types';
-import { CashFlowChart } from '@/components/CashFlowChart';
-import {
-  CompanyLink, Empty, LoadError, Loading, Mark, Money, Pagination, ResearchStatus,
-  Select, TrackLabel, TrendBadge,
-} from '@/components/Common';
-import { CompanyTable } from '@/components/CompanyTable';
-import { RadarBanner, ThresholdNote } from '@/components/RadarBanner';
-import './radar.css';
+import { ArrowRight, ArrowUpRight, BookOpenText, ChevronDown, CircleDollarSign, Eye, Layers3, ShieldCheck } from 'lucide-react';
+import { Loading } from '@/components/Common';
+import { AdmissionRule, Basis, Broken, DeskHeading, Interval, Pauses, quote, useRelease } from '@/components/Desk';
+import { useResearch } from '@/lib/data';
+import type { ResearchRow, ResearchView } from '@/lib/desk';
+import { companyUrl, number, percent } from '@/lib/format';
 
-export default function RadarPage() {
-  const { data, error, retry } = useIndex();
-  if (error) return <LoadError retry={retry} />;
-  if (!data) return <Loading />;
-  return <Radar index={data} />;
+export default function Home() {
+  const release = useRelease();
+  const { data, error, retry } = useResearch();
+  if (error || (data && (data.as_of !== release.as_of || data.status !== release.status || !data.coverage ||
+      !data.policy || !Array.isArray(data.paused) || !Array.isArray(data.safety) || !Array.isArray(data.watch)))) return <Broken retry={retry} />;
+  if (!data) return <Loading label="正在读取研究名单" />;
+  const c = data.coverage;
+  return <div className="desk">
+    <DeskHeading title="公司研究台">沪深 A 股与港股通 · 先弄清一笔生意如何赚钱，再看优势能保持多久、现价留了多少余地。</DeskHeading>
+    <div className="policy-bar">
+      <span><ShieldCheck size={16} />入选须有至少一条路线通过独立复核</span>
+      <span className="policy-divider" />
+      <span>相对保守下限至少折价 <b>{percent(data.policy.min_margin, false, '%', 0)}</b></span>
+      <a href="#rule" onClick={() => { document.querySelector('#rule details')?.setAttribute('open', ''); }}>查看准入规则 <ChevronDown size={14} /></a>
+    </div>
+    <div className="shortlists">
+      <List kind="safety" data={data} />
+      <List kind="watch" data={data} />
+    </div>
+    {!!data.paused.length && <details className="fold rule-card mt-4"><summary>已暂停的研究路线 · {data.paused.length}<ChevronDown /></summary>
+      <Pauses rows={data.paused} link /></details>}
+    <div className="desk-links">
+      <Link prefetch={false} href="/ledger/" className="read-progress">
+        <div className="flex justify-between items-center"><span><BookOpenText />原文阅读进度</span><ArrowUpRight size={18} /></div>
+        <p><strong>{number(c.readings,0)}</strong> / {number(c.issuers,0)} 家发行主体</p>
+        <progress value={c.readings} max={c.issuers} aria-label="原文阅读进度" />
+        <footer>{c.next_issuer_id ? `续读 ${c.next_package} · ${c.next_name} ${c.next_issuer_id}` : '本版名册已读完'}<ArrowRight size={15} /></footer>
+      </Link>
+      <section className="factor-links panel" aria-label="因子线索">
+        <div className="flex flex-wrap items-center justify-between gap-1"><h2>从财报找线索</h2>
+          <span className="micro">有合并摘录 {c.issuers_with_statements} 家 · 排名不代表研究结论</span></div>
+        <Link href="/graham/" prefetch={false}>
+          <i><Layers3 /></i><div><strong>格雷厄姆因子榜</strong><p>股价相当于每股账面净流动资产的几倍？</p></div>
+          <b>{data.status === 'READY' ? `${c.graham} 只` : '暂停'}</b><ArrowRight /></Link>
+        <Link href="/buffett/" prefetch={false}>
+          <i><CircleDollarSign /></i><div><strong>巴菲特因子榜</strong><p>满足三年经营门槛后，企业现金流相对价格有多高？</p></div>
+          <b>{data.status === 'READY' ? `${c.buffett} 只` : '暂停'}</b><ArrowRight /></Link>
+      </section>
+    </div>
+    <div id="rule"><AdmissionRule /></div>
+  </div>;
 }
 
-function Radar({ index }: { index: MarketIndex }) {
-  const [track, setTrack] = useState<Track | ''>('');
-  const [quality, setQuality] = useState('PASS');
-  const [trend, setTrend] = useState('');
-  const [sort, setSort] = useState('desc');
-  const [table, setTable] = useState(false);
-  const [page, setPage] = useState(1);
-  const pageSize = table ? 20 : 10;
-  const results = useMemo(() => flatten(index)
-    .filter(c => (!quality || c.quality_gate.status === quality)
-      && (!track || c.track === track) && (!trend || c.marginal_trend === trend))
-    .sort((a, b) => {
-      const byTicker = a.ticker.localeCompare(b.ticker);
-      if (sort === 'ticker') return byTicker;
-      const left = margin(a);
-      const right = margin(b);
-      // A missing valuation is never a 0% discount, in either sort direction.
-      if (left == null || right == null) return Number(left == null) - Number(right == null) || byTicker;
-      return (sort === 'desc' ? right - left : left - right) || byTicker;
-    }), [index, quality, track, trend, sort]);
-  const excluded = index.companies.filter(i => !i.recommendable).length;
-  const visible = results.slice((page - 1) * pageSize, page * pageSize);
-
-  return (
-    <>
-      <RadarBanner index={index} />
-      <div className="radar-toolbar">
-        <div className="segmented track-controls" role="group" aria-label="赛道类型">
-          <button aria-pressed={!track} onClick={() => { setTrack(''); setPage(1); }}>全部赛道</button>
-          {(Object.keys(tracks) as Track[]).map(t => (
-            <button key={t} onClick={() => { setTrack(t); setPage(1); }} aria-pressed={track === t}>
-              <TrackLabel track={t} />
-            </button>
-          ))}
-        </div>
-        <Select label="商业质量" value={quality} icon={ShieldAlert}
-          onChange={v => { setQuality(v); setPage(1); }} className="quality-select">
-          <option value="PASS">仅看好生意</option>
-          <option value="FAIL">差生意 · 已跳过</option>
-          <option value="INSUFFICIENT_DATA">质量证据不足</option>
-          <option value="">全部质量状态</option>
-        </Select>
-        <Select label="经营趋势" value={trend} icon={Activity}
-          onChange={v => { setTrend(v); setPage(1); }} className="trend-select">
-          <option value="">全部趋势</option>
-          {Object.entries(trends).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-        </Select>
-        <span className="result-count" aria-live="polite">共 {number(results.length, 0)} 家</span>
-        <Select label="排序方式" value={sort} icon={sort === 'desc' ? ArrowDownWideNarrow : ArrowUpWideNarrow}
-          onChange={v => { setSort(v); setPage(1); }} className="sort-select">
-          <option value="desc">安全边际降序</option>
-          <option value="asc">安全边际升序</option>
-          <option value="ticker">公司代码升序</option>
-        </Select>
-        <div className="segmented view-controls" role="group" aria-label="显示方式">
-          <button aria-label="卡片视图" title="卡片视图" aria-pressed={!table} onClick={() => { setTable(false); setPage(1); }}><LayoutGrid size={17} /></button>
-          <button aria-label="列表视图" title="列表视图" aria-pressed={table} onClick={() => { setTable(true); setPage(1); }}><List size={19} /></button>
-        </div>
+function List({ kind, data }: { kind: 'safety' | 'watch'; data: ResearchView }) {
+  const safe = kind === 'safety', title = safe ? '安全边际够' : '值得跟踪';
+  const rows = data[kind];
+  return <section className={`panel research-list ${kind}`} aria-label={title}>
+    <header>
+      <i>{safe ? <ShieldCheck /> : <Eye />}</i>
+      <div><h2>{title}</h2><p>{safe ? '现价不高于保守下限的 ' + percent(data.policy.max_price_fraction, false, '%', 0) : '生意与估值经得起复核，价格还需等待'}</p></div>
+      <span>{data.status === 'READY' ? `${rows.length} 只` : '暂停'}</span>
+    </header>
+    {data.status === 'STALE' ? <div className="blank"><b>行情过期，等待重新定价</b></div> : !rows.length ? (
+      <div className="blank" role="status">
+        <BlankArt safe={safe} />
+        <b>{safe ? '暂无符合条件的证券' : '暂无经复核的跟踪对象'}</b>
+        <p>{!data.coverage.reports ? safe ? '还没有经独立复核的路线估值，不能判断折价。' : '初读线索留在研究台账，等待进一步核实。'
+          : safe ? '当前没有通过复核且达到折价线的有效估值。' : '只收录有复看价和停止跟踪条件的研究。'}</p>
       </div>
-      {visible.length === 0 ? (
-        <div className="panel">
-          <Empty title="没有符合条件的公司">
-            <button className="btn" onClick={() => { setTrack(''); setQuality('PASS'); setTrend(''); setPage(1); }}>清空筛选</button>
-          </Empty>
-        </div>
-      ) : table ? (
-        <div className="panel overflow-hidden">
-          <CompanyTable rows={visible} threshold={index.thresholds.deep_value} />
-        </div>
-      ) : (
-        <div className="radar-grid">
-          {visible.map(c => <RadarCard key={c.ticker} company={c} />)}
-        </div>
-      )}
-      {results.length > pageSize && (
-        <div className="mt-5">
-          <Pagination page={page} total={results.length} pageSize={pageSize}
-            onPage={p => { setPage(p); window.scrollTo(0, 0); }} />
-        </div>
-      )}
-      <div className="mt-5">
-        <ThresholdNote threshold={index.thresholds.deep_value} />
-        {excluded > 0 && (
-          <p className="mt-2 flex items-center gap-2 text-[13px] leading-relaxed text-muted">
-            <ShieldAlert size={15} className="shrink-0 text-[#e5604c]" />
-            另有 {number(excluded, 0)} 家公司的研究存在未解决的实质分歧，已从本页移除；各方结论均完整保留在公司页。
-          </p>
-        )}
-      </div>
-    </>
-  );
+    ) : rows.map(row => <Pick row={row} key={row.ticker} />)}
+  </section>;
 }
 
-function RadarCard({ company: c }: { company: Entry }) {
-  const { data, error, retry } = useCompany(c.ticker);
-  const discount = margin(c);
-  const issue = valuationIssue(c);
-  const excluded = notApplicable(c) || qualitySkipped(c);
-  // 未有已复核研究时，卡片展示的是数学初筛，不是研究结论。
-  const screenOnly = c.research_status === 'UNRESEARCHED' || c.research_margin_of_safety == null;
-  return (
-    <article className="panel radar-card" aria-label={c.name}>
-      <div className="flex items-center gap-3">
-        <Mark company={c} size={46} />
-        <div className="min-w-0 grow">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <h2 className="company-name"><CompanyLink company={c} /></h2>
-            <span className="track-label"><TrackLabel track={c.track} /></span>
-          </div>
-          <div className="company-meta">
-            <span>{c.ticker}</span>
-            <span className="truncate" title={c.sector}>{c.sector}</span>
-            <ResearchStatus status={c.research_status} />
-          </div>
-        </div>
-        <TrendBadge trend={c.marginal_trend} />
-      </div>
-      <div className="card-overview">
-        <div>
-          <div className="flex items-center gap-1.5 text-[13px] text-muted">
-            安全边际
-            <span className="formula-hint" tabIndex={0} aria-label="折价率 = 1 − 当前市值 ÷ 保守估值">
-              <CircleHelp size={14} />
-              <span role="tooltip">折价率 = 1 − 当前市值 ÷ 保守估值</span>
-            </span>
-          </div>
-          {discount == null ? (
-            <p className="mt-2 text-lg font-semibold text-secondary">
-              {qualitySkipped(c) ? '差生意 · 已跳过' : excluded ? '估值不适用' : '数据不足'}
-            </p>
-          ) : <p className={`discount ${tone(discount)}`}>{percent(discount, true)}</p>}
-          <p className="mt-1 text-xs text-muted">
-            {screenOnly ? '数学初筛 · 非研究结论' : `已复核研究折价 ${percent(c.research_margin_of_safety, true)}`}
-          </p>
-        </div>
-        {data ? <CashFlowChart company={data.issuer} /> : error ? (
-          <button className="chart-placeholder" onClick={retry}>经营现金流读取失败，点击重试</button>
-        ) : <div className="chart-placeholder animate-pulse bg-canvas" aria-label="正在读取现金流" />}
-      </div>
-      <dl className="valuation-numbers">
-        <div><dt>当前市值</dt><dd><Money value={c.market_cap} currency={c.currency} /></dd></div>
-        {excluded ? <div className="col-span-2"><dt>不适用原因</dt><dd className="issue-text">{issue}</dd></div> : <>
-          <div><dt>保守估值</dt><dd><Money value={c.conservative_dcf} currency={c.currency} /></dd></div>
-          <div><dt>基准估值</dt><dd><Money value={c.base_dcf} currency={c.currency} /></dd></div>
-        </>}
+function Pick({ row }: { row: ResearchRow }) {
+  return <article className="pick">
+    <div className="flex items-start justify-between flex-wrap gap-2 mb-3">
+      <Link href={companyUrl(row.ticker)} prefetch={false} className="company-link">{row.name} <ArrowUpRight /><span>{row.ticker}</span></Link>
+      <div className="text-right"><b>{quote(row.price, row.currency)}</b><p className="micro">报价 {row.price_date}</p></div>
+    </div>
+    {row.routes.map(v => <div key={v.research_id} className="pick-route">
+      <p className="offering">{v.offering}</p><Interval item={v} currency={row.currency} />
+      <dl className="questions">
+        <div><dt>{v.meets_policy ? '为什么便宜' : '为什么等'}</dt><dd>{v.meets_policy ? v.rationale : v.why_wait}</dd></div>
+        <div><dt>最可能看错</dt><dd>{v.counter}</dd></div>
+        <div><dt>{v.meets_policy ? '撤回条件' : '停止跟踪'}</dt><dd>{v.withdraw}</dd></div>
       </dl>
-      {issue && !excluded && <p className="mb-4 text-[13px] text-muted">无法计算安全边际：{issue}</p>}
-      <div className="card-footer">
-        <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-secondary"><ShieldAlert size={16} />核心反证</span>
-        <span className="line-clamp-2 min-w-0 text-muted" title={c.kill_switch}>{c.kill_switch || '暂未记录'}</span>
-        <Link prefetch={false} className="text-link ml-auto" href={companyUrl(c.ticker)} aria-label={`查看${c.name}详情`}>
-          查看详情 <ArrowRight size={15} />
-        </Link>
-      </div>
-    </article>
-  );
+      <p className="micro">判断 {v.decision_as_of} · 有效至 {v.expires_on}</p>
+    </div>)}
+    <Basis row={row} />
+    <Link href={companyUrl(row.ticker)} prefetch={false} className="ink-link mt-3">展开公司研究 <ArrowRight size={15} /></Link>
+  </article>;
+}
+
+/** Small line drawings of an unfilled report and an observation lens. */
+function BlankArt({ safe }: { safe: boolean }) {
+  return <svg viewBox="0 0 130 76" width="120" height="70" fill="none" aria-hidden="true" strokeLinecap="round" strokeLinejoin="round">
+    <ellipse cx="64" cy="67" rx="49" ry="4" fill="currentColor" opacity=".09" />
+    <g stroke="currentColor" strokeWidth="1.6">
+      <path d="M17 47h6m-3-3v6m80-33h7m-3.5-3.5v7" opacity=".6" />
+      <path d="M37 18l35-8 10 46-35 8z" fill="currentColor" opacity=".16" />
+      <path d="M47 9h29l10 10v43H47z" fill="white" /><path d="M76 9v11h10M55 26h22M55 33h14M55 40h17M55 47h9" />
+      {safe ? <g><path d="M85 34c5 4 11 6 16 6 0 14-5 20-16 25-11-5-16-11-16-25 5 0 11-2 16-6Z" fill="#e0f3ed" />
+        <path d="M78 49l5 5 9-10" strokeWidth="2.4" /></g> : <g>
+        <path d="M91 53l11 10-4 4-11-10" fill="#f8d281" />
+        <circle cx="81" cy="45" r="14" fill="#fff6de" /><path d="M74 45a7 7 0 0 1 7-7" strokeWidth="2.3" /></g>}
+    </g>
+  </svg>;
 }

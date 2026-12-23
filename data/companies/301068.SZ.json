@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "301068-sz",
   "issuer_name": "大地海洋",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.078833,
       "average_roe": 0.078833,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.018127,
       "cumulative_deduct_net_income": 67502577.39,
       "cumulative_fcf": 294820437.62,
       "cumulative_net_income": 161003460.5,
       "cumulative_ocf": 417167078.88,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.043513,
+      "latest_returns": -0.0358,
       "ocf_to_net_income": 2.591044,
       "return_metric": "ROE",
       "window_years": 3
@@ -43,6 +46,20 @@
     ],
     "reasons": [
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -59,801,725.97 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -59801725.97
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 1.8%（要求 ≥ 5.0%）或最新年度 -4.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.043513
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 7.9%，低于 8%。",
@@ -52,7 +69,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 7.9%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -59,801,725.97 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 1.8%（要求 ≥ 5.0%）或最新年度 -4.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 7.9%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -62,6 +79,6 @@
   "ticker": "301068.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_AVERAGE_RETURNS",
+  "valuation_reason": "LATEST_DEDUCT_LOSS",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

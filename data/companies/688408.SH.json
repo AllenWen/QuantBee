@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688408-sh",
   "issuer_name": "中信博",
@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.108067,
       "average_roe": 0.108067,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.038775,
       "cumulative_deduct_net_income": 864723884.24,
       "cumulative_fcf": -1315096405.12,
       "cumulative_net_income": 966458060.9,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": -0.00633,
+      "latest_returns": -0.0024,
       "ocf_to_net_income": -0.309682,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -51,6 +54,20 @@
     ],
     "reasons": [
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -43,580,782.58 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -43580782.58
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 3.9%（要求 ≥ 5.0%）或最新年度 -0.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.00633
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = -31.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。",
@@ -63,11 +80,18 @@
         "detail": "近三年累计自由现金流 -1,315,096,405.12 元 ≤ 0。",
         "threshold": 0,
         "value": -1315096405.12
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = -0.2%，低于 6%。",
+        "threshold": 0.06,
+        "value": -0.0024
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = -31.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -1,315,096,405.12 元 ≤ 0。",
+    "summary": "极速跳过：最新年度扣非净利润 -43,580,782.58 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 3.9%（要求 ≥ 5.0%）或最新年度 -0.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -31.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -1,315,096,405.12 元 ≤ 0。；最新年度 ROE = -0.2%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -77,6 +101,6 @@
   "ticker": "688408.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_reason": "LATEST_DEDUCT_LOSS",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,87 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601800-sh",
+            "name": "中国交建",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01800.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601800-sh",
+            "name": "中国交建",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "01800.HK"
+          }
+        },
+        "listing_shares": 4418476000.0,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "01800.HK",
+        "total_shares": 16141580079,
+        "trading_status": "TRADING"
+      },
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601800-sh",
+            "name": "中国交建",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601800.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601800-sh",
+            "name": "中国交建",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601800.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "601800.SH",
+        "total_shares": 16141580079,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +122,7 @@
       "deduct_net_income": 21638639780.0,
       "ebit": 36377763451.0,
       "equity": 459200275966.0,
+      "gross_margin": 0.12594,
       "invested_capital": 338216845921.0,
       "net_cash": 120983430045.0,
       "net_income": 23816263046.0,
@@ -60,6 +143,7 @@
       "deduct_net_income": 19811727009.0,
       "ebit": 36380519241.0,
       "equity": 467814991065.0,
+      "gross_margin": 0.122861,
       "invested_capital": 325334029130.0,
       "net_cash": 142480961935.0,
       "net_income": 23384093178.0,
@@ -80,6 +164,7 @@
       "deduct_net_income": 11197621627.0,
       "ebit": 26978804404.0,
       "equity": 467886935653.0,
+      "gross_margin": 0.113709,
       "invested_capital": 316830595364.0,
       "net_cash": 151056340289.0,
       "net_income": 14751374779.0,
@@ -94,23 +179,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "601800-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/601800-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (601800-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（基础建设，2025年营收7311.09亿元、OCF 153.33亿元 < CapEx 368.47亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "中国交建",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0723,
       "average_roe": 0.0723,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.023277,
       "cumulative_deduct_net_income": 52647988416.0,
       "cumulative_fcf": -63164106054.0,
       "cumulative_net_income": 61951731003.0,
@@ -119,6 +237,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.015316,
+      "latest_returns": 0.0479,
       "ocf_to_net_income": 0.644059,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -136,6 +256,13 @@
       "FY2025"
     ],
     "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.015316
+      },
       {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
@@ -160,13 +287,20 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 64.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -63,164,106,054.00 元 ≤ 0。；近三年平均 ROE = 7.2%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 64.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -63,164,106,054.00 元 ≤ 0。；近三年平均 ROE = 7.2%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
   "schema_version": "3.0",
   "sector": "基础建设",
   "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "01800.HK",
+      "track": "OTHER"
+    },
     {
       "currency": "CNY",
       "exchange": "SSE",
@@ -180,24 +314,80 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 64.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -63,164,106,054.00 元 ≤ 0。；近三年平均 ROE = 7.2%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 64.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -63,164,106,054.00 元 ≤ 0。；近三年平均 ROE = 7.2%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 3.005,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "01800.HK",
+        "total_shares": 16141580079.0,
+        "valuation_market_cap": 48505448137.4,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      },
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 6.39,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "601800.SH",
+        "total_shares": 16141580079.0,
+        "valuation_market_cap": 103144696704.81,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
-      "currency": "CNY",
-      "exchange": "SSE",
-      "fx": null,
-      "market": "A_SHARE",
-      "market_cap": 102822000000.0,
-      "price": 6.37,
-      "price_date": "2026-12-21",
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": {
+        "from_currency": "CNY",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "fx_source": "frankfurter.app (ECB)"
+      },
+      "market": "HK_CONNECT",
+      "market_cap": 13277520380.0,
+      "price": 3.005,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -212,11 +402,40 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 64.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -63,164,106,054.00 元 ≤ 0。；近三年平均 ROE = 7.2%，低于 8%。",
-        "reason": "LOW_CASH_CONVERSION",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 64.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -63,164,106,054.00 元 ≤ 0。；近三年平均 ROE = 7.2%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 16141601255.88697,
+      "shares_outstanding": 4418476000.0,
+      "ticker": "01800.HK"
+    },
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 103144696704.81,
+      "price": 6.39,
+      "price_date": "2026-12-23",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 2.3%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 64.4%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -63,164,106,054.00 元 ≤ 0。；近三年平均 ROE = 7.2%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 16141580079.0,
       "ticker": "601800.SH"
     }
   ]

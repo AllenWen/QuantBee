@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600889-sh",
   "issuer_name": "*ST京化",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.383067,
       "average_roe": -0.383067,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.586161,
       "cumulative_deduct_net_income": -842351815.29,
       "cumulative_fcf": -606249394.21,
       "cumulative_net_income": -733607592.51,
       "cumulative_ocf": -436190923.57,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.608581,
+      "latest_returns": -0.2673,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -53,6 +56,13 @@
         "value": -842351815.29
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -58.6%（要求 ≥ 5.0%）或最新年度 -60.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.608581
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -606,249,394.21 元 ≤ 0。",
@@ -69,7 +79,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -842,351,815.29 元为负。；近三年累计自由现金流 -606,249,394.21 元 ≤ 0。；近三年平均 ROE = -38.3%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -842,351,815.29 元为负。；近三年累计扣非净利率 -58.6%（要求 ≥ 5.0%）或最新年度 -60.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -606,249,394.21 元 ≤ 0。；近三年平均 ROE = -38.3%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

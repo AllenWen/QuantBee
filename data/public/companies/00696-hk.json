@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00696-hk",
+            "name": "中国民航信息网络",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00696.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00696-hk",
+            "name": "中国民航信息网络",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00696.HK"
+          }
+        },
+        "listing_shares": 932562000.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "00696.HK",
+        "total_shares": 2926209589,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": 566305763.09,
       "equity": 18760256211.9,
+      "gross_margin": 0.395128,
       "invested_capital": null,
       "net_cash": 6461912704.81,
       "net_income": 551300577.41,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": 572143909.96,
       "equity": 19229378570.15,
+      "gross_margin": 0.406947,
       "invested_capital": null,
       "net_cash": 7377187819.16,
       "net_income": 627051775.42,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": 1460401903.35,
       "equity": 20471132410.62,
+      "gross_margin": 0.525116,
       "invested_capital": null,
       "net_cash": 6415750661.98,
       "net_income": 1398952067.33,
@@ -101,6 +154,7 @@
       "deduct_net_income": null,
       "ebit": 2185132876.18,
       "equity": 22304829222.19,
+      "gross_margin": 0.511518,
       "invested_capital": null,
       "net_cash": 9345685904.25,
       "net_income": 2074272594.78,
@@ -121,6 +175,7 @@
       "deduct_net_income": null,
       "ebit": 2579754779.37,
       "equity": 23983764109.99,
+      "gross_margin": 0.508679,
       "invested_capital": null,
       "net_cash": 8299415359.759999,
       "net_income": 2341561691.06,
@@ -135,11 +190,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "00696-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/00696-hk.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (00696-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0006",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（软件服务，2025年营收87.66亿元、ROE 10.1%、净利率26.7%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "中国民航信息网络",
   "name_en": "Travelsky Technology Limited",
   "one_sentence_thesis": "",
@@ -148,17 +235,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.099683,
       "average_roe": null,
       "average_roic": 0.099683,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.236636,
       "cumulative_deduct_net_income": 5814786353.17,
       "cumulative_fcf": null,
       "cumulative_net_income": 5814786353.17,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.267123,
+      "latest_returns": 0.114101,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -192,7 +282,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -200,6 +290,39 @@
     "score": null,
     "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 9.145,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "00696.HK",
+        "total_shares": 2926209589.0,
+        "valuation_market_cap": 26760186691.4,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

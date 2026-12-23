@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600229-sh",
+            "name": "城市传媒",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600229.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600229-sh",
+            "name": "城市传媒",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600229.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600229.SH",
+        "total_shares": 660707784,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 229410470.33,
       "ebit": 350976892.21,
       "equity": 3286254608.31,
+      "gross_margin": 0.305178,
       "invested_capital": 1941498391.3899999,
       "net_cash": 1344756216.92,
       "net_income": 407769069.2,
@@ -60,6 +111,7 @@
       "deduct_net_income": 59178796.73,
       "ebit": 147439321.0,
       "equity": 3193235837.05,
+      "gross_margin": 0.277482,
       "invested_capital": 1940956886.2900002,
       "net_cash": 1252278950.76,
       "net_income": 84855038.65,
@@ -80,6 +132,7 @@
       "deduct_net_income": -409669874.69,
       "ebit": -397429362.57,
       "equity": 2747509208.37,
+      "gross_margin": 0.219378,
       "invested_capital": 1496942078.1399999,
       "net_cash": 1250567130.23,
       "net_income": -396991429.19,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600229-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/600229-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600229-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（出版，2025年营收19.84亿元、扣非-4.10亿元、OCF 0.98亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "城市传媒",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0075,
       "average_roe": 0.0075,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": -0.017034,
       "cumulative_deduct_net_income": -121080607.63,
       "cumulative_fcf": 521765237.93,
       "cumulative_net_income": 95632678.66,
       "cumulative_ocf": 575045896.27,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.206512,
+      "latest_returns": -0.1344,
       "ocf_to_net_income": 6.013069,
       "return_metric": "ROE",
       "window_years": 3
@@ -135,6 +223,13 @@
         "value": -121080607.63
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -1.7%（要求 ≥ 5.0%）或最新年度 -20.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.206512
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 0.8%，低于 8%。",
@@ -144,7 +239,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -121,080,607.63 元为负。；近三年平均 ROE = 0.8%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -121,080,607.63 元为负。；近三年累计扣非净利率 -1.7%（要求 ≥ 5.0%）或最新年度 -20.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 0.8%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -164,14 +259,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -121,080,607.63 元为负。；近三年平均 ROE = 0.8%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -121,080,607.63 元为负。；近三年累计扣非净利率 -1.7%（要求 ≥ 5.0%）或最新年度 -20.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 0.8%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 5.19,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600229.SH",
+        "total_shares": 660707784.0,
+        "valuation_market_cap": 3429073398.96,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -196,7 +324,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -121,080,607.63 元为负。；近三年平均 ROE = 0.8%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -121,080,607.63 元为负。；近三年累计扣非净利率 -1.7%（要求 ≥ 5.0%）或最新年度 -20.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 0.8%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

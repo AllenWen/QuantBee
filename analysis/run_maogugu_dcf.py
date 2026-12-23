@@ -613,16 +613,31 @@ CURATED_CASES: list[dict[str, Any]] = [
 
 def load_company_securities(issuer_id: str) -> list[dict[str, Any]]:
     pub = json.loads((REPO_ROOT / "data/public/companies" / f"{issuer_id}.json").read_text(encoding="utf-8"))
+    curated_shares = {
+        cv["ticker"]: cv.get("total_shares")
+        for cv in (pub.get("curated") or {}).get("valuations", [])
+        if cv.get("total_shares")
+    }
+    fallback_shares = max(
+        (float(item["shares_outstanding"]) for item in pub["valuations"] if item.get("shares_outstanding")),
+        default=None,
+    )
     secs = []
     for v in pub["valuations"]:
         fx_info = v.get("fx") or {}
+        total_shares = (
+            v["screen"].get("total_shares")
+            or (v.get("research") or {}).get("total_shares")
+            or curated_shares.get(v["ticker"])
+            or fallback_shares
+        )
         secs.append({
             "name": pub["name"],
             "ticker": v["ticker"],
             "market": v.get("market"),
             "currency": v["currency"],
             "price": v["price"],
-            "total_shares": v["screen"]["total_shares"],
+            "total_shares": total_shares,
             "fx_rate": fx_info.get("fx_rate"),
             "gate_status": v["screen"].get("quality_gate_status"),
             "trend_status": (pub.get("trend") or {}).get("status"),

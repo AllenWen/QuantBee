@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002185-sz",
+            "name": "华天科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002185.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002185-sz",
+            "name": "华天科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002185.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002185.SZ",
+        "total_shares": 3616121082,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -308146446.12,
       "ebit": 326568806.1,
       "equity": 19124027475.41,
+      "gross_margin": 0.089098,
       "invested_capital": 13655035547.630001,
       "net_cash": 5468991927.78,
       "net_income": 226323275.35,
@@ -60,6 +111,7 @@
       "deduct_net_income": 33419406.53,
       "ebit": 798887667.75,
       "equity": 20314372391.27,
+      "gross_margin": 0.120729,
       "invested_capital": 15161568317.150002,
       "net_cash": 5152804074.12,
       "net_income": 616251021.39,
@@ -80,6 +132,7 @@
       "deduct_net_income": 200439267.39,
       "ebit": 1070950256.18,
       "equity": 21484153415.96,
+      "gross_margin": 0.132587,
       "invested_capital": 16116315087.919998,
       "net_cash": 5367838328.04,
       "net_income": 710508576.43,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002185-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/002185-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (002185-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0005",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（半导体，2025年营收172.14亿元、OCF 34.72亿元 < CapEx 61.46亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "华天科技",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0312,
       "average_roe": 0.0312,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": -0.001729,
       "cumulative_deduct_net_income": -74287772.2,
       "cumulative_fcf": -5880390687.52,
       "cumulative_net_income": 1553082873.17,
       "cumulative_ocf": 8981262507.42,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.011644,
+      "latest_returns": 0.0414,
       "ocf_to_net_income": 5.782861,
       "return_metric": "ROE",
       "window_years": 3
@@ -135,6 +223,13 @@
         "value": -74287772.2
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -0.2%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.001729
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -5,880,390,687.52 元 ≤ 0。",
@@ -151,7 +246,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -74,287,772.20 元为负。；近三年累计自由现金流 -5,880,390,687.52 元 ≤ 0。；近三年平均 ROE = 3.1%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -74,287,772.20 元为负。；近三年累计扣非净利率 -0.2%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -5,880,390,687.52 元 ≤ 0。；近三年平均 ROE = 3.1%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -171,14 +266,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -74,287,772.20 元为负。；近三年累计自由现金流 -5,880,390,687.52 元 ≤ 0。；近三年平均 ROE = 3.1%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -74,287,772.20 元为负。；近三年累计扣非净利率 -0.2%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -5,880,390,687.52 元 ≤ 0。；近三年平均 ROE = 3.1%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 13.64,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002185.SZ",
+        "total_shares": 3616121082.0,
+        "valuation_market_cap": 49323891558.48,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -203,7 +331,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -74,287,772.20 元为负。；近三年累计自由现金流 -5,880,390,687.52 元 ≤ 0。；近三年平均 ROE = 3.1%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -74,287,772.20 元为负。；近三年累计扣非净利率 -0.2%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -5,880,390,687.52 元 ≤ 0。；近三年平均 ROE = 3.1%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

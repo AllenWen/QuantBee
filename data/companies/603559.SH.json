@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603559-sh",
   "issuer_name": "中通国脉",
@@ -21,17 +21,19 @@
     "gaps": [
       "近三年 ROIC 与 ROE 均不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": null,
       "average_roe": null,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.597493,
       "cumulative_deduct_net_income": -644615666.43,
       "cumulative_fcf": -671832549.37,
       "cumulative_net_income": -742075093.3,
       "cumulative_ocf": -667509849.4,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.355551,
       "ocf_to_net_income": null,
       "return_metric": null,
       "window_years": 3
@@ -50,6 +52,13 @@
         "value": -644615666.43
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -59.7%（要求 ≥ 5.0%）或最新年度 -35.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.597493
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -671,832,549.37 元 ≤ 0。",
@@ -59,7 +68,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -644,615,666.43 元为负。；近三年累计自由现金流 -671,832,549.37 元 ≤ 0。",
+    "summary": "极速跳过：近三年扣非累计 -644,615,666.43 元为负。；近三年累计扣非净利率 -59.7%（要求 ≥ 5.0%）或最新年度 -35.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -671,832,549.37 元 ≤ 0。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300487-sz",
+            "name": "蓝晓科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300487.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300487-sz",
+            "name": "蓝晓科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300487.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "300487.SZ",
+        "total_shares": 509141055,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 723426143.47,
       "ebit": 817372339.83,
       "equity": 3455829089.87,
+      "gross_margin": 0.486653,
       "invested_capital": 1206469349.67,
       "net_cash": 2249359740.2,
       "net_income": 717032641.13,
@@ -60,6 +111,7 @@
       "deduct_net_income": 745023656.96,
       "ebit": 907081892.48,
       "equity": 3926824820.85,
+      "gross_margin": 0.494744,
       "invested_capital": 1664454155.21,
       "net_cash": 2262370665.64,
       "net_income": 787240240.66,
@@ -80,6 +132,7 @@
       "deduct_net_income": 873377963.04,
       "ebit": 1048667958.12,
       "equity": 4407610582.96,
+      "gross_margin": 0.514574,
       "invested_capital": 1816858090.62,
       "net_cash": 2590752492.34,
       "net_income": 897107659.93,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300487-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "大型盐湖提锂整线工程确认节奏波动带来营收块状起伏，以及下游锂价低迷延缓矿企扩产。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-23",
+        "locator": "公司简介与分季度营收27.86亿 (2026-04-23披露), CNINFO PDF",
+        "title": "蓝晓科技 2025年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225153925.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/300487-sz.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (300487-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "销售高分子特种吸附分离树脂材料及配套系统装置，客户产线设计定型后更换树脂供应商需重新验证，形成长期耗材复购与51.9% ROIC。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0008",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "特种吸附分离树脂隐形冠军，2025年营收27.86亿元、扣非净利8.73亿元、ROIC 51.9%、ROE 21.6%、净利率32.2%。",
+    "why_overlooked": "经常被简化成“盐湖提锂概念股”，实际上生物医药层析介质、超纯水核级树脂与金属提取多点开花，材料消耗品粘性极强。"
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "蓝晓科技",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.220133,
       "average_roe": 0.220133,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.299134,
       "cumulative_deduct_net_income": 2341827763.47,
       "cumulative_fcf": 1732437909.19,
       "cumulative_net_income": 2401380541.72,
       "cumulative_ocf": 2186649991.05,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.313507,
+      "latest_returns": 0.2159,
       "ocf_to_net_income": 0.91058,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +274,39 @@
       "previous": 0.624614
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 63.88,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "300487.SZ",
+        "total_shares": 509141055.0,
+        "valuation_market_cap": 32523930593.4,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +324,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 8872917543.23,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 17.4272,
         "margin_of_safety": -2.665528,
         "method": "ocf_minus_capex",
@@ -205,6 +333,9 @@
         "normalized_owner_earnings": 565394854.58,
         "owner_earnings": 565394854.58,
         "period": "FY2025",
+        "profit_anchor": 873377963.04,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 565394854.58,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 669998472.9,
@@ -214,7 +345,9 @@
         "valuation_market_cap": 32523930593.4,
         "wc_delta": -104603618.32,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.875576,
           "reason": null,
           "wc_delta_to_ocf": 0.133171

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,87 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600011-sh",
+            "name": "华能国际",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00902.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600011-sh",
+            "name": "华能国际",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00902.HK"
+          }
+        },
+        "listing_shares": 4700383440.0,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "00902.HK",
+        "total_shares": 15698093359,
+        "trading_status": "TRADING"
+      },
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600011-sh",
+            "name": "华能国际",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600011.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600011-sh",
+            "name": "华能国际",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600011.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600011.SH",
+        "total_shares": 15698093359,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +122,7 @@
       "deduct_net_income": 5611405323.0,
       "ebit": 21870207189.0,
       "equity": 171362561553.0,
+      "gross_margin": 0.121156,
       "invested_capital": 154512703965.0,
       "net_cash": 16849857588.0,
       "net_income": 8445560446.0,
@@ -60,6 +143,7 @@
       "deduct_net_income": 10521564395.0,
       "ebit": 25526890383.0,
       "equity": 203047826370.0,
+      "gross_margin": 0.151446,
       "invested_capital": 183115791004.0,
       "net_cash": 19932035366.0,
       "net_income": 10135493813.0,
@@ -80,6 +164,7 @@
       "deduct_net_income": 13481553258.0,
       "ebit": 30398036559.0,
       "equity": 212518082134.0,
+      "gross_margin": 0.184473,
       "invested_capital": 193062569172.0,
       "net_cash": 19455512962.0,
       "net_income": 14409553809.0,
@@ -94,29 +179,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600011-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/600011-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600011-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（电力，2025年营收2292.88亿元、扣非134.82亿元、ROE 19.0%、OCF 672.13亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "华能国际",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.144767,
       "average_roe": 0.144767,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.04061,
       "cumulative_deduct_net_income": 29614522976.0,
       "cumulative_fcf": -18119042386.0,
       "cumulative_net_income": 32990608068.0,
       "cumulative_ocf": 163240278290.0,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.058797,
+      "latest_returns": 0.1904,
       "ocf_to_net_income": 4.948083,
       "return_metric": "ROE",
       "window_years": 3
@@ -129,6 +249,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 5.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.04061
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -18,119,042,386.00 元 ≤ 0。",
@@ -138,13 +265,20 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -18,119,042,386.00 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 5.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -18,119,042,386.00 元 ≤ 0。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
   "schema_version": "3.0",
   "sector": "电力",
   "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "00902.HK",
+      "track": "OTHER"
+    },
     {
       "currency": "CNY",
       "exchange": "SSE",
@@ -158,24 +292,80 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年累计自由现金流 -18,119,042,386.00 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 5.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -18,119,042,386.00 元 ≤ 0。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 6.22,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "00902.HK",
+        "total_shares": 15698093359.0,
+        "valuation_market_cap": 97642140692.98,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      },
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 7.4,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "600011.SH",
+        "total_shares": 15698093359.0,
+        "valuation_market_cap": 116165890856.6,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
-      "currency": "CNY",
-      "exchange": "SSE",
-      "fx": null,
-      "market": "A_SHARE",
-      "market_cap": 116480000000.0,
-      "price": 7.42,
-      "price_date": "2026-12-21",
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": {
+        "from_currency": "CNY",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "fx_source": "frankfurter.app (ECB)"
+      },
+      "market": "HK_CONNECT",
+      "market_cap": 29236384996.8,
+      "price": 6.22,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -190,11 +380,40 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年累计自由现金流 -18,119,042,386.00 元 ≤ 0。",
-        "reason": "NON_POSITIVE_CUMULATIVE_FCF",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 5.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -18,119,042,386.00 元 ≤ 0。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 15698113207.54717,
+      "shares_outstanding": 4700383440.0,
+      "ticker": "00902.HK"
+    },
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 116165890856.6,
+      "price": 7.4,
+      "price_date": "2026-12-23",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 4.1%（要求 ≥ 5.0%）或最新年度 5.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -18,119,042,386.00 元 ≤ 0。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 15698093359.0,
       "ticker": "600011.SH"
     }
   ]

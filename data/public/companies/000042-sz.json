@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,80 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "自有项目卖房收款，受托项目则替业主管理销售和运营。即使买家看到同一个招牌，受托售房款也不能全部留在公司。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年销售面积 22.83 万平方米，销售金额 84.71 亿元，明确含委托经营项目。中洲滨海商业中心和中洲滨海华府由公司受托经营管理。",
+      "issuer_id": "000042-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "签约额混入受托项目后，用总额减开发成本会把委托人的回款也算进去。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000042-sz-20261223",
+      "reason": "先略过：查滨海项目管理报酬、垫资责任和自有项目解押回款，分不清权益前不估回收额。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-18",
+        "id": "000042-sz-notes",
+        "issuer_id": "000042-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.10 中洲滨海项目权属；p.11 年度经营及营销回款",
+        "period_end": "2025-12-31",
+        "publisher": "深圳市中洲投资控股股份有限公司",
+        "sha256": "b59b1d23880e820c4929f0abc58b2537fd6b56ac7e2d36282a6d240dffeef190",
+        "title": "深圳市中洲投资控股股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225123355.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000042-sz",
+            "name": "中洲控股",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000042.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000042-sz",
+            "name": "中洲控股",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000042.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000042.SZ",
+        "total_shares": 664831139,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +115,7 @@
       "deduct_net_income": -1864054427.55,
       "ebit": -1100409370.08,
       "equity": 5576170154.19,
+      "gross_margin": 0.342317,
       "invested_capital": 4741566621.589999,
       "net_cash": 834603532.6,
       "net_income": -1844825335.86,
@@ -60,6 +136,7 @@
       "deduct_net_income": -1862561748.95,
       "ebit": -1571885214.71,
       "equity": 3070553453.25,
+      "gross_margin": 0.35812,
       "invested_capital": -601419619.8499999,
       "net_cash": 3671973073.1,
       "net_income": -2024703774.39,
@@ -80,6 +157,7 @@
       "deduct_net_income": -936439150.01,
       "ebit": -599868138.02,
       "equity": 1877450215.23,
+      "gross_margin": 0.371432,
       "invested_capital": -4520665484.389999,
       "net_cash": 6398115699.62,
       "net_income": -902407022.03,
@@ -94,28 +172,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "000042-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/000042-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "中洲控股 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "高杠杆房地产开发商，近三年连续大额扣非亏损（-18.6 / -18.6 / -9.4 亿元）且净资产持续萎缩。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "中洲控股",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.345867,
       "average_roe": -0.345867,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.320734,
       "cumulative_deduct_net_income": -4663055326.51,
       "cumulative_fcf": 12422716919.66,
       "cumulative_net_income": -4771936132.28,
       "cumulative_ocf": 12448431140.27,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.360935,
+      "latest_returns": -0.3217,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -139,6 +253,13 @@
         "value": -4663055326.51
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -32.1%（要求 ≥ 5.0%）或最新年度 -36.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.360935
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -34.6%，低于 8%。",
@@ -148,7 +269,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -4,663,055,326.51 元为负。；近三年平均 ROE = -34.6%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -4,663,055,326.51 元为负。；近三年累计扣非净利率 -32.1%（要求 ≥ 5.0%）或最新年度 -36.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -34.6%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -168,14 +289,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -4,663,055,326.51 元为负。；近三年平均 ROE = -34.6%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -4,663,055,326.51 元为负。；近三年累计扣非净利率 -32.1%（要求 ≥ 5.0%）或最新年度 -36.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -34.6%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 6.36,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000042.SZ",
+        "total_shares": 664831139.0,
+        "valuation_market_cap": 4228326044.04,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -183,9 +337,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 4308000000.0,
-      "price": 6.48,
-      "price_date": "2026-12-21",
+      "market_cap": 4228326044.04,
+      "price": 6.36,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -200,11 +354,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -4,663,055,326.51 元为负。；近三年平均 ROE = -34.6%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -4,663,055,326.51 元为负。；近三年累计扣非净利率 -32.1%（要求 ≥ 5.0%）或最新年度 -36.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -34.6%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 664814814.8148148,
+      "shares_outstanding": 664831139.0,
       "ticker": "000042.SZ"
     }
   ]

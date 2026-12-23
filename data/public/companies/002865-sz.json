@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,95 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002865-sz",
+            "name": "钧达股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002865.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002865-sz",
+            "name": "钧达股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002865.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002865.SZ",
+        "total_shares": 311266052,
+        "trading_status": "UNKNOWN"
+      },
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002865-sz",
+            "name": "钧达股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02865.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002865-sz",
+            "name": "钧达股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02865.HK"
+          }
+        },
+        "listing_shares": 82114300.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "02865.HK",
+        "total_shares": 311266052,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +130,7 @@
       "deduct_net_income": 558998449.45,
       "ebit": 941274408.0699999,
       "equity": 4709239865.97,
+      "gross_margin": 0.147439,
       "invested_capital": 1101309995.0600004,
       "net_cash": 3607929870.91,
       "net_income": 815642242.09,
@@ -60,6 +151,7 @@
       "deduct_net_income": -1117788931.31,
       "ebit": -555614766.77,
       "equity": 3886998305.25,
+      "gross_margin": 0.007269,
       "invested_capital": 351367040.13999987,
       "net_cash": 3535631265.11,
       "net_income": -591113285.08,
@@ -80,6 +172,7 @@
       "deduct_net_income": -1639581902.33,
       "ebit": -1121809380.0900002,
       "equity": 3659829052.75,
+      "gross_margin": -0.013251,
       "invested_capital": -751020333.1099997,
       "net_cash": 4410849385.86,
       "net_income": -1415788333.24,
@@ -94,28 +187,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002865-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-22",
+        "locator": "data/financials/002865-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (002865-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0006",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（工业工程，2025年营收76.27亿元、扣非-16.40亿元、OCF -4.86亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "钧达股份",
   "name_en": "Hainan Drinda New Energy Technology Co., Ltd.",
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.073467,
       "average_roe": -0.073467,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.060668,
       "cumulative_deduct_net_income": -2198372384.19,
       "cumulative_fcf": -1280548124.29,
       "cumulative_net_income": -1191259376.23,
       "cumulative_ocf": 2147789924.45,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.21496,
+      "latest_returns": -0.3654,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +262,13 @@
         "value": -2198372384.19
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -6.1%（要求 ≥ 5.0%）或最新年度 -21.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.21496
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -1,280,548,124.29 元 ≤ 0。",
@@ -150,7 +285,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -2,198,372,384.19 元为负。；近三年累计自由现金流 -1,280,548,124.29 元 ≤ 0。；近三年平均 ROE = -7.3%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -2,198,372,384.19 元为负。；近三年累计扣非净利率 -6.1%（要求 ≥ 5.0%）或最新年度 -21.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,280,548,124.29 元 ≤ 0。；近三年平均 ROE = -7.3%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -177,14 +312,65 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -2,198,372,384.19 元为负。；近三年累计自由现金流 -1,280,548,124.29 元 ≤ 0。；近三年平均 ROE = -7.3%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -2,198,372,384.19 元为负。；近三年累计扣非净利率 -6.1%（要求 ≥ 5.0%）或最新年度 -21.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,280,548,124.29 元 ≤ 0。；近三年平均 ROE = -7.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 30.33,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002865.SZ",
+        "total_shares": 311266052.0,
+        "valuation_market_cap": 9440699357.16,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      },
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": "2026-12-18",
+        "fx_rate": 1.1688,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 9.73,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "02865.HK",
+        "total_shares": 311266052.0,
+        "valuation_market_cap": 3028618685.96,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -209,7 +395,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -2,198,372,384.19 元为负。；近三年累计自由现金流 -1,280,548,124.29 元 ≤ 0。；近三年平均 ROE = -7.3%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -2,198,372,384.19 元为负。；近三年累计扣非净利率 -6.1%（要求 ≥ 5.0%）或最新年度 -21.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,280,548,124.29 元 ≤ 0。；近三年平均 ROE = -7.3%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
@@ -243,7 +429,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -2,198,372,384.19 元为负。；近三年累计自由现金流 -1,280,548,124.29 元 ≤ 0。；近三年平均 ROE = -7.3%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -2,198,372,384.19 元为负。；近三年累计扣非净利率 -6.1%（要求 ≥ 5.0%）或最新年度 -21.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,280,548,124.29 元 ≤ 0。；近三年平均 ROE = -7.3%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

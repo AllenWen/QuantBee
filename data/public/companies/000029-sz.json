@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,80 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "购房人向开发商买深圳、汕头的房子，集中交付时卖房收入才入账。每套要先负担拿地、施工和去化过程中的利息。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年房地产收入约 13.25 亿元。库存量下降既有深房光明里销售结转，也有广东建邦在 11 月 30 日由破产管理人接管、不再并表的影响。",
+      "issuer_id": "000029-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "出表会让库存减少，却不代表相应的每套房都卖掉收了钱。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000029-sz-20261223",
+      "reason": "先略过：待拿到建邦清算中的追偿顺序和光明里实际回款，两者不能当成同一种去库存。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-03-20",
+        "id": "000029-sz-notes",
+        "issuer_id": "000029-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.9 主要项目；p.12 分行业收入；p.14 库存量变动原因",
+        "period_end": "2025-12-31",
+        "publisher": "深圳经济特区房地产(集团)股份有限公司",
+        "sha256": "6d493b8fa19e97af7bc9d8b0c3b7ba2a96f1ad8d82471143b7a95f250edf4afb",
+        "title": "深圳经济特区房地产(集团)股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225018472.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000029-sz",
+            "name": "深深房Ａ",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000029.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000029-sz",
+            "name": "深深房Ａ",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000029.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000029.SZ",
+        "total_shares": 1011660000,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +115,7 @@
       "deduct_net_income": -267984286.36,
       "ebit": -430652044.53,
       "equity": 3776142894.42,
+      "gross_margin": 0.162162,
       "invested_capital": 2905123625.59,
       "net_cash": 871019268.83,
       "net_income": -250839542.09,
@@ -60,6 +136,7 @@
       "deduct_net_income": -197979921.69,
       "ebit": -380973503.91,
       "equity": 3395387067.67,
+      "gross_margin": 0.18352,
       "invested_capital": 2866144342.31,
       "net_cash": 529242725.36,
       "net_income": -176710947.65,
@@ -80,6 +157,7 @@
       "deduct_net_income": 234352924.49,
       "ebit": 161235927.2,
       "equity": 3469479199.2,
+      "gross_margin": 0.278554,
       "invested_capital": 3184792674.16,
       "net_cash": 284686525.04,
       "net_income": 99956003.75,
@@ -94,28 +172,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "000029-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/000029-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "深深房Ａ FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "深圳小型地产开发企业，营收仅 4–15 亿元，近两年经营现金流连续为负，ROE 仅 -6.5% 至 2.8%。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "深深房Ａ",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.028733,
       "average_roe": -0.028733,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.095676,
       "cumulative_deduct_net_income": -231611283.56,
       "cumulative_fcf": 817385516.64,
       "cumulative_net_income": -327594485.99,
       "cumulative_ocf": 822313864.47,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": 0.15804,
+      "latest_returns": 0.0281,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -139,6 +253,13 @@
         "value": -231611283.56
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -9.6%（要求 ≥ 5.0%）或最新年度 15.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.095676
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -2.9%，低于 8%。",
@@ -148,7 +269,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -231,611,283.56 元为负。；近三年平均 ROE = -2.9%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -231,611,283.56 元为负。；近三年累计扣非净利率 -9.6%（要求 ≥ 5.0%）或最新年度 15.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -2.9%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -168,14 +289,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -231,611,283.56 元为负。；近三年平均 ROE = -2.9%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -231,611,283.56 元为负。；近三年累计扣非净利率 -9.6%（要求 ≥ 5.0%）或最新年度 15.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -2.9%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 15.69,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000029.SZ",
+        "total_shares": 1011660000.0,
+        "valuation_market_cap": 15872945400.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -183,9 +337,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 16611000000.0,
-      "price": 16.42,
-      "price_date": "2026-12-21",
+      "market_cap": 15872945400.0,
+      "price": 15.69,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -200,11 +354,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -231,611,283.56 元为负。；近三年平均 ROE = -2.9%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -231,611,283.56 元为负。；近三年累计扣非净利率 -9.6%（要求 ≥ 5.0%）或最新年度 15.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -2.9%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1011632155.9074299,
+      "shares_outstanding": 1011660000.0,
       "ticker": "000029.SZ"
     }
   ]

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688368-sh",
+            "name": "晶丰明源",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688368.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688368-sh",
+            "name": "晶丰明源",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688368.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688368.SH",
+        "total_shares": 204227265,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -146347054.7,
       "ebit": -44813599.43000001,
       "equity": 1471463246.83,
+      "gross_margin": 0.25671,
       "invested_capital": 1226366792.46,
       "net_cash": 245096454.37,
       "net_income": -91260032.42,
@@ -60,6 +111,7 @@
       "deduct_net_income": -9009472.88,
       "ebit": 1828654.8599999994,
       "equity": 1317101958.68,
+      "gross_margin": 0.37121,
       "invested_capital": 1036625594.4000001,
       "net_cash": 280476364.28,
       "net_income": -33051313.25,
@@ -80,6 +132,7 @@
       "deduct_net_income": 18428302.83,
       "ebit": 43892074.14,
       "equity": 1195897923.07,
+      "gross_margin": 0.38797,
       "invested_capital": 1036158675.8699999,
       "net_cash": 159739247.2,
       "net_income": 35602585.15,
@@ -94,28 +147,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688368-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-23",
+        "locator": "data/financials/688368-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (688368-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0014",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（半导体，2025年营收15.70亿元、扣非0.18亿元、OCF 1.80亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "晶丰明源",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.0188,
       "average_roe": -0.0188,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.031286,
       "cumulative_deduct_net_income": -136928224.75,
       "cumulative_fcf": 673771661.47,
       "cumulative_net_income": -88708760.52,
       "cumulative_ocf": 733176096.66,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": 0.011739,
+      "latest_returns": 0.0297,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +222,13 @@
         "value": -136928224.75
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -3.1%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.031286
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -1.9%，低于 8%。",
@@ -143,7 +238,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -136,928,224.75 元为负。；近三年平均 ROE = -1.9%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -136,928,224.75 元为负。；近三年累计扣非净利率 -3.1%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -1.9%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -163,14 +258,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -136,928,224.75 元为负。；近三年平均 ROE = -1.9%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -136,928,224.75 元为负。；近三年累计扣非净利率 -3.1%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -1.9%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 84.98,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688368.SH",
+        "total_shares": 204227265.0,
+        "valuation_market_cap": 17355232979.7,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -195,7 +323,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -136,928,224.75 元为负。；近三年平均 ROE = -1.9%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -136,928,224.75 元为负。；近三年累计扣非净利率 -3.1%（要求 ≥ 5.0%）或最新年度 1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -1.9%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

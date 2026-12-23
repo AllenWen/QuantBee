@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002615-sz",
+            "name": "哈尔斯",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002615.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002615-sz",
+            "name": "哈尔斯",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002615.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002615.SZ",
+        "total_shares": 559811722,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 215734076.87,
       "ebit": 225061550.76,
       "equity": 1461947653.8,
+      "gross_margin": 0.311968,
       "invested_capital": 613366980.99,
       "net_cash": 848580672.81,
       "net_income": 249782380.5,
@@ -60,6 +111,7 @@
       "deduct_net_income": 280464727.61,
       "ebit": 312028741.02,
       "equity": 1714622778.55,
+      "gross_margin": 0.27997,
       "invested_capital": 927431482.8499999,
       "net_cash": 787191295.7,
       "net_income": 286544933.32,
@@ -80,6 +132,7 @@
       "deduct_net_income": 70234118.24,
       "ebit": 80502111.75999999,
       "equity": 1658923192.97,
+      "gross_margin": 0.252991,
       "invested_capital": 810436638.58,
       "net_cash": 848486554.39,
       "net_income": 70202859.5,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002615-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-23",
+        "locator": "data/financials/002615-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (002615-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0005",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（家居用品，2025年营收32.38亿元、OCF 2.97亿元 < CapEx 5.09亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "哈尔斯",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.132767,
       "average_roe": 0.132767,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.063099,
       "cumulative_deduct_net_income": 566432922.72,
       "cumulative_fcf": -247268538.89,
       "cumulative_net_income": 606530173.32,
       "cumulative_ocf": 1002062020.21,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.021689,
+      "latest_returns": 0.0412,
       "ocf_to_net_income": 1.652122,
       "return_metric": "ROE",
       "window_years": 3
@@ -129,16 +217,30 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 6.3%（要求 ≥ 5.0%）或最新年度 2.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.021689
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -247,268,538.89 元 ≤ 0。",
         "threshold": 0,
         "value": -247268538.89
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 4.1%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0412
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -247,268,538.89 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 6.3%（要求 ≥ 5.0%）或最新年度 2.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -247,268,538.89 元 ≤ 0。；最新年度 ROE = 4.1%，低于 6%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -158,14 +260,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年累计自由现金流 -247,268,538.89 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 6.3%（要求 ≥ 5.0%）或最新年度 2.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -247,268,538.89 元 ≤ 0。；最新年度 ROE = 4.1%，低于 6%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 5.55,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002615.SZ",
+        "total_shares": 559811722.0,
+        "valuation_market_cap": 3106955057.1,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -190,8 +325,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年累计自由现金流 -247,268,538.89 元 ≤ 0。",
-        "reason": "NON_POSITIVE_CUMULATIVE_FCF",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 6.3%（要求 ≥ 5.0%）或最新年度 2.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -247,268,538.89 元 ≤ 0。；最新年度 ROE = 4.1%，低于 6%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 559819819.8198198,

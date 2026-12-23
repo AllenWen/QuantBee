@@ -279,6 +279,187 @@
         }
       }
     },
+    "qualitative_checklist": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "可选的结构化定性商业研究检查清单（见 docs/qualitative_research_template.md）；严禁转为机械评分。",
+      "required": [
+        "business_model_unit_economics",
+        "industry_structure_ceiling",
+        "moat_pricing_power",
+        "accounting_cash_quality",
+        "capital_allocation_governance",
+        "base_rate_counter_case"
+      ],
+      "properties": {
+        "business_model_unit_economics": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "industry_structure_ceiling": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "moat_pricing_power": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "accounting_cash_quality": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "capital_allocation_governance": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "base_rate_counter_case": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        }
+      }
+    },
+    "moat_assessment": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "护城河独立判断（芒格跨学科机制 + 竞争解释检验 + 巴菲特现金常识检验，不得与估值合并打分）。",
+      "required": [
+        "credibility",
+        "moat_trend",
+        "why_customers_pay",
+        "mechanism_framework",
+        "competing_explanation",
+        "buffett_cash_test",
+        "summary"
+      ],
+      "properties": {
+        "credibility": {
+          "enum": [
+            "CREDIBLE",
+            "CONTESTED",
+            "WEAK",
+            "INSUFFICIENT_EVIDENCE"
+          ]
+        },
+        "moat_trend": {
+          "enum": [
+            "WIDENING",
+            "STABLE",
+            "NARROWING",
+            "UNCERTAIN"
+          ]
+        },
+        "why_customers_pay": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "mechanism_framework": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "competing_explanation": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "buffett_cash_test": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "summary": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        }
+      }
+    },
+    "valuation_range": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "保守区间估值（财报币种完整单位，不含现价；偏弱/常态/偏强情景及可承受错误说明）。",
+      "required": [
+        "reliability",
+        "key_drivers",
+        "weak_case",
+        "normal_case",
+        "strong_case",
+        "error_tolerance_note",
+        "summary"
+      ],
+      "properties": {
+        "reliability": {
+          "enum": [
+            "RELIABLE",
+            "WIDE_RANGE",
+            "UNRELIABLE"
+          ]
+        },
+        "key_drivers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "link_to_moat",
+              "sensitivity"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "link_to_moat": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "sensitivity": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        "weak_case": {
+          "$ref": "#/$defs/scenario_band"
+        },
+        "normal_case": {
+          "$ref": "#/$defs/scenario_band"
+        },
+        "strong_case": {
+          "$ref": "#/$defs/scenario_band"
+        },
+        "error_tolerance_note": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        },
+        "summary": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        }
+      }
+    },
     "evidence": {
       "type": "array",
       "minItems": 1,
@@ -757,6 +938,46 @@
           }
         }
       ]
+    }
+  },
+  "$defs": {
+    "scenario_band": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "equity_value_low",
+        "equity_value_high",
+        "owner_earnings",
+        "conditions"
+      ],
+      "properties": {
+        "equity_value_low": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "equity_value_high": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "owner_earnings": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 6
+        }
+      }
     }
   },
   "allOf": [

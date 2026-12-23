@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002068-sz",
   "issuer_name": "黑猫股份",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.080833,
       "average_roe": -0.080833,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.028004,
       "cumulative_deduct_net_income": -791611254.47,
       "cumulative_fcf": -700955845.22,
       "cumulative_net_income": -681149949.82,
       "cumulative_ocf": 391513487.23,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.057352,
+      "latest_returns": -0.1738,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,6 +51,13 @@
         "value": -791611254.47
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -2.8%（要求 ≥ 5.0%）或最新年度 -5.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.057352
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -700,955,845.22 元 ≤ 0。",
@@ -64,7 +74,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -791,611,254.47 元为负。；近三年累计自由现金流 -700,955,845.22 元 ≤ 0。；近三年平均 ROE = -8.1%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -791,611,254.47 元为负。；近三年累计扣非净利率 -2.8%（要求 ≥ 5.0%）或最新年度 -5.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -700,955,845.22 元 ≤ 0。；近三年平均 ROE = -8.1%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600132-sh",
+            "name": "重庆啤酒",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600132.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600132-sh",
+            "name": "重庆啤酒",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600132.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600132.SH",
+        "total_shares": 483971198,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1313987214.02,
       "ebit": 3375690552.52,
       "equity": 3652148547.93,
+      "gross_margin": 0.491457,
       "invested_capital": 939428312.2799997,
       "net_cash": 2712720235.65,
       "net_income": 1336597321.13,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1221624723.92,
       "ebit": 2919927612.14,
       "equity": 2453658105.44,
+      "gross_margin": 0.485723,
       "invested_capital": 1371999031.3700001,
       "net_cash": 1081659074.07,
       "net_income": 1114593043.58,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1187723571.58,
       "ebit": 3241925584.31,
       "equity": 2860479869.73,
+      "gross_margin": 0.508755,
       "invested_capital": 2107477981.49,
       "net_cash": 753001888.24,
       "net_income": 1230897085.41,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600132-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "高端现饮餐饮场景消费疲软压制大乌苏吨酒价格增长，以及参股公司嘉威合同诉讼余波及包材成本波动。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-05-15",
+        "locator": "2025经营情况(营收147.22亿/派现12.10亿占98.3%) (2026-05-15披露), CNINFO PDF",
+        "title": "重庆啤酒 2025年年度报告摘要及股东会资料",
+        "url": "http://dataclouds.cninfo.com.cn/shgonggao/hsomarket/2026/20260514/99ce596a3a8a4419b0b3eeabc4522420.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/600132-sh.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (600132-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "背靠嘉士伯国际品牌矩阵与疆外“大乌苏”渠道，向餐饮夜场与现饮/非现饮终端销售中高档啤酒，营运资金为负且全年几乎将利润全部派现。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "嘉士伯旗下高端啤酒平台(乌苏/1664/嘉士伯)，2025年销量299.52万千升、营收147.22亿元(+0.53%)、净利12.31亿元(+10.43%)、ROE 81.7%、派息率98.3%。",
+    "why_overlooked": "因全国啤酒总产量微降及参股子公司嘉威诉讼争议受关注较少，实则品牌结构高端化叠加轻资产近全额派息造就81.7% ROE。"
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "重庆啤酒",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.696333,
       "average_roe": 0.696333,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.084274,
       "cumulative_deduct_net_income": 3723335509.52,
       "cumulative_fcf": 5851009232.57,
       "cumulative_net_income": 3682087450.12,
       "cumulative_ocf": 8263185841.6,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.080677,
+      "latest_returns": 0.8168,
       "ocf_to_net_income": 2.244158,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +273,39 @@
       "previous": -0.014702
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 42.66,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600132.SH",
+        "total_shares": 483971198.0,
+        "valuation_market_cap": 20646211306.68,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -191,19 +318,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 37923452887.36,
+        "base_dcf": 26239570194.98,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 24811546224.24,
+        "conservative_dcf": 17249162604.57,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 51.2666,
-        "margin_of_safety": 0.167879,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 35.6409,
+        "margin_of_safety": -0.19694,
         "method": "ocf_minus_capex",
         "net_cash": 753001888.24,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 2165268990.24,
-        "owner_earnings": 2165268990.24,
+        "owner_earnings": 1484654464.47,
         "period": "FY2025",
+        "profit_anchor": 1187723571.58,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 1484654464.47,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 2204666276.86,
@@ -213,7 +344,9 @@
         "valuation_market_cap": 20646211306.68,
         "wc_delta": -39397286.62,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 2.131933,
           "reason": null,
           "wc_delta_to_ocf": 0.015013

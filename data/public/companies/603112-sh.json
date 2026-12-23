@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603112-sh",
+            "name": "华翔股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603112.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603112-sh",
+            "name": "华翔股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603112.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603112.SH",
+        "total_shares": 539968003,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 342744342.89,
       "ebit": 465157668.55,
       "equity": 2877668359.23,
+      "gross_margin": 0.239367,
       "invested_capital": 2429062167.46,
       "net_cash": 448606191.77,
       "net_income": 389063824.95,
@@ -60,6 +111,7 @@
       "deduct_net_income": 404143933.73,
       "ebit": 572550408.61,
       "equity": 3255846322.68,
+      "gross_margin": 0.217171,
       "invested_capital": 2698758021.96,
       "net_cash": 557088300.72,
       "net_income": 470558096.1,
@@ -80,6 +132,7 @@
       "deduct_net_income": 488424763.39,
       "ebit": 661873575.4499999,
       "equity": 4632957573.02,
+      "gross_margin": 0.21927,
       "invested_capital": 4009058847.8600006,
       "net_cash": 623898725.16,
       "net_income": 557866868.69,
@@ -94,23 +147,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603112-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/603112-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603112-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（家电零部件Ⅱ，2025年营收41.27亿元、OCF 0.37亿元 < CapEx 1.41亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "华翔股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.150233,
       "average_roe": 0.150233,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.110116,
       "cumulative_deduct_net_income": 1235313040.01,
       "cumulative_fcf": 362135702.3,
       "cumulative_net_income": 1417488789.74,
@@ -119,6 +205,8 @@
       "growth_wc_allowance": 234596653.38,
       "growth_wc_eligible": false,
       "growth_wc_status": "INSUFFICIENT_AFTER_GROWTH_WC",
+      "latest_deduct_margin": 0.118341,
+      "latest_returns": 0.1418,
       "ocf_to_net_income": 0.534019,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.264668,
@@ -166,7 +254,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -174,6 +262,39 @@
     "score": null,
     "summary": "极速跳过：累计经营现金流 / 净利润 = 53.4%（低于 70%），且不符合成长性营运资金例外（INSUFFICIENT_AFTER_GROWTH_WC）。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 24.49,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603112.SH",
+        "total_shares": 539968003.0,
+        "valuation_market_cap": 13223816393.47,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

@@ -1,0 +1,446 @@
+{
+  "assumptions": {
+    "base_year": 2025,
+    "conservative_discount_rate": 0.095,
+    "conservative_terminal_multiple": 10.5,
+    "discount_rate": 0.09,
+    "horizon_years": 10,
+    "method": "segmented_build",
+    "net_cash_policy": "EXCLUDE",
+    "rationale": "按路氹（澳门银河+嘉佩乐）与半岛/建材分部正常化经营构建十年自由现金流模型（已扣减稳态及第四期资本开支）；因数据层 net_cash 漏计 219.66 亿港元流动债券及股票并存在汇率错配，model 内设 EXCLUDE，并在 valuation_range 各情景中显式加计 324 亿港元扣除专营及租赁负债后的真实净现金及流动投资。",
+    "segments": [
+      {
+        "base_revenue": 41000000000.0,
+        "fcf_conversion": 0.88,
+        "growth_rate": 0.03,
+        "mode": "revenue_growth",
+        "name": "cotai_integrated_resort",
+        "net_margin": 0.24
+      },
+      {
+        "base_revenue": 8200000000.0,
+        "fcf_conversion": 0.9,
+        "growth_rate": 0.0,
+        "mode": "revenue_growth",
+        "name": "starworld_and_cmd",
+        "net_margin": 0.14
+      }
+    ],
+    "terminal": {
+      "method": "terminal_multiple",
+      "metric": "net_profit",
+      "multiple": 12.0
+    },
+    "total_shares": 4386261422.0
+  },
+  "author_agent": "deeparena-research",
+  "calculation": {
+    "base_dcf": 143745557883.33,
+    "conservative_dcf": 130185324511.7,
+    "currency": "HKD",
+    "formula": "qb-build-v1",
+    "net_cash": 0.0,
+    "owner_earnings": null,
+    "per_share_value": 29.6802,
+    "pv_cash_flows": 70894205163.86,
+    "pv_terminal_value": 72851352719.46,
+    "terminal_value": 172465646072.95,
+    "total_shares": 4386261422.0,
+    "unit": "UNIT",
+    "yearly_schedule": [
+      {
+        "fcf": 9952176000.0,
+        "net_profit": 11283200000.0,
+        "pv_fcf": 9130436697.25,
+        "revenue": 50430000000.0,
+        "segments": {
+          "cotai_integrated_resort": {
+            "fcf": 8918976000.0,
+            "net_profit": 10135200000.0,
+            "revenue": 42230000000.0
+          },
+          "starworld_and_cmd": {
+            "fcf": 1033200000.0,
+            "net_profit": 1148000000.0,
+            "revenue": 8200000000.0
+          }
+        },
+        "year": 2026,
+        "year_index": 1
+      },
+      {
+        "fcf": 10219745280.0,
+        "net_profit": 11587256000.0,
+        "pv_fcf": 8601755138.46,
+        "revenue": 51696900000.0,
+        "segments": {
+          "cotai_integrated_resort": {
+            "fcf": 9186545280.0,
+            "net_profit": 10439256000.0,
+            "revenue": 43496900000.0
+          },
+          "starworld_and_cmd": {
+            "fcf": 1033200000.0,
+            "net_profit": 1148000000.0,
+            "revenue": 8200000000.0
+          }
+        },
+        "year": 2027,
+        "year_index": 2
+      },
+      {
+        "fcf": 10495341638.4,
+        "net_profit": 11900433680.0,
+        "pv_fcf": 8104329430.77,
+        "revenue": 53001807000.0,
+        "segments": {
+          "cotai_integrated_resort": {
+            "fcf": 9462141638.4,
+            "net_profit": 10752433680.0,
+            "revenue": 44801807000.0
+          },
+          "starworld_and_cmd": {
+            "fcf": 1033200000.0,
+            "net_profit": 1148000000.0,
+            "revenue": 8200000000.0
+          }
+        },
+        "year": 2028,
+        "year_index": 3
+      },
+      {
+        "fcf": 10779205887.55,
+        "net_profit": 12223006690.4,
+        "pv_fcf": 7636261206.0,
+        "revenue": 54345861210.0,
+        "segments": {
+          "cotai_integrated_resort": {
+            "fcf": 9746005887.55,
+            "net_profit": 11075006690.4,
+            "revenue": 46145861210.0
+          },
+          "starworld_and_cmd": {
+            "fcf": 1033200000.0,
+            "net_profit": 1148000000.0,
+            "revenue": 8200000000.0
+          }
+        },
+        "year": 2029,
+        "year_index": 4
+      },
+      {
+        "fcf": 11071586064.18,
+        "net_profit": 12555256891.11,
+        "pv_fcf": 7195771279.21,
+        "revenue": 55730237046.3,
+        "segments": {
+          "cotai_integrated_resort": {
+            "fcf": 10038386064.18,
+            "net_profit": 11407256891.11,
+            "revenue": 47530237046.3
+          },
+          "starworld_and_cmd": {
+            "fcf": 1033200000.0,
+            "net_profit": 1148000000.0,
+            "revenue": 8200000000.0
+          }
+        },
+        "year": 2030,
+        "year_index": 5
+      },
+      {
+        "fcf": 11372737646.1,
+        "net_profit": 12897474597.85,
+        "pv_fcf": 6781191875.54,
+        "revenue": 57156144157.69,
+        "segments": {
+          "cotai_integrated_resort": {
+            "fcf": 10339537646.1,
+            "net_profit": 11749474597.85,
+            "revenue": 48956144157.69
+          },
+          "starworld_and_cmd": {
+            "fcf": 1033200000.0,
+            "net_profit": 1148000000.0,
+            "revenue": 8200000000.0
+          }
+        },
+        "year": 2031,
+        "year_index": 6
+      },
+      {
+        "fcf": 11682923775.49,
+        "net_profit": 13249958835.78,
+        "pv_fcf": 6390959385.09,
+        "revenue": 58624828482.42,
+        "segments": {
+          "cotai_integrated_resort": {
+            "fcf": 10649723775.49,
+            "net_profit": 12101958835.78,
+            "revenue": 50424828482.42
+          },
+          "starworld_and_cmd": {
+            "fcf": 1033200000.0,
+            "net_profit": 1148000000.0,
+            "revenue": 8200000000.0
+          }
+        },
+        "year": 2032,
+        "year_index": 7
+      },
+      {
+        "fcf": 12002415488.75,
+        "net_profit": 13613017600.85,
+        "pv_fcf": 6023607608.43,
+        "revenue": 60137573336.89,
+        "segments": {
+          "cotai_integrated_resort": {
+            "fcf": 10969215488.75,
+            "net_profit": 12465017600.85,
+            "revenue": 51937573336.89
+          },
+          "starworld_and_cmd": {
+            "fcf": 1033200000.0,
+            "net_profit": 1148000000.0,
+            "revenue": 8200000000.0
+          }
+        },
+        "year": 2033,
+        "year_index": 8
+      },
+      {
+        "fcf": 12331491953.41,
+        "net_profit": 13986968128.88,
+        "pv_fcf": 5677761458.23,
+        "revenue": 61695700537.0,
+        "segments": {
+          "cotai_integrated_resort": {
+            "fcf": 11298291953.41,
+            "net_profit": 12838968128.88,
+            "revenue": 53495700537.0
+          },
+          "starworld_and_cmd": {
+            "fcf": 1033200000.0,
+            "net_profit": 1148000000.0,
+            "revenue": 8200000000.0
+          }
+        },
+        "year": 2034,
+        "year_index": 9
+      },
+      {
+        "fcf": 12670440712.02,
+        "net_profit": 14372137172.75,
+        "pv_fcf": 5352131084.89,
+        "revenue": 63300571553.11,
+        "segments": {
+          "cotai_integrated_resort": {
+            "fcf": 11637240712.02,
+            "net_profit": 13224137172.75,
+            "revenue": 55100571553.11
+          },
+          "starworld_and_cmd": {
+            "fcf": 1033200000.0,
+            "net_profit": 1148000000.0,
+            "revenue": 8200000000.0
+          }
+        },
+        "year": 2035,
+        "year_index": 10
+      }
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "geg-op-sup",
+      "evidence_ids": [
+        "geg-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "SUPPORT",
+      "statement": "2025 年集团净收益 492.42 亿港元（+13%），剔除幸运赢率 14.82 亿港元后正常化经调整 EBITDA 为 130.20 亿港元（+5%）；旗舰「澳门银河」正常化 EBITDA 达 119 亿港元（+8%），九间酒店全年入住率 98%。",
+      "topic": "OPERATING_QUALITY"
+    },
+    {
+      "claim_id": "geg-op-opp",
+      "evidence_ids": [
+        "geg-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "OPPOSE",
+      "statement": "澳门半岛老物业「星际酒店」2025 年净收益同比下滑 7% 至 50 亿港元、经调整 EBITDA 下降 13% 至 14 亿港元，且集团当年特别博彩税高达 196.51 亿港元（占净博彩收入 49.6%），显示非路氹老物业抗竞争能力偏弱。",
+      "topic": "OPERATING_QUALITY"
+    },
+    {
+      "claim_id": "geg-ps-sup",
+      "evidence_ids": [
+        "geg-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "SUPPORT",
+      "statement": "2025 年经营现金流净额 142.54 亿港元，扣除固定资产与无形资产资本开支 34.82 亿港元后自由现金流达 107.72 亿港元（基本与归母净利润 106.74 亿港元 1:1 匹配）；期末现金及流动投资 363 亿港元（含现金 143.22 亿、上市债券 170.97 亿及永利股权 48.69 亿）远超借款 12.94 亿港元，净现金头寸 350 亿港元。",
+      "topic": "PER_SHARE_VALUE"
+    },
+    {
+      "claim_id": "geg-ps-opp",
+      "evidence_ids": [
+        "geg-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "OPPOSE",
+      "statement": "截至 2025 年末集团已签约未拨备资本承诺由上年的 55.55 亿港元翻倍至 112.38 亿港元（附注 35），同时账面仍存在 19.81 亿港元博彩批给应付款与 6.60 亿港元租赁负债；未来 2–3 年第四期建设峰值将压低短期自由现金流。",
+      "topic": "PER_SHARE_VALUE"
+    },
+    {
+      "claim_id": "geg-ad-sup",
+      "evidence_ids": [
+        "geg-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025-2026",
+      "stance": "SUPPORT",
+      "statement": "2025 年 10 月果断终止卫星场华都娱乐场，同时于 2026 年 2 月正式开业 95 间超豪华套房的「嘉佩乐」并依托银河综艺馆全年举办约 350 场演唱会与国际赛事，主动把业务重心向高端中场及非博彩演艺消费切换。",
+      "topic": "ADAPTATION"
+    },
+    {
+      "claim_id": "geg-ad-opp",
+      "evidence_ids": [
+        "geg-annual-2025"
+      ],
+      "kind": "CURRENT_JUDGEMENT",
+      "period": "FY2025",
+      "stance": "OPPOSE",
+      "statement": "非博彩业务收入 66.31 亿港元仅占净收益 13.5%，集团实质经济引擎仍高度绑定单一澳门博彩专营权与内地出入境签证政策，无法跨地域复制相同牌照护城河。",
+      "topic": "ADAPTATION"
+    },
+    {
+      "claim_id": "geg-cg-sup",
+      "evidence_ids": [
+        "geg-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "SUPPORT",
+      "statement": "全行业疫后复苏期坚持近乎零杠杆运营，2025 年实际派付股息每股 1.20 港元（约 52.5 亿港元），并建议末期息每股 0.80 港元，资本配置兼顾股东现金回报与第四期建设安全垫。",
+      "topic": "CAPITAL_GOVERNANCE"
+    },
+    {
+      "claim_id": "geg-cg-opp",
+      "evidence_ids": [
+        "geg-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "OPPOSE",
+      "statement": "历史购入的 520 万股永利度假村股票累计成本 71.42 亿港元而年末市值 48.69 亿港元（仍浮亏 22.73 亿港元），且账上 363 亿港元流动性尚未实施常态回购注销，部分海外金融投资配置效率一般。",
+      "topic": "CAPITAL_GOVERNANCE"
+    }
+  ],
+  "conclusions": {
+    "DURABILITY": {
+      "status": "SUPPORTED",
+      "text": "澳门六张法定专营牌照之一的稀缺准入壁垒叠加路氹逾 140 万平方米一线综合度假城（九间酒店 98% 入住率、16,000 座银河综艺馆及 2026 年 2 月正式开业的嘉佩乐）形成了极高非对称沉淀规模优势，且无需举债即可内生留存百亿港元级自由现金流。"
+    },
+    "VALUATION": {
+      "status": "SUPPORTED",
+      "text": "剔除 2025 年幸运赢率增厚 14.82 亿港元后，正常化经调整 EBITDA 为 130.20 亿港元、常态化自由现金流约 93–105 亿港元；计入 350 亿港元净现金及流动投资（扣除专营应付及租赁后约 324 亿港元）并考量第四期 112.38 亿港元已签约资本承诺，常态权益估值区间为 1,420–1,750 亿港元。"
+    }
+  },
+  "counter_evidence": {
+    "evidence_ids": [
+      "geg-annual-2025"
+    ],
+    "statement": "最强反证：2025 年集团 145.02 亿港元经调整 EBITDA 中包含 14.82 亿港元偏高赢率贡献，半岛星际酒店 EBITDA 同比下滑 13%，且已签约未拨备资本承诺升至 112.38 亿港元；若中场复苏斜率放缓，第四期重资产投放将显著压低中短期自由现金流。"
+  },
+  "created_on": "2026-12-21",
+  "decision_as_of": "2026-12-21",
+  "evidence": [
+    {
+      "currency": "HKD",
+      "disclosed_on": "2026-04-09",
+      "doc_type": "annual_report",
+      "id": "geg-annual-2025",
+      "locator": "2025 年报 P8 业绩摘要；P29-33 管理层讨论与分析；P74-85 合并财务报表；P151 附注 35 资本承诺",
+      "note": "净收益 492.42 亿港元，经调整 EBITDA 145.02 亿（正常化 130.20 亿），归母净利润 106.74 亿，OCF 142.54 亿，CapEx 34.82 亿，现金及流动投资 363 亿（借款 12.94 亿，净头寸 350 亿），资本承诺 112.38 亿。",
+      "period": "FY2025",
+      "publisher": "Galaxy Entertainment Group Limited",
+      "sha256": "04f294cd79b971a43d7c15266cf7930fdae2dd616a60dfd704fe977599c49edf",
+      "title": "Galaxy Entertainment Group Limited Annual Report 2025",
+      "unit": "UNIT",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901265.pdf",
+      "values": {}
+    }
+  ],
+  "falsification_conditions": [
+    {
+      "condition": "若未来两个报告期中场正常化经调整 EBITDA 低于 105 亿港元或第四期预算再度上调并导致自由现金流跌破 70 亿港元，则撤回扩张期安全垫假设。",
+      "next_check": "银河娱乐 2026 年中报/年报分部正常化 EBITDA 与资本开支附注。"
+    }
+  ],
+  "issuer_id": "00027-hk",
+  "knowledge_scope": {
+    "saw_other_agents": null,
+    "saw_price": null,
+    "saw_prior_research": null,
+    "statement": "依据 2025 年报原文独立建模；已识别数据层 data/financials/00027-hk.json 将 2025 年港币收入与经营现金流按约 0.9032 误折算且仅记录 117.67 亿净现金（漏计 170.97 亿港元上市债券与 48.69 亿港元永利股票），本研究均采用年报原始港元口径。"
+  },
+  "moat_assessment": {
+    "buffett_cash_test": "2025 年经营现金流 142.54 亿港元减去全部资本开支 34.82 亿港元后留下 107.72 亿港元自由现金流，在派发 52.50 亿港元股息后仍账握 363 亿港元现金及流动投资（仅 12.94 亿港元借款），无需补贴或债务扩张即可留下高额现金。",
+    "competing_explanation": "竞争解释认为澳门贵宾厅结构性萎缩、非博彩强制投资与高额特别博彩税（2025 年达 196.51 亿港元）以及 2032 年牌照续期风险使赌场长期回报中枢下移；检验结果：半岛老旧物业星际酒店 2025 年净收入降 7%、EBITDA 降 13% 确实印证缺乏持续资本翻新的单体物业会失血，但路氹主体「澳门银河」正常化 EBITDA 逆势增长 8% 至 119 亿港元、九家酒店维持 98% 入住率，证明路氹旗舰枢纽已完成向高频中场与演艺生态的成功切换。",
+    "credibility": "CREDIBLE",
+    "mechanism_framework": "法定特许寡头牌照（2023–2032）+ 路氹重资产规模经济与生态闭环（酒店+演艺+零售+中场赌台复用）+ 近乎无杠杆的净现金资产负债表防御韧性。",
+    "moat_trend": "STABLE",
+    "summary": "路氹旗舰寡头牌照与重资产现金牛护城河可信，但须持续盯防 2032 续牌政策与第四期百亿级资本开支回报率。",
+    "why_customers_pay": "合法持牌综合度假体验在境内属于受严格总量与牌照管制的稀缺目的地消费；路氹核心地块集高端套房、顶级演艺（2025 年约 350 场演唱会及赛事）与中场/高端中场博彩于一体，高密度非博彩引流持续转化高毛利中场客流。"
+  },
+  "parent_research_id": null,
+  "period_end": "2025-12-31",
+  "question": "银河娱乐（00027.HK）在澳门十年博彩专营批给与路氹重资产综合体下的护城河有多可信？剔除 2025 年赢率偏高 14.82 亿港元并计入第四期 112.38 亿港元资本承诺与 350 亿港元净现金及流动投资后，正常化价值区间是多少？",
+  "research_id": "geg-fy2025-moat-01",
+  "research_lens": "BOTH",
+  "task_id": "task-0006",
+  "valuation_range": {
+    "error_tolerance_note": "约 324–350 亿港元净现金及流动投资为下档提供约两成以上的硬资产垫底；只要常态化自由现金流维持在 90 亿港元以上，1,420 亿港元以下具备面对短期赢率波动和阶段性扩建支出的容错空间。",
+    "key_drivers": [
+      {
+        "link_to_moat": "直接由路氹 98% 入住率酒店群、嘉佩乐及银河综艺馆演艺生态拉动",
+        "name": "澳门中场及高端中场人均消费与客流转化效率",
+        "sensitivity": "极高"
+      },
+      {
+        "link_to_moat": "决定未来 2–3 年留存现金流是高效复利还是消耗在低回报扩建",
+        "name": "第四期开发总资本开支与新项目增量 ROIC",
+        "sensitivity": "高"
+      },
+      {
+        "link_to_moat": "法定垄断牌照是全部经济租金的制度前提",
+        "name": "澳门特别博彩税率及 2032 年专营批给续期条件",
+        "sensitivity": "极高"
+      }
+    ],
+    "normal_case": {
+      "conditions": "路氹中场稳步增长、嘉佩乐爬坡，正常化年自由现金流 95–105 亿港元（11.5–13.5 倍 EV/FCF + 324 亿港元净现金及流动投资），第四期 112.38 亿港元承诺支出由现金流平滑覆盖。",
+      "equity_value_high": 175000000000.0,
+      "equity_value_low": 142000000000.0,
+      "owner_earnings": 9800000000.0
+    },
+    "reliability": "RELIABLE",
+    "strong_case": {
+      "conditions": "第四期投产后路氹市场份额继续抬升且资本开支回落，自由现金流迈向 115–130 亿港元并提高派息比例。",
+      "equity_value_high": 220000000000.0,
+      "equity_value_low": 185000000000.0,
+      "owner_earnings": 12000000000.0
+    },
+    "summary": "以正常化中场自由现金流 95–105 亿港元叠加 324 亿港元调整后净现金及流动投资测算，常态估值区间 1,420–1,750 亿港元。",
+    "weak_case": {
+      "conditions": "宏观消费疲软导致中场停滞、第四期建设超支拖累自由现金流降至 70–78 亿港元（给 9–10.5 倍 EV/FCF + 320 亿港元扣除专营应付款后的净现金）。",
+      "equity_value_high": 114000000000.0,
+      "equity_value_low": 96000000000.0,
+      "owner_earnings": 7400000000.0
+    }
+  }
+}

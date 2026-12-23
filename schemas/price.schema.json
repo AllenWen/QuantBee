@@ -45,6 +45,10 @@
     "share_unit": {
       "const": "SHARE"
     },
+    "trading_status": {
+      "enum": ["TRADING", "SUSPENDED", "UNKNOWN"],
+      "description": "停牌或交易状态不明确时不得以旧价入榜。"
+    },
     "shares_note": {
       "type": "string",
       "pattern": "\\S"

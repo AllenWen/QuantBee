@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002216-sz",
+            "name": "三全食品",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002216.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002216-sz",
+            "name": "三全食品",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002216.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002216.SZ",
+        "total_shares": 879184048,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 645877762.04,
       "ebit": 957737782.19,
       "equity": 4341071206.64,
+      "gross_margin": 0.258352,
       "invested_capital": 3526371616.7100005,
       "net_cash": 814699589.93,
       "net_income": 749359365.22,
@@ -60,6 +111,7 @@
       "deduct_net_income": 414669504.94,
       "ebit": 686438078.05,
       "equity": 4413264286.95,
+      "gross_margin": 0.242215,
       "invested_capital": 3840732266.8799996,
       "net_cash": 572532020.07,
       "net_income": 542253110.31,
@@ -80,6 +132,7 @@
       "deduct_net_income": 373967695.78,
       "ebit": 688304047.4000001,
       "equity": 4667373965.17,
+      "gross_margin": 0.240506,
       "invested_capital": 2691314472.99,
       "net_cash": 1976059492.18,
       "net_income": 544828170.33,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002216-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/002216-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (002216-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0005",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（食品加工，2025年营收65.41亿元、扣非3.74亿元、ROE 12.1%、OCF 4.86亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "三全食品",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.143033,
       "average_roe": 0.143033,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.070913,
       "cumulative_deduct_net_income": 1434514962.76,
       "cumulative_fcf": 1345458071.32,
       "cumulative_net_income": 1836440645.86,
       "cumulative_ocf": 1994877338.0,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.057174,
+      "latest_returns": 0.1206,
       "ocf_to_net_income": 1.086274,
       "return_metric": "ROE",
       "window_years": 3
@@ -178,6 +266,39 @@
       "previous": -0.011502
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 12.83,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002216.SZ",
+        "total_shares": 879184048.0,
+        "valuation_market_cap": 11279931335.84,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -195,6 +316,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 5074503312.07,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 5.7718,
         "margin_of_safety": -1.222864,
         "method": "ocf_minus_capex",
@@ -203,6 +325,9 @@
         "normalized_owner_earnings": 278859943.79,
         "owner_earnings": 278859943.79,
         "period": "FY2025",
+        "profit_anchor": 373967695.78,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 278859943.79,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 289471602.48,
@@ -212,7 +337,9 @@
         "valuation_market_cap": 11279931335.84,
         "wc_delta": -10611658.69,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.891382,
           "reason": null,
           "wc_delta_to_ocf": 0.02185

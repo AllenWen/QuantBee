@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000100-sz",
+            "name": "TCL科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000100.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000100-sz",
+            "name": "TCL科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000100.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000100.SZ",
+        "total_shares": 21946416151,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1021080065.0,
       "ebit": 9024552000.0,
       "equity": 145265973000.0,
+      "gross_margin": 0.142437,
       "invested_capital": 123341702000.0,
       "net_cash": 21924271000.0,
       "net_income": 2214934000.0,
@@ -60,6 +111,7 @@
       "deduct_net_income": 298355801.0,
       "ebit": 225465000.0,
       "equity": 132703744000.0,
+      "gross_margin": 0.116635,
       "invested_capital": 109695971000.0,
       "net_cash": 23007773000.0,
       "net_income": 1564112000.0,
@@ -80,6 +132,7 @@
       "deduct_net_income": 2896877070.0,
       "ebit": 5204351000.0,
       "equity": 133342978311.0,
+      "gross_margin": 0.132204,
       "invested_capital": 102882917818.0,
       "net_cash": 30460060493.0,
       "net_income": 4516782000.0,
@@ -94,29 +147,65 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000100-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/000100-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "TCL科技 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "半导体显示面板重资产强周期制造，三年累计 CapEx 695 亿吞噬七成以上经营现金流，净利率极薄（ROE 3%–8%）。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "TCL科技",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.050667,
       "average_roe": 0.050667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.008052,
       "cumulative_deduct_net_income": 4216312936.0,
       "cumulative_fcf": 29317999000.0,
       "cumulative_net_income": 8295828000.0,
       "cumulative_ocf": 98863025000.0,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.015726,
+      "latest_returns": 0.0798,
       "ocf_to_net_income": 11.917198,
       "return_metric": "ROE",
       "window_years": 3
@@ -129,6 +218,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 0.8%（要求 ≥ 5.0%）或最新年度 1.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.008052
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 5.1%，低于 8%。",
@@ -138,7 +234,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 5.1%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 0.8%（要求 ≥ 5.0%）或最新年度 1.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 5.1%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -158,14 +254,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年平均 ROE = 5.1%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 0.8%（要求 ≥ 5.0%）或最新年度 1.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 5.1%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 4.7,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000100.SZ",
+        "total_shares": 21946416151.0,
+        "valuation_market_cap": 103148155909.7,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -190,8 +319,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年平均 ROE = 5.1%，低于 8%。",
-        "reason": "LOW_AVERAGE_RETURNS",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 0.8%（要求 ≥ 5.0%）或最新年度 1.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 5.1%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 21946382978.723404,

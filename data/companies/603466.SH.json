@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603466-sh",
   "issuer_name": "风语筑",
@@ -21,17 +21,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.018133,
       "average_roe": 0.018133,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.014668,
       "cumulative_deduct_net_income": 79037770.51,
       "cumulative_fcf": null,
       "cumulative_net_income": 128537723.18,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.011532,
+      "latest_returns": -0.0083,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -44,6 +47,20 @@
     ],
     "reasons": [
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -19,160,931.61 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -19160931.61
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 -1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.011532
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 1.8%，低于 8%。",
@@ -53,7 +70,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 1.8%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -19,160,931.61 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 -1.2%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.8%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -63,6 +80,6 @@
   "ticker": "603466.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_AVERAGE_RETURNS",
+  "valuation_reason": "LATEST_DEDUCT_LOSS",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002128-sz",
+            "name": "电投能源",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002128.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002128-sz",
+            "name": "电投能源",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002128.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002128.SZ",
+        "total_shares": 3126477068,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 4337874048.59,
       "ebit": 5997611512.99,
       "equity": 34304226734.4,
+      "gross_margin": 0.318056,
       "invested_capital": 32610866576.32,
       "net_cash": 1693360158.08,
       "net_income": 4559652079.29,
@@ -60,6 +111,7 @@
       "deduct_net_income": 5097731973.72,
       "ebit": 7151345079.299999,
       "equity": 38572055827.51,
+      "gross_margin": 0.340531,
       "invested_capital": 35592042621.43,
       "net_cash": 2980013206.08,
       "net_income": 5341613309.3,
@@ -80,6 +132,7 @@
       "deduct_net_income": 5228554069.22,
       "ebit": 8184175340.54,
       "equity": 52968682687.44,
+      "gross_margin": 0.368341,
       "invested_capital": 50299341629.380005,
       "net_cash": 2669341058.06,
       "net_income": 5419089199.76,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002128-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-23",
+        "locator": "data/financials/002128-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (002128-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（煤炭开采，2025年营收301.15亿元、扣非52.29亿元、ROE 14.9%、OCF 92.07亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "电投能源",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.158467,
       "average_roe": 0.158467,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.168904,
       "cumulative_deduct_net_income": 14664160091.53,
       "cumulative_fcf": 4297600971.24,
       "cumulative_net_income": 15320354588.35,
       "cumulative_ocf": 24029245375.34,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.17362,
+      "latest_returns": 0.1494,
       "ocf_to_net_income": 1.568452,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +267,39 @@
       "previous": 0.017609
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 26.09,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002128.SZ",
+        "total_shares": 3126477068.0,
+        "valuation_market_cap": 81569786704.12,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +317,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 17684124273.17,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 5.6562,
         "margin_of_safety": -3.6126,
         "method": "ocf_minus_capex",
@@ -204,6 +326,9 @@
         "normalized_owner_earnings": 1351330489.36,
         "owner_earnings": 1351330489.36,
         "period": "FY2025",
+        "profit_anchor": 5228554069.22,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 1351330489.36,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1458447110.79,
@@ -213,7 +338,9 @@
         "valuation_market_cap": 81569786704.12,
         "wc_delta": -107116621.43,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.699083,
           "reason": null,
           "wc_delta_to_ocf": 0.011634

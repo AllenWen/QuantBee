@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,80 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "一边替矿主建工程、做采运，一边把蒙古焦煤运到口岸、通关入仓后卖给下游。按吨收的服务费与自己持货赚的煤价差要分开。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，与蒙古合作方共同投资设立内蒙古元北国际贸易，蒙古重载公路通过预验收；披露的焦煤进口 1,737 万吨为累计数。",
+      "issuer_id": "000065-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "公路通车可能缩短排队，也可能只是煤价反弹掩盖运输和资金成本；累计进口量不是年度销量。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000065-sz-20261223",
+      "reason": "先略过：等公路正式验收后的过境量、吨公里运费和持货天数能分项核实，再判断通道价值。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-03-31",
+        "id": "000065-sz-notes",
+        "issuer_id": "000065-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.11–12 国际工程及蒙古项目；p.15 焦煤进口和重载公路",
+        "period_end": "2025-12-31",
+        "publisher": "北方国际合作股份有限公司",
+        "sha256": "ea9e1036ae313ed4b108ef112e4fdaff3c7bfcce70b614ca29bab0f237f3e3b1",
+        "title": "北方国际合作股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225061092.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000065-sz",
+            "name": "北方国际",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000065.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000065-sz",
+            "name": "北方国际",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000065.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000065.SZ",
+        "total_shares": 1161442159,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +115,7 @@
       "deduct_net_income": 906319491.9,
       "ebit": 1114029155.31,
       "equity": 9294842331.64,
+      "gross_margin": 0.103197,
       "invested_capital": 5202798272.82,
       "net_cash": 4092044058.82,
       "net_income": 918064819.63,
@@ -60,6 +136,7 @@
       "deduct_net_income": 1055196982.06,
       "ebit": 1161503121.02,
       "equity": 10218024298.01,
+      "gross_margin": 0.128211,
       "invested_capital": 5617777910.360001,
       "net_cash": 4600246387.65,
       "net_income": 1049512515.37,
@@ -80,6 +157,7 @@
       "deduct_net_income": 731555654.19,
       "ebit": 1012605743.38,
       "equity": 11765165755.12,
+      "gross_margin": 0.142801,
       "invested_capital": 6553753463.840001,
       "net_cash": 5211412291.28,
       "net_income": 723310917.63,
@@ -94,43 +172,87 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000065-sz",
   "kill_switch": "",
-  "marginal_trend": "STABLE",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/000065-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "北方国际 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "海外工程总承包（EPC）及矿电运营，项目回款与地缘政治暴露较高，FY2025 营收由 191 亿降至 135 亿、ROE 降至 7.3%。",
+    "why_overlooked": null
+  },
+  "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "北方国际",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.101133,
       "average_roe": 0.101133,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.04976,
       "cumulative_deduct_net_income": 2693072128.15,
       "cumulative_fcf": 1534197256.06,
       "cumulative_net_income": 2690888252.63,
       "cumulative_ocf": 2404219626.31,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.053974,
+      "latest_returns": 0.0731,
       "ocf_to_net_income": 0.893467,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 5.0%（要求 ≥ 5.0%）或最新年度 5.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.04976
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 5.0%（要求 ≥ 5.0%）或最新年度 5.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -146,40 +268,51 @@
     }
   ],
   "trend_signals": {
-    "current_period": "FY2025",
-    "flags": {
-      "fcf_turned_negative": false,
-      "gap_improving": true,
-      "gap_worsening": false,
-      "roic_strong": false,
-      "roic_weak": true,
-      "wc_deteriorating": false,
-      "wc_improving": true
-    },
-    "incremental_roic": -0.12386,
-    "marginal_trend": "STABLE",
-    "method": "qb-trend-v1",
-    "negative_flags": [
-      "roic_weak"
+    "current_period": null,
+    "flags": {},
+    "incremental_roic": null,
+    "marginal_trend": "NOT_EVALUATED",
+    "method": "qb-quality-gate-v3",
+    "negative_flags": [],
+    "ocf_capex_gap": null,
+    "positive_flags": [],
+    "previous_period": null,
+    "score": null,
+    "summary": "极速跳过：近三年累计扣非净利率 5.0%（要求 ≥ 5.0%）或最新年度 5.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+    "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 8.92,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000065.SZ",
+        "total_shares": 1161442159.0,
+        "valuation_market_cap": 10360064058.28,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
     ],
-    "ocf_capex_gap": {
-      "current": 550197414.67,
-      "delta": 81095841.9,
-      "delta_pct_of_revenue": 0.005983,
-      "previous": 469101572.77
-    },
-    "positive_flags": [
-      "gap_improving",
-      "wc_improving"
-    ],
-    "previous_period": "FY2024",
-    "score": 1,
-    "summary": "OCF−CapEx 剪刀差 5.5 亿（去年 4.7 亿，变化 +0.60pp 收入），营运资本占收入 -2.4%（-7.06pp），增量 ROIC -12.4%（折现率 9.0%），判定 STABLE。",
-    "working_capital_to_revenue": {
-      "current": -0.024392,
-      "delta": -0.070603,
-      "previous": 0.046211
-    }
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -187,41 +320,28 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 10348000000.0,
-      "price": 8.91,
-      "price_date": "2026-12-21",
+      "market_cap": 10360064058.28,
+      "price": 8.92,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
         "base_dcf": null,
-        "base_growth_rate": 0.03,
+        "base_growth_rate": null,
         "basis": "SCREEN",
         "conservative_dcf": null,
-        "discount_rate": 0.09,
-        "intrinsic_value_per_share": null,
+        "discount_rate": null,
         "margin_of_safety": null,
-        "method": "ocf_minus_capex",
-        "net_cash": 5211412291.28,
-        "normalization_basis": "wc_inflow_deducted",
-        "normalized_owner_earnings": -662108914.53,
-        "owner_earnings": -662108914.53,
-        "period": "FY2025",
-        "quality_gate_status": "PASS",
-        "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
-        "raw_owner_earnings": 550197414.67,
-        "reason": "non_positive_owner_earnings",
-        "status": "INSUFFICIENT_DATA",
-        "total_shares": 1161442159.0,
-        "valuation_market_cap": null,
-        "wc_delta": -1212306329.2,
-        "wc_distortion": {
-          "distorted": false,
-          "ocf_to_net_income": 1.450017,
-          "reason": null,
-          "wc_delta_to_ocf": 1.155884
-        }
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 5.0%（要求 ≥ 5.0%）或最新年度 5.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "reason": "THIN_CORE_MARGIN",
+        "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1161391694.725028,
+      "shares_outstanding": 1161442159.0,
       "ticker": "000065.SZ"
     }
   ]

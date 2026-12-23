@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603605-sh",
+            "name": "珀莱雅",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603605.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603605-sh",
+            "name": "珀莱雅",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603605.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603605.SH",
+        "total_shares": 395976182,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1174144260.32,
       "ebit": 1495319805.59,
       "equity": 4400311231.01,
+      "gross_margin": 0.699318,
       "invested_capital": 389225672.94000006,
       "net_cash": 4011085558.07,
       "net_income": 1193868141.81,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1521668826.62,
       "ebit": 1889213447.54,
       "equity": 5486247850.96,
+      "gross_margin": 0.713887,
       "invested_capital": 1404121434.12,
       "net_cash": 4082126416.84,
       "net_income": 1551995692.29,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1472509703.02,
       "ebit": 1870548980.73,
       "equity": 6266522129.38,
+      "gross_margin": 0.732648,
       "invested_capital": 1205540571.1099997,
       "net_cash": 5060981558.27,
       "net_income": 1497751418.11,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603605-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "抖音/天猫等线上流量获客成本持续攀升侵蚀净利率，及核心管理层变动或大单品老化。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-22",
+        "locator": "2025分红总额占净利52.58%及经营概要 (2026-04-22披露), CNINFO PDF",
+        "title": "珀莱雅 2025年年度报告摘要",
+        "url": "http://static.cninfo.com.cn/finalpage/2026-04-22/1225138343.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/603605-sh.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (603605-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "通过大单品配方迭代与精准内容电商运营实现高毛利复购，并把主品牌研发与渠道能力成功复制到彩妆(彩棠)与洗护新品牌。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "国货大众功效护肤龙头，2025年营收106.0亿元、扣非净利14.73亿元、OCF 21.93亿元、FCF 20.24亿元、ROE 25.8%，全年分红占比52.58%。",
+    "why_overlooked": "美妆赛道易被认为营销流量驱动且难以长青，但公司大单品(早C晚A)+彩棠多品牌矩阵已跑通百亿级体量与20亿级自由现金流。"
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "珀莱雅",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.294233,
       "average_roe": 0.294233,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.137657,
       "cumulative_deduct_net_income": 4168322789.96,
       "cumulative_fcf": 4120223482.75,
       "cumulative_net_income": 4243615252.21,
       "cumulative_ocf": 4768941127.9,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.13895,
+      "latest_returns": 0.258,
       "ocf_to_net_income": 1.123792,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +273,39 @@
       "previous": 0.046665
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 49.1,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603605.SH",
+        "total_shares": 395976182.0,
+        "valuation_market_cap": 19442430536.2,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +323,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 20919339296.83,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 52.8298,
         "margin_of_safety": 0.0706,
         "method": "ocf_minus_capex",
@@ -204,6 +332,9 @@
         "normalized_owner_earnings": 1427252196.47,
         "owner_earnings": 1427252196.47,
         "period": "FY2025",
+        "profit_anchor": 1472509703.02,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 1427252196.47,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 2023824559.64,
@@ -213,7 +344,9 @@
         "valuation_market_cap": 19442430536.2,
         "wc_delta": -596572363.17,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.464293,
           "reason": null,
           "wc_delta_to_ocf": 0.272017

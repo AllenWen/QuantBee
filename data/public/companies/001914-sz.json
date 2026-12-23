@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,53 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "001914-sz",
+            "name": "招商积余",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "001914.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "001914-sz",
+            "name": "招商积余",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "001914.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "001914.SZ",
+        "total_shares": 1053719858,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +88,7 @@
       "deduct_net_income": 659540078.25,
       "ebit": 991309239.88,
       "equity": 9910374232.82,
+      "gross_margin": 0.11557,
       "invested_capital": 5562731912.36,
       "net_cash": 4347642320.46,
       "net_income": 735729811.25,
@@ -60,6 +109,7 @@
       "deduct_net_income": 798836393.11,
       "ebit": 1168507675.93,
       "equity": 10600421308.69,
+      "gross_margin": 0.119552,
       "invested_capital": 5930196586.17,
       "net_cash": 4670224722.52,
       "net_income": 840498226.18,
@@ -80,6 +130,7 @@
       "deduct_net_income": 604008510.65,
       "ebit": 961603006.36,
       "equity": 10857950344.71,
+      "gross_margin": 0.110896,
       "invested_capital": 5235365619.909999,
       "net_cash": 5622584724.8,
       "net_income": 654579171.43,
@@ -94,29 +145,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "001914-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/issuers/001914-sz.json & data/financials/001914-sz.json (is_financial_or_reit=true)",
+        "title": "QuantBee 标准化财务与主体档案 (001914-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属金融或REITs主体（房地产服务，2025年营收192.73亿元），资产负债表与杠杆结构适用监管资本框架，按统一标准略过非实体商业估值池。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "招商积余",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0743,
       "average_roe": 0.0743,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.039606,
       "cumulative_deduct_net_income": 2062384982.01,
       "cumulative_fcf": 5218268520.98,
       "cumulative_net_income": 2230807208.86,
       "cumulative_ocf": 5291780738.31,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.031339,
+      "latest_returns": 0.0619,
       "ocf_to_net_income": 2.372137,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +220,13 @@
         "detail": "特殊行业：房地产服务，不使用通用 DCF。"
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.0%（要求 ≥ 5.0%）或最新年度 3.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.031339
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 7.4%，低于 8%。",
@@ -143,7 +236,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；近三年平均 ROE = 7.4%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；近三年累计扣非净利率 4.0%（要求 ≥ 5.0%）或最新年度 3.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 7.4%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -163,14 +256,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；近三年平均 ROE = 7.4%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；近三年累计扣非净利率 4.0%（要求 ≥ 5.0%）或最新年度 3.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 7.4%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 8.62,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "001914.SZ",
+        "total_shares": 1053719858.0,
+        "valuation_market_cap": 9083065175.96,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -195,7 +321,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；近三年平均 ROE = 7.4%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；近三年累计扣非净利率 4.0%（要求 ≥ 5.0%）或最新年度 3.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 7.4%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },

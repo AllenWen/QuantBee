@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,80 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "香港用户通过电网用电、按账单交钱。电费与协议允许的成本、回报和税之间的差额进入电费稳定基金调节；电网投资获认可与否比单纯多售一度电重要。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年香港业务盈利改善受协议下平均固定资产净值增加及利息下降带动；阳江核电更多电量参与市场销售，平均电价反而受压。",
+      "issuer_id": "00002-hk",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "获准回报不是当年可派现金，电费稳定基金不是股东能随时取走的存款。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-00002-hk-20261223",
+      "reason": "深挖：把香港核准资产、在建转固与新增融资逐年对上，再单列澳洲电站停机与内地市场化电价风险。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "HKD",
+        "disclosed_on": "2026-02-26",
+        "id": "00002-hk-notes",
+        "issuer_id": "00002-hk",
+        "kind": "STATUTORY",
+        "locator": "PDF p.8 Analysis of financial results（香港、阳江）；p.28 SoC 与 Tariff Stabilisation Fund",
+        "period_end": "2025-12-31",
+        "publisher": "CLP Holdings Limited",
+        "sha256": "ebd6b955b0dac8df00b9ef19cbb9f52e0832f09f693e480d837a28a13a343393",
+        "title": "CLP Holdings Limited 2025 年全年业绩公告",
+        "unit": "MILLION",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0226/2026022600152.pdf"
+      },
+      "status": "DEEP_DIVE"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00002-hk",
+            "name": "中电控股",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "待深挖",
+            "ticker": "00002.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00002-hk",
+            "name": "中电控股",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "待深挖",
+            "ticker": "00002.HK"
+          }
+        },
+        "listing_shares": 2526450570.0,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "待深挖",
+        "routes": [],
+        "ticker": "00002.HK",
+        "total_shares": 2526450570,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +116,7 @@
       "deduct_net_income": null,
       "ebit": 9076177600.0,
       "equity": 92416598400.0,
+      "gross_margin": 0.317131,
       "invested_capital": null,
       "net_cash": -40843208000.0,
       "net_income": 6942241600.0,
@@ -61,6 +137,7 @@
       "deduct_net_income": null,
       "ebit": 868258440.0,
       "equity": 94238198460.0,
+      "gross_margin": 0.18732,
       "invested_capital": null,
       "net_cash": -49068214370.0,
       "net_income": 825381480.0,
@@ -81,6 +158,7 @@
       "deduct_net_income": null,
       "ebit": 8442345520.0,
       "equity": 92734398820.0,
+      "gross_margin": 0.327261,
       "invested_capital": null,
       "net_cash": -47405274420.0,
       "net_income": 6030894100.0,
@@ -101,6 +179,7 @@
       "deduct_net_income": null,
       "ebit": 13800774120.0,
       "equity": 96359092200.0,
+      "gross_margin": 0.322424,
       "invested_capital": null,
       "net_cash": -55705936200.0,
       "net_income": 10873561680.0,
@@ -121,6 +200,7 @@
       "deduct_net_income": null,
       "ebit": 12890755840.0,
       "equity": 97195504200.0,
+      "gross_margin": 0.335352,
       "invested_capital": null,
       "net_cash": -52297341220.0,
       "net_income": 9454906960.0,
@@ -135,11 +215,44 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "00002-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-02-26",
+        "locator": "2025 Annual Results Highlights & Segment Operating Earnings",
+        "note": "HKEXnews 法定业绩公告原文",
+        "title": "中电控股 2025 Annual Results Announcement",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0226/2026022600152.pdf"
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "INSUFFICIENT_DATA",
+    "summary": "香港九龙及新界受管制垂直一体化电力公用事业（SOC 准许回报，2025 香港能源营运盈利 95.44 亿港元 +7.3%，总股息 3.20 港元），但澳洲 EnergyAustralia 零售承压、阳江核电贡献下降，且港股批量表缺失资本开支明细，暂列资料待补核。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "中电控股",
   "name_en": "CLP Holdings Limited",
   "one_sentence_thesis": "",
@@ -148,17 +261,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.04372,
       "average_roe": null,
       "average_roic": 0.04372,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.108595,
       "cumulative_deduct_net_income": 26359362740.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 26359362740.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.11893,
+      "latest_returns": 0.046779,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -200,7 +316,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -209,15 +325,48 @@
     "summary": "极速跳过：近三年平均 ROIC = 4.4%，低于 8%。",
     "working_capital_to_revenue": null
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 76.55,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "00002.HK",
+        "total_shares": 2526450570.0,
+        "valuation_market_cap": 193399791133.5,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "HKD",
       "exchange": "HKEX",
       "fx": null,
       "market": "HK_CONNECT",
-      "market_cap": 189736437807.0,
-      "price": 75.1,
-      "price_date": "2026-12-21",
+      "market_cap": 193399791133.5,
+      "price": 76.55,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {

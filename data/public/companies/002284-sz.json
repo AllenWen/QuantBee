@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002284-sz",
+            "name": "亚太股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002284.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002284-sz",
+            "name": "亚太股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002284.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002284.SZ",
+        "total_shares": 739100348,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 68545949.68,
       "ebit": 150706443.17000002,
       "equity": 2801224919.67,
+      "gross_margin": 0.166645,
       "invested_capital": 644730080.0999999,
       "net_cash": 2156494839.57,
       "net_income": 96953503.47,
@@ -60,6 +111,7 @@
       "deduct_net_income": 193553045.76,
       "ebit": 226992059.8,
       "equity": 2925146891.3,
+      "gross_margin": 0.184146,
       "invested_capital": 1302339969.5900002,
       "net_cash": 1622806921.71,
       "net_income": 212931884.64,
@@ -80,6 +132,7 @@
       "deduct_net_income": 443270274.57,
       "ebit": 514553905.81,
       "equity": 3381307034.75,
+      "gross_margin": 0.208274,
       "invested_capital": 1463715290.8,
       "net_cash": 1917591743.95,
       "net_income": 490129786.59,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002284-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/002284-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (002284-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0005",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（汽车零部件，2025年营收56.07亿元、扣非4.43亿元、ROE 15.7%、OCF 13.49亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "亚太股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.089033,
       "average_roe": 0.089033,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.05133,
       "cumulative_deduct_net_income": 705369270.01,
       "cumulative_fcf": 2124897054.25,
       "cumulative_net_income": 800015174.7,
       "cumulative_ocf": 2845605934.46,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.079055,
+      "latest_returns": 0.1566,
       "ocf_to_net_income": 3.55694,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +268,39 @@
       "previous": 0.053404
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 9.19,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002284.SZ",
+        "total_shares": 739100348.0,
+        "valuation_market_cap": 6792332198.12,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -192,31 +313,37 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 17662865523.62,
+        "base_dcf": null,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 12108707458.95,
+        "conservative_dcf": null,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 16.383,
-        "margin_of_safety": 0.439054,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": null,
+        "margin_of_safety": null,
         "method": "ocf_minus_capex",
         "net_cash": 1917591743.95,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 917200414.35,
-        "owner_earnings": 917200414.35,
+        "owner_earnings": 1009419424.99,
         "period": "FY2025",
+        "profit_anchor": 443270274.57,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 554087843.21,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1009419424.99,
-        "reason": null,
-        "status": "OK",
+        "reason": "CASHFLOW_PROFIT_DIVERGENCE",
+        "status": "INSUFFICIENT_DATA",
         "total_shares": 739100348.0,
-        "valuation_market_cap": 6792332198.12,
+        "valuation_market_cap": null,
         "wc_delta": -92219010.64,
         "wc_distortion": {
-          "distorted": false,
+          "cashflow_profit_diverged": true,
+          "distorted": true,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 2.751717,
-          "reason": null,
+          "reason": "CASHFLOW_PROFIT_DIVERGENCE",
           "wc_delta_to_ocf": 0.068376
         }
       },

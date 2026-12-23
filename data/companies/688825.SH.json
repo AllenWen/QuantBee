@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688825-sh",
   "issuer_name": "长鑫科技",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.1733,
       "average_roe": -0.1733,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.203084,
       "cumulative_deduct_net_income": -19306149990.75,
       "cumulative_fcf": -128481573205.17,
       "cumulative_net_income": -21609805063.23,
       "cumulative_ocf": 36145651063.49,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": 0.086019,
+      "latest_returns": 0.0383,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,6 +51,13 @@
         "value": -19306149990.75
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -20.3%（要求 ≥ 5.0%）或最新年度 8.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.203084
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -128,481,573,205.17 元 ≤ 0。",
@@ -64,7 +74,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -19,306,149,990.75 元为负。；近三年累计自由现金流 -128,481,573,205.17 元 ≤ 0。；近三年平均 ROE = -17.3%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -19,306,149,990.75 元为负。；近三年累计扣非净利率 -20.3%（要求 ≥ 5.0%）或最新年度 8.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -128,481,573,205.17 元 ≤ 0。；近三年平均 ROE = -17.3%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

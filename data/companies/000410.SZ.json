@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000410-sz",
   "issuer_name": "沈阳机床",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0195,
       "average_roe": 0.0195,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": -0.065395,
       "cumulative_deduct_net_income": -584757110.18,
       "cumulative_fcf": 650115090.63,
       "cumulative_net_income": 105708004.48,
       "cumulative_ocf": 833127451.37,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.030578,
+      "latest_returns": -0.0033,
       "ocf_to_net_income": 7.881404,
       "return_metric": "ROE",
       "window_years": 3
@@ -49,6 +52,13 @@
         "value": -584757110.18
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -6.5%（要求 ≥ 5.0%）或最新年度 -3.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.065395
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 1.9%，低于 8%。",
@@ -58,7 +68,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -584,757,110.18 元为负。；近三年平均 ROE = 1.9%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -584,757,110.18 元为负。；近三年累计扣非净利率 -6.5%（要求 ≥ 5.0%）或最新年度 -3.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.9%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

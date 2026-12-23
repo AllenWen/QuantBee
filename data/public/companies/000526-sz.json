@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000526-sz",
+            "name": "学大教育",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000526.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000526-sz",
+            "name": "学大教育",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000526.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000526.SZ",
+        "total_shares": 121576009,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 141362317.93,
       "ebit": 279861087.58000004,
       "equity": 589782553.49,
+      "gross_margin": 0.365022,
       "invested_capital": -216831159.48000002,
       "net_cash": 806613712.97,
       "net_income": 153783023.19,
@@ -60,6 +111,7 @@
       "deduct_net_income": 164332527.76,
       "ebit": 292349945.51,
       "equity": 802350956.76,
+      "gross_margin": 0.345561,
       "invested_capital": -194929338.86,
       "net_cash": 997280295.62,
       "net_income": 179685304.08,
@@ -80,6 +132,7 @@
       "deduct_net_income": 174318630.38,
       "ebit": 330940001.02,
       "equity": 923351799.88,
+      "gross_margin": 0.334583,
       "invested_capital": -21496955.879999995,
       "net_cash": 944848755.76,
       "net_income": 195098225.52,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000526-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-28",
+        "locator": "主要会计数据及回购股份说明 (2026-04-28 披露), CNINFO PDF",
+        "title": "学大教育 2025年年度报告摘要 (公告编号 2026-007)",
+        "url": "http://static.cninfo.com.cn/finalpage/2026-04-28/1225215073.PDF"
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0002",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "K12/职业教育服务2025年营收32.27亿、净利1.95亿，表观高ROE/负投入资本主要由预收学费负债与租赁负债结构形成，且教培行业长期受政策红线与网点扩张上限约束。",
+    "why_overlooked": null
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "学大教育",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.262233,
       "average_roe": 0.262233,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.058357,
       "cumulative_deduct_net_income": 480013476.07,
       "cumulative_fcf": 1610581191.87,
       "cumulative_net_income": 528566552.79,
       "cumulative_ocf": 2013000688.0,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.054018,
+      "latest_returns": 0.2286,
       "ocf_to_net_income": 3.808415,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +267,39 @@
       "previous": 0.013117
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 34.85,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000526.SZ",
+        "total_shares": 121576009.0,
+        "valuation_market_cap": 4236923913.65,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -191,31 +312,37 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 11167941174.8,
+        "base_dcf": null,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 7561737052.87,
+        "conservative_dcf": null,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 62.1976,
-        "margin_of_safety": 0.439689,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": null,
+        "margin_of_safety": null,
         "method": "ocf_minus_capex",
         "net_cash": 944848755.76,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 595519946.74,
-        "owner_earnings": 595519946.74,
+        "owner_earnings": 600003346.71,
         "period": "FY2025",
+        "profit_anchor": 174318630.38,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 217898287.97,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 600003346.71,
-        "reason": null,
-        "status": "OK",
+        "reason": "CASHFLOW_PROFIT_DIVERGENCE",
+        "status": "INSUFFICIENT_DATA",
         "total_shares": 121576009.0,
-        "valuation_market_cap": 4236923913.65,
+        "valuation_market_cap": null,
         "wc_delta": -4483399.97,
         "wc_distortion": {
-          "distorted": false,
+          "cashflow_profit_diverged": true,
+          "distorted": true,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 3.78711,
-          "reason": null,
+          "reason": "CASHFLOW_PROFIT_DIVERGENCE",
           "wc_delta_to_ocf": 0.006068
         }
       },

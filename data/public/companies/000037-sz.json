@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,144 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "南山燃气电厂给电力系统调峰，中山储能站低时充电、高时放电并参与调频。前者吃燃气价差，后者每轮还损耗电量和电池寿命。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，中山独立储能一期 2025 年 6 月转入商业运行，累计充电 8,210.66 万千瓦时、放电 7,268.71 万千瓦时，含 5 月调试放电。",
+      "issuer_id": "000037-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "披露含调试，不能把放电除以充电直接当长期循环效率，更不能把调频里程当电量。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000037-sz-20261223",
+      "reason": "先略过：等完整运行年按实际价差和调频结算核算每次循环，查更换电芯后能剩多少钱。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-15",
+        "id": "000037-sz-notes",
+        "issuer_id": "000037-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.10 南山热电厂与中山独立储能一期；p.11 现货策略",
+        "period_end": "2025-12-31",
+        "publisher": "深圳南山热电股份有限公司",
+        "sha256": "0119ae1bd0cf86167b0c945f2a0f661c0b5d782a1204766caeec34f85c29c28e",
+        "title": "深圳南山热电股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-15/1225101224.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-15",
+            "category": "MISSING",
+            "issuer_id": "000037-sz",
+            "name": "深南电A",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000037.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-15",
+            "basis": "合并年报 · 负债外索偿只扣一次",
+            "below_one": false,
+            "below_two_thirds": false,
+            "consolidated_net_income": 255202712.92,
+            "currency": "CNY",
+            "current_assets": 1290880750.38,
+            "financial_currency": "CNY",
+            "fx": null,
+            "issuer_id": "000037-sz",
+            "multiple": 7.061649751119364,
+            "name": "深南电A",
+            "ncav": 654689665.2,
+            "ncav_per_share": 1.0861484596831221,
+            "ocf": -16801521.85,
+            "period_end": "2025-12-31",
+            "price": 7.67,
+            "price_date": "2026-12-23",
+            "rank": 3,
+            "reason": "普通股 NCAV 为正，已核对账面三项、合并净利和经营现金流。",
+            "research_state": "尚无路线研究",
+            "risks": [
+              "资产处置收益约 2.84 亿元，超过合并净利润。",
+              "经营现金净流出",
+              "受限资金待核"
+            ],
+            "senior_claims_ex_liabilities": 99709303.5,
+            "ticker": "000037.SZ",
+            "total_liabilities": 536481781.68,
+            "total_shares": 602762596
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000037.SZ",
+        "total_shares": 602762596,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-15",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.75 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.69 合并报表，流动资产合计",
+          "equity": "PDF p.71 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.71 合并报表，少数股东权益",
+          "ocf": "PDF p.78 合并报表，经营活动产生的现金流量净额",
+          "senior_claims_ex_liabilities": "PDF p.71 权益段：合并总权益 − 归母普通股权益 1,677,559,728.27 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.71 合并报表，负债合计"
+        },
+        "risk_notes": [
+          "资产处置收益约 2.84 亿元，超过合并净利润。"
+        ],
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-15",
+          "id": "000037-sz-fy2025",
+          "issuer_id": "000037-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.69、71、75、78 合并资产负债表、利润表及现金流量表当期列，人民币元；p.74",
+          "period_end": "2025-12-31",
+          "publisher": "深圳南山热电股份有限公司",
+          "sha256": "0119ae1bd0cf86167b0c945f2a0f661c0b5d782a1204766caeec34f85c29c28e",
+          "title": "深圳南山热电股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-15/1225101224.PDF"
+        },
+        "statement_id": "fs-000037-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": 255202712.92,
+          "current_assets": 1290880750.38,
+          "equity": 1777269031.77,
+          "minority_interest": 99709303.5,
+          "ocf": -16801521.85,
+          "senior_claims_ex_liabilities": 99709303.5,
+          "total_liabilities": 536481781.68
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +179,7 @@
       "deduct_net_income": -70789007.91,
       "ebit": 9573944.450000001,
       "equity": 1390813361.65,
+      "gross_margin": 0.014137,
       "invested_capital": 1074624579.16,
       "net_cash": 316188782.49,
       "net_income": 4158797.1,
@@ -60,6 +200,7 @@
       "deduct_net_income": -87508091.57,
       "ebit": 80430958.91999999,
       "equity": 1507923840.7,
+      "gross_margin": 0.062138,
       "invested_capital": 1028944619.04,
       "net_cash": 478979221.66,
       "net_income": 21908828.57,
@@ -80,6 +221,7 @@
       "deduct_net_income": -80894749.49,
       "ebit": 269692812.44,
       "equity": 1777269031.77,
+      "gross_margin": 0.2152,
       "invested_capital": 1635678692.73,
       "net_cash": 141590339.04,
       "net_income": 161038200.4,
@@ -94,23 +236,57 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000037-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/000037-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "深南电A FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "小型燃气发电厂，连续三年扣非主业亏损（-0.71 / -0.88 / -0.81 亿元），利润依赖一次性处置或补贴。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "深南电A",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0402,
       "average_roe": 0.0402,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": -0.16675,
       "cumulative_deduct_net_income": -239191848.97,
       "cumulative_fcf": -380863670.43,
       "cumulative_net_income": 187105826.07,
@@ -119,6 +295,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": -0.20139,
+      "latest_returns": 0.1028,
       "ocf_to_net_income": -0.827389,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -141,6 +319,13 @@
         "code": "CUMULATIVE_DEDUCT_LOSS",
         "detail": "近三年扣非累计 -239,191,848.97 元为负。",
         "value": -239191848.97
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -16.7%（要求 ≥ 5.0%）或最新年度 -20.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.20139
       },
       {
         "category": "cash_quality",
@@ -166,7 +351,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -239,191,848.97 元为负。；累计经营现金流 / 净利润 = -82.7%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -380,863,670.43 元 ≤ 0。；近三年平均 ROE = 4.0%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -239,191,848.97 元为负。；近三年累计扣非净利率 -16.7%（要求 ≥ 5.0%）或最新年度 -20.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -82.7%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -380,863,670.43 元 ≤ 0。；近三年平均 ROE = 4.0%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -186,14 +371,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -239,191,848.97 元为负。；累计经营现金流 / 净利润 = -82.7%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -380,863,670.43 元 ≤ 0。；近三年平均 ROE = 4.0%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -239,191,848.97 元为负。；近三年累计扣非净利率 -16.7%（要求 ≥ 5.0%）或最新年度 -20.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -82.7%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -380,863,670.43 元 ≤ 0。；近三年平均 ROE = 4.0%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 7.67,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000037.SZ",
+        "total_shares": 602762596.0,
+        "valuation_market_cap": 4623189111.32,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -201,9 +419,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 4750000000.0,
-      "price": 7.88,
-      "price_date": "2026-12-21",
+      "market_cap": 4623189111.32,
+      "price": 7.67,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -218,11 +436,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -239,191,848.97 元为负。；累计经营现金流 / 净利润 = -82.7%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -380,863,670.43 元 ≤ 0。；近三年平均 ROE = 4.0%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -239,191,848.97 元为负。；近三年累计扣非净利率 -16.7%（要求 ≥ 5.0%）或最新年度 -20.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -82.7%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -380,863,670.43 元 ≤ 0。；近三年平均 ROE = 4.0%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 602791878.1725888,
+      "shares_outstanding": 602762596.0,
       "ticker": "000037.SZ"
     }
   ]

@@ -1,15 +1,15 @@
 {
-  "base_dcf": 6745308540.41,
-  "conservative_dcf": 4423966882.81,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603866-sh",
   "issuer_name": "桃李面包",
-  "margin_of_safety": -0.392171,
-  "marginal_trend": "STABLE",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 6159000000.0,
   "price": 3.85,
@@ -19,32 +19,43 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.091033,
       "average_roe": 0.091033,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.072055,
       "cumulative_deduct_net_income": 1318168918.24,
       "cumulative_fcf": 718872635.41,
       "cumulative_net_income": 1379982607.61,
       "cumulative_ocf": 2572542790.96,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.049372,
+      "latest_returns": 0.0553,
       "ocf_to_net_income": 1.864185,
       "return_metric": "ROE",
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 5.5%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0553
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：最新年度 ROE = 5.5%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -54,6 +65,6 @@
   "ticker": "603866.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "LOW_LATEST_RETURNS",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

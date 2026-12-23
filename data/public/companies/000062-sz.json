@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,146 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "电子厂缺一颗芯片也可能停线，向获授权的分销商买货并取得选型支持。分销商靠供货差价收钱，要先垫库存、派应用工程师解问题。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2024、2025 两年，本土产品线出货金额都超过授权分销总出货额的 60%，其中海思、纳芯微等产品线销售连续增长。",
+      "issuer_id": "000062-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "分销增长可能是原厂份额上升而非渠道更值钱；若原厂改直供，工程师和库存仍要自己养。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000062-sz-20261223",
+      "reason": "深挖：在原厂的授权清单和客户招标中找续约、退换货与库存价保条款，比较缺料期和平常年份每笔毛利。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-03-27",
+        "id": "000062-sz-notes",
+        "issuer_id": "000062-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.12 授权分销和长尾采购；p.17 本土产品线及原厂合作",
+        "period_end": "2025-12-31",
+        "publisher": "深圳华强实业股份有限公司",
+        "sha256": "f703aae999f413842bd767a5fd0ddf2b7494ce9ec5c911b56f1e3f5f7acf6c9a",
+        "title": "深圳华强实业股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225034927.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-03-27",
+            "category": "MISSING",
+            "issuer_id": "000062-sz",
+            "name": "深圳华强",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "待深挖",
+            "ticker": "000062.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-03-27",
+            "basis": "合并年报 · 负债外索偿只扣一次",
+            "below_one": false,
+            "below_two_thirds": false,
+            "consolidated_net_income": 542581478.45,
+            "currency": "CNY",
+            "current_assets": 14169011081.76,
+            "financial_currency": "CNY",
+            "fx": null,
+            "issuer_id": "000062-sz",
+            "multiple": 8.637034420907293,
+            "name": "深圳华强",
+            "ncav": 2516372478.33,
+            "ncav_per_share": 2.4059183959830888,
+            "ocf": -990401922.16,
+            "period_end": "2025-12-31",
+            "price": 20.78,
+            "price_date": "2026-12-23",
+            "rank": 5,
+            "reason": "普通股 NCAV 为正，已核对账面三项、合并净利和经营现金流。",
+            "research_state": "待深挖",
+            "risks": [
+              "应收账款从约 56.33 亿元升至 70.82 亿元。",
+              "经营现金净流出",
+              "受限资金待核"
+            ],
+            "senior_claims_ex_liabilities": 923114811.7,
+            "ticker": "000062.SZ",
+            "total_liabilities": 10729523791.73,
+            "total_shares": 1045909322
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "待深挖",
+        "routes": [],
+        "ticker": "000062.SZ",
+        "total_shares": 1045909322,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-03-27",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.96 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.89 合并报表，流动资产合计",
+          "equity": "PDF p.91 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.91 合并报表，少数股东权益",
+          "ocf": "PDF p.99 合并报表，经营活动产生的现金流量净额",
+          "receivables": "PDF p.88 合并报表，应收账款净额，只含该行",
+          "senior_claims_ex_liabilities": "PDF p.91 权益段：合并总权益 − 归母普通股权益 6,732,351,882.20 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.91 合并报表，负债合计"
+        },
+        "risk_notes": [
+          "应收账款从约 56.33 亿元升至 70.82 亿元。"
+        ],
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-03-27",
+          "id": "000062-sz-fy2025",
+          "issuer_id": "000062-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.88、89、91、96、99 合并资产负债表、利润表及现金流量表当期列，人民币元；p.88",
+          "period_end": "2025-12-31",
+          "publisher": "深圳华强实业股份有限公司",
+          "sha256": "f703aae999f413842bd767a5fd0ddf2b7494ce9ec5c911b56f1e3f5f7acf6c9a",
+          "title": "深圳华强实业股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225034927.PDF"
+        },
+        "statement_id": "fs-000062-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": 542581478.45,
+          "current_assets": 14169011081.76,
+          "equity": 7655466693.9,
+          "minority_interest": 923114811.7,
+          "ocf": -990401922.16,
+          "receivables": 7082319613.41,
+          "senior_claims_ex_liabilities": 923114811.7,
+          "total_liabilities": 10729523791.73
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +181,7 @@
       "deduct_net_income": 442638163.71,
       "ebit": 926911011.26,
       "equity": 8020784094.77,
+      "gross_margin": 0.095697,
       "invested_capital": 4696331642.200001,
       "net_cash": 3324452452.57,
       "net_income": 467351812.75,
@@ -60,6 +202,7 @@
       "deduct_net_income": 160817031.46,
       "ebit": 656795230.8399999,
       "equity": 7827451697.63,
+      "gross_margin": 0.08428,
       "invested_capital": 4617548902.67,
       "net_cash": 3209902794.96,
       "net_income": 212965894.74,
@@ -80,6 +223,7 @@
       "deduct_net_income": 424916494.69,
       "ebit": 931650528.75,
       "equity": 7655466693.9,
+      "gross_margin": 0.081987,
       "invested_capital": 4769771487.99,
       "net_cash": 2885695205.91,
       "net_income": 462938895.43,
@@ -94,11 +238,44 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000062-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/000062-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "深圳华强 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "电子元器件授权分销贸易，249 亿营收仅赚 4.25 亿扣非（净利率 1.7%），FY2025 经营现金流转负至 -9.90 亿。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "深圳华强",
   "name_en": null,
   "one_sentence_thesis": "",
@@ -107,12 +284,13 @@
       "GROWTH_WORKING_CAPITAL"
     ],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.054167,
       "average_roe": 0.054167,
       "average_roic": null,
       "cash_conversion_basis": "growth_wc_adjusted",
+      "cumulative_deduct_margin": 0.015245,
       "cumulative_deduct_net_income": 1028371689.86,
       "cumulative_fcf": 36823021.08,
       "cumulative_net_income": 1143256602.92,
@@ -121,6 +299,8 @@
       "growth_wc_allowance": 1525011097.85,
       "growth_wc_eligible": true,
       "growth_wc_status": "GROWTH_WORKING_CAPITAL",
+      "latest_deduct_margin": 0.017059,
+      "latest_returns": 0.0666,
       "ocf_to_net_income": 0.329949,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.209538,
@@ -139,6 +319,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 1.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.015245
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 5.4%，低于 8%。",
@@ -148,7 +335,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 5.4%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 1.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 5.4%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -168,14 +355,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年平均 ROE = 5.4%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 1.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 5.4%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 20.78,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000062.SZ",
+        "total_shares": 1045909322.0,
+        "valuation_market_cap": 21733995711.16,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -183,9 +403,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 23303000000.0,
-      "price": 22.28,
-      "price_date": "2026-12-21",
+      "market_cap": 21733995711.16,
+      "price": 20.78,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -200,11 +420,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年平均 ROE = 5.4%，低于 8%。",
-        "reason": "LOW_AVERAGE_RETURNS",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 1.5%（要求 ≥ 5.0%）或最新年度 1.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 5.4%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1045915619.389587,
+      "shares_outstanding": 1045909322.0,
       "ticker": "000062.SZ"
     }
   ]

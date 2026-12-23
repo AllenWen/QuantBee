@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "605098-sh",
+            "name": "行动教育",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "605098.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "605098-sh",
+            "name": "行动教育",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "605098.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "605098.SH",
+        "total_shares": 119251100,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 214914383.11,
       "ebit": 257337463.67,
       "equity": 962480640.87,
+      "gross_margin": 0.782569,
       "invested_capital": -395524358.7499999,
       "net_cash": 1358004999.62,
       "net_income": 219445895.05,
@@ -60,6 +111,7 @@
       "deduct_net_income": 241020845.05,
       "ebit": 315583963.01,
       "equity": 967991656.1,
+      "gross_margin": 0.760512,
       "invested_capital": -459280264.36,
       "net_cash": 1427271920.46,
       "net_income": 268572695.24,
@@ -80,6 +132,7 @@
       "deduct_net_income": 278566661.73,
       "ebit": 372265418.81,
       "equity": 1017757673.71,
+      "gross_margin": 0.788588,
       "invested_capital": -421891537.8799999,
       "net_cash": 1439649211.59,
       "net_income": 319923583.47,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "605098-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "中小企业主培训预算与宏观民企信心高度相关，且核心讲师与营销团队扩张受人力产能约束。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2025-08-12",
+        "locator": "2025H1现金分红占净利90.74%与AI落地报告 (2025-08-12披露), CNINFO PDF",
+        "title": "行动教育 2025年半年度报告及2024年报摘要",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-08-12/1224444120.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/605098-sh.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (605098-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "面向各地中小民营企业主销售《浓缩EMBA》《校长EMBA》及方案落地咨询，大客户转介绍与线下教学中心形成高毛利预收现金池。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "民营中小企业实效管理培训龙头，2025年营收8.1亿元、扣非净利2.79亿元、净利率39.4%、ROE 31.0%、FCF 4.12亿元，H1分红率90.74%。",
+    "why_overlooked": "盘子较小且“老板培训”易被误解为低壁垒教培，实则采取先收学费后排课的负营运资金模式，净利率近40%且几乎全额派现。"
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "行动教育",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.274433,
       "average_roe": 0.274433,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.324013,
       "cumulative_deduct_net_income": 734501889.89,
       "cumulative_fcf": 1243941450.28,
       "cumulative_net_income": 807942173.76,
       "cumulative_ocf": 1268339062.84,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.343394,
+      "latest_returns": 0.3104,
       "ocf_to_net_income": 1.569839,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +273,39 @@
       "previous": -0.024407
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 59.62,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "605098.SH",
+        "total_shares": 119251100.0,
+        "valuation_market_cap": 7109750582.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -191,19 +318,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 8404918711.27,
+        "base_dcf": 7417225494.5,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 5947914259.92,
+        "conservative_dcf": 5308630624.48,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 49.8772,
-        "margin_of_safety": -0.195335,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 44.5164,
+        "margin_of_safety": -0.339281,
         "method": "ocf_minus_capex",
         "net_cash": 1439649211.59,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 405743854.35,
-        "owner_earnings": 405743854.35,
+        "owner_earnings": 348208327.16,
         "period": "FY2025",
+        "profit_anchor": 278566661.73,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 348208327.16,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 411626881.85,
@@ -213,7 +344,9 @@
         "valuation_market_cap": 7109750582.0,
         "wc_delta": -5883027.5,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.296475,
           "reason": null,
           "wc_delta_to_ocf": 0.014184

@@ -12,7 +12,7 @@ export type ValuationStatus = 'OK' | 'INSUFFICIENT_DATA' | 'VALUATION_NOT_APPLIC
 export type Metric = number | null;
 
 export interface QualityGate {
-  method: 'qb-quality-gate-v1' | 'qb-quality-gate-v2';
+  method: 'qb-quality-gate-v1' | 'qb-quality-gate-v2' | 'qb-quality-gate-v3';
   status: 'PASS' | 'FAIL' | 'INSUFFICIENT_DATA';
   passed: boolean;
   skipped: boolean;
@@ -49,6 +49,113 @@ export interface Quote {
   quality_reason: string | null;
 }
 
+export interface CuratedTier {
+  discount_rate: number | null;
+  conservative_dcf: number | null;
+  intrinsic_value_per_share: number | null;
+  margin_of_safety: number | null;
+  pv_cash_flows?: number | null;
+  pv_terminal_value?: number | null;
+  net_cash?: number | null;
+  equity_value?: number | null;
+}
+
+export interface CuratedSecuritySummary {
+  ticker: string;
+  currency: string;
+  price: Metric;
+  cgb_1_5pct: CuratedTier;
+  stress_5pct: CuratedTier;
+  stress_8pct: CuratedTier;
+}
+
+export interface CuratedIndexSummary {
+  disclaimer: string;
+  formula: 'qb-build-v1';
+  category: string;
+  short_category: string;
+  is_cautionary: boolean;
+  terminal_pe: number;
+  true_net_cash_cny: Metric;
+  reported_cash_only_cny: Metric;
+  net_cash_note: string;
+  fy2025_summary: string;
+  business_thesis: string;
+  risk_factors: string;
+  securities: CuratedSecuritySummary[];
+}
+
+export interface CuratedSecurityValuation extends CuratedSecuritySummary {
+  market: string;
+  total_shares: Metric;
+  fx_rate: Metric;
+}
+
+export interface CuratedCase extends Omit<CuratedIndexSummary, 'securities'> {
+  segments: { name: string; mode: string; fcf_conversion: number | number[] | Record<string, number> | null }[];
+  valuations: CuratedSecurityValuation[];
+}
+
+export type MoatStatus = 'CREDIBLE' | 'CONTESTED' | 'WEAK' | 'INSUFFICIENT_EVIDENCE' | 'UNRESEARCHED';
+export type MoatTrend = 'WIDENING' | 'STABLE' | 'NARROWING' | 'UNCERTAIN';
+export type ValuationVerdict =
+  | 'ATTRACTIVE_MARGIN' | 'FAIR_TIGHT' | 'WATCH_EXPENSIVE'
+  | 'UNRELIABLE' | 'MOAT_UNCLEAR' | 'UNRESEARCHED';
+
+export interface MoatJudgement {
+  status: MoatStatus;
+  moat_trend: MoatTrend | null;
+  research_id: string | null;
+  decision_as_of: string | null;
+  summary: string;
+  why_customers_pay?: string | null;
+  mechanism_framework?: string | null;
+  competing_explanation?: string | null;
+  buffett_cash_test?: string | null;
+  counter_evidence: string;
+}
+
+export interface ScenarioBand {
+  equity_value_low: Metric;
+  equity_value_high: Metric;
+  owner_earnings: Metric;
+  conditions: string;
+}
+
+export interface ValuationSecurityJudgement {
+  ticker: string;
+  exchange: string;
+  market: string;
+  currency: string;
+  price: Metric;
+  price_date: string | null;
+  total_shares?: Metric;
+  valuation_market_cap?: Metric;
+  fx_rate?: Metric;
+  fx_date?: string | null;
+  weak_per_share?: [number, number] | null;
+  normal_per_share?: [number, number] | null;
+  strong_per_share?: [number, number] | null;
+  implied_owner_earnings_yield?: Metric;
+  verdict: ValuationVerdict;
+  implied_expectation_note: string;
+}
+
+export interface ValuationJudgement {
+  status: 'RELIABLE' | 'WIDE_RANGE' | 'UNRELIABLE' | 'INSUFFICIENT_EVIDENCE' | 'UNRESEARCHED';
+  research_id: string | null;
+  decision_as_of: string | null;
+  period?: string | null;
+  financial_currency?: string | null;
+  summary: string;
+  error_tolerance_note?: string | null;
+  key_drivers?: { name: string; link_to_moat: string; sensitivity: string }[];
+  weak_case?: ScenarioBand | null;
+  normal_case?: ScenarioBand | null;
+  strong_case?: ScenarioBand | null;
+  securities: ValuationSecurityJudgement[];
+}
+
 /** 索引里的发行主体条目：同一公司多个上市地点只出现一次。 */
 export interface IssuerEntry {
   issuer_id: string;
@@ -69,6 +176,11 @@ export interface IssuerEntry {
   excellence_support: string | null;
   excellence_counter: string | null;
   excellence_research_id: string | null;
+  scan_status?: ScanStatus | null;
+  latest_gross_margin?: Metric;
+  moat_status?: MoatStatus | null;
+  valuation_verdict?: ValuationVerdict | null;
+  curated?: CuratedIndexSummary | null;
   securities: Quote[];
 }
 
@@ -84,6 +196,8 @@ export interface MarketIndex {
     securities: number;
     recommended?: number;
     deep_value_securities?: number;
+    curated_cases?: number;
+    curated_cautionary?: number;
     open_tasks?: number;
     completed_tasks?: number;
     by_market?: Partial<Record<Market, number>>;
@@ -112,6 +226,7 @@ export interface FiscalYear {
   available_on: string;
   revenue?: Metric;
   net_income?: Metric;
+  deduct_net_income?: Metric;
   ocf?: Metric;
   capex?: Metric;
   ebit?: Metric;
@@ -119,7 +234,10 @@ export interface FiscalYear {
   net_cash?: Metric;
   buyback?: Metric;
   dividends_paid?: Metric;
+  gross_margin?: Metric;
   net_margin?: Metric;
+  roic?: Metric;
+  roe?: Metric;
   [key: string]: Metric | string | number | undefined;
 }
 
@@ -146,6 +264,7 @@ export interface Fx {
 /** 数学初筛（程序计算，无研究介入）。 */
 export interface ScreenValuation {
   basis: 'SCREEN';
+  formula?: string;
   status: ValuationStatus;
   reason: string | null;
   method: string;
@@ -153,6 +272,9 @@ export interface ScreenValuation {
   owner_earnings: Metric;
   raw_owner_earnings?: Metric;
   normalized_owner_earnings?: Metric;
+  profit_capped_owner_earnings?: Metric;
+  profit_anchor?: Metric;
+  profit_cap_applied?: boolean;
   wc_delta?: Metric;
   normalization_basis?: string;
   wc_distortion?: {
@@ -317,6 +439,7 @@ export interface Assessment {
 
 /** data/public/companies/{issuer_id}.json：发行主体完整公开档案。 */
 export interface PublicIssuer {
+  dossier: import('./desk').Dossier;
   schema_version: string;
   generated_at: string | null;
   issuer_id: string;
@@ -340,6 +463,73 @@ export interface PublicIssuer {
   securities: { ticker: string; exchange: string; market: Market; currency: string; track: Track }[];
   kill_switch: string;
   one_sentence_thesis: string;
+  curated?: CuratedCase | null;
+  latest_scan?: LatestScan | null;
+  moat_judgement?: MoatJudgement | null;
+  valuation_judgement?: ValuationJudgement | null;
+}
+
+export type ScanStatus = 'SKIP' | 'INSUFFICIENT_DATA' | 'TO_DEEP_DIVE' | 'PENDING_REVIEW' | 'REVIEWED';
+
+export interface ScanEvidenceRef {
+  title: string;
+  url?: string | null;
+  locator: string;
+  disclosed_on: string;
+  note?: string;
+}
+
+export interface LatestScan {
+  round_id: string;
+  agent: string;
+  scanned_on: string;
+  status: ScanStatus;
+  summary: string;
+  why_overlooked?: string | null;
+  how_it_makes_money?: string | null;
+  biggest_risk?: string | null;
+  linked_task_id?: string | null;
+  linked_research_id?: string | null;
+  evidence_refs: ScanEvidenceRef[];
+}
+
+export interface PublishedScanRecord extends LatestScan {
+  issuer_id: string;
+  name: string;
+  primary_ticker: string | null;
+  sector: string;
+  research_status: Research;
+}
+
+export interface ScanRoundSummary {
+  round_id: string;
+  agent: string;
+  scanned_on: string;
+  range_start: string;
+  range_end: string;
+  next_issuer_id: string | null;
+  count: number;
+  discoveries_count: number;
+  notes: string;
+}
+
+export interface PublicScans {
+  schema_version: string;
+  generated_at: string | null;
+  order: 'issuer_id_asc';
+  total_issuers: number;
+  scanned_count: number;
+  counts_by_status: Record<string, number>;
+  checkpoint: {
+    last_round_id: string | null;
+    last_scanned_on: string | null;
+    last_issuer_id: string | null;
+    next_issuer_id: string | null;
+    progress_pct: number;
+  };
+  rounds: ScanRoundSummary[];
+  discoveries: PublishedScanRecord[];
+  records: PublishedScanRecord[];
 }
 
 /** data/companies/{ticker}.json：兼容的按证券轻量指针。 */

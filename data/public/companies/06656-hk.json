@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "06656-hk",
+            "name": "思格新能",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "06656.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "06656-hk",
+            "name": "思格新能",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "06656.HK"
+          }
+        },
+        "listing_shares": 1273188269.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "06656.HK",
+        "total_shares": 2236769570,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": -368531000.0,
       "equity": 263805000.0,
+      "gross_margin": 0.313008,
       "invested_capital": null,
       "net_cash": 33373000.0,
       "net_income": -373452000.0,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": 66467000.0,
       "equity": 582032000.0,
+      "gross_margin": 0.468952,
       "invested_capital": null,
       "net_cash": 45850000.0,
       "net_income": 83845000.0,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": 3320001000.0,
       "equity": 3787986000.0,
+      "gross_margin": 0.500511,
       "invested_capital": null,
       "net_cash": -601469000.0,
       "net_income": 2918832000.0,
@@ -95,11 +148,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "06656-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/06656-hk.json (2025 盈利与OCF背离对比)",
+        "title": "QuantBee 标准化财务库 (06656-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0007",
+    "scanned_on": "2026-12-21",
+    "status": "INSUFFICIENT_DATA",
+    "summary": "2025年账面扣非盈利29.19亿元、ROE 133.6%但经营现金流为-2.00亿元（工业工程，营收90.01亿元），疑似存货备货、大额应收或合同结算占用，未核查2025年报现金流附注前单列资料缺口。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "思格新能",
   "name_en": "Sigenergy Technology Co., Ltd.",
   "one_sentence_thesis": "",
@@ -108,17 +193,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.272772,
       "average_roe": null,
       "average_roic": -0.272772,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.253086,
       "cumulative_deduct_net_income": 2629225000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 2629225000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.324296,
+      "latest_returns": 0.684851,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -160,7 +248,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -168,6 +256,39 @@
     "score": null,
     "summary": "极速跳过：近三年平均 ROIC = -27.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 19.49,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "06656.HK",
+        "total_shares": 2236769570.0,
+        "valuation_market_cap": 43594638919.3,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

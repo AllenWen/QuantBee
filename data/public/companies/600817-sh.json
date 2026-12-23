@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600817-sh",
+            "name": "宇通重工",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600817.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600817-sh",
+            "name": "宇通重工",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600817.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600817.SH",
+        "total_shares": 534476846,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 140510400.0,
       "ebit": 256360844.22,
       "equity": 2638675072.13,
+      "gross_margin": 0.25167,
       "invested_capital": 1965061268.7800002,
       "net_cash": 673613803.35,
       "net_income": 218404249.92,
@@ -60,6 +111,7 @@
       "deduct_net_income": 172418600.0,
       "ebit": 299128009.5,
       "equity": 2611778154.6,
+      "gross_margin": 0.215561,
       "invested_capital": 1264430894.6699998,
       "net_cash": 1347347259.93,
       "net_income": 227077861.73,
@@ -80,6 +132,7 @@
       "deduct_net_income": 201553309.57,
       "ebit": 411566639.21,
       "equity": 2672161727.57,
+      "gross_margin": 0.247124,
       "invested_capital": 2139972689.8200002,
       "net_cash": 532189037.75,
       "net_income": 309397551.44,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600817-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-15",
+        "locator": "data/financials/600817-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600817-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（环保设备Ⅱ，2025年营收34.87亿元、OCF 0.03亿元 < CapEx 0.31亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "宇通重工",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.104667,
       "average_roe": 0.104667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.050475,
       "cumulative_deduct_net_income": 514482309.57,
       "cumulative_fcf": 538491599.37,
       "cumulative_net_income": 754879663.09,
       "cumulative_ocf": 610744611.33,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.057799,
+      "latest_returns": 0.1218,
       "ocf_to_net_income": 0.809062,
       "return_metric": "ROE",
       "window_years": 3
@@ -182,6 +270,39 @@
       "previous": 0.243908
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 8.4,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600817.SH",
+        "total_shares": 534476846.0,
+        "valuation_market_cap": 4489605506.4,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -199,6 +320,7 @@
         "basis": "SCREEN",
         "conservative_dcf": null,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": null,
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
@@ -207,6 +329,9 @@
         "normalized_owner_earnings": -229543537.23,
         "owner_earnings": -229543537.23,
         "period": "FY2025",
+        "profit_anchor": 201553309.57,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": -229543537.23,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": -27292851.6,
@@ -216,7 +341,9 @@
         "valuation_market_cap": null,
         "wc_delta": -202250685.63,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.010568,
           "reason": null,
           "wc_delta_to_ocf": 61.856665

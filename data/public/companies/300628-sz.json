@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300628-sz",
+            "name": "亿联网络",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300628.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300628-sz",
+            "name": "亿联网络",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300628.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "300628.SZ",
+        "total_shares": 1266918377,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1788365252.48,
       "ebit": 2180288999.82,
       "equity": 8125730721.44,
+      "gross_margin": 0.657203,
       "invested_capital": 7722459025.75,
       "net_cash": 403271695.69,
       "net_income": 2010224545.51,
@@ -60,6 +111,7 @@
       "deduct_net_income": 2434894049.63,
       "ebit": 2895131906.97,
       "equity": 8947671403.62,
+      "gross_margin": 0.654462,
       "invested_capital": 8446686864.740001,
       "net_cash": 500984538.88,
       "net_income": 2647857338.07,
@@ -80,6 +132,7 @@
       "deduct_net_income": 2425361907.9,
       "ebit": 2838296951.98,
       "equity": 9327725234.7,
+      "gross_margin": 0.633196,
       "invested_capital": 8440592845.030001,
       "net_cash": 887132389.67,
       "net_income": 2600608389.66,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300628-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "2025年经营现金流同比下降26.97%至18.32亿元（存货与账期影响），叠加北美及欧洲关税与供应链地缘压力。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-22",
+        "locator": "主要会计数据: 营收60.33亿/扣非24.25亿/OCF 18.32亿 (2026-04-22披露), CNINFO PDF",
+        "title": "亿联网络 2025年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225142083.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/300628-sz.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (300628-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "通过全球经销网络与Teams/Zoom生态认证向海外中小企业销售高性价比话机、视频会议终端及云办公耳机，轻资产制造+软件定义维持高毛利。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0008",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "全球企业统一通信终端与桌面话机龙头，2025年营收60.33亿元(+7.33%)、扣非净利24.25亿元(-0.39%)、净利率43.1%、ROE 28.4%。",
+    "why_overlooked": "市场担忧传统SIP桌面话机见顶与海外贸易壁垒，忽视其会议室音视频终端、商务耳机新品及43%超高净利率下的现金积累。"
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "亿联网络",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.282333,
       "average_roe": 0.282333,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.415473,
       "cumulative_deduct_net_income": 6648621210.01,
       "cumulative_fcf": 5761901319.18,
       "cumulative_net_income": 7258690273.24,
       "cumulative_ocf": 6143213605.35,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.402004,
+      "latest_returns": 0.2838,
       "ocf_to_net_income": 0.846325,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +273,39 @@
       "previous": 0.225062
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 44.8,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "300628.SZ",
+        "total_shares": 1266918377.0,
+        "valuation_market_cap": 56757943289.6,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +323,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 29426112819.67,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 23.2265,
         "margin_of_safety": -0.928829,
         "method": "ocf_minus_capex",
@@ -204,6 +332,9 @@
         "normalized_owner_earnings": 2568508238.7,
         "owner_earnings": 2568508238.7,
         "period": "FY2025",
+        "profit_anchor": 2425361907.9,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 2568508238.7,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1779426120.39,
@@ -213,7 +344,9 @@
         "valuation_market_cap": 56757943289.6,
         "wc_delta": 789082118.31,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.704599,
           "reason": null,
           "wc_delta_to_ocf": 0.430631

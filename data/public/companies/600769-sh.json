@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600769-sh",
+            "name": "祥龙电业",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600769.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600769-sh",
+            "name": "祥龙电业",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600769.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600769.SH",
+        "total_shares": 374977200,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 11092344.06,
       "ebit": 16864338.76,
       "equity": 90151446.22,
+      "gross_margin": 0.351496,
       "invested_capital": 5434400.239999995,
       "net_cash": 84717045.98,
       "net_income": 12159311.83,
@@ -60,6 +111,7 @@
       "deduct_net_income": 7124933.01,
       "ebit": 18050583.56,
       "equity": 102964498.75,
+      "gross_margin": 0.278046,
       "invested_capital": -4942388.480000004,
       "net_cash": 107906887.23,
       "net_income": 12813052.53,
@@ -80,6 +132,7 @@
       "deduct_net_income": 8064875.96,
       "ebit": 23139211.12,
       "equity": 121989783.33,
+      "gross_margin": 0.284368,
       "invested_capital": 4674633.230000004,
       "net_cash": 117315150.1,
       "net_income": 19025284.58,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600769-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-20",
+        "locator": "data/financials/600769-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600769-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（环境治理，2025年营收0.82亿元、扣非0.08亿元、ROE 16.9%、OCF 0.72亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "祥龙电业",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1488,
       "average_roe": 0.1488,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.117388,
       "cumulative_deduct_net_income": 26282153.03,
       "cumulative_fcf": 147152342.14,
       "cumulative_net_income": 43997648.94,
       "cumulative_ocf": 179192833.35,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.098878,
+      "latest_returns": 0.1691,
       "ocf_to_net_income": 4.072782,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +268,39 @@
       "previous": -0.440324
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 10.78,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600769.SH",
+        "total_shares": 374977200.0,
+        "valuation_market_cap": 4042254216.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +318,7 @@
         "basis": "SCREEN",
         "conservative_dcf": null,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": null,
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
@@ -205,6 +327,9 @@
         "normalized_owner_earnings": 43610571.18,
         "owner_earnings": 67405470.41,
         "period": "FY2025",
+        "profit_anchor": 8064875.96,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 10081094.95,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 67405470.41,
@@ -214,7 +339,9 @@
         "valuation_market_cap": null,
         "wc_delta": -23794899.23,
         "wc_distortion": {
+          "cashflow_profit_diverged": true,
           "distorted": true,
+          "negative_wc_float_risk": true,
           "ocf_to_net_income": 3.809604,
           "reason": "WORKING_CAPITAL_DISTORTED",
           "wc_delta_to_ocf": 0.328301

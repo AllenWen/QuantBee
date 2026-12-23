@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300570-sz",
+            "name": "太辰光",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300570.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300570-sz",
+            "name": "太辰光",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300570.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "300570.SZ",
+        "total_shares": 227126867,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 136620397.06,
       "ebit": 164094406.41,
       "equity": 1373025051.63,
+      "gross_margin": 0.294013,
       "invested_capital": 1002705831.6500001,
       "net_cash": 370319219.98,
       "net_income": 155089901.82,
@@ -60,6 +111,7 @@
       "deduct_net_income": 249566970.36,
       "ebit": 303535892.59,
       "equity": 1560324249.2,
+      "gross_margin": 0.356151,
       "invested_capital": 1087150394.3200002,
       "net_cash": 473173854.88,
       "net_income": 261256705.96,
@@ -80,6 +132,7 @@
       "deduct_net_income": 281038776.09,
       "ebit": 349451416.24,
       "equity": 1743117205.75,
+      "gross_margin": 0.380022,
       "invested_capital": 1270080532.57,
       "net_cash": 473036673.18,
       "net_income": 298963613.77,
@@ -94,11 +147,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300570-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/300570-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (300570-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0008",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（通信设备，2025年营收15.47亿元、扣非2.81亿元、ROE 18.4%、OCF 1.52亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "太辰光",
   "name_en": null,
   "one_sentence_thesis": "",
@@ -107,12 +192,13 @@
       "GROWTH_WORKING_CAPITAL"
     ],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.159533,
       "average_roe": 0.159533,
       "average_roic": null,
       "cash_conversion_basis": "growth_wc_adjusted",
+      "cumulative_deduct_margin": 0.175155,
       "cumulative_deduct_net_income": 667226143.51,
       "cumulative_fcf": 332510115.09,
       "cumulative_net_income": 715310221.55,
@@ -121,6 +207,8 @@
       "growth_wc_allowance": 319001433.39,
       "growth_wc_eligible": true,
       "growth_wc_status": "GROWTH_WORKING_CAPITAL",
+      "latest_deduct_margin": 0.181695,
+      "latest_returns": 0.1838,
       "ocf_to_net_income": 0.630151,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.748193,
@@ -191,6 +279,39 @@
       "previous": 0.390563
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 123.77,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "300570.SZ",
+        "total_shares": 227126867.0,
+        "valuation_market_cap": 28111492328.59,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -208,6 +329,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 3794854603.96,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 16.7081,
         "margin_of_safety": -6.407792,
         "method": "ocf_minus_capex",
@@ -216,6 +338,9 @@
         "normalized_owner_earnings": 298963613.77,
         "owner_earnings": 298963613.77,
         "period": "FY2025",
+        "profit_anchor": 281038776.09,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 298963613.77,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
         "raw_owner_earnings": 100218178.53,
@@ -225,7 +350,9 @@
         "valuation_market_cap": 28111492328.59,
         "wc_delta": 216745346.32,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.508583,
           "reason": null,
           "wc_delta_to_ocf": 1.425508

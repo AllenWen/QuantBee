@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603730-sh",
+            "name": "岱美股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603730.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603730-sh",
+            "name": "岱美股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603730.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603730.SH",
+        "total_shares": 2148593681,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 678983320.17,
       "ebit": 800290480.91,
       "equity": 4518151380.26,
+      "gross_margin": 0.268794,
       "invested_capital": 3362483447.1500006,
       "net_cash": 1155667933.11,
       "net_income": 653978430.1,
@@ -60,6 +111,7 @@
       "deduct_net_income": 796626180.43,
       "ebit": 939844223.68,
       "equity": 4814888936.56,
+      "gross_margin": 0.268301,
       "invested_capital": 3635900490.3500004,
       "net_cash": 1178988446.21,
       "net_income": 802180217.96,
@@ -80,6 +132,7 @@
       "deduct_net_income": 764161147.51,
       "ebit": 832116292.0,
       "equity": 4886742588.43,
+      "gross_margin": 0.261544,
       "invested_capital": 3444687672.6000004,
       "net_cash": 1442054915.83,
       "net_income": 659738737.12,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603730-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/603730-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603730-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（汽车零部件，2025年营收64.22亿元、扣非7.64亿元、ROE 13.7%、OCF 12.99亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "岱美股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1538,
       "average_roe": 0.1538,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.12003,
       "cumulative_deduct_net_income": 2239770648.11,
       "cumulative_fcf": 1695656799.0,
       "cumulative_net_income": 2115897385.18,
       "cumulative_ocf": 2895748036.54,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.118997,
+      "latest_returns": 0.1374,
       "ocf_to_net_income": 1.368567,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +267,39 @@
       "previous": 0.411124
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 10.32,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603730.SH",
+        "total_shares": 2148593681.0,
+        "valuation_market_cap": 22173486787.92,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +317,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 6973806914.16,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 3.2458,
         "margin_of_safety": -2.179538,
         "method": "ocf_minus_capex",
@@ -204,6 +326,9 @@
         "normalized_owner_earnings": 497857679.85,
         "owner_earnings": 497857679.85,
         "period": "FY2025",
+        "profit_anchor": 659738737.12,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 497857679.85,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 876894609.9,
@@ -213,7 +338,9 @@
         "valuation_market_cap": 22173486787.92,
         "wc_delta": -379036930.05,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.969656,
           "reason": null,
           "wc_delta_to_ocf": 0.291688

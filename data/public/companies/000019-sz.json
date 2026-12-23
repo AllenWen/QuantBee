@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,271 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "粮油客户既可以买粮，也可以只买从码头到粮库的中转、质检和储存服务。买断粮食要垫货款，代储一吨粮则占仓容、耗电并承担损耗。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，东莞物流园把粮油码头与中转储备连起来；平湖粮库成品粮实现全部准低温储存。2025 年仓储物流及服务收入约 8.61 亿元，占 15.64%，贸易及加工占 75.80%。",
+      "issuer_id": "000019-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "仓库难复制不等于储备合同能自由提价；新仓也可能只是承接曙光粮库移出的库存。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000019-sz-20261223",
+      "reason": "深挖：查平湖、坪山每吨实收费、制冷电耗和移库前后利用率，对照周边可替代仓库运距。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-28",
+        "id": "000019-sz-notes",
+        "issuer_id": "000019-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.10 东莞物流综合园区；p.12 储备粮管理及移库；p.13 分产品收入",
+        "period_end": "2025-12-31",
+        "publisher": "深圳市深粮控股股份有限公司",
+        "sha256": "ac67cc185078a0597621b7a33a80aa5427aef63565d651a33623e62201cf7b7a",
+        "title": "深圳市深粮控股股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225213320.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-28",
+            "category": "MISSING",
+            "issuer_id": "000019-sz",
+            "name": "深粮控股",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "2023-12-31 缺少平均投入资本",
+              "2023-12-31 缺少经营 EBIT",
+              "2023-12-31 缺少税率",
+              "2024-12-31 缺少平均投入资本",
+              "2024-12-31 缺少经营 EBIT",
+              "2024-12-31 缺少税率",
+              "2025-12-31 缺少平均投入资本",
+              "2025-12-31 缺少经营 EBIT",
+              "2025-12-31 缺少税率",
+              "缺少可用超额现金",
+              "缺少含租赁有息债务",
+              "缺少优先股"
+            ],
+            "research_state": "待深挖",
+            "ticker": "000019.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-28",
+            "basis": "合并年报 · 负债外索偿只扣一次",
+            "below_one": false,
+            "below_two_thirds": false,
+            "consolidated_net_income": 243257844.62,
+            "currency": "CNY",
+            "current_assets": 4414685885.7,
+            "financial_currency": "CNY",
+            "fx": null,
+            "issuer_id": "000019-sz",
+            "multiple": 3.2344385345215683,
+            "name": "深粮控股",
+            "ncav": 2031094694.7,
+            "ncav_per_share": 1.7622842231080247,
+            "ocf": 1100440103.9,
+            "period_end": "2025-12-31",
+            "price": 5.7,
+            "price_date": "2026-12-23",
+            "rank": 1,
+            "reason": "普通股 NCAV 为正，已核对账面三项、合并净利和经营现金流。",
+            "research_state": "待深挖",
+            "risks": [
+              "经营性应收减少约 15.61 亿元，不能把周转改善当作持续利润。",
+              "受限资金待核"
+            ],
+            "senior_claims_ex_liabilities": 1745111.76,
+            "ticker": "000019.SZ",
+            "total_liabilities": 2381846079.24,
+            "total_shares": 1152535254
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "待深挖",
+        "routes": [],
+        "ticker": "000019.SZ",
+        "total_shares": 1152535254,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2024-04-16",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "capex": "PDF p.77 合并报表购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.73 合并报表合并净利润（含少数股东）",
+          "da": "PDF p.168–168 经营现金调节表：固定资产等折旧、使用权折旧、无形及长期待摊摊销相加：111,231,937.94 + 22,328,053.93 + 34,397,837.54 + 8,660,628.62",
+          "ocf": "PDF p.76 合并报表经营活动产生的现金流量净额",
+          "operating_wc_change": "PDF p.168 合并现金流量表补充资料，存货减少、经营性应收减少与经营性应付增加之和取反：−(27,253,849.60 + 92,202,173.53 + (-178,880,148.01))"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2024-04-16",
+          "id": "000019-sz-fy2023",
+          "issuer_id": "000019-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.73、76、77、168 合并利润表、现金流量表与补充资料（人民币元）",
+          "period_end": "2023-12-31",
+          "publisher": "深圳市深粮控股股份有限公司",
+          "sha256": "f89a2874f4bd483a4491553f69700a6cec4458487e9a1ee9a3eb9c4e7c811a46",
+          "title": "深圳市深粮控股股份有限公司 2023年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2024-04-16/1219623707.PDF"
+        },
+        "statement_id": "fs-000019-sz-fy2023-01",
+        "values": {
+          "capex": 147621094.5,
+          "consolidated_net_income": 346632491.81,
+          "da": 176618458.03,
+          "ocf": 585816656.19,
+          "operating_wc_change": 59424124.88
+        }
+      },
+      {
+        "agent": "corpus-agent",
+        "available_on": "2025-04-29",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "capex": "PDF p.71 合并报表购建固定资产、无形资产和其他长期资产支付的现金；取 FY2024 追溯重列的上年比较栏（原因 p.7）。",
+          "consolidated_net_income": "PDF p.68 合并报表合并净利润（含少数股东）；取 FY2024 追溯重列的上年比较栏（原因 p.7）。",
+          "da": "PDF p.155–156 经营现金调节表：固定资产等折旧、使用权折旧、无形及长期待摊摊销相加：111,231,937.94 + 22,328,053.93 + 34,397,837.54 + 8,660,628.62；取 FY2024 追溯重列的上年比较栏（原因 p.7）。",
+          "ocf": "PDF p.71 合并报表经营活动产生的现金流量净额；取 FY2024 追溯重列的上年比较栏（原因 p.7）。",
+          "operating_wc_change": "PDF p.156 合并现金流量表补充资料，存货减少、经营性应收减少与经营性应付增加之和取反：−(27,253,849.60 + 92,190,867.25 + (-178,865,157.69))；取 FY2024 追溯重列的上年比较栏（原因 p.7）。"
+        },
+        "risk_notes": [
+          "同一控制下合并，2023 年采用 2024 年报重列数。"
+        ],
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2025-04-29",
+          "id": "000019-sz-fy23-revised",
+          "issuer_id": "000019-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.68、71、155、156 合并利润表、现金流量表与补充资料（人民币元），p.7 同一控制合并，取重列 FY2023 比较栏",
+          "period_end": "2023-12-31",
+          "publisher": "深圳市深粮控股股份有限公司",
+          "sha256": "1c602048b6e07a064f0c50e36be037a44f51e286f5c47305c9149115178a012c",
+          "title": "深圳市深粮控股股份有限公司 2024年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223375162.PDF"
+        },
+        "statement_id": "fs-000019-sz-fy2023-02",
+        "values": {
+          "capex": 147621094.5,
+          "consolidated_net_income": 346546867.19,
+          "da": 176618458.03,
+          "ocf": 585734715.61,
+          "operating_wc_change": 59420440.84
+        }
+      },
+      {
+        "agent": "corpus-agent",
+        "available_on": "2025-04-29",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "capex": "PDF p.71 合并报表购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.68 合并报表合并净利润（含少数股东）",
+          "da": "PDF p.155–156 经营现金调节表：固定资产等折旧、使用权折旧、无形及长期待摊摊销相加：132,209,130.59 + 5,228,150.97 + 32,504,390.74 + 7,307,115.11",
+          "ocf": "PDF p.71 合并报表经营活动产生的现金流量净额",
+          "operating_wc_change": "PDF p.156 合并现金流量表补充资料，存货减少、经营性应收减少与经营性应付增加之和取反：−(761,631,627.99 + 1,167,426,765.77 + (-2,605,796,038.83))"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2025-04-29",
+          "id": "000019-sz-fy2024",
+          "issuer_id": "000019-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.68、71、155、156 合并利润表、现金流量表与补充资料（人民币元）",
+          "period_end": "2024-12-31",
+          "publisher": "深圳市深粮控股股份有限公司",
+          "sha256": "1c602048b6e07a064f0c50e36be037a44f51e286f5c47305c9149115178a012c",
+          "title": "深圳市深粮控股股份有限公司 2024年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223375162.PDF"
+        },
+        "statement_id": "fs-000019-sz-fy2024-01",
+        "values": {
+          "capex": 95475079.77,
+          "consolidated_net_income": 324143607.16,
+          "da": 177248787.41,
+          "ocf": -15317619.38,
+          "operating_wc_change": 676737645.07
+        }
+      },
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-28",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "capex": "PDF p.69 合并报表购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.66 合并报表合并净利润（含少数股东）",
+          "current_assets": "PDF p.61 合并报表，流动资产合计",
+          "da": "PDF p.160–160 经营现金调节表：固定资产等折旧、使用权折旧、无形及长期待摊摊销相加：109,318,531.43 + 27,731,173.16 + 30,794,544.71 + 8,370,268.70",
+          "equity": "PDF p.63 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.63 合并报表，少数股东权益",
+          "ocf": "PDF p.69 合并报表经营活动产生的现金流量净额",
+          "operating_wc_change": "PDF p.160 合并现金流量表补充资料，存货减少、经营性应收减少与经营性应付增加之和取反：−(157,997,592.42 + 1,560,904,864.65 + (-1,167,756,453.46))",
+          "senior_claims_ex_liabilities": "PDF p.62、63 权益段：合并总权益 − 归母普通股权益 4,988,751,158.32 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.62 合并报表，负债合计"
+        },
+        "risk_notes": [
+          "经营性应收减少约 15.61 亿元，不能把周转改善当作持续利润。"
+        ],
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-28",
+          "id": "000019-sz-fy2025",
+          "issuer_id": "000019-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.61、62、63、66、69 合并资产负债表、利润表及现金流量表当期列，人民币元；p.160 补充资料；p.66、69、160 合并利润表、现金流量表与补充资料（人民币元）",
+          "period_end": "2025-12-31",
+          "publisher": "深圳市深粮控股股份有限公司",
+          "sha256": "ac67cc185078a0597621b7a33a80aa5427aef63565d651a33623e62201cf7b7a",
+          "title": "深圳市深粮控股股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225213320.PDF"
+        },
+        "statement_id": "fs-000019-sz-fy2025-01",
+        "values": {
+          "capex": 115194556.43,
+          "consolidated_net_income": 243257844.62,
+          "current_assets": 4414685885.7,
+          "da": 176214518.0,
+          "equity": 4990496270.08,
+          "minority_interest": 1745111.76,
+          "ocf": 1100440103.9,
+          "operating_wc_change": -551146003.61,
+          "senior_claims_ex_liabilities": 1745111.76,
+          "total_liabilities": 2381846079.24
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +306,7 @@
       "deduct_net_income": 328085399.55,
       "ebit": 461346092.65,
       "equity": 4881701058.07,
+      "gross_margin": 0.155276,
       "invested_capital": 4640960270.79,
       "net_cash": 240740787.28,
       "net_income": 347739109.06,
@@ -60,6 +327,7 @@
       "deduct_net_income": 307799147.68,
       "ebit": 452023115.76000005,
       "equity": 4921377195.93,
+      "gross_margin": 0.166711,
       "invested_capital": 4753177904.700001,
       "net_cash": 168199291.23,
       "net_income": 325309578.52,
@@ -80,6 +348,7 @@
       "deduct_net_income": 148452198.97,
       "ebit": 498250556.03000003,
       "equity": 4990496270.08,
+      "gross_margin": 0.160186,
       "invested_capital": 4916289224.33,
       "net_cash": 74207045.75,
       "net_income": 243215785.97,
@@ -94,29 +363,65 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000019-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/000019-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "深粮控股 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "区域粮油储备加工与贸易，大宗农产品同质化竞争，净利率与 ROIC 约 5%–7%，定价权有限。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "深粮控股",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.062767,
       "average_roe": 0.062767,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.045947,
       "cumulative_deduct_net_income": 784336746.2,
       "cumulative_fcf": 1312566469.43,
       "cumulative_net_income": 916264473.55,
       "cumulative_ocf": 1670857200.13,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.026965,
+      "latest_returns": 0.0491,
       "ocf_to_net_income": 1.823553,
       "return_metric": "ROE",
       "window_years": 3
@@ -129,6 +434,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.6%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.026965
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 6.3%，低于 8%。",
@@ -138,7 +450,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 6.3%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.6%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 6.3%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -158,14 +470,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年平均 ROE = 6.3%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.6%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 6.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 5.7,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000019.SZ",
+        "total_shares": 1152535254.0,
+        "valuation_market_cap": 6569450947.8,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -173,9 +518,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 6673000000.0,
-      "price": 5.79,
-      "price_date": "2026-12-21",
+      "market_cap": 6569450947.8,
+      "price": 5.7,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -190,11 +535,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年平均 ROE = 6.3%，低于 8%。",
-        "reason": "LOW_AVERAGE_RETURNS",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 4.6%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 6.3%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1152504317.7892919,
+      "shares_outstanding": 1152535254.0,
       "ticker": "000019.SZ"
     }
   ]

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600651-sh",
+            "name": "飞乐音响",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600651.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600651-sh",
+            "name": "飞乐音响",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600651.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600651.SH",
+        "total_shares": 2507028015,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -4023075.24,
       "ebit": 59158380.77,
       "equity": 2496229161.22,
+      "gross_margin": 0.176712,
       "invested_capital": 1420646842.1299999,
       "net_cash": 1075582319.09,
       "net_income": 37851182.89,
@@ -60,6 +111,7 @@
       "deduct_net_income": -10351319.04,
       "ebit": 55477221.400000006,
       "equity": 2527707565.3,
+      "gross_margin": 0.156898,
       "invested_capital": 1399249864.2700002,
       "net_cash": 1128457701.03,
       "net_income": 39474282.59,
@@ -80,6 +132,7 @@
       "deduct_net_income": 11833470.07,
       "ebit": 73632804.55,
       "equity": 2619324760.31,
+      "gross_margin": 0.173892,
       "invested_capital": 1363364516.32,
       "net_cash": 1255960243.99,
       "net_income": 55030776.71,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600651-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/600651-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600651-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（汽车零部件，2025年营收18.14亿元、扣非0.12亿元、OCF 1.14亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "飞乐音响",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.018033,
       "average_roe": 0.018033,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": -0.000442,
       "cumulative_deduct_net_income": -2540924.21,
       "cumulative_fcf": 21124309.69,
       "cumulative_net_income": 132356242.19,
       "cumulative_ocf": 200375568.21,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.006523,
+      "latest_returns": 0.0221,
       "ocf_to_net_income": 1.513911,
       "return_metric": "ROE",
       "window_years": 3
@@ -135,6 +223,13 @@
         "value": -2540924.21
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -0.0%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.000442
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 1.8%，低于 8%。",
@@ -144,7 +239,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -2,540,924.21 元为负。；近三年平均 ROE = 1.8%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -2,540,924.21 元为负。；近三年累计扣非净利率 -0.0%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.8%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -164,14 +259,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -2,540,924.21 元为负。；近三年平均 ROE = 1.8%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -2,540,924.21 元为负。；近三年累计扣非净利率 -0.0%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.8%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 4.49,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600651.SH",
+        "total_shares": 2507028015.0,
+        "valuation_market_cap": 11256555787.35,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -196,7 +324,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -2,540,924.21 元为负。；近三年平均 ROE = 1.8%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -2,540,924.21 元为负。；近三年累计扣非净利率 -0.0%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.8%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

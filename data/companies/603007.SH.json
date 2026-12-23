@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603007-sh",
   "issuer_name": "顺景科技",
@@ -21,17 +21,19 @@
     "gaps": [
       "近三年 ROIC 与 ROE 均不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": null,
       "average_roe": null,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -1.409976,
       "cumulative_deduct_net_income": -932147717.81,
       "cumulative_fcf": -249271390.86,
       "cumulative_net_income": -1223960496.99,
       "cumulative_ocf": -156649821.38,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.875049,
       "ocf_to_net_income": null,
       "return_metric": null,
       "window_years": 3
@@ -50,6 +52,13 @@
         "value": -932147717.81
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -141.0%（要求 ≥ 5.0%）或最新年度 -87.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -1.409976
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -249,271,390.86 元 ≤ 0。",
@@ -59,7 +68,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -932,147,717.81 元为负。；近三年累计自由现金流 -249,271,390.86 元 ≤ 0。",
+    "summary": "极速跳过：近三年扣非累计 -932,147,717.81 元为负。；近三年累计扣非净利率 -141.0%（要求 ≥ 5.0%）或最新年度 -87.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -249,271,390.86 元 ≤ 0。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

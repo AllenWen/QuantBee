@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300989-sz",
   "issuer_name": "蕾奥规划",
@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.006033,
       "average_roe": 0.006033,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": -0.012081,
       "cumulative_deduct_net_income": -13512825.46,
       "cumulative_fcf": -122633290.7,
       "cumulative_net_income": 18274638.76,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.039805,
+      "latest_returns": 0.0197,
       "ocf_to_net_income": -1.526562,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -55,6 +58,13 @@
         "code": "CUMULATIVE_DEDUCT_LOSS",
         "detail": "近三年扣非累计 -13,512,825.46 元为负。",
         "value": -13512825.46
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -1.2%（要求 ≥ 5.0%）或最新年度 4.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.012081
       },
       {
         "category": "cash_quality",
@@ -80,7 +90,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -13,512,825.46 元为负。；累计经营现金流 / 净利润 = -152.7%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -122,633,290.70 元 ≤ 0。；近三年平均 ROE = 0.6%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -13,512,825.46 元为负。；近三年累计扣非净利率 -1.2%（要求 ≥ 5.0%）或最新年度 4.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -152.7%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -122,633,290.70 元 ≤ 0。；近三年平均 ROE = 0.6%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

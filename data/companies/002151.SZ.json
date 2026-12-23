@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002151-sz",
   "issuer_name": "北斗星通",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.027867,
       "average_roe": -0.027867,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.14095,
       "cumulative_deduct_net_income": -1098438718.12,
       "cumulative_fcf": -621718531.95,
       "cumulative_net_income": -445709458.65,
       "cumulative_ocf": 102234956.76,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.144233,
+      "latest_returns": -0.0516,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,6 +51,13 @@
         "value": -1098438718.12
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -14.1%（要求 ≥ 5.0%）或最新年度 -14.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.144233
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -621,718,531.95 元 ≤ 0。",
@@ -64,7 +74,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -1,098,438,718.12 元为负。；近三年累计自由现金流 -621,718,531.95 元 ≤ 0。；近三年平均 ROE = -2.8%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -1,098,438,718.12 元为负。；近三年累计扣非净利率 -14.1%（要求 ≥ 5.0%）或最新年度 -14.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -621,718,531.95 元 ≤ 0。；近三年平均 ROE = -2.8%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002315-sz",
+            "name": "焦点科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002315.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002315-sz",
+            "name": "焦点科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002315.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002315.SZ",
+        "total_shares": 413375586,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 367454372.59,
       "ebit": 395201234.25,
       "equity": 2490395628.84,
+      "gross_margin": 0.795468,
       "invested_capital": 805397400.6800001,
       "net_cash": 1684998228.16,
       "net_income": 378864573.68,
@@ -60,6 +111,7 @@
       "deduct_net_income": 437549981.54,
       "ebit": 495989731.6,
       "equity": 2534537066.11,
+      "gross_margin": 0.803854,
       "invested_capital": 977128709.1100001,
       "net_cash": 1557408357.0,
       "net_income": 451186149.5,
@@ -80,6 +132,7 @@
       "deduct_net_income": 491863118.39,
       "ebit": 553286878.91,
       "equity": 2769370910.61,
+      "gross_margin": 0.793816,
       "invested_capital": 476392254.55999994,
       "net_cash": 2292978656.05,
       "net_income": 503575870.32,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002315-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "中美/中欧贸易关税摩擦直接抑制外贸企业续费意愿，以及生成式AI搜索与采购直连重构传统B2B撮合入口。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-03-20",
+        "locator": "主要会计数据: 营收19.14亿/扣非4.92亿 (2026-03-20披露), CNINFO PDF",
+        "title": "焦点科技 2025年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225018374.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/002315-sz.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (002315-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "向国内制造业外贸企业预收年度会员费、广告位及AI麦可智能外贸SaaS增值服务费，先收款后服务带来净现金流大幅高于净利润。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0005",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "中国制造网B2B跨境电商SaaS平台，2025年营收19.14亿元(+15.22%)、扣非净利4.92亿元(+12.41%)、OCF 8.88亿元、ROE 20.6%。",
+    "why_overlooked": "市场长期担忧阿里巴巴国际站竞争与外贸摩擦冲击中小出口商，忽视中国制造网在B2B工业品询盘的垂直粘性与AI外贸助手提价逻辑。"
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "焦点科技",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.185433,
       "average_roe": 0.185433,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.253467,
       "cumulative_deduct_net_income": 1296867472.52,
       "cumulative_fcf": 2122492055.17,
       "cumulative_net_income": 1333626593.5,
       "cumulative_ocf": 2231366571.98,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.256028,
+      "latest_returns": 0.206,
       "ocf_to_net_income": 1.673157,
       "return_metric": "ROE",
       "window_years": 3
@@ -178,6 +272,39 @@
       "previous": -0.033949
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 28.31,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002315.SZ",
+        "total_shares": 413375586.0,
+        "valuation_market_cap": 11702662839.66,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -190,19 +317,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 17217022752.39,
+        "base_dcf": 12847541404.88,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 11952554122.94,
+        "conservative_dcf": 9124410855.94,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 28.9145,
-        "margin_of_safety": 0.020907,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 22.0729,
+        "margin_of_safety": -0.282566,
         "method": "ocf_minus_capex",
         "net_cash": 2292978656.05,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 869361792.02,
-        "owner_earnings": 869361792.02,
+        "owner_earnings": 614828897.99,
         "period": "FY2025",
+        "profit_anchor": 491863118.39,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 614828897.99,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 871090959.71,
@@ -212,7 +343,9 @@
         "valuation_market_cap": 11702662839.66,
         "wc_delta": -1729167.69,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.764111,
           "reason": null,
           "wc_delta_to_ocf": 0.001946

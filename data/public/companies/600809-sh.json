@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600809-sh",
+            "name": "山西汾酒",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600809.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600809-sh",
+            "name": "山西汾酒",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600809.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600809.SH",
+        "total_shares": 1219964222,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 10444776853.2,
       "ebit": 14205143124.69,
       "equity": 28275069845.67,
+      "gross_margin": 0.753062,
       "invested_capital": 24500324455.69,
       "net_cash": 3774745389.98,
       "net_income": 10438114410.47,
@@ -60,6 +111,7 @@
       "deduct_net_income": 12245617493.36,
       "ebit": 16528839799.64,
       "equity": 35204482659.15,
+      "gross_margin": 0.762026,
       "invested_capital": 28919751952.83,
       "net_cash": 6284730706.32,
       "net_income": 12242884323.77,
@@ -80,6 +132,7 @@
       "deduct_net_income": 12253039162.88,
       "ebit": 16649861780.46,
       "equity": 40134469996.6,
+      "gross_margin": 0.748525,
       "invested_capital": 30367574258.03,
       "net_cash": 9766895738.57,
       "net_income": 12246329337.25,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600809-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "2025年经营现金流90.14亿元低于净利润122.5亿元，需紧密跟踪省外经销商库存水位与核心青花系列批价坚挺度。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-23",
+        "locator": "主要会计数据与每10股派65.60元预案 (2026-04-23披露), CNINFO PDF",
+        "title": "山西汾酒 2025年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225156714.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/600809-sh.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (600809-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "凭借清香型独特工艺与“玻汾+青花20/30”全国化梯队产品，切入大众自饮与次高端宴请消费带，品牌势能与高周转支撑31.6%净利率。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "全国化清香型白酒绝对龙头，2025年营收387.18亿元(+7.52%)、扣非净利122.53亿元、ROE 33.5%、ROIC 41.5%，拟每10股派65.60元(派现80.03亿元)。",
+    "why_overlooked": "在2025年白酒行业普遍缩量调整下，公司依然实现营收+7.52%正增长与超33% ROE，但受行业悲观情绪牵连估值仍处观察区。"
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "山西汾酒",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.3874,
       "average_roe": 0.3874,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.327622,
       "cumulative_deduct_net_income": 34943433509.44,
       "cumulative_fcf": 26093935868.14,
       "cumulative_net_income": 34927328071.49,
       "cumulative_ocf": 28410926619.75,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.316467,
+      "latest_returns": 0.3348,
       "ocf_to_net_income": 0.81343,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +274,39 @@
       "previous": 0.2617
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 148.3,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600809.SH",
+        "total_shares": 1219964222.0,
+        "valuation_market_cap": 180920694122.6,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +324,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 115968679231.24,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 95.0591,
         "margin_of_safety": -0.560082,
         "method": "ocf_minus_capex",
@@ -205,6 +333,9 @@
         "normalized_owner_earnings": 9558160514.34,
         "owner_earnings": 9558160514.34,
         "period": "FY2025",
+        "profit_anchor": 12246329337.25,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 9558160514.34,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 7819248706.63,
@@ -214,7 +345,9 @@
         "valuation_market_cap": 180920694122.6,
         "wc_delta": 1738911807.71,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.736018,
           "reason": null,
           "wc_delta_to_ocf": 0.192923

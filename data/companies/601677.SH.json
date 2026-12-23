@@ -1,15 +1,15 @@
 {
-  "base_dcf": 30855455322.8,
-  "conservative_dcf": 20950866086.24,
+  "base_dcf": null,
+  "conservative_dcf": null,
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "601677-sh",
   "issuer_name": "明泰铝业",
-  "margin_of_safety": 0.181658,
-  "marginal_trend": "IMPROVING",
+  "margin_of_safety": null,
+  "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
   "market_cap": 17145000000.0,
   "price": 13.79,
@@ -21,12 +21,13 @@
       "GROWTH_WORKING_CAPITAL"
     ],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.106667,
       "average_roe": 0.106667,
       "average_roic": null,
       "cash_conversion_basis": "growth_wc_adjusted",
+      "cumulative_deduct_margin": 0.044676,
       "cumulative_deduct_net_income": 4194990398.76,
       "cumulative_fcf": 1355048533.01,
       "cumulative_net_income": 5055926043.8,
@@ -35,6 +36,8 @@
       "growth_wc_allowance": 1500703434.7,
       "growth_wc_eligible": true,
       "growth_wc_status": "GROWTH_WORKING_CAPITAL",
+      "latest_deduct_margin": 0.048368,
+      "latest_returns": 0.1081,
       "ocf_to_net_income": 0.547235,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.328759,
@@ -45,16 +48,24 @@
       "wc_to_revenue_start": 0.172632,
       "window_years": 3
     },
-    "passed": true,
+    "passed": false,
     "periods": [
       "FY2023",
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "PASS",
-    "summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
+    "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.5%（要求 ≥ 5.0%）或最新年度 4.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.044676
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：近三年累计扣非净利率 4.5%（要求 ≥ 5.0%）或最新年度 4.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -64,6 +75,6 @@
   "ticker": "601677.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": null,
-  "valuation_status": "OK"
+  "valuation_reason": "THIN_CORE_MARGIN",
+  "valuation_status": "SKIPPED_QUALITY_GATE"
 }

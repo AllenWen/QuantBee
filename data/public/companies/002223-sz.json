@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002223-sz",
+            "name": "鱼跃医疗",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002223.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002223-sz",
+            "name": "鱼跃医疗",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002223.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002223.SZ",
+        "total_shares": 994646775,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1835621624.25,
       "ebit": 2848834514.78,
       "equity": 11915497637.61,
+      "gross_margin": 0.513633,
       "invested_capital": 4700078314.780001,
       "net_cash": 7215419322.83,
       "net_income": 2395853276.49,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1392839113.19,
       "ebit": 1932828551.12,
       "equity": 12654178849.17,
+      "gross_margin": 0.501406,
       "invested_capital": 6035530211.4800005,
       "net_cash": 6618648637.69,
       "net_income": 1805700655.26,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1168613796.79,
       "ebit": 1684492195.65,
       "equity": 13355205506.86,
+      "gross_margin": 0.505967,
       "invested_capital": 12776355339.24,
       "net_cash": 578850167.62,
       "net_income": 1481794880.13,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002223-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/002223-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (002223-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0005",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（医疗器械，2025年营收79.55亿元、ROE 11.4%、净利率18.6%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "鱼跃医疗",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1623,
       "average_roe": 0.1623,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.187169,
       "cumulative_deduct_net_income": 4397074534.23,
       "cumulative_fcf": 5056182535.14,
       "cumulative_net_income": 5683348811.88,
       "cumulative_ocf": 5446169290.54,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.146903,
+      "latest_returns": 0.1142,
       "ocf_to_net_income": 0.958268,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +267,39 @@
       "previous": 0.12289
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 29.93,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002223.SZ",
+        "total_shares": 994646775.0,
+        "valuation_market_cap": 29769777975.75,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -191,19 +312,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 26016328943.19,
+        "base_dcf": 25655354557.11,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 17043237724.62,
+        "conservative_dcf": 16809597345.29,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 17.135,
-        "margin_of_safety": -0.746721,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 16.9001,
+        "margin_of_safety": -0.770999,
         "method": "ocf_minus_capex",
         "net_cash": 578850167.62,
         "normalization_basis": "wc_outflow_capped_at_net_income",
         "normalized_owner_earnings": 1481794880.13,
-        "owner_earnings": 1481794880.13,
+        "owner_earnings": 1460767245.99,
         "period": "FY2025",
+        "profit_anchor": 1168613796.79,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 1460767245.99,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1373940219.27,
@@ -213,7 +338,9 @@
         "valuation_market_cap": 29769777975.75,
         "wc_delta": 205153708.88,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.014258,
           "reason": null,
           "wc_delta_to_ocf": 0.136503

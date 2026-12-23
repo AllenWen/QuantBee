@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,80 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "把深圳厂房、商铺租给企业和商户，另卖存量房、经营酒店。每平方米租金扣完空置、改造费之后，还要按项目权益分配。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年房地产出租收入约 2.91 亿元、占 46.75%；华联城市全景商铺平均出租率 75.99%，八卦岭一处全资厂房为 100%。南山 A 区更新处于报审中。",
+      "issuer_id": "000036-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "旧工业区满租不等于商铺满租，报审中的拆建面积更不是今天可卖的房。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000036-sz-20261223",
+      "reason": "先略过：等更新补偿、搬迁停租时间和真实权益明确后，再算从旧租金换成新资产要花多少。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-29",
+        "id": "000036-sz-notes",
+        "issuer_id": "000036-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.10 华联南山 A 区；p.11 主要出租项目；p.18 分行业收入",
+        "period_end": "2025-12-31",
+        "publisher": "华联控股股份有限公司",
+        "sha256": "00df1838756ba51cea5041c6e19e0d286bdb1650b08e6ec12604d007d5e64caf",
+        "title": "华联控股股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225247618.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000036-sz",
+            "name": "华联控股",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000036.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000036-sz",
+            "name": "华联控股",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000036.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000036.SZ",
+        "total_shares": 1386718725,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +115,7 @@
       "deduct_net_income": 61188796.24,
       "ebit": 105861457.06,
       "equity": 6204805620.69,
+      "gross_margin": 0.498733,
       "invested_capital": 4242778647.8999996,
       "net_cash": 1962026972.79,
       "net_income": 81627722.81,
@@ -60,6 +136,7 @@
       "deduct_net_income": 12010186.56,
       "ebit": 91064744.35,
       "equity": 5951644246.47,
+      "gross_margin": 0.485833,
       "invested_capital": 4364122275.940001,
       "net_cash": 1587521970.53,
       "net_income": 40511986.3,
@@ -80,6 +157,7 @@
       "deduct_net_income": 50524083.65,
       "ebit": 153632663.16,
       "equity": 6005513516.17,
+      "gross_margin": 0.573201,
       "invested_capital": 4224400041.36,
       "net_cash": 1781113474.81,
       "net_income": 70145408.95,
@@ -94,23 +172,57 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "000036-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/000036-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "华联控股 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "小型区域地产开发商，营收仅 4–6 亿元，近三年 ROE 仅 0.8%–1.5%。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "华联控股",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.012333,
       "average_roe": 0.012333,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.076752,
       "cumulative_deduct_net_income": 123723066.45,
       "cumulative_fcf": -981145855.17,
       "cumulative_net_income": 192285118.06,
@@ -119,6 +231,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.081296,
+      "latest_returns": 0.0138,
       "ocf_to_net_income": -5.055603,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -185,7 +299,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -194,15 +308,48 @@
     "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；累计经营现金流 / 净利润 = -505.6%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -981,145,855.17 元 ≤ 0。；近三年平均 ROE = 1.2%，低于 8%。",
     "working_capital_to_revenue": null
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 3.05,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000036.SZ",
+        "total_shares": 1386718725.0,
+        "valuation_market_cap": 4229492111.25,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 4340000000.0,
-      "price": 3.13,
-      "price_date": "2026-12-21",
+      "market_cap": 4229492111.25,
+      "price": 3.05,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -221,7 +368,7 @@
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1386581469.6485624,
+      "shares_outstanding": 1386718725.0,
       "ticker": "000036.SZ"
     }
   ]

@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:route_report",
+  "title": "v3 一份报告只论证一条路线，真实阅读替代点名任务；修订追加",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "research_id",
+    "parent_research_id",
+    "revision_note",
+    "author_agent",
+    "reading_id",
+    "issuer_id",
+    "decision_as_of",
+    "created_on",
+    "expires_on",
+    "route",
+    "conclusion",
+    "reliability",
+    "moat_trend",
+    "business",
+    "argument",
+    "to_verify",
+    "knowledge_scope",
+    "evidence",
+    "statement_ids",
+    "assumptions",
+    "calculation"
+  ],
+  "properties": {
+    "schema_version": {"const": "3.0"},
+    "research_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "parent_research_id": {"anyOf": [{"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"}, {"type": "null"}]},
+    "revision_note": {"anyOf": [{"type": "string", "pattern": "\\S", "minLength": 6}, {"type": "null"}]},
+    "author_agent": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "reading_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "issuer_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "decision_as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "created_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "expires_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "route": {"enum": ["GRAHAM", "BUFFETT"]},
+    "conclusion": {"enum": ["SUPPORTED", "NOT_SUPPORTED", "INSUFFICIENT_EVIDENCE", "SUPERSEDED"]},
+    "reliability": {"enum": ["ESTIMABLE", "SENSITIVE"]},
+    "moat_trend": {"enum": ["WIDENING", "STABLE", "NARROWING", "UNCERTAIN", "WEAK"]},
+    "business": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offering",
+        "user",
+        "buyer",
+        "payer",
+        "why_pay",
+        "unit_cash",
+        "growth_cost",
+        "moat",
+        "alternative",
+        "test",
+        "to_common"
+      ],
+      "properties": {
+        "offering": {"$ref": "#/$defs/claim"},
+        "user": {"$ref": "#/$defs/claim"},
+        "buyer": {"$ref": "#/$defs/claim"},
+        "payer": {"$ref": "#/$defs/claim"},
+        "why_pay": {"$ref": "#/$defs/claim"},
+        "unit_cash": {"$ref": "#/$defs/claim"},
+        "growth_cost": {"$ref": "#/$defs/claim"},
+        "moat": {"$ref": "#/$defs/claim"},
+        "alternative": {"$ref": "#/$defs/claim"},
+        "test": {"$ref": "#/$defs/claim"},
+        "to_common": {"$ref": "#/$defs/claim"}
+      }
+    },
+    "argument": {"type": "object"},
+    "to_verify": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "\\S", "minLength": 6},
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "knowledge_scope": {"type": "string", "pattern": "\\S", "minLength": 6},
+    "evidence": {"type": "array", "items": {"$ref": "urn:quantbee:source"}, "minItems": 1, "uniqueItems": true},
+    "statement_ids": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "assumptions": {"anyOf": [{"type": "object"}, {"type": "null"}]},
+    "calculation": {"$ref": "urn:quantbee:route_calculation"}
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "evidence_ids"],
+      "properties": {
+        "text": {"type": "string", "pattern": "\\S", "minLength": 4},
+        "evidence_ids": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "if": {"properties": {"route": {"const": "GRAHAM"}}},
+  "then": {
+    "properties": {
+      "argument": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rationale",
+          "why_wait",
+          "counter",
+          "withdraw",
+          "sensitivity",
+          "downside",
+          "collections",
+          "inventory",
+          "restrictions",
+          "priority_claims",
+          "distribution",
+          "waiting_cost",
+          "largest_loss"
+        ],
+        "properties": {
+          "rationale": {"$ref": "#/$defs/claim"},
+          "why_wait": {"$ref": "#/$defs/claim"},
+          "counter": {"$ref": "#/$defs/claim"},
+          "withdraw": {"$ref": "#/$defs/claim"},
+          "sensitivity": {"$ref": "#/$defs/claim"},
+          "downside": {"$ref": "#/$defs/claim"},
+          "collections": {"$ref": "#/$defs/claim"},
+          "inventory": {"$ref": "#/$defs/claim"},
+          "restrictions": {"$ref": "#/$defs/claim"},
+          "priority_claims": {"$ref": "#/$defs/claim"},
+          "distribution": {"$ref": "#/$defs/claim"},
+          "waiting_cost": {"$ref": "#/$defs/claim"},
+          "largest_loss": {"$ref": "#/$defs/claim"}
+        }
+      },
+      "assumptions": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["low", "high"],
+            "properties": {
+              "low": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "receivables_rate",
+                  "inventory_rate",
+                  "restricted_rate",
+                  "other_rate",
+                  "discount_rate",
+                  "taxes",
+                  "disposal_cost",
+                  "annual_burn",
+                  "years",
+                  "payout_rate"
+                ],
+                "properties": {
+                  "receivables_rate": {"type": "number", "minimum": 0, "maximum": 1},
+                  "inventory_rate": {"type": "number", "minimum": 0, "maximum": 1},
+                  "restricted_rate": {"type": "number", "minimum": 0, "maximum": 1},
+                  "other_rate": {"type": "number", "minimum": 0, "maximum": 1},
+                  "discount_rate": {"type": "number", "minimum": 0, "maximum": 1},
+                  "taxes": {"type": "number", "minimum": 0},
+                  "disposal_cost": {"type": "number", "minimum": 0},
+                  "annual_burn": {"type": "number", "minimum": 0},
+                  "years": {"type": "integer", "minimum": 1, "maximum": 10},
+                  "payout_rate": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+                }
+              },
+              "high": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "receivables_rate",
+                  "inventory_rate",
+                  "restricted_rate",
+                  "other_rate",
+                  "discount_rate",
+                  "taxes",
+                  "disposal_cost",
+                  "annual_burn",
+                  "years",
+                  "payout_rate"
+                ],
+                "properties": {
+                  "receivables_rate": {"type": "number", "minimum": 0, "maximum": 1},
+                  "inventory_rate": {"type": "number", "minimum": 0, "maximum": 1},
+                  "restricted_rate": {"type": "number", "minimum": 0, "maximum": 1},
+                  "other_rate": {"type": "number", "minimum": 0, "maximum": 1},
+                  "discount_rate": {"type": "number", "minimum": 0, "maximum": 1},
+                  "taxes": {"type": "number", "minimum": 0},
+                  "disposal_cost": {"type": "number", "minimum": 0},
+                  "annual_burn": {"type": "number", "minimum": 0},
+                  "years": {"type": "integer", "minimum": 1, "maximum": 10},
+                  "payout_rate": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+                }
+              }
+            }
+          },
+          {"type": "null"}
+        ]
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "argument": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rationale",
+          "why_wait",
+          "counter",
+          "withdraw",
+          "sensitivity",
+          "downside",
+          "customer_cohorts",
+          "reinvestment",
+          "capex_split",
+          "cycle",
+          "price_test"
+        ],
+        "properties": {
+          "rationale": {"$ref": "#/$defs/claim"},
+          "why_wait": {"$ref": "#/$defs/claim"},
+          "counter": {"$ref": "#/$defs/claim"},
+          "withdraw": {"$ref": "#/$defs/claim"},
+          "sensitivity": {"$ref": "#/$defs/claim"},
+          "downside": {"$ref": "#/$defs/claim"},
+          "customer_cohorts": {"$ref": "#/$defs/claim"},
+          "reinvestment": {"$ref": "#/$defs/claim"},
+          "capex_split": {"$ref": "#/$defs/claim"},
+          "cycle": {"$ref": "#/$defs/claim"},
+          "price_test": {"$ref": "#/$defs/claim"}
+        }
+      },
+      "assumptions": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["low", "high"],
+            "properties": {
+              "low": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["cash_factor", "growth", "discount_rate"],
+                "properties": {
+                  "cash_factor": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+                  "growth": {"type": "number", "minimum": -0.5, "maximum": 0.2},
+                  "discount_rate": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+                }
+              },
+              "high": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["cash_factor", "growth", "discount_rate"],
+                "properties": {
+                  "cash_factor": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+                  "growth": {"type": "number", "minimum": -0.5, "maximum": 0.2},
+                  "discount_rate": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+                }
+              }
+            }
+          },
+          {"type": "null"}
+        ]
+      }
+    }
+  }
+}

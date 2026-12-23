@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688051-sh",
+            "name": "佳华科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688051.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688051-sh",
+            "name": "佳华科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688051.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688051.SH",
+        "total_shares": 77334000,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -222204907.35,
       "ebit": -203160935.23,
       "equity": 816811519.66,
+      "gross_margin": 0.127869,
       "invested_capital": 761367430.38,
       "net_cash": 55444089.28,
       "net_income": -208283678.61,
@@ -60,6 +111,7 @@
       "deduct_net_income": -121605185.91,
       "ebit": -102037493.89,
       "equity": 711793577.21,
+      "gross_margin": 0.188627,
       "invested_capital": 631447201.22,
       "net_cash": 80346375.99,
       "net_income": -103162840.88,
@@ -80,6 +132,7 @@
       "deduct_net_income": -130255719.63,
       "ebit": -123863331.95,
       "equity": 591389192.92,
+      "gross_margin": 0.078345,
       "invested_capital": 499064218.96,
       "net_cash": 92324973.96,
       "net_income": -120764709.15,
@@ -94,28 +147,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688051-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/688051-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (688051-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（IT服务Ⅱ，2025年营收2.07亿元、扣非-1.30亿元、OCF -0.13亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "佳华科技",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.180667,
       "average_roe": -0.180667,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.571622,
       "cumulative_deduct_net_income": -474065812.89,
       "cumulative_fcf": -148504589.17,
       "cumulative_net_income": -432211228.64,
       "cumulative_ocf": -140410053.88,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.630757,
+      "latest_returns": -0.1831,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +222,13 @@
         "value": -474065812.89
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -57.2%（要求 ≥ 5.0%）或最新年度 -63.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.630757
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -148,504,589.17 元 ≤ 0。",
@@ -150,7 +245,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -474,065,812.89 元为负。；近三年累计自由现金流 -148,504,589.17 元 ≤ 0。；近三年平均 ROE = -18.1%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -474,065,812.89 元为负。；近三年累计扣非净利率 -57.2%（要求 ≥ 5.0%）或最新年度 -63.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -148,504,589.17 元 ≤ 0。；近三年平均 ROE = -18.1%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -170,14 +265,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -474,065,812.89 元为负。；近三年累计自由现金流 -148,504,589.17 元 ≤ 0。；近三年平均 ROE = -18.1%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -474,065,812.89 元为负。；近三年累计扣非净利率 -57.2%（要求 ≥ 5.0%）或最新年度 -63.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -148,504,589.17 元 ≤ 0。；近三年平均 ROE = -18.1%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 20.83,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688051.SH",
+        "total_shares": 77334000.0,
+        "valuation_market_cap": 1610867220.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -202,7 +330,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -474,065,812.89 元为负。；近三年累计自由现金流 -148,504,589.17 元 ≤ 0。；近三年平均 ROE = -18.1%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -474,065,812.89 元为负。；近三年累计扣非净利率 -57.2%（要求 ≥ 5.0%）或最新年度 -63.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -148,504,589.17 元 ≤ 0。；近三年平均 ROE = -18.1%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

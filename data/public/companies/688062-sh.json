@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,87 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688062-sh",
+            "name": "迈威生物",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02493.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688062-sh",
+            "name": "迈威生物",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02493.HK"
+          }
+        },
+        "listing_shares": 47130200.0,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "02493.HK",
+        "total_shares": 446730200,
+        "trading_status": "TRADING"
+      },
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688062-sh",
+            "name": "迈威生物",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688062.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688062-sh",
+            "name": "迈威生物",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺带原件和附注定位的合并年报"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688062.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688062.SH",
+        "total_shares": 446730200,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +122,7 @@
       "deduct_net_income": -1059926130.34,
       "ebit": -1055287603.71,
       "equity": 2573248063.25,
+      "gross_margin": 0.989284,
       "invested_capital": 922352605.49,
       "net_cash": 1650895457.76,
       "net_income": -1053432676.66,
@@ -60,6 +143,7 @@
       "deduct_net_income": -1069605449.56,
       "ebit": -1010745887.3199999,
       "equity": 1555778048.33,
+      "gross_margin": 0.855083,
       "invested_capital": 363151324.78,
       "net_cash": 1192626723.55,
       "net_income": -1043919217.28,
@@ -80,6 +164,7 @@
       "deduct_net_income": -998855292.5,
       "ebit": -869327126.3699999,
       "equity": 533002828.48,
+      "gross_margin": 0.902699,
       "invested_capital": -995285310.5899999,
       "net_cash": 1528288139.07,
       "net_income": -969333663.43,
@@ -94,28 +179,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688062-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/issuers/688062-sh.json & data/financials/688062-sh.json (2025年报口径同 02493-hk)",
+        "title": "QuantBee 标准化财务与证券映射 (688062-sh / 02493-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "A/H 同一发行主体去重：迈威生物 与先序已核查的 02493-hk（迈威生物－Ｂ）属同一法律主体，按名册单次核查规则不重复录入，详见 02493-hk 记录。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "迈威生物",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.6125,
       "average_roe": -0.6125,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -3.159563,
       "cumulative_deduct_net_income": -3128386872.4,
       "cumulative_fcf": -3017084923.28,
       "cumulative_net_income": -3066685557.37,
       "cumulative_ocf": -2029395075.94,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -1.507671,
+      "latest_returns": -0.9893,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +254,13 @@
         "value": -3128386872.4
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -316.0%（要求 ≥ 5.0%）或最新年度 -150.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -3.159563
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -3,017,084,923.28 元 ≤ 0。",
@@ -150,13 +277,20 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -3,128,386,872.40 元为负。；近三年累计自由现金流 -3,017,084,923.28 元 ≤ 0。；近三年平均 ROE = -61.3%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -3,128,386,872.40 元为负。；近三年累计扣非净利率 -316.0%（要求 ≥ 5.0%）或最新年度 -150.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -3,017,084,923.28 元 ≤ 0。；近三年平均 ROE = -61.3%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
   "schema_version": "3.0",
   "sector": "生物制品",
   "securities": [
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "02493.HK",
+      "track": "OTHER"
+    },
     {
       "currency": "CNY",
       "exchange": "SSE",
@@ -170,24 +304,80 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -3,128,386,872.40 元为负。；近三年累计自由现金流 -3,017,084,923.28 元 ≤ 0。；近三年平均 ROE = -61.3%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -3,128,386,872.40 元为负。；近三年累计扣非净利率 -316.0%（要求 ≥ 5.0%）或最新年度 -150.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -3,017,084,923.28 元 ≤ 0。；近三年平均 ROE = -61.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 13.6,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "02493.HK",
+        "total_shares": 446730200.0,
+        "valuation_market_cap": 6075530720.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      },
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 20.77,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "688062.SH",
+        "total_shares": 446730200.0,
+        "valuation_market_cap": 9278586254.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
-      "currency": "CNY",
-      "exchange": "SSE",
-      "fx": null,
-      "market": "A_SHARE",
-      "market_cap": 9707000000.0,
-      "price": 21.73,
-      "price_date": "2026-12-21",
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": {
+        "from_currency": "CNY",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "fx_source": "frankfurter.app (ECB)"
+      },
+      "market": "HK_CONNECT",
+      "market_cap": 640970720.0,
+      "price": 13.6,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -202,11 +392,40 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -3,128,386,872.40 元为负。；近三年累计自由现金流 -3,017,084,923.28 元 ≤ 0。；近三年平均 ROE = -61.3%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -3,128,386,872.40 元为负。；近三年累计扣非净利率 -316.0%（要求 ≥ 5.0%）或最新年度 -150.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -3,017,084,923.28 元 ≤ 0。；近三年平均 ROE = -61.3%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 446709618.0395766,
+      "shares_outstanding": 47130200.0,
+      "ticker": "02493.HK"
+    },
+    {
+      "currency": "CNY",
+      "exchange": "SSE",
+      "fx": null,
+      "market": "A_SHARE",
+      "market_cap": 9278586254.0,
+      "price": 20.77,
+      "price_date": "2026-12-23",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：近三年扣非累计 -3,128,386,872.40 元为负。；近三年累计扣非净利率 -316.0%（要求 ≥ 5.0%）或最新年度 -150.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -3,017,084,923.28 元 ≤ 0。；近三年平均 ROE = -61.3%，低于 8%。",
+        "reason": "CUMULATIVE_DEDUCT_LOSS",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 446730200.0,
       "ticker": "688062.SH"
     }
   ]

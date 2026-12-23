@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "09890-hk",
+            "name": "贪玩",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "09890.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "09890-hk",
+            "name": "贪玩",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "09890.HK"
+          }
+        },
+        "listing_shares": 516390718.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "09890.HK",
+        "total_shares": 516390718,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": 747892000.0,
       "equity": 1177713000.0,
+      "gross_margin": 0.826114,
       "invested_capital": null,
       "net_cash": 1693627000.0,
       "net_income": 615911000.0,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": 735901000.0,
       "equity": 1731757000.0,
+      "gross_margin": 0.726951,
       "invested_capital": null,
       "net_cash": 928913000.0,
       "net_income": 514067000.0,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": 514580000.0,
       "equity": 2286524000.0,
+      "gross_margin": 0.702012,
       "invested_capital": null,
       "net_cash": 685943000.0,
       "net_income": 235487000.0,
@@ -101,6 +154,7 @@
       "deduct_net_income": null,
       "ebit": 108085000.0,
       "equity": 2398534000.0,
+      "gross_margin": 0.721194,
       "invested_capital": null,
       "net_cash": 1060351000.0,
       "net_income": -3624000.0,
@@ -121,6 +175,7 @@
       "deduct_net_income": null,
       "ebit": 1942666000.0,
       "equity": 4185866000.0,
+      "gross_margin": 0.570886,
       "invested_capital": null,
       "net_cash": 3476462000.0,
       "net_income": 1486509000.0,
@@ -135,11 +190,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "09890-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/09890-hk.json (2025 盈利与OCF背离对比)",
+        "title": "QuantBee 标准化财务库 (09890-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0007",
+    "scanned_on": "2026-12-21",
+    "status": "INSUFFICIENT_DATA",
+    "summary": "2025年账面扣非盈利14.87亿元、ROE 45.2%但经营现金流为-1.23亿元（软件服务，营收41.58亿元），疑似存货备货、大额应收或合同结算占用，未核查2025年报现金流附注前单列资料缺口。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "贪玩",
   "name_en": "Tanwan Inc.",
   "one_sentence_thesis": "",
@@ -148,17 +235,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.096485,
       "average_roe": null,
       "average_roic": 0.096485,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.105727,
       "cumulative_deduct_net_income": 1718372000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 1718372000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.357489,
+      "latest_returns": 0.261368,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -192,7 +282,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -200,6 +290,39 @@
     "score": null,
     "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 5.56,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "09890.HK",
+        "total_shares": 516390718.0,
+        "valuation_market_cap": 2871132392.08,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

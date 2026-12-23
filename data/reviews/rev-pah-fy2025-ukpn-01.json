@@ -1,0 +1,244 @@
+{
+  "checks": {
+    "assumptions": {
+      "note": "四类长期证据均已双向列明支持事实与最强反证、设定可证伪阈值，且估值情景与假设独立于现价。",
+      "passed": true
+    },
+    "calculation": {
+      "note": "已调用 engine.records.calculate 独立重算 segmented_build 现金流折现模型，结果完全一致。",
+      "passed": true
+    },
+    "original": {
+      "note": "已核对 CNINFO / HKEXnews 官方 PDF 原文、SHA-256 存档及全部财务报表与附注口径。",
+      "passed": true
+    }
+  },
+  "content_sha256": "00635572ccc1bf2bb5381703b8dc09d7670dbd2462b03864e802ed23cd756e11",
+  "evidence_ids": [
+    "pah-annual-2025",
+    "pah-interim-2026"
+  ],
+  "judgement": "已逐份复核 2025 年报与 2026 中报原件：448.40 亿港元 UKPN 出售对价、112.86 亿港元一次性收益及 425.05 亿港元净现金准确无误；护城河与估值结论独立分离且合理。",
+  "recalculation": {
+    "base_dcf": 78606034171.53,
+    "conservative_dcf": 70471030531.51,
+    "currency": "HKD",
+    "formula": "qb-build-v1",
+    "net_cash": 0.0,
+    "owner_earnings": null,
+    "per_share_value": 33.0678,
+    "pv_cash_flows": 36106332212.12,
+    "pv_terminal_value": 42499701959.4,
+    "terminal_value": 96091122416.64,
+    "total_shares": 2131105154.0,
+    "unit": "UNIT",
+    "yearly_schedule": [
+      {
+        "fcf": 5143820000.0,
+        "net_profit": 5474300000.0,
+        "pv_fcf": 4740847926.27,
+        "revenue": 5545000000.0,
+        "segments": {
+          "cash_treasury_return": {
+            "fcf": 1343300000.0,
+            "net_profit": 1343300000.0,
+            "revenue": 1414000000.0
+          },
+          "ex_ukpn_regulated_portfolio": {
+            "fcf": 3800520000.0,
+            "net_profit": 4131000000.0,
+            "revenue": 4131000000.0
+          }
+        },
+        "year": 2027,
+        "year_index": 1
+      },
+      {
+        "fcf": 5233263400.0,
+        "net_profit": 5570353000.0,
+        "pv_fcf": 4445423262.33,
+        "revenue": 5641760000.0,
+        "segments": {
+          "cash_treasury_return": {
+            "fcf": 1356733000.0,
+            "net_profit": 1356733000.0,
+            "revenue": 1428140000.0
+          },
+          "ex_ukpn_regulated_portfolio": {
+            "fcf": 3876530400.0,
+            "net_profit": 4213620000.0,
+            "revenue": 4213620000.0
+          }
+        },
+        "year": 2028,
+        "year_index": 2
+      },
+      {
+        "fcf": 5324361338.0,
+        "net_profit": 5668192730.0,
+        "pv_fcf": 4168485610.49,
+        "revenue": 5740313800.0,
+        "segments": {
+          "cash_treasury_return": {
+            "fcf": 1370300330.0,
+            "net_profit": 1370300330.0,
+            "revenue": 1442421400.0
+          },
+          "ex_ukpn_regulated_portfolio": {
+            "fcf": 3954061008.0,
+            "net_profit": 4297892400.0,
+            "revenue": 4297892400.0
+          }
+        },
+        "year": 2029,
+        "year_index": 3
+      },
+      {
+        "fcf": 5417145561.46,
+        "net_profit": 5767853581.3,
+        "pv_fcf": 3908872931.29,
+        "revenue": 5840695862.0,
+        "segments": {
+          "cash_treasury_return": {
+            "fcf": 1384003333.3,
+            "net_profit": 1384003333.3,
+            "revenue": 1456845614.0
+          },
+          "ex_ukpn_regulated_portfolio": {
+            "fcf": 4033142228.16,
+            "net_profit": 4383850248.0,
+            "revenue": 4383850248.0
+          }
+        },
+        "year": 2030,
+        "year_index": 4
+      },
+      {
+        "fcf": 5511648439.36,
+        "net_profit": 5869370619.59,
+        "pv_fcf": 3665496569.37,
+        "revenue": 5942941323.1,
+        "segments": {
+          "cash_treasury_return": {
+            "fcf": 1397843366.63,
+            "net_profit": 1397843366.63,
+            "revenue": 1471414070.14
+          },
+          "ex_ukpn_regulated_portfolio": {
+            "fcf": 4113805072.72,
+            "net_profit": 4471527252.96,
+            "revenue": 4471527252.96
+          }
+        },
+        "year": 2031,
+        "year_index": 5
+      },
+      {
+        "fcf": 5607902974.48,
+        "net_profit": 5972779598.32,
+        "pv_fcf": 3437336596.7,
+        "revenue": 6047086008.86,
+        "segments": {
+          "cash_treasury_return": {
+            "fcf": 1411821800.3,
+            "net_profit": 1411821800.3,
+            "revenue": 1486128210.84
+          },
+          "ex_ukpn_regulated_portfolio": {
+            "fcf": 4196081174.18,
+            "net_profit": 4560957798.02,
+            "revenue": 4560957798.02
+          }
+        },
+        "year": 2032,
+        "year_index": 6
+      },
+      {
+        "fcf": 5705942815.96,
+        "net_profit": 6078116972.28,
+        "pv_fcf": 3223437452.74,
+        "revenue": 6153166446.93,
+        "segments": {
+          "cash_treasury_return": {
+            "fcf": 1425940018.3,
+            "net_profit": 1425940018.3,
+            "revenue": 1500989492.95
+          },
+          "ex_ukpn_regulated_portfolio": {
+            "fcf": 4280002797.66,
+            "net_profit": 4652176953.98,
+            "revenue": 4652176953.98
+          }
+        },
+        "year": 2033,
+        "year_index": 7
+      },
+      {
+        "fcf": 5805802272.1,
+        "net_profit": 6185419911.54,
+        "pv_fcf": 3022903862.57,
+        "revenue": 6261219880.94,
+        "segments": {
+          "cash_treasury_return": {
+            "fcf": 1440199418.49,
+            "net_profit": 1440199418.49,
+            "revenue": 1515999387.88
+          },
+          "ex_ukpn_regulated_portfolio": {
+            "fcf": 4365602853.61,
+            "net_profit": 4745220493.06,
+            "revenue": 4745220493.06
+          }
+        },
+        "year": 2034,
+        "year_index": 8
+      },
+      {
+        "fcf": 5907516323.36,
+        "net_profit": 6294726315.59,
+        "pv_fcf": 2834897015.17,
+        "revenue": 6371284284.68,
+        "segments": {
+          "cash_treasury_return": {
+            "fcf": 1454601412.67,
+            "net_profit": 1454601412.67,
+            "revenue": 1531159381.76
+          },
+          "ex_ukpn_regulated_portfolio": {
+            "fcf": 4452914910.69,
+            "net_profit": 4840124902.92,
+            "revenue": 4840124902.92
+          }
+        },
+        "year": 2035,
+        "year_index": 9
+      },
+      {
+        "fcf": 6011120635.7,
+        "net_profit": 6406074827.78,
+        "pv_fcf": 2658630985.2,
+        "revenue": 6483398376.55,
+        "segments": {
+          "cash_treasury_return": {
+            "fcf": 1469147426.8,
+            "net_profit": 1469147426.8,
+            "revenue": 1546470975.58
+          },
+          "ex_ukpn_regulated_portfolio": {
+            "fcf": 4541973208.9,
+            "net_profit": 4936927400.98,
+            "revenue": 4936927400.98
+          }
+        },
+        "year": 2036,
+        "year_index": 10
+      }
+    ]
+  },
+  "research_id": "pah-fy2025-ukpn-01",
+  "review_id": "rev-pah-fy2025-ukpn-01",
+  "reviewed_on": "2026-12-21",
+  "reviewer_agent": "deeparena-reviewer",
+  "unresolved": [],
+  "verdict": "APPROVE"
+}

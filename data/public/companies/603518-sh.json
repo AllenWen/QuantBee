@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603518-sh",
+            "name": "锦泓集团",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603518.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603518-sh",
+            "name": "锦泓集团",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603518.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603518.SH",
+        "total_shares": 343160104,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 270239437.37,
       "ebit": 494785829.63,
       "equity": 3390166973.48,
+      "gross_margin": 0.691981,
       "invested_capital": 2855990951.59,
       "net_cash": 534176021.89,
       "net_income": 297624127.05,
@@ -60,6 +111,7 @@
       "deduct_net_income": 277731100.36,
       "ebit": 470345349.52000004,
       "equity": 3616184831.82,
+      "gross_margin": 0.686342,
       "invested_capital": 2824391513.6000004,
       "net_cash": 791793318.22,
       "net_income": 306261214.96,
@@ -80,6 +132,7 @@
       "deduct_net_income": 208164706.32,
       "ebit": 379465650.8,
       "equity": 3732348960.82,
+      "gross_margin": 0.67874,
       "invested_capital": 3446243936.4,
       "net_cash": 286105024.42,
       "net_income": 226410496.42,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603518-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/603518-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603518-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（服装家纺，2025年营收42.02亿元、ROE 6.2%、净利率5.4%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "锦泓集团",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.080533,
       "average_roe": 0.080533,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.057533,
       "cumulative_deduct_net_income": 756135244.05,
       "cumulative_fcf": 1957805804.17,
       "cumulative_net_income": 830295838.43,
       "cumulative_ocf": 2232613029.21,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.049536,
+      "latest_returns": 0.0619,
       "ocf_to_net_income": 2.688937,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +268,39 @@
       "previous": 0.194644
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 6.5,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603518.SH",
+        "total_shares": 343160104.0,
+        "valuation_market_cap": 2230540676.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -192,19 +313,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 7159581522.18,
+        "base_dcf": 4752972680.87,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 4734957126.53,
+        "conservative_dcf": 3177281501.09,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 13.7981,
-        "margin_of_safety": 0.528921,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 9.2589,
+        "margin_of_safety": 0.297972,
         "method": "ocf_minus_capex",
         "net_cash": 286105024.42,
         "normalization_basis": "raw_ocf_minus_capex",
         "normalized_owner_earnings": 400396689.19,
-        "owner_earnings": 400396689.19,
+        "owner_earnings": 260205882.9,
         "period": "FY2025",
+        "profit_anchor": 208164706.32,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 260205882.9,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 400396689.19,
@@ -214,7 +339,9 @@
         "valuation_market_cap": 2230540676.0,
         "wc_delta": 75607625.01,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 2.336336,
           "reason": null,
           "wc_delta_to_ocf": 0.142933

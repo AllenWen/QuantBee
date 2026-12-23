@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688282-sh",
   "issuer_name": "理工导航",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.008633,
       "average_roe": -0.008633,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.146512,
       "cumulative_deduct_net_income": -72327714.07,
       "cumulative_fcf": -162664374.98,
       "cumulative_net_income": -36314352.78,
       "cumulative_ocf": -20274413.26,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.064416,
+      "latest_returns": -0.0072,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,6 +51,13 @@
         "value": -72327714.07
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -14.7%（要求 ≥ 5.0%）或最新年度 -6.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.146512
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -162,664,374.98 元 ≤ 0。",
@@ -64,7 +74,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -72,327,714.07 元为负。；近三年累计自由现金流 -162,664,374.98 元 ≤ 0。；近三年平均 ROE = -0.9%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -72,327,714.07 元为负。；近三年累计扣非净利率 -14.7%（要求 ≥ 5.0%）或最新年度 -6.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -162,664,374.98 元 ≤ 0。；近三年平均 ROE = -0.9%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

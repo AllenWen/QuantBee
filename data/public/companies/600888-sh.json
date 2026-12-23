@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600888-sh",
+            "name": "新疆众和",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600888.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600888-sh",
+            "name": "新疆众和",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600888.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600888.SH",
+        "total_shares": 1553085949,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1422244864.17,
       "ebit": 1753928930.08,
       "equity": 9736564271.12,
+      "gross_margin": 0.154596,
       "invested_capital": 6674681078.85,
       "net_cash": 3061883192.27,
       "net_income": 1561412128.29,
@@ -60,6 +111,7 @@
       "deduct_net_income": 988079839.05,
       "ebit": 1352870319.17,
       "equity": 11338828641.12,
+      "gross_margin": 0.108499,
       "invested_capital": 7907878504.84,
       "net_cash": 3430950136.28,
       "net_income": 1199295999.91,
@@ -80,6 +132,7 @@
       "deduct_net_income": 609076533.42,
       "ebit": 789120822.4,
       "equity": 12648042183.57,
+      "gross_margin": 0.089759,
       "invested_capital": 9675773999.51,
       "net_cash": 2972268184.06,
       "net_income": 661945084.47,
@@ -94,23 +147,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600888-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/600888-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600888-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（工业金属，2025年营收78.94亿元、OCF 3.73亿元 < CapEx 36.93亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "新疆众和",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1175,
       "average_roe": 0.1175,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.138823,
       "cumulative_deduct_net_income": 3019401236.64,
       "cumulative_fcf": -2792964654.46,
       "cumulative_net_income": 3422653212.67,
@@ -119,6 +205,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.077153,
+      "latest_returns": 0.0591,
       "ocf_to_net_income": 0.490735,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -149,11 +237,18 @@
         "detail": "近三年累计自由现金流 -2,792,964,654.46 元 ≤ 0。",
         "threshold": 0,
         "value": -2792964654.46
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 5.9%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0591
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 49.1%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,792,964,654.46 元 ≤ 0。",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 49.1%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,792,964,654.46 元 ≤ 0。；最新年度 ROE = 5.9%，低于 6%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -173,14 +268,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 49.1%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,792,964,654.46 元 ≤ 0。",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = 49.1%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,792,964,654.46 元 ≤ 0。；最新年度 ROE = 5.9%，低于 6%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 8.45,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600888.SH",
+        "total_shares": 1553085949.0,
+        "valuation_market_cap": 13123576269.05,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -205,7 +333,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 49.1%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,792,964,654.46 元 ≤ 0。",
+        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 49.1%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,792,964,654.46 元 ≤ 0。；最新年度 ROE = 5.9%，低于 6%。",
         "reason": "LOW_CASH_CONVERSION",
         "status": "SKIPPED_QUALITY_GATE"
       },

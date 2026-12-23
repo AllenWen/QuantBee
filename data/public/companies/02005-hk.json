@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "02005-hk",
+            "name": "石四药集团",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02005.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "02005-hk",
+            "name": "石四药集团",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02005.HK"
+          }
+        },
+        "listing_shares": 2884893385.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "02005.HK",
+        "total_shares": 2884893385,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": 807858296.0,
       "equity": 5084542388.8,
+      "gross_margin": 0.591821,
       "invested_capital": null,
       "net_cash": -1178536878.4,
       "net_income": 642251780.8,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": 1271760111.51,
       "equity": 5550422472.0,
+      "gross_margin": 0.554487,
       "invested_capital": null,
       "net_cash": -1375726020.27,
       "net_income": 1002996606.99,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": 1485204864.22,
       "equity": 6282400961.48,
+      "gross_margin": 0.560055,
       "invested_capital": null,
       "net_cash": -1588542943.26,
       "net_income": 1194956191.52,
@@ -101,6 +154,7 @@
       "deduct_net_income": null,
       "ebit": 1244134740.0,
       "equity": 6686231049.6,
+      "gross_margin": 0.503748,
       "invested_capital": null,
       "net_cash": -2202335183.16,
       "net_income": 982667346.0,
@@ -121,6 +175,7 @@
       "deduct_net_income": null,
       "ebit": 568045896.64,
       "equity": 6594344188.16,
+      "gross_margin": 0.415561,
       "invested_capital": null,
       "net_cash": -2095671818.06,
       "net_income": 425088751.14,
@@ -135,11 +190,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "02005-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/02005-hk.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (02005-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0007",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（药品及生物科技，2025年营收37.62亿元、ROE 6.5%、净利率11.3%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "石四药集团",
   "name_en": "SSY Group Limited",
   "one_sentence_thesis": "",
@@ -148,17 +235,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.094297,
       "average_roe": null,
       "average_roic": 0.094297,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.173914,
       "cumulative_deduct_net_income": 2602712288.66,
       "cumulative_fcf": null,
       "cumulative_net_income": 2602712288.66,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.112985,
+      "latest_returns": 0.043112,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -169,10 +259,18 @@
       "FY2024",
       "FY2025"
     ],
-    "reasons": [],
-    "skipped": false,
-    "status": "INSUFFICIENT_DATA",
-    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "reasons": [
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROIC = 4.3%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.043112
+      }
+    ],
+    "skipped": true,
+    "status": "FAIL",
+    "summary": "极速跳过：最新年度 ROIC = 4.3%，低于 6%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -192,14 +290,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
+    "summary": "极速跳过：最新年度 ROIC = 4.3%，低于 6%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 2.355,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "02005.HK",
+        "total_shares": 2884893385.0,
+        "valuation_market_cap": 6793923921.68,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -223,10 +354,10 @@
         "net_cash": null,
         "owner_earnings": null,
         "period": null,
-        "quality_gate_status": "INSUFFICIENT_DATA",
-        "quality_summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
-        "reason": "quality_data_insufficient",
-        "status": "INSUFFICIENT_DATA"
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：最新年度 ROIC = 4.3%，低于 6%。",
+        "reason": "LOW_LATEST_RETURNS",
+        "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 2884893385.0,
       "ticker": "02005.HK"

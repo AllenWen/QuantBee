@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,53 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "00817-hk",
+            "name": "中国金茂",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00817.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "00817-hk",
+            "name": "中国金茂",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00817.HK"
+          }
+        },
+        "listing_shares": 13517284437.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "00817.HK",
+        "total_shares": 13517284437,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +89,7 @@
       "deduct_net_income": null,
       "ebit": 13925475000.0,
       "equity": 49961349000.0,
+      "gross_margin": 0.186072,
       "invested_capital": null,
       "net_cash": -75977452000.0,
       "net_income": 4689944000.0,
@@ -61,6 +110,7 @@
       "deduct_net_income": null,
       "ebit": 11970869000.0,
       "equity": 47445427000.0,
+      "gross_margin": 0.158397,
       "invested_capital": null,
       "net_cash": -85575846000.0,
       "net_income": 1984083000.0,
@@ -81,6 +131,7 @@
       "deduct_net_income": null,
       "ebit": 1120774000.0,
       "equity": 39291296000.0,
+      "gross_margin": 0.1246,
       "invested_capital": null,
       "net_cash": -96459381000.0,
       "net_income": -6896644000.0,
@@ -101,6 +152,7 @@
       "deduct_net_income": null,
       "ebit": 5665306000.0,
       "equity": 53575131000.0,
+      "gross_margin": 0.145579,
       "invested_capital": null,
       "net_cash": -91995830000.0,
       "net_income": 1064809000.0,
@@ -121,6 +173,7 @@
       "deduct_net_income": null,
       "ebit": 6891097000.0,
       "equity": 53237052000.0,
+      "gross_margin": 0.155316,
       "invested_capital": null,
       "net_cash": -100608750000.0,
       "net_income": 1253200000.0,
@@ -135,11 +188,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "00817-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/issuers/00817-hk.json & data/financials/00817-hk.json (is_financial_or_reit=true)",
+        "title": "QuantBee 标准化财务与主体档案 (00817-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0006",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属金融或REITs主体（地产，2025年营收593.71亿元），资产负债表与杠杆结构适用监管资本框架，按统一标准略过非实体商业估值池。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "中国金茂",
   "name_en": "China Jinmao Holdings Group Limited",
   "one_sentence_thesis": "",
@@ -148,17 +233,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.00498,
       "average_roe": null,
       "average_roic": -0.00498,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.023994,
       "cumulative_deduct_net_income": -4578635000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": -4578635000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.021108,
+      "latest_returns": 0.003737,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -182,6 +270,13 @@
         "value": -4578635000.0
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -2.4%（要求 ≥ 5.0%）或最新年度 2.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.023994
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROIC = -0.5%，低于 8%。",
@@ -191,7 +286,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年扣非累计 -4,578,635,000.00 元为负。；近三年平均 ROIC = -0.5%，低于 8%。",
+    "summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年扣非累计 -4,578,635,000.00 元为负。；近三年累计扣非净利率 -2.4%（要求 ≥ 5.0%）或最新年度 2.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = -0.5%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -211,14 +306,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年扣非累计 -4,578,635,000.00 元为负。；近三年平均 ROIC = -0.5%，低于 8%。",
+    "summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年扣非累计 -4,578,635,000.00 元为负。；近三年累计扣非净利率 -2.4%（要求 ≥ 5.0%）或最新年度 2.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = -0.5%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 1.025,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "00817.HK",
+        "total_shares": 13517284437.0,
+        "valuation_market_cap": 13855216547.92,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -243,7 +371,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年扣非累计 -4,578,635,000.00 元为负。；近三年平均 ROIC = -0.5%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：地产，不使用通用 DCF。；近三年扣非累计 -4,578,635,000.00 元为负。；近三年累计扣非净利率 -2.4%（要求 ≥ 5.0%）或最新年度 2.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = -0.5%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },

@@ -1,0 +1,451 @@
+{
+  "assumptions": {
+    "base_year": 2025,
+    "conservative_discount_rate": 0.105,
+    "conservative_terminal_multiple": 8.5,
+    "discount_rate": 0.095,
+    "horizon_years": 10,
+    "method": "segmented_build",
+    "net_cash_policy": "EXCLUDE",
+    "rationale": "将集团拆分为化学及中药制剂、原料药及诊断两大部分建模；因数据层 net_cash 未扣 30.60 亿元有息债及 18.65 亿元受限资金，模型设为 EXCLUDE 并在 valuation_range 中加计 59.96 亿元无受限净现金；由于护城河处于 CONTESTED 状态，该测算仅作区间参照，不构成买入安全边际依据。",
+    "segments": [
+      {
+        "base_revenue": 7895252170.0,
+        "fcf_conversion": 0.9,
+        "growth_rate": 0.02,
+        "mode": "revenue_growth",
+        "name": "specialty_and_tcm_formulations",
+        "net_margin": 0.18
+      },
+      {
+        "base_revenue": 4125097050.0,
+        "fcf_conversion": 0.85,
+        "growth_rate": 0.0,
+        "mode": "revenue_growth",
+        "name": "apis_and_diagnostics",
+        "net_margin": 0.09
+      }
+    ],
+    "terminal": {
+      "method": "terminal_multiple",
+      "metric": "net_profit",
+      "multiple": 10.0
+    },
+    "total_shares": 887907171.0
+  },
+  "author_agent": "deeparena-research",
+  "calculation": {
+    "base_dcf": 19308462247.69,
+    "conservative_dcf": 16941100394.81,
+    "currency": "CNY",
+    "formula": "qb-build-v1",
+    "net_cash": 0.0,
+    "owner_earnings": null,
+    "per_share_value": 19.0798,
+    "pv_cash_flows": 10820028722.78,
+    "pv_terminal_value": 8488433524.9,
+    "terminal_value": 21036270356.43,
+    "total_shares": 887907171.0,
+    "unit": "UNIT",
+    "yearly_schedule": [
+      {
+        "fcf": 1620181392.9,
+        "net_profit": 1820827032.91,
+        "pv_fcf": 1479617710.41,
+        "revenue": 12178254263.4,
+        "segments": {
+          "apis_and_diagnostics": {
+            "fcf": 315569924.32,
+            "net_profit": 371258734.5,
+            "revenue": 4125097050.0
+          },
+          "specialty_and_tcm_formulations": {
+            "fcf": 1304611468.57,
+            "net_profit": 1449568298.41,
+            "revenue": 8053157213.4
+          }
+        },
+        "year": 2026,
+        "year_index": 1
+      },
+      {
+        "fcf": 1646273622.27,
+        "net_profit": 1849818398.88,
+        "pv_fcf": 1373010256.06,
+        "revenue": 12339317407.67,
+        "segments": {
+          "apis_and_diagnostics": {
+            "fcf": 315569924.32,
+            "net_profit": 371258734.5,
+            "revenue": 4125097050.0
+          },
+          "specialty_and_tcm_formulations": {
+            "fcf": 1330703697.94,
+            "net_profit": 1478559664.38,
+            "revenue": 8214220357.67
+          }
+        },
+        "year": 2027,
+        "year_index": 2
+      },
+      {
+        "fcf": 1672887696.23,
+        "net_profit": 1879389592.17,
+        "pv_fcf": 1274161356.73,
+        "revenue": 12503601814.82,
+        "segments": {
+          "apis_and_diagnostics": {
+            "fcf": 315569924.32,
+            "net_profit": 371258734.5,
+            "revenue": 4125097050.0
+          },
+          "specialty_and_tcm_formulations": {
+            "fcf": 1357317771.9,
+            "net_profit": 1508130857.67,
+            "revenue": 8378504764.82
+          }
+        },
+        "year": 2028,
+        "year_index": 3
+      },
+      {
+        "fcf": 1700034051.66,
+        "net_profit": 1909552209.32,
+        "pv_fcf": 1182499984.38,
+        "revenue": 12671171910.12,
+        "segments": {
+          "apis_and_diagnostics": {
+            "fcf": 315569924.32,
+            "net_profit": 371258734.5,
+            "revenue": 4125097050.0
+          },
+          "specialty_and_tcm_formulations": {
+            "fcf": 1384464127.34,
+            "net_profit": 1538293474.82,
+            "revenue": 8546074860.12
+          }
+        },
+        "year": 2029,
+        "year_index": 4
+      },
+      {
+        "fcf": 1727723334.21,
+        "net_profit": 1940318078.82,
+        "pv_fcf": 1097497659.84,
+        "revenue": 12842093407.32,
+        "segments": {
+          "apis_and_diagnostics": {
+            "fcf": 315569924.32,
+            "net_profit": 371258734.5,
+            "revenue": 4125097050.0
+          },
+          "specialty_and_tcm_formulations": {
+            "fcf": 1412153409.89,
+            "net_profit": 1569059344.32,
+            "revenue": 8716996357.32
+          }
+        },
+        "year": 2030,
+        "year_index": 5
+      },
+      {
+        "fcf": 1755966402.41,
+        "net_profit": 1971699265.7,
+        "pv_fcf": 1018665240.29,
+        "revenue": 13016433334.47,
+        "segments": {
+          "apis_and_diagnostics": {
+            "fcf": 315569924.32,
+            "net_profit": 371258734.5,
+            "revenue": 4125097050.0
+          },
+          "specialty_and_tcm_formulations": {
+            "fcf": 1440396478.08,
+            "net_profit": 1600440531.2,
+            "revenue": 8891336284.47
+          }
+        },
+        "year": 2031,
+        "year_index": 6
+      },
+      {
+        "fcf": 1784774331.97,
+        "net_profit": 2003708076.33,
+        "pv_fcf": 945549952.63,
+        "revenue": 13194260060.16,
+        "segments": {
+          "apis_and_diagnostics": {
+            "fcf": 315569924.32,
+            "net_profit": 371258734.5,
+            "revenue": 4125097050.0
+          },
+          "specialty_and_tcm_formulations": {
+            "fcf": 1469204407.65,
+            "net_profit": 1632449341.83,
+            "revenue": 9069163010.16
+          }
+        },
+        "year": 2032,
+        "year_index": 7
+      },
+      {
+        "fcf": 1814158420.12,
+        "net_profit": 2036357063.16,
+        "pv_fcf": 877732653.72,
+        "revenue": 13375643320.36,
+        "segments": {
+          "apis_and_diagnostics": {
+            "fcf": 315569924.32,
+            "net_profit": 371258734.5,
+            "revenue": 4125097050.0
+          },
+          "specialty_and_tcm_formulations": {
+            "fcf": 1498588495.8,
+            "net_profit": 1665098328.66,
+            "revenue": 9250546270.36
+          }
+        },
+        "year": 2033,
+        "year_index": 8
+      },
+      {
+        "fcf": 1844130190.04,
+        "net_profit": 2069659029.74,
+        "pv_fcf": 814825299.79,
+        "revenue": 13560654245.77,
+        "segments": {
+          "apis_and_diagnostics": {
+            "fcf": 315569924.32,
+            "net_profit": 371258734.5,
+            "revenue": 4125097050.0
+          },
+          "specialty_and_tcm_formulations": {
+            "fcf": 1528560265.71,
+            "net_profit": 1698400295.24,
+            "revenue": 9435557195.77
+          }
+        },
+        "year": 2034,
+        "year_index": 9
+      },
+      {
+        "fcf": 1874701395.35,
+        "net_profit": 2103627035.64,
+        "pv_fcf": 756468608.93,
+        "revenue": 13749365389.68,
+        "segments": {
+          "apis_and_diagnostics": {
+            "fcf": 315569924.32,
+            "net_profit": 371258734.5,
+            "revenue": 4125097050.0
+          },
+          "specialty_and_tcm_formulations": {
+            "fcf": 1559131471.03,
+            "net_profit": 1732368301.14,
+            "revenue": 9624268339.68
+          }
+        },
+        "year": 2035,
+        "year_index": 10
+      }
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "lz-op-sup",
+      "evidence_ids": [
+        "livzon-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "SUPPORT",
+      "statement": "2025 年公司营收 120.20 亿元（+1.76%），扣非归母净利润 20.09 亿元（+1.51%），化学制剂毛利率高达 81.06%（其中促性激素产品营收 29.04 亿元，+3.25%），中药制剂同比大增 18.81% 至 16.74 亿元。",
+      "topic": "OPERATING_QUALITY"
+    },
+    {
+      "claim_id": "lz-op-opp",
+      "evidence_ids": [
+        "livzon-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "OPPOSE",
+      "statement": "销售费用同比大增 10.02% 至 35.81 亿元（占营收由 27.55% 跳升至 29.79%），同时消化道产品降 1.81%、原料药及中间体降 4.23%、诊断试剂降 8.56%，合并应收账款同比增加 16.16% 至 22.48 亿元，体现终端增长需以更高销售投入和信用放宽换取。",
+      "topic": "OPERATING_QUALITY"
+    },
+    {
+      "claim_id": "lz-ps-sup",
+      "evidence_ids": [
+        "livzon-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "SUPPORT",
+      "statement": "2025 年经营现金流 31.45 亿元，扣除资本开支 5.74 亿元后自由现金流达 25.71 亿元，期末货币资金 93.05 亿 + 交易性金融资产 13.45 亿 + 一年内到期定期存款 2.71 亿 = 109.21 亿元，显著高于有息债务 30.60 亿元（短借 21.20 亿 + 一年内到期非流动 1.73 亿 + 长借 7.49 亿 + 租赁 0.17 亿）。",
+      "topic": "PER_SHARE_VALUE"
+    },
+    {
+      "claim_id": "lz-ps-opp",
+      "evidence_ids": [
+        "livzon-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "OPPOSE",
+      "statement": "货币资金中包含 18.65 亿元因股权收购及保函业务被冻结的受限保证金（附注五(1)/(22)），且数据层未扣除 30.60 亿元有息债务与 18.65 亿元受限资金，导致表观 93.05 亿元「净现金」实为虚高，扣除债务及受限资金后无受限净现金约为 59.96 亿元。",
+      "topic": "PER_SHARE_VALUE"
+    },
+    {
+      "claim_id": "lz-ad-sup",
+      "evidence_ids": [
+        "livzon-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "SUPPORT",
+      "statement": "2025 年研发投入约 10.56 亿元（占营收 8.79%），制剂在研管线 40 项（其中申报上市阶段 12 项、III 期临床 4 项），境外收入增长 11.97% 至 19.30 亿元。",
+      "topic": "ADAPTATION"
+    },
+    {
+      "claim_id": "lz-ad-opp",
+      "evidence_ids": [
+        "livzon-annual-2025"
+      ],
+      "kind": "CURRENT_JUDGEMENT",
+      "period": "FY2025",
+      "stance": "OPPOSE",
+      "statement": "研发费用（9.38 亿元）相比上年（10.33 亿元）有所收缩而销售费用大增，且现有 12 项上市申报品种能否填补未来核心激素/消化老药集采缺口尚无经验证的商业化数据支撑。",
+      "topic": "ADAPTATION"
+    },
+    {
+      "claim_id": "lz-cg-sup",
+      "evidence_ids": [
+        "livzon-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "SUPPORT",
+      "statement": "2025 年预案每 10 股派现 14.30 元（12.70 亿元），叠加年内注销式回购 A 股 1,546.95 万股及 H 股 27.16 万股合计 5.80 亿元，股东总回报 18.49 亿元占归母净利润 91.4%，且总股本由 9.11 亿股缩减至 8.88 亿股。",
+      "topic": "CAPITAL_GOVERNANCE"
+    },
+    {
+      "claim_id": "lz-cg-opp",
+      "evidence_ids": [
+        "livzon-annual-2025"
+      ],
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "stance": "OPPOSE",
+      "statement": "集团长期存在存贷双高结构（账面逾百亿资金同时背负 28.69 亿元长短期银行借款），且 2025 年末突然冻结 18.65 亿元股权收购保证金，后续并购对现金的消耗及并表整合风险尚待披露。",
+      "topic": "CAPITAL_GOVERNANCE"
+    }
+  ],
+  "conclusions": {
+    "DURABILITY": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "text": "尽管公司当前拥有 25.71 亿元自由现金流、化学制剂 81.06% 高毛利及 91.4% 股东回报率，但 2025 年营收仅微增 1.76% 而销售费用大增 10.02% 至 35.81 亿元（占比升至 29.8%）、消化道与原料药双双负增长、应收账款同比上升 16.2%；护城河真实稳固性尚存实质疑问，现阶段证据不足以支持「长期卓越可信」裁决。"
+    },
+    "VALUATION": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "text": "因护城河与存量品种集采替代轨迹存在实质争议（长期折现基数受品种专利/集采悬崖高度影响），且 18.65 亿元股权收购保证金冻结后净现金仅余约 60 亿元；虽然保守测算现金流情景参考区间约为 240–310 亿元，但根据「不把护城河未查清但看起来便宜的公司当成发现」原则，不以低倍数当作可靠安全边际。"
+    }
+  },
+  "counter_evidence": {
+    "evidence_ids": [
+      "livzon-annual-2025"
+    ],
+    "statement": "最强反证：2025 年营收微增 1.76% 的同时，销售费用大增 10.02% 至 35.81 亿元、应收账款上升 16.16% 至 22.48 亿元、消化道与原料药负增长，且 18.65 亿元资金因股权收购保证金受限；说明高毛利背后可能面临存量品种需加倍费用护盘的压力。"
+  },
+  "created_on": "2026-12-21",
+  "decision_as_of": "2026-12-21",
+  "evidence": [
+    {
+      "currency": "CNY",
+      "disclosed_on": "2026-03-25",
+      "doc_type": "annual_report",
+      "id": "livzon-annual-2025",
+      "locator": "2025 年报 P2/45 分红与注销回购；P7 会计数据；P17 分产品收入毛利；P77-80 合并财务报表；P129/149/167 附注五(1)/(22) 受限资金",
+      "note": "营收 120.20 亿元，归母净利润 20.23 亿元（扣非 20.09 亿），OCF 31.45 亿，CapEx 5.74 亿，销售费用 35.81 亿；现金及理财定期 109.21 亿、有息债 30.60 亿、受限保证金 18.65 亿。",
+      "period": "FY2025",
+      "publisher": "丽珠医药集团股份有限公司",
+      "sha256": "8b064bcbd85ac882c995e5dc8447bd19a62bb52336190a8287a2664db7123d61",
+      "title": "丽珠医药集团股份有限公司 2025 年年度报告",
+      "unit": "UNIT",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-25/1225029104.pdf",
+      "values": {
+        "capex": 574136191.6,
+        "net_income": 2023249327.79,
+        "ocf": 3145038968.09,
+        "revenue": 12020349219.61
+      }
+    }
+  ],
+  "falsification_conditions": [
+    {
+      "condition": "若未来两年新获批制剂带动营收增速回升至 8% 以上且销售费用率回落至 26% 以下、同时促性激素未发生深幅集采降价，则可考虑将护城河从 CONTESTED 上调为 CREDIBLE。",
+      "next_check": "丽珠集团 2026 年年报分产品收入、销售费用率与受限收购交割进展。"
+    }
+  ],
+  "issuer_id": "000513-sz",
+  "knowledge_scope": {
+    "saw_other_agents": null,
+    "saw_price": null,
+    "saw_prior_research": null,
+    "statement": "依据 2025 年报原文及附注五(1)/(22) 独立分析；尽管数据层呈现较低静态估值印象，本研究严格执行先独立审视护城河、不将护城河存疑公司误列为发现的纪律。"
+  },
+  "moat_assessment": {
+    "buffett_cash_test": "历史现金表现优良（2025 年 OCF 31.45 亿、CapEx 5.74 亿、FCF 25.71 亿，派息 12.70 亿 + 注销回购 5.80 亿 = 18.49 亿），但需要每年投入 10.56 亿元研发（占营收 8.79%）和 35.81 亿元销售费用来对冲老药老化，长期利润留存取决于在研 40 个项目的商业化胜率。",
+    "competing_explanation": "竞争解释认为「高毛利（化学制剂 81.06%）只是集采尚未完全落地与巨额营销费用（35.81 亿元）维持下的利润过渡态」；检验结果：2025 年全公司营收增速仅 1.76%，而销售费用却逆势上升 10.02%（绝对增量 +3.26 亿元超过营业利润增量 +1.02 亿元！），同时消化道产品收入降 1.81%、原料药降 4.23%、应收账款余额由 19.36 亿元升至 22.48 亿元（+16.2%）——这一组事实高度支持「老品种需加倍销售投入护盘」的反方警惕，当前无法排除护城河被集采渐进侵蚀的可能。",
+    "credibility": "CONTESTED",
+    "mechanism_framework": "专科用药学术推广渠道沉淀 + 部分高壁垒微球复杂制剂工艺壁垒 vs 国家带量采购（VBP）对老品种定价权的制度性削弱。",
+    "moat_trend": "UNCERTAIN",
+    "summary": "现金牛表象与集采/营销费用侵蚀的实质分歧并存，护城河结论为存在分歧（CONTESTED）。",
+    "why_customers_pay": "医院及生殖中心选择丽珠促性激素（29.04 亿元，+3.25%）、消化道创新制剂与中药制剂，得益于长期临床学术推广、复杂微球/缓释制剂工艺壁垒及多品规供给；但仿制品种在医保集采下并无不可替代定价权。"
+  },
+  "parent_research_id": null,
+  "period_end": "2025-12-31",
+  "question": "丽珠集团（000513.SZ / 01513.HK）2025 年 25.71 亿元自由现金流与 91.4% 股东回报背后，面对 29.8% 销售费用率攀升、传统消化道/原料药集采承压与应收账款抬升，其护城河是否足以支撑可靠估值？",
+  "research_id": "livzon-fy2025-moat-01",
+  "research_lens": "BOTH",
+  "task_id": "task-0009",
+  "valuation_range": {
+    "error_tolerance_note": "因护城河尚未过关（CONTESTED），即便账面现金流对应估值倍数极低，亦不得视为「有明确犯错空间的好生意」；必须先把集采对主力化学制剂与销售费用的真实侵蚀度查清。",
+    "key_drivers": [
+      {
+        "link_to_moat": "直接检验专科复杂制剂工艺壁垒能否抵挡集采限价",
+        "name": "核心促性激素及消化道存量品种受全国或地方联盟集采降价幅度的冲击",
+        "sensitivity": "极高"
+      },
+      {
+        "link_to_moat": "决定营收低速下归母净利润能否守住 20 亿元平台",
+        "name": "销售费用率（29.79%）与研发转化率（10.56 亿元研发）的剪刀差",
+        "sensitivity": "高"
+      },
+      {
+        "link_to_moat": "决定账面净现金究竟是股东安全垫还是高溢价收购款",
+        "name": "18.65 亿元受限收购保证金对应的外延并购项目回报率（含越南 IMP 等）",
+        "sensitivity": "中"
+      }
+    ],
+    "normal_case": {
+      "conditions": "新品替代刚好对冲老品温和集采，常态 FCF 维持 20–23 亿元（9–11 倍 EV/FCF + 60 亿元无受限净现金），但不作为已核实护城河发现。",
+      "equity_value_high": 31000000000.0,
+      "equity_value_low": 24000000000.0,
+      "owner_earnings": 2100000000.0
+    },
+    "reliability": "WIDE_RANGE",
+    "strong_case": {
+      "conditions": "12 项申报上市新药顺利放量带动营收重回双位数增长且销售费用率回落至 25% 以下。",
+      "equity_value_high": 42000000000.0,
+      "equity_value_low": 34000000000.0,
+      "owner_earnings": 2650000000.0
+    },
+    "summary": "在 25.71 亿元当期 FCF 下模型参考常态区间为 240–310 亿元，但因护城河存在集采与营销费率剪刀差实质分歧，严谨归类为宽区间且严禁因看似便宜而误判为确定性发现。",
+    "weak_case": {
+      "conditions": "促性激素/消化道大品种遭遇深幅集采且新品放量不及预期，常态 FCF 下台阶至 12–15 亿元（8–9.5 倍 EV/FCF + 60 亿元无受限净现金）。",
+      "equity_value_high": 20000000000.0,
+      "equity_value_low": 16000000000.0,
+      "owner_earnings": 1350000000.0
+    }
+  }
+}

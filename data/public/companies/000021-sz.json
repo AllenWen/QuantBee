@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,236 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "芯片客户把存储器交给工厂做封装测试，付钱买合格交付。新型号要重新验证，过关后能分到多少订单决定昂贵测试机能否摊薄。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，两座封测基地在深圳和合肥，2025 年推进既有客户新产品设计验证。存储半导体收入 40.91 亿元，增长 16.16%，占比 25.98%，另有计量终端和高端制造。",
+      "issuer_id": "000021-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "存储价格反弹也会带动出货，不等于封测厂能上调每颗加工费。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000021-sz-20261223",
+      "reason": "深挖：向芯片客户的公开供应资料核两厂认证能否互替、同一型号良率及新增机台满载前的现金缺口。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-29",
+        "id": "000021-sz-notes",
+        "issuer_id": "000021-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.12 业务构成；p.17–18 深圳及合肥沛顿；p.21 分产品收入",
+        "period_end": "2025-12-31",
+        "publisher": "深圳长城开发科技股份有限公司",
+        "sha256": "b8b26fd370ed962a5d1d4b3aef566de91a5661c73ae3eaeaa3dc2dadcf548337",
+        "title": "深圳长城开发科技股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225227167.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-29",
+            "category": "MISSING",
+            "issuer_id": "000021-sz",
+            "name": "深科技",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "2023-12-31 缺少平均投入资本",
+              "2023-12-31 缺少经营 EBIT",
+              "2023-12-31 缺少税率",
+              "2024-12-31 缺少平均投入资本",
+              "2024-12-31 缺少经营 EBIT",
+              "2024-12-31 缺少税率",
+              "2025-12-31 缺少平均投入资本",
+              "2025-12-31 缺少经营 EBIT",
+              "2025-12-31 缺少税率",
+              "缺少可用超额现金",
+              "缺少含租赁有息债务",
+              "缺少优先股"
+            ],
+            "research_state": "待深挖",
+            "ticker": "000021.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-29",
+            "basis": "合并年报 · 负债外索偿只扣一次",
+            "below_one": false,
+            "below_two_thirds": false,
+            "consolidated_net_income": 1447946425.0,
+            "currency": "CNY",
+            "current_assets": 14105384753.05,
+            "financial_currency": "CNY",
+            "fx": null,
+            "issuer_id": "000021-sz",
+            "multiple": 74.83716189617449,
+            "name": "深科技",
+            "ncav": 504255512.69,
+            "ncav_per_share": 0.3181574420611094,
+            "ocf": 1764618556.72,
+            "period_end": "2025-12-31",
+            "price": 23.81,
+            "price_date": "2026-12-23",
+            "rank": 9,
+            "reason": "普通股 NCAV 为正，已核对账面三项、合并净利和经营现金流。",
+            "research_state": "待深挖",
+            "risks": [
+              "少数权益约 31.92 亿元；应收账款约 42.50 亿元，须核账龄。",
+              "受限资金待核"
+            ],
+            "senior_claims_ex_liabilities": 3191590194.85,
+            "ticker": "000021.SZ",
+            "total_liabilities": 10409539045.51,
+            "total_shares": 1584924462
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "待深挖",
+        "routes": [],
+        "ticker": "000021.SZ",
+        "total_shares": 1584924462,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2024-04-11",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "capex": "PDF p.113 合并报表购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.111 合并报表合并净利润（含少数股东）",
+          "da": "PDF p.182–183 经营现金调节表：固定资产等折旧、使用权折旧、无形及长期待摊摊销相加：572,076,409.05 + 14,488,252.93 + 16,254,075.07 + 37,002,156.00",
+          "ocf": "PDF p.113 合并报表经营活动产生的现金流量净额",
+          "operating_wc_change": "PDF p.183 合并现金流量表补充资料，存货减少、经营性应收减少与经营性应付增加之和取反：−(773,124,503.22 + (-1,176,765,277.98) + 307,689,275.39)"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2024-04-11",
+          "id": "000021-sz-fy2023",
+          "issuer_id": "000021-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.111、113、182、183 合并利润表、现金流量表与补充资料（人民币元）",
+          "period_end": "2023-12-31",
+          "publisher": "深圳长城开发科技股份有限公司",
+          "sha256": "fa04b758c95c7f4574915e9a267b402d3d00f75ac914a26f70c033601ac6d2c6",
+          "title": "深圳长城开发科技股份有限公司 2023年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2024-04-11/1219568873.PDF"
+        },
+        "statement_id": "fs-000021-sz-fy2023-01",
+        "values": {
+          "capex": 1086611608.96,
+          "consolidated_net_income": 824408847.86,
+          "da": 639820893.05,
+          "ocf": 2002232683.5,
+          "operating_wc_change": 95951499.37
+        }
+      },
+      {
+        "agent": "corpus-agent",
+        "available_on": "2025-04-25",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "capex": "PDF p.110 合并报表购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.108 合并报表合并净利润（含少数股东）",
+          "da": "PDF p.179–180 经营现金调节表：固定资产等折旧、使用权折旧、无形及长期待摊摊销相加：627,862,631.63 + 11,569,614.32 + 23,402,617.49 + 38,114,882.20",
+          "ocf": "PDF p.110 合并报表经营活动产生的现金流量净额",
+          "operating_wc_change": "PDF p.180 合并现金流量表补充资料，存货减少、经营性应收减少与经营性应付增加之和取反：−(828,447,739.22 + (-1,362,865,617.91) + 757,047,426.57)"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2025-04-25",
+          "id": "000021-sz-fy2024",
+          "issuer_id": "000021-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.108、110、179、180 合并利润表、现金流量表与补充资料（人民币元）",
+          "period_end": "2024-12-31",
+          "publisher": "深圳长城开发科技股份有限公司",
+          "sha256": "f89c3fa42f6268f8e97bebd5b4f0e55d363ba0be183de5e59d112267432fb140",
+          "title": "深圳长城开发科技股份有限公司 2024年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2025-04-25/1223270327.PDF"
+        },
+        "statement_id": "fs-000021-sz-fy2024-01",
+        "values": {
+          "capex": 1431716950.91,
+          "consolidated_net_income": 1087504386.21,
+          "da": 700949745.64,
+          "ocf": 2428401907.74,
+          "operating_wc_change": -222629547.88
+        }
+      },
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-29",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "capex": "PDF p.107 合并报表购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.105 合并报表合并净利润（含少数股东）",
+          "current_assets": "PDF p.101 合并报表，流动资产合计",
+          "da": "PDF p.176–177 经营现金调节表：固定资产等折旧、使用权折旧、无形及长期待摊摊销相加：781,781,503.09 + 17,133,833.31 + 25,352,618.13 + 56,980,871.87",
+          "equity": "PDF p.102 合并报表，所有者权益合计（含少数股东）",
+          "inventories": "PDF p.101 合并报表，存货",
+          "minority_interest": "PDF p.102 合并报表，少数股东权益",
+          "ocf": "PDF p.107 合并报表经营活动产生的现金流量净额",
+          "operating_wc_change": "PDF p.177 合并现金流量表补充资料，存货减少、经营性应收减少与经营性应付增加之和取反：−(290,820,121.97 + (-68,562,084.57) + (-541,845,730.28))",
+          "receivables": "PDF p.101 合并报表，应收账款净额，只含该行",
+          "senior_claims_ex_liabilities": "PDF p.102 权益段：合并总权益 − 归母普通股权益 13,096,699,266.25 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.102 合并报表，负债合计"
+        },
+        "risk_notes": [
+          "少数权益约 31.92 亿元；应收账款约 42.50 亿元，须核账龄。"
+        ],
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-29",
+          "id": "000021-sz-fy2025",
+          "issuer_id": "000021-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.101、102、105、107 合并资产负债表、利润表及现金流量表当期列，人民币元；p.101、102；p.105、107、176、177 合并利润表、现金流量表与补充资料（人民币元）",
+          "period_end": "2025-12-31",
+          "publisher": "深圳长城开发科技股份有限公司",
+          "sha256": "b8b26fd370ed962a5d1d4b3aef566de91a5661c73ae3eaeaa3dc2dadcf548337",
+          "title": "深圳长城开发科技股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225227167.PDF"
+        },
+        "statement_id": "fs-000021-sz-fy2025-01",
+        "values": {
+          "capex": 1220286986.32,
+          "consolidated_net_income": 1447946425.0,
+          "current_assets": 14105384753.05,
+          "da": 881248826.4,
+          "equity": 16288289461.1,
+          "inventories": 2428301058.9,
+          "minority_interest": 3191590194.85,
+          "ocf": 1764618556.72,
+          "operating_wc_change": 319587692.88,
+          "receivables": 4249582366.92,
+          "senior_claims_ex_liabilities": 3191590194.85,
+          "total_liabilities": 10409539045.51
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +271,7 @@
       "deduct_net_income": 673248839.38,
       "ebit": 1011124071.5,
       "equity": 12781408968.14,
+      "gross_margin": 0.166458,
       "invested_capital": 5058109305.039999,
       "net_cash": 7723299663.1,
       "net_income": 644601244.53,
@@ -60,6 +292,7 @@
       "deduct_net_income": 900577554.08,
       "ebit": 1284925575.76,
       "equity": 13858004476.77,
+      "gross_margin": 0.169794,
       "invested_capital": 6536057731.68,
       "net_cash": 7321946745.09,
       "net_income": 930345572.18,
@@ -80,6 +313,7 @@
       "deduct_net_income": 967930805.0,
       "ebit": 1716796882.33,
       "equity": 16288289461.1,
+      "gross_margin": 0.183238,
       "invested_capital": 9460246155.09,
       "net_cash": 6828043306.01,
       "net_income": 1135679007.05,
@@ -94,29 +328,65 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000021-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/000021-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "深科技 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "电子制造 EMS 与存储封测代工，重资本持续投入（三年 CapEx 达 37.4 亿，近两年吞噬约七成 OCF），下游议价偏弱。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "深科技",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.077633,
       "average_roe": 0.077633,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.056686,
       "cumulative_deduct_net_income": 2541757198.46,
       "cumulative_fcf": 2456637601.77,
       "cumulative_net_income": 2710625823.76,
       "cumulative_ocf": 6195253147.96,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.061466,
+      "latest_returns": 0.0909,
       "ocf_to_net_income": 2.285543,
       "return_metric": "ROE",
       "window_years": 3
@@ -158,7 +428,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -167,15 +437,48 @@
     "summary": "极速跳过：近三年平均 ROE = 7.8%，低于 8%。",
     "working_capital_to_revenue": null
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 23.81,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000021.SZ",
+        "total_shares": 1584924462.0,
+        "valuation_market_cap": 37737051440.22,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 40320000000.0,
-      "price": 25.44,
-      "price_date": "2026-12-21",
+      "market_cap": 37737051440.22,
+      "price": 23.81,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -194,7 +497,7 @@
         "reason": "LOW_AVERAGE_RETURNS",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1584905660.3773584,
+      "shares_outstanding": 1584924462.0,
       "ticker": "000021.SZ"
     }
   ]

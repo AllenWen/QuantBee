@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300832-sz",
+            "name": "新产业",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300832.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300832-sz",
+            "name": "新产业",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300832.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "300832.SZ",
+        "total_shares": 785718785,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1547315497.48,
       "ebit": 1893065272.9,
       "equity": 7544400237.2,
+      "gross_margin": 0.729327,
       "invested_capital": 6496134997.98,
       "net_cash": 1048265239.22,
       "net_income": 1653653244.98,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1720490659.23,
       "ebit": 2093196840.49,
       "equity": 8576607474.91,
+      "gross_margin": 0.720745,
       "invested_capital": 7657075799.07,
       "net_cash": 919531675.84,
       "net_income": 1828456618.27,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1563616709.44,
       "ebit": 1855267100.24,
       "equity": 9144852444.45,
+      "gross_margin": 0.692524,
       "invested_capital": 8147415270.93,
       "net_cash": 997437173.52,
       "net_income": 1620252203.02,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300832-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "国内化学发光省际联盟集采全面降价与海外仪器毛利率下滑(-5.62pct)拖累整体利润率。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-28",
+        "locator": "主要财务指标与T8流水线装机数据 (2026-04-28披露), CNINFO PDF",
+        "title": "新产业 2025年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225208420.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/300832-sz.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (300832-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "采用“中高速发光仪低价装机+封闭式高毛利诊断试剂持续复购”的剃须刀片模式，仪器装机后医院临床检验科替换成本极高。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0009",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "化学发光体外诊断(IVD)出海龙头，2025年营收45.77亿元(+0.91%)、扣非净利15.64亿元、净利率35.4%、ROIC 20.5%、OCF 15.22亿元。",
+    "why_overlooked": "2025年受国内IVD集采与DRG影响营收仅微增0.91%，但全实验室自动化流水线T8装机达309条且海外中大型医院试剂消耗持续放量。"
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "新产业",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.216667,
       "average_roe": 0.216667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.370456,
       "cumulative_deduct_net_income": 4831422866.15,
       "cumulative_fcf": 3224294588.73,
       "cumulative_net_income": 5102362066.27,
       "cumulative_ocf": 4297128869.77,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.341643,
+      "latest_returns": 0.1843,
       "ocf_to_net_income": 0.842184,
       "return_metric": "ROE",
       "window_years": 3
@@ -181,6 +275,39 @@
       "previous": 0.372957
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 60.25,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "300832.SZ",
+        "total_shares": 785718785.0,
+        "valuation_market_cap": 47339556796.25,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -198,6 +325,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 16523090724.19,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 21.0293,
         "margin_of_safety": -1.865055,
         "method": "ocf_minus_capex",
@@ -206,6 +334,9 @@
         "normalized_owner_earnings": 1397308819.56,
         "owner_earnings": 1397308819.56,
         "period": "FY2025",
+        "profit_anchor": 1563616709.44,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 1397308819.56,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1210956793.32,
@@ -215,7 +346,9 @@
         "valuation_market_cap": 47339556796.25,
         "wc_delta": 186352026.24,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.939605,
           "reason": null,
           "wc_delta_to_ocf": 0.122407

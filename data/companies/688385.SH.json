@@ -4,27 +4,28 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688385-sh",
   "issuer_name": "复旦微电",
   "margin_of_safety": null,
   "marginal_trend": "NOT_EVALUATED",
   "market": "A_SHARE",
-  "market_cap": 41087000000.0,
-  "price": 49.88,
-  "price_date": "2026-12-21",
+  "market_cap": 38212336007.5,
+  "price": 46.39,
+  "price_date": "2026-12-23",
   "price_source": "tencent_qt",
   "public_profile": "688385-sh",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0961,
       "average_roe": 0.0961,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.106143,
       "cumulative_deduct_net_income": 1179120765.04,
       "cumulative_fcf": -940864087.2,
       "cumulative_net_income": 1524427041.93,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.035778,
+      "latest_returns": 0.0388,
       "ocf_to_net_income": 0.530338,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -51,6 +54,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 10.6%（要求 ≥ 5.0%）或最新年度 3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.035778
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = 53.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。",
@@ -63,20 +73,27 @@
         "detail": "近三年累计自由现金流 -940,864,087.20 元 ≤ 0。",
         "threshold": 0,
         "value": -940864087.2
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 3.9%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0388
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 53.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -940,864,087.20 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 10.6%（要求 ≥ 5.0%）或最新年度 3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 53.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -940,864,087.20 元 ≤ 0。；最新年度 ROE = 3.9%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
   "research_status": "UNRESEARCHED",
   "schema_version": "3.0",
-  "shares_outstanding": 823716920.6094626,
+  "shares_outstanding": 823719250.0,
   "ticker": "688385.SH",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_CASH_CONVERSION",
+  "valuation_reason": "THIN_CORE_MARGIN",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

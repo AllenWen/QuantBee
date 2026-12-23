@@ -4,36 +4,38 @@
   "currency": "HKD",
   "excellence_status": "NOT_TRACKED",
   "exchange": "HKEX",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
-  "issuer_id": "01033-hk",
-  "issuer_name": "中石化油服",
+  "issuer_id": "600871-sh",
+  "issuer_name": "石化油服",
   "margin_of_safety": null,
   "marginal_trend": "NOT_EVALUATED",
   "market": "HK_CONNECT",
   "market_cap": 3137819419.56,
   "price": 0.58,
-  "price_date": "2026-12-21",
+  "price_date": "2026-12-23",
   "price_source": "tencent_qt",
-  "public_profile": "01033-hk",
+  "public_profile": "600871-sh",
   "quality_gate": {
     "flags": [],
-    "gaps": [
-      "资本开支序列不完整。"
-    ],
-    "method": "qb-quality-gate-v2",
+    "gaps": [],
+    "method": "qb-quality-gate-v3",
     "metrics": {
-      "average_returns": 0.008703,
-      "average_roe": null,
-      "average_roic": 0.008703,
-      "cash_conversion_basis": "not_applicable",
-      "cumulative_deduct_net_income": 1892258000.0,
-      "cumulative_fcf": null,
-      "cumulative_net_income": 1892258000.0,
-      "cumulative_ocf": null,
-      "deduct_net_income_basis": "reported_net_income_proxy",
-      "ocf_to_net_income": null,
-      "return_metric": "ROIC",
+      "average_returns": 0.0752,
+      "average_roe": 0.0752,
+      "average_roic": null,
+      "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.003904,
+      "cumulative_deduct_net_income": 943992000.0,
+      "cumulative_fcf": 4724912000.0,
+      "cumulative_net_income": 1879663000.0,
+      "cumulative_ocf": 15323713000.0,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.005588,
+      "latest_returns": 0.0735,
+      "ocf_to_net_income": 8.152373,
+      "return_metric": "ROE",
       "window_years": 3
     },
     "passed": false,
@@ -44,16 +46,23 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 0.4%（要求 ≥ 5.0%）或最新年度 0.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.003904
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
-        "detail": "近三年平均 ROIC = 0.9%，低于 8%。",
+        "detail": "近三年平均 ROE = 7.5%，低于 8%。",
         "threshold": 0.08,
-        "value": 0.008703
+        "value": 0.0752
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROIC = 0.9%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 0.4%（要求 ≥ 5.0%）或最新年度 0.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 7.5%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -63,6 +72,6 @@
   "ticker": "01033.HK",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_AVERAGE_RETURNS",
+  "valuation_reason": "THIN_CORE_MARGIN",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

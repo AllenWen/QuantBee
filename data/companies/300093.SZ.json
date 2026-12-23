@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300093-sz",
   "issuer_name": "金刚光伏",
@@ -21,17 +21,19 @@
     "gaps": [
       "近三年 ROIC 与 ROE 均不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": null,
       "average_roe": null,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -1.674647,
       "cumulative_deduct_net_income": -1683277431.13,
       "cumulative_fcf": -1716265057.41,
       "cumulative_net_income": -953951500.03,
       "cumulative_ocf": -639019211.5,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -1.898041,
       "ocf_to_net_income": null,
       "return_metric": null,
       "window_years": 3
@@ -50,6 +52,13 @@
         "value": -1683277431.13
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -167.5%（要求 ≥ 5.0%）或最新年度 -189.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -1.898041
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -1,716,265,057.41 元 ≤ 0。",
@@ -59,7 +68,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -1,683,277,431.13 元为负。；近三年累计自由现金流 -1,716,265,057.41 元 ≤ 0。",
+    "summary": "极速跳过：近三年扣非累计 -1,683,277,431.13 元为负。；近三年累计扣非净利率 -167.5%（要求 ≥ 5.0%）或最新年度 -189.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,716,265,057.41 元 ≤ 0。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

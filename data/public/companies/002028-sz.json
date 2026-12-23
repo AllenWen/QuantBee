@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002028-sz",
+            "name": "思源电气",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002028.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002028-sz",
+            "name": "思源电气",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002028.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002028.SZ",
+        "total_shares": 787337474,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1420997954.02,
       "ebit": 1771410435.09,
       "equity": 10665909085.45,
+      "gross_margin": 0.294998,
       "invested_capital": 7337992238.26,
       "net_cash": 3327916847.19,
       "net_income": 1559170409.63,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1878424783.64,
       "ebit": 2430534096.78,
       "equity": 12655342030.32,
+      "gross_margin": 0.312473,
       "invested_capital": 8627496429.7,
       "net_cash": 4027845600.62,
       "net_income": 2049069550.48,
@@ -80,6 +132,7 @@
       "deduct_net_income": 2951560243.9,
       "ebit": 3718979123.96,
       "equity": 15800756902.81,
+      "gross_margin": 0.307748,
       "invested_capital": 10870920207.82,
       "net_cash": 4929836694.99,
       "net_income": 3150142665.04,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002028-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "国内特高压及电网投资节奏放缓、铜/硅钢原材料涨价及海外地缘贸易壁垒影响回款周期。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-18",
+        "locator": "主要会计数据: 营收215.39亿/扣非29.52亿 (2026-04-18披露), CNINFO PDF",
+        "title": "思源电气 2025年年度报告",
+        "url": "http://static.cninfo.com.cn/finalpage/2026-04-18/1225117829.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/002028-sz.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (002028-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "向国内外电网、新能源电站及工业用户销售GIS组合电器、互感器、线圈及储能系统，凭借高电压等级技术认证与海外本地交付抢占份额。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "民营高压输配电设备龙头，2025年营收215.39亿元(+39.34%)、扣非净利29.52亿元(+57.13%)、ROE 22.6%、ROIC 33.4%。",
+    "why_overlooked": "市场常将其视作依赖电网招标的传统电气设备商，低估了其海外高压开关/变压器出口爆发力及民营企业极高的研发与交付执行力。"
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "思源电气",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1886,
       "average_roe": 0.1886,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.126392,
       "cumulative_deduct_net_income": 6250982981.56,
       "cumulative_fcf": 4493809197.95,
       "cumulative_net_income": 6758382625.15,
       "cumulative_ocf": 6968865711.02,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.137033,
+      "latest_returns": 0.2263,
       "ocf_to_net_income": 1.031144,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +274,39 @@
       "previous": 0.295319
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 105.16,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002028.SZ",
+        "total_shares": 787337474.0,
+        "valuation_market_cap": 82796408765.84,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +324,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 39931421862.1,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 50.717,
         "margin_of_safety": -1.073465,
         "method": "ocf_minus_capex",
@@ -205,6 +333,9 @@
         "normalized_owner_earnings": 3150142665.04,
         "owner_earnings": 3150142665.04,
         "period": "FY2025",
+        "profit_anchor": 2951560243.9,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 3150142665.04,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1413735491.04,
@@ -214,7 +345,9 @@
         "valuation_market_cap": 82796408765.84,
         "wc_delta": 1871018785.3,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.709263,
           "reason": null,
           "wc_delta_to_ocf": 0.837415

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "02618-hk",
+            "name": "京东物流",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02618.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "02618-hk",
+            "name": "京东物流",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02618.HK"
+          }
+        },
+        "listing_shares": 6630921572.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "02618.HK",
+        "total_shares": 6630921572,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": -15078364000.0,
       "equity": 37938096000.0,
+      "gross_margin": 0.055248,
       "invested_capital": null,
       "net_cash": 28913670000.0,
       "net_income": -15841960000.0,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": -524667000.0,
       "equity": 46580700000.0,
+      "gross_margin": 0.073504,
       "invested_capital": null,
       "net_cash": 29018910000.0,
       "net_income": -1396834000.0,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": 1235640000.0,
       "equity": 48157915000.0,
+      "gross_margin": 0.076118,
       "invested_capital": null,
       "net_cash": 23107428000.0,
       "net_income": 616193000.0,
@@ -101,6 +154,7 @@
       "deduct_net_income": null,
       "ebit": 7274087000.0,
       "equity": 55319966000.0,
+      "gross_margin": 0.102268,
       "invested_capital": null,
       "net_cash": 32092663000.0,
       "net_income": 6197567000.0,
@@ -121,6 +175,7 @@
       "deduct_net_income": null,
       "ebit": 7118416000.0,
       "equity": 54680371000.0,
+      "gross_margin": 0.091035,
       "invested_capital": null,
       "net_cash": 23436742000.0,
       "net_income": 6646683000.0,
@@ -135,11 +190,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "02618-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/02618-hk.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (02618-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0007",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（工用支援，2025年营收2171.47亿元、ROE 12.1%、净利率3.1%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "京东物流",
   "name_en": "JD Logistics, Inc.",
   "one_sentence_thesis": "",
@@ -148,17 +235,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.053189,
       "average_roe": null,
       "average_roic": 0.053189,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.023756,
       "cumulative_deduct_net_income": 13460443000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 13460443000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.030609,
+      "latest_returns": 0.074349,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -171,6 +261,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.4%（要求 ≥ 5.0%）或最新年度 3.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.023756
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROIC = 5.3%，低于 8%。",
@@ -180,7 +277,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROIC = 5.3%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 2.4%（要求 ≥ 5.0%）或最新年度 3.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = 5.3%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -200,14 +297,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年平均 ROIC = 5.3%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 2.4%（要求 ≥ 5.0%）或最新年度 3.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = 5.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 9.32,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "02618.HK",
+        "total_shares": 6630921572.0,
+        "valuation_market_cap": 61800189051.04,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -232,8 +362,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年平均 ROIC = 5.3%，低于 8%。",
-        "reason": "LOW_AVERAGE_RETURNS",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 2.4%（要求 ≥ 5.0%）或最新年度 3.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = 5.3%，低于 8%。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 6630921572.0,

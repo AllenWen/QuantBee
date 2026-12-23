@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002270-sz",
+            "name": "华明装备",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002270.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "002270-sz",
+            "name": "华明装备",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "002270.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "002270.SZ",
+        "total_shares": 896225431,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 502473466.31,
       "ebit": 645777971.85,
       "equity": 3362710573.53,
+      "gross_margin": 0.519156,
       "invested_capital": 2308114856.2400002,
       "net_cash": 1054595717.29,
       "net_income": 542405245.44,
@@ -60,6 +111,7 @@
       "deduct_net_income": 581823828.12,
       "ebit": 726636296.58,
       "equity": 3181343368.84,
+      "gross_margin": 0.488021,
       "invested_capital": 2020012658.63,
       "net_cash": 1161330710.21,
       "net_income": 614298729.87,
@@ -80,6 +132,7 @@
       "deduct_net_income": 670645920.74,
       "ebit": 848212227.56,
       "equity": 3172372429.42,
+      "gross_margin": 0.544894,
       "invested_capital": 1879960015.28,
       "net_cash": 1292412414.14,
       "net_income": 709737360.27,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002270-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "国内网内特高压交付节奏波动，以及海外电网设备供应链准入与关税摩擦不确定性。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-02-27",
+        "locator": "2025年报及利润分配方案审议公告 (2026-02-27披露), CNINFO PDF",
+        "title": "华明装备 2025年年度报告董事会及股东会决议",
+        "url": "http://static.cninfo.com.cn/finalpage/2026-02-27/1224986250.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/002270-sz.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (002270-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "向国内外变压器厂销售电网必配核心调压组件有载分接开关并提供高毛利存量运维检修，特高压/高电压产品认证壁垒极高且客户极少更换供应商。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0005",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "国内变压器有载分接开关绝对龙头，2025年营收24.3亿元、扣非净利6.71亿元、净利率29.2%、ROE 22.0%、FCF 4.92亿元。",
+    "why_overlooked": "分接开关只是变压器内部一个细分精密部件，市场往往按普通机械配件估值，未充分定价其国内极高市占率与30%级净利率。"
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "华明装备",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.189433,
       "average_roe": 0.189433,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.261536,
       "cumulative_deduct_net_income": 1754943215.17,
       "cumulative_fcf": 1826138234.95,
       "cumulative_net_income": 1866441335.58,
       "cumulative_ocf": 2115067329.76,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.276351,
+      "latest_returns": 0.2204,
       "ocf_to_net_income": 1.133209,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +273,39 @@
       "previous": 0.267799
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 20.39,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "002270.SZ",
+        "total_shares": 896225431.0,
+        "valuation_market_cap": 18274036538.09,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +323,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 7654100339.14,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 8.5404,
         "margin_of_safety": -1.387483,
         "method": "ocf_minus_capex",
@@ -204,6 +332,9 @@
         "normalized_owner_earnings": 572551913.25,
         "owner_earnings": 572551913.25,
         "period": "FY2025",
+        "profit_anchor": 670645920.74,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 572551913.25,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 491894930.94,
@@ -213,7 +344,9 @@
         "valuation_market_cap": 18274036538.09,
         "wc_delta": 80656982.31,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.851063,
           "reason": null,
           "wc_delta_to_ocf": 0.133531

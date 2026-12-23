@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,121 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "买入原油加工成油品、聚烯烃等卖给下游，按吨赚售价与原料、能源成本的差。炼厂多开一天会占用原油和成品库存。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年石化行业销量 560.66 万吨，增 33.82%；库存量 22.90 万吨，增 73.78%。原油加工及石油制品占集团收入 72.68%。",
+      "issuer_id": "000059-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "出货增速快不代表裂解价差扩大，积下的库存还会在油价回落时折价。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000059-sz-20261223",
+      "reason": "先略过：需对照检修周期、原油采购批次和年末库存后续售价，先剥离库存损益。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-23",
+        "id": "000059-sz-notes",
+        "issuer_id": "000059-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.11 石化行业、原油加工及石油制品；p.12 实物销售及库存",
+        "period_end": "2025-12-31",
+        "publisher": "北方华锦化学工业股份有限公司",
+        "sha256": "6148d5c282c7295256fad060a116107d18fbdd0e34e6308fec42222a2a1ccf25",
+        "title": "北方华锦化学工业股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225144735.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-23",
+            "category": "MISSING",
+            "issuer_id": "000059-sz",
+            "name": "华锦股份",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000059.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-23",
+            "category": "THRESHOLD",
+            "issuer_id": "000059-sz",
+            "name": "华锦股份",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "普通股 NCAV 非正"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000059.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000059.SZ",
+        "total_shares": 1599442537,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-23",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.46 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.41 合并报表，流动资产合计",
+          "equity": "PDF p.43 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.43 合并报表，少数股东权益",
+          "ocf": "PDF p.49 合并报表，经营活动产生的现金流量净额",
+          "senior_claims_ex_liabilities": "PDF p.43 权益段：合并总权益 − 归母普通股权益 9,684,194,062.33 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.43 合并报表，负债合计"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-23",
+          "id": "000059-sz-fy2025",
+          "issuer_id": "000059-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.41、43、46、49 合并资产负债表、利润表及现金流量表当期列，人民币元",
+          "period_end": "2025-12-31",
+          "publisher": "北方华锦化学工业股份有限公司",
+          "sha256": "6148d5c282c7295256fad060a116107d18fbdd0e34e6308fec42222a2a1ccf25",
+          "title": "北方华锦化学工业股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225144735.PDF"
+        },
+        "statement_id": "fs-000059-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": -1729440642.82,
+          "current_assets": 11717435572.46,
+          "equity": 10358430684.58,
+          "minority_interest": 674236622.25,
+          "ocf": -2567271889.58,
+          "senior_claims_ex_liabilities": 674236622.25,
+          "total_liabilities": 14474815856.5
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +156,7 @@
       "deduct_net_income": 11453424.7,
       "ebit": 337379835.59000003,
       "equity": 14975795044.2,
+      "gross_margin": 0.148178,
       "invested_capital": 5546506084.17,
       "net_cash": 9429288960.03,
       "net_income": 70299928.51,
@@ -60,6 +177,7 @@
       "deduct_net_income": -2898490976.68,
       "ebit": -2652738578.65,
       "equity": 12121613472.38,
+      "gross_margin": 0.074981,
       "invested_capital": 4044578065.0599995,
       "net_cash": 8077035407.32,
       "net_income": -2794763928.73,
@@ -80,6 +198,7 @@
       "deduct_net_income": -1777583794.29,
       "ebit": -1406692173.9899998,
       "equity": 10358430684.58,
+      "gross_margin": 0.121026,
       "invested_capital": 5589690689.87,
       "net_cash": 4768739994.71,
       "net_income": -1763294889.03,
@@ -94,28 +213,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000059-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-23",
+        "locator": "data/financials/000059-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "华锦股份 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "大宗石化炼化与化工贸易，受油价及炼化周期冲击，FY2024–2025 连续巨亏（-29.0 亿 / -17.8 亿元）。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "华锦股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.126233,
       "average_roe": -0.126233,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.03808,
       "cumulative_deduct_net_income": -4664621346.27,
       "cumulative_fcf": -2946054463.43,
       "cumulative_net_income": -4487758889.25,
       "cumulative_ocf": -1137372809.25,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.04257,
+      "latest_returns": -0.1666,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +289,13 @@
         "value": -4664621346.27
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -3.8%（要求 ≥ 5.0%）或最新年度 -4.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.04257
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -2,946,054,463.43 元 ≤ 0。",
@@ -150,7 +312,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -4,664,621,346.27 元为负。；近三年累计自由现金流 -2,946,054,463.43 元 ≤ 0。；近三年平均 ROE = -12.6%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -4,664,621,346.27 元为负。；近三年累计扣非净利率 -3.8%（要求 ≥ 5.0%）或最新年度 -4.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -2,946,054,463.43 元 ≤ 0。；近三年平均 ROE = -12.6%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -170,14 +332,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -4,664,621,346.27 元为负。；近三年累计自由现金流 -2,946,054,463.43 元 ≤ 0。；近三年平均 ROE = -12.6%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -4,664,621,346.27 元为负。；近三年累计扣非净利率 -3.8%（要求 ≥ 5.0%）或最新年度 -4.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -2,946,054,463.43 元 ≤ 0。；近三年平均 ROE = -12.6%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 4.14,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000059.SZ",
+        "total_shares": 1599442537.0,
+        "valuation_market_cap": 6621692103.18,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -185,9 +380,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 6750000000.0,
-      "price": 4.22,
-      "price_date": "2026-12-21",
+      "market_cap": 6621692103.18,
+      "price": 4.14,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -202,11 +397,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -4,664,621,346.27 元为负。；近三年累计自由现金流 -2,946,054,463.43 元 ≤ 0。；近三年平均 ROE = -12.6%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -4,664,621,346.27 元为负。；近三年累计扣非净利率 -3.8%（要求 ≥ 5.0%）或最新年度 -4.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -2,946,054,463.43 元 ≤ 0。；近三年平均 ROE = -12.6%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1599526066.350711,
+      "shares_outstanding": 1599442537.0,
       "ticker": "000059.SZ"
     }
   ]

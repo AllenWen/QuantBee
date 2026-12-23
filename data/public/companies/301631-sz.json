@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "301631-sz",
+            "name": "壹连科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "301631.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "301631-sz",
+            "name": "壹连科技",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "301631.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "301631.SZ",
+        "total_shares": 128344975,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 250095661.41,
       "ebit": 317995613.03999996,
       "equity": 1027994284.22,
+      "gross_margin": 0.189424,
       "invested_capital": 897417904.1600001,
       "net_cash": 130576380.06,
       "net_income": 259892784.0,
@@ -60,6 +111,7 @@
       "deduct_net_income": 218303148.27,
       "ebit": 295419411.54,
       "equity": 2358679017.24,
+      "gross_margin": 0.159366,
       "invested_capital": 968011900.6199999,
       "net_cash": 1390667116.62,
       "net_income": 233128740.32,
@@ -80,6 +132,7 @@
       "deduct_net_income": 270965669.45,
       "ebit": 377793685.1,
       "equity": 2597825221.95,
+      "gross_margin": 0.155338,
       "invested_capital": 1370544812.85,
       "net_cash": 1227280409.1,
       "net_income": 293465254.38,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "301631-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/301631-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (301631-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（汽车零部件，2025年营收51.49亿元、ROE 11.8%、净利率5.7%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "壹连科技",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.201333,
       "average_roe": 0.201333,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.06096,
       "cumulative_deduct_net_income": 739364479.13,
       "cumulative_fcf": 518771319.98,
       "cumulative_net_income": 786486778.7,
       "cumulative_ocf": 1379319992.65,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.052625,
+      "latest_returns": 0.1181,
       "ocf_to_net_income": 1.753774,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +267,39 @@
       "previous": 0.083496
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 48.68,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "301631.SZ",
+        "total_shares": 128344975.0,
+        "valuation_market_cap": 6247833383.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +317,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 4342960466.32,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 33.8382,
         "margin_of_safety": -0.438612,
         "method": "ocf_minus_capex",
@@ -204,6 +326,9 @@
         "normalized_owner_earnings": 280411205.15,
         "owner_earnings": 280411205.15,
         "period": "FY2025",
+        "profit_anchor": 270965669.45,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 280411205.15,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 276879931.12,
@@ -213,7 +338,9 @@
         "valuation_market_cap": 6247833383.0,
         "wc_delta": 3531274.03,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 2.08391,
           "reason": null,
           "wc_delta_to_ocf": 0.005774

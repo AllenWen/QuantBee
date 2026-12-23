@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300427-sz",
+            "name": "红相股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300427.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "300427-sz",
+            "name": "红相股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "300427.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "300427.SZ",
+        "total_shares": 508520298,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -513400144.3,
       "ebit": -375188960.90999997,
       "equity": 961421448.79,
+      "gross_margin": 0.215144,
       "invested_capital": 377237003.5999999,
       "net_cash": 584184445.19,
       "net_income": -458886713.39,
@@ -60,6 +111,7 @@
       "deduct_net_income": -363474170.83,
       "ebit": -318083117.49,
       "equity": 1215913691.63,
+      "gross_margin": 0.329371,
       "invested_capital": 936571609.3400002,
       "net_cash": 279342082.29,
       "net_income": -353066069.7,
@@ -80,6 +132,7 @@
       "deduct_net_income": -52939092.23,
       "ebit": -4672524.29,
       "equity": 1201388947.08,
+      "gross_margin": 0.37228,
       "invested_capital": 832933841.6099999,
       "net_cash": 368455105.47,
       "net_income": -19193764.63,
@@ -94,28 +147,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300427-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/300427-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (300427-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0008",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（电网设备，2025年营收7.27亿元、扣非-0.53亿元、OCF 1.08亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "红相股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.252467,
       "average_roe": -0.252467,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.369575,
       "cumulative_deduct_net_income": -929813407.36,
       "cumulative_fcf": 188335163.96,
       "cumulative_net_income": -831146547.72,
       "cumulative_ocf": 319318113.69,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.072783,
+      "latest_returns": -0.0159,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +222,13 @@
         "value": -929813407.36
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -37.0%（要求 ≥ 5.0%）或最新年度 -7.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.369575
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -25.2%，低于 8%。",
@@ -143,7 +238,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -929,813,407.36 元为负。；近三年平均 ROE = -25.2%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -929,813,407.36 元为负。；近三年累计扣非净利率 -37.0%（要求 ≥ 5.0%）或最新年度 -7.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -25.2%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -163,14 +258,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -929,813,407.36 元为负。；近三年平均 ROE = -25.2%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -929,813,407.36 元为负。；近三年累计扣非净利率 -37.0%（要求 ≥ 5.0%）或最新年度 -7.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -25.2%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 4.27,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "300427.SZ",
+        "total_shares": 508520298.0,
+        "valuation_market_cap": 2171381672.46,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -195,7 +323,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -929,813,407.36 元为负。；近三年平均 ROE = -25.2%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -929,813,407.36 元为负。；近三年累计扣非净利率 -37.0%（要求 ≥ 5.0%）或最新年度 -7.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -25.2%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

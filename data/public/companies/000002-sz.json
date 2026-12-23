@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,116 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "买房人付钱换一套交付的房子。预售拿到的钱还要付地价和施工款，交一套给股东剩多少，要看项目监管账户能否放款、债务到期顺序和合作方分账。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年交付 234 个项目、11.7 万套。年末短借、其他应付款中股东借款及一年内到期有息负债共 1,605.57 亿元，现金及等价物 615.21 亿元。000002 和 02202 是同一发行人。",
+      "issuer_id": "000002-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "现金及等价物已剔除 57.20 亿元受限资金；再扣一遍会夸大缺口。无保留意见不消除持续经营重大不确定性。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000002-sz-20261223",
+      "reason": "先略过：交房进度不能说明普通股能拿回多少。先看展期条款、保交付资金占用与未抵押项目的净回款。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-01",
+        "id": "000002-sz-notes",
+        "issuer_id": "000002-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.9 股票情况；p.19 项目交付；p.146 审计报告第三项；p.165 附注（二）2；p.258 现金等价物口径",
+        "period_end": "2025-12-31",
+        "publisher": "万科企业股份有限公司",
+        "sha256": "b2befc9da2a9e09c798702c351e6af65a4b148e32baa07737b941edc2caf1eba",
+        "title": "万科企业股份有限公司 2025 年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225067794.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000002-sz",
+            "name": "万科Ａ",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000002.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000002-sz",
+            "name": "万科Ａ",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000002.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000002.SZ",
+        "total_shares": 11930709471,
+        "trading_status": "TRADING"
+      },
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000002-sz",
+            "name": "万科Ａ",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02202.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000002-sz",
+            "name": "万科Ａ",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "02202.HK"
+          }
+        },
+        "listing_shares": 2206512938.0,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "02202.HK",
+        "total_shares": 11930709471,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +151,7 @@
       "deduct_net_income": 9793841193.09,
       "ebit": 33520253614.82,
       "equity": 402933530947.26,
+      "gross_margin": 0.15235,
       "invested_capital": 303119775499.45,
       "net_cash": 99813755447.81,
       "net_income": 12162684368.86,
@@ -60,6 +172,7 @@
       "deduct_net_income": -45393719289.83,
       "ebit": -41247823194.1,
       "equity": 338854662483.74,
+      "gross_margin": 0.101731,
       "invested_capital": 250691797461.71,
       "net_cash": 88162865022.03,
       "net_income": -49478429211.96,
@@ -80,6 +193,7 @@
       "deduct_net_income": -85917363120.34,
       "ebit": -66343420589.89,
       "equity": 235860058036.69,
+      "gross_margin": 0.094612,
       "invested_capital": 168619108301.79,
       "net_cash": 67240949734.9,
       "net_income": -88556470495.64,
@@ -94,28 +208,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "000002-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/000002-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "万科Ａ FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "高杠杆住宅地产开发业态，FY2024–2025 连续巨额亏损（-494.8 亿 / -885.6 亿）且经营现金流转负。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "万科Ａ",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.2411,
       "average_roe": -0.2411,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.11658,
       "cumulative_deduct_net_income": -121517241217.08,
       "cumulative_fcf": -9324810072.48,
       "cumulative_net_income": -125872215338.74,
       "cumulative_ocf": 6724046691.5,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.36806,
+      "latest_returns": -0.5542,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -139,6 +289,13 @@
         "value": -121517241217.08
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -11.7%（要求 ≥ 5.0%）或最新年度 -36.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.36806
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -9,324,810,072.48 元 ≤ 0。",
@@ -155,7 +312,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -121,517,241,217.08 元为负。；近三年累计自由现金流 -9,324,810,072.48 元 ≤ 0。；近三年平均 ROE = -24.1%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -121,517,241,217.08 元为负。；近三年累计扣非净利率 -11.7%（要求 ≥ 5.0%）或最新年度 -36.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -9,324,810,072.48 元 ≤ 0。；近三年平均 ROE = -24.1%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -168,6 +325,13 @@
       "market": "A_SHARE",
       "ticker": "000002.SZ",
       "track": "OTHER"
+    },
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "market": "HK_CONNECT",
+      "ticker": "02202.HK",
+      "track": "OTHER"
     }
   ],
   "trend_signals": {
@@ -175,14 +339,65 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -121,517,241,217.08 元为负。；近三年累计自由现金流 -9,324,810,072.48 元 ≤ 0。；近三年平均 ROE = -24.1%，低于 8%。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -121,517,241,217.08 元为负。；近三年累计扣非净利率 -11.7%（要求 ≥ 5.0%）或最新年度 -36.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -9,324,810,072.48 元 ≤ 0。；近三年平均 ROE = -24.1%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 2.8,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000002.SZ",
+        "total_shares": 11930709471.0,
+        "valuation_market_cap": 33405986518.8,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      },
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 1.8,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "02202.HK",
+        "total_shares": 11930709471.0,
+        "valuation_market_cap": 21475277047.8,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -190,9 +405,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 35315000000.0,
-      "price": 2.96,
-      "price_date": "2026-12-21",
+      "market_cap": 33405986518.8,
+      "price": 2.8,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -207,12 +422,46 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -121,517,241,217.08 元为负。；近三年累计自由现金流 -9,324,810,072.48 元 ≤ 0。；近三年平均 ROE = -24.1%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -121,517,241,217.08 元为负。；近三年累计扣非净利率 -11.7%（要求 ≥ 5.0%）或最新年度 -36.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -9,324,810,072.48 元 ≤ 0。；近三年平均 ROE = -24.1%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 11930743243.243244,
+      "shares_outstanding": 11930709471.0,
       "ticker": "000002.SZ"
+    },
+    {
+      "currency": "HKD",
+      "exchange": "HKEX",
+      "fx": {
+        "from_currency": "CNY",
+        "fx_date": "2026-12-22",
+        "fx_rate": 1.1682,
+        "fx_source": "frankfurter.app (ECB)"
+      },
+      "market": "HK_CONNECT",
+      "market_cap": 3971723288.4,
+      "price": 1.8,
+      "price_date": "2026-12-23",
+      "price_source": "tencent_qt",
+      "research": null,
+      "screen": {
+        "base_dcf": null,
+        "base_growth_rate": null,
+        "basis": "SCREEN",
+        "conservative_dcf": null,
+        "discount_rate": null,
+        "margin_of_safety": null,
+        "method": "not_evaluated",
+        "net_cash": null,
+        "owner_earnings": null,
+        "period": null,
+        "quality_gate_status": "FAIL",
+        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；近三年扣非累计 -121,517,241,217.08 元为负。；近三年累计扣非净利率 -11.7%（要求 ≥ 5.0%）或最新年度 -36.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -9,324,810,072.48 元 ≤ 0。；近三年平均 ROE = -24.1%，低于 8%。",
+        "reason": "SPECIAL_INDUSTRY",
+        "status": "SKIPPED_QUALITY_GATE"
+      },
+      "shares_outstanding": 2206512938.0,
+      "ticker": "02202.HK"
     }
   ]
 }

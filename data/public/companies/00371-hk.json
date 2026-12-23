@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00371-hk",
+            "name": "北控水务集团",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00371.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00371-hk",
+            "name": "北控水务集团",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00371.HK"
+          }
+        },
+        "listing_shares": 10041509871.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "00371.HK",
+        "total_shares": 10041509871,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": 7138554718.4,
       "equity": 32728019452.8,
+      "gross_margin": 0.374807,
       "invested_capital": null,
       "net_cash": -37553319686.399994,
       "net_income": 3430600544.0,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": 5345680000.0,
       "equity": 29846423000.0,
+      "gross_margin": 0.393798,
       "invested_capital": null,
       "net_cash": -44582096000.0,
       "net_income": 1181430000.0,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": 6644264000.0,
       "equity": 31382407000.0,
+      "gross_margin": 0.367087,
       "invested_capital": null,
       "net_cash": -50059571000.0,
       "net_income": 1895681000.0,
@@ -101,6 +154,7 @@
       "deduct_net_income": null,
       "ebit": 6236116000.0,
       "equity": 31171095000.0,
+      "gross_margin": 0.370371,
       "invested_capital": null,
       "net_cash": -51922038000.0,
       "net_income": 1677600000.0,
@@ -121,6 +175,7 @@
       "deduct_net_income": null,
       "ebit": 5150624000.0,
       "equity": 31144829000.0,
+      "gross_margin": 0.384761,
       "invested_capital": null,
       "net_cash": -46923042000.0,
       "net_income": 1561531000.0,
@@ -135,11 +190,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "00371-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/00371-hk.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (00371-hk)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0006",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（公用事业，2025年营收220.62亿元、ROE 5.0%、净利率7.1%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "北控水务集团",
   "name_en": "Beijing Enterprises Water Group Limited",
   "one_sentence_thesis": "",
@@ -148,17 +235,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.01272,
       "average_roe": null,
       "average_roic": 0.01272,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.072472,
       "cumulative_deduct_net_income": 5134812000.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 5134812000.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.070779,
+      "latest_returns": 0.01186,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -200,7 +290,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -208,6 +298,39 @@
     "score": null,
     "summary": "极速跳过：近三年平均 ROIC = 1.3%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 1.525,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "00371.HK",
+        "total_shares": 10041509871.0,
+        "valuation_market_cap": 15313302553.28,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

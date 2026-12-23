@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "300411-sz",
   "issuer_name": "金盾股份",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.011867,
       "average_roe": 0.011867,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": -0.039317,
       "cumulative_deduct_net_income": -53176037.12,
       "cumulative_fcf": 125693416.95,
       "cumulative_net_income": 33472690.5,
       "cumulative_ocf": 210487211.16,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.122537,
+      "latest_returns": 0.0111,
       "ocf_to_net_income": 6.288327,
       "return_metric": "ROE",
       "window_years": 3
@@ -49,6 +52,13 @@
         "value": -53176037.12
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -3.9%（要求 ≥ 5.0%）或最新年度 -12.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.122537
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 1.2%，低于 8%。",
@@ -58,7 +68,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -53,176,037.12 元为负。；近三年平均 ROE = 1.2%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -53,176,037.12 元为负。；近三年累计扣非净利率 -3.9%（要求 ≥ 5.0%）或最新年度 -12.3%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.2%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688111-sh",
+            "name": "金山办公",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688111.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688111-sh",
+            "name": "金山办公",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688111.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688111.SH",
+        "total_shares": 464013435,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1262287835.3,
       "ebit": 1389839471.97,
       "equity": 10019606238.82,
+      "gross_margin": 0.852975,
       "invested_capital": 6541446984.299999,
       "net_cash": 3478159254.52,
       "net_income": 1317737042.69,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1556338879.94,
       "ebit": 1750422726.33,
       "equity": 11436569626.54,
+      "gross_margin": 0.851438,
       "invested_capital": 10538633333.460001,
       "net_cash": 897936293.08,
       "net_income": 1645080509.02,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1802520201.2,
       "ebit": 1953274522.45,
       "equity": 12853447081.34,
+      "gross_margin": 0.859476,
       "invested_capital": 12159395297.04,
       "net_cash": 694051784.3,
       "net_income": 1836468727.81,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688111-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "信创采购节奏反复、AI推理算力成本攀升及个人付费率天花板。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-03-26",
+        "locator": "主要会计数据: 营收59.29亿(+15.78%)/OCF 25.02亿 (2026-03-26披露), CNINFO PDF",
+        "title": "金山办公 2025年年度报告全文",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225032227.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/688111-sh.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (688111-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "通过免费WPS桌面与移动端工具获取海量办公用户，向个人会员及政企客户收取年度办公软件订阅与WPS AI增值云服务费。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "国产办公软件SaaS订阅绝对龙头，2025年营收59.29亿元(+15.78%)、扣非净利18.03亿元(+15.82%)、OCF 25.02亿元、净利率31.0%。",
+    "why_overlooked": "市场因信创政企采购节奏起伏与AI算力投入波动短期打压估值，但WPS个人与机构年费订阅模式带来极佳可预测性及24亿元年度自由现金流。"
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "金山办公",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.149633,
       "average_roe": 0.149633,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.296122,
       "cumulative_deduct_net_income": 4621146916.44,
       "cumulative_fcf": 6315897024.13,
       "cumulative_net_income": 4799286279.52,
       "cumulative_ocf": 6754624156.18,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.304031,
+      "latest_returns": 0.152,
       "ocf_to_net_income": 1.407423,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +273,39 @@
       "previous": 0.01162
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 218.52,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688111.SH",
+        "total_shares": 464013435.0,
+        "valuation_market_cap": 101396215816.2,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -191,19 +318,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 41956128514.06,
+        "base_dcf": 39373131101.72,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 27400897564.08,
+        "conservative_dcf": 25729054578.74,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 59.0519,
-        "margin_of_safety": -2.700471,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 55.4489,
+        "margin_of_safety": -2.940923,
         "method": "ocf_minus_capex",
         "net_cash": 694051784.3,
         "normalization_basis": "raw_ocf_minus_capex",
         "normalized_owner_earnings": 2403616120.18,
-        "owner_earnings": 2403616120.18,
+        "owner_earnings": 2253150251.5,
         "period": "FY2025",
+        "profit_anchor": 1802520201.2,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 2253150251.5,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 2403616120.18,
@@ -213,7 +344,9 @@
         "valuation_market_cap": 101396215816.2,
         "wc_delta": 81313321.6,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.362127,
           "reason": null,
           "wc_delta_to_ocf": 0.032506

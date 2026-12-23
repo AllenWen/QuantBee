@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688188-sh",
+            "name": "柏楚电子",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688188.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688188-sh",
+            "name": "柏楚电子",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688188.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688188.SH",
+        "total_shares": 405984426,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 673923206.04,
       "ebit": 826814466.01,
       "equity": 5018651019.38,
+      "gross_margin": 0.8002,
       "invested_capital": 2377421244.5,
       "net_cash": 2641229774.88,
       "net_income": 728914349.94,
@@ -60,6 +111,7 @@
       "deduct_net_income": 820928329.37,
       "ebit": 1035886045.52,
       "equity": 5524151906.0,
+      "gross_margin": 0.799362,
       "invested_capital": 3298330567.98,
       "net_cash": 2225821338.02,
       "net_income": 882710217.15,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1026744190.15,
       "ebit": 1244310625.59,
       "equity": 6112163531.95,
+      "gross_margin": 0.776585,
       "invested_capital": 3978958279.34,
       "net_cash": 2133205252.61,
       "net_income": 1112547607.75,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688188-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "国内制造业设备更新周期放缓及激光切割整机降价向核心部件传导。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-02-27",
+        "locator": "2025年度业绩快报: 营收21.96亿(+26.52%) (2026-02-27披露), CNINFO PDF",
+        "title": "柏楚电子 2025年度业绩快报及行业对标年报",
+        "url": "http://dataclouds.cninfo.com.cn/shgonggao/hsomarket/2026/20260227/a4828a4ac0c145e08158be8250456171.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/688188-sh.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (688188-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "向激光切割设备商销售高壁垒CAD/CAM套料软件与高功率总线控制系统，设备商与终端操作工习惯形成极强生态锁定。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0014",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "高功率激光切割数控运动控制系统绝对龙头，2025年营收21.96亿元(+26.52%)、扣非净利10.27亿元、净利率50.7%、ROIC 31.1%、FCF 10.69亿元。",
+    "why_overlooked": "隐藏在激光设备产业链背后，市场往往只看下游激光整机厂价格内卷，却忽视卖“运动控制大脑软件+板卡”的柏楚坐享50%净利率与100%现金转换。"
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "柏楚电子",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.173667,
       "average_roe": 0.173667,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.472368,
       "cumulative_deduct_net_income": 2521595725.56,
       "cumulative_fcf": 2617764145.43,
       "cumulative_net_income": 2724172174.84,
       "cumulative_ocf": 2917703436.98,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.46763,
+      "latest_returns": 0.1926,
       "ocf_to_net_income": 1.071042,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +273,39 @@
       "previous": 0.143114
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 101.4,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688188.SH",
+        "total_shares": 405984426.0,
+        "valuation_market_cap": 41166820796.4,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -196,6 +323,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 14494845338.72,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 35.703,
         "margin_of_safety": -1.840101,
         "method": "ocf_minus_capex",
@@ -204,6 +332,9 @@
         "normalized_owner_earnings": 1112547607.75,
         "owner_earnings": 1112547607.75,
         "period": "FY2025",
+        "profit_anchor": 1026744190.15,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 1112547607.75,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1069117902.5,
@@ -213,7 +344,9 @@
         "valuation_market_cap": 41166820796.4,
         "wc_delta": 89489465.15,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.992605,
           "reason": null,
           "wc_delta_to_ocf": 0.081036

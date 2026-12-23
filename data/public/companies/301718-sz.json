@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "301718-sz",
+            "name": "通则康威",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "301718.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "301718-sz",
+            "name": "通则康威",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "301718.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "301718.SZ",
+        "total_shares": 145769200,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 98749624.54,
       "ebit": 115325095.99,
       "equity": 479145021.66,
+      "gross_margin": 0.307033,
       "invested_capital": 204428311.61,
       "net_cash": 274716710.05,
       "net_income": 106691783.52,
@@ -60,6 +111,7 @@
       "deduct_net_income": 75237163.19,
       "ebit": 81881823.12,
       "equity": 566236436.43,
+      "gross_margin": 0.27861,
       "invested_capital": 291700483.4499999,
       "net_cash": 274535952.98,
       "net_income": 80354426.76,
@@ -80,6 +132,7 @@
       "deduct_net_income": 87612222.01,
       "ebit": 98519274.59,
       "equity": 669029656.25,
+      "gross_margin": 0.23249,
       "invested_capital": 232031174.33999997,
       "net_cash": 436998481.91,
       "net_income": 95368931.91,
@@ -94,11 +147,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "301718-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/301718-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (301718-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（通信设备，2025年营收16.46亿元、OCF 0.55亿元 < CapEx 0.58亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "通则康威",
   "name_en": null,
   "one_sentence_thesis": "",
@@ -107,12 +192,13 @@
       "GROWTH_WORKING_CAPITAL"
     ],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.216333,
       "average_roe": 0.216333,
       "average_roic": null,
       "cash_conversion_basis": "growth_wc_adjusted",
+      "cumulative_deduct_margin": 0.068424,
       "cumulative_deduct_net_income": 261599009.74,
       "cumulative_fcf": 65091882.96,
       "cumulative_net_income": 282415142.19,
@@ -121,6 +207,8 @@
       "growth_wc_allowance": 124948763.92,
       "growth_wc_eligible": true,
       "growth_wc_status": "GROWTH_WORKING_CAPITAL",
+      "latest_deduct_margin": 0.053211,
+      "latest_returns": 0.1544,
       "ocf_to_net_income": 0.532509,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.606585,
@@ -189,6 +277,39 @@
       "previous": 0.22688
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 49.21,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "301718.SZ",
+        "total_shares": 145769200.0,
+        "valuation_market_cap": 7173302332.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -206,6 +327,7 @@
         "basis": "SCREEN",
         "conservative_dcf": null,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": null,
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
@@ -214,6 +336,9 @@
         "normalized_owner_earnings": -2883960.78,
         "owner_earnings": -2883960.78,
         "period": "FY2025",
+        "profit_anchor": 87612222.01,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": -2883960.78,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
         "raw_owner_earnings": -2883960.78,
@@ -223,7 +348,9 @@
         "valuation_market_cap": null,
         "wc_delta": 123021847.8,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.58181,
           "reason": null,
           "wc_delta_to_ocf": 2.217144

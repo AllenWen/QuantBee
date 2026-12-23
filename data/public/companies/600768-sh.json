@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600768-sh",
+            "name": "富邦新材",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600768.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600768-sh",
+            "name": "富邦新材",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600768.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600768.SH",
+        "total_shares": 133747200,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -7196807.81,
       "ebit": 46734590.75,
       "equity": 531371046.36,
+      "gross_margin": 0.074697,
       "invested_capital": 318478903.16,
       "net_cash": 212892143.2,
       "net_income": 21598503.93,
@@ -60,6 +111,7 @@
       "deduct_net_income": -13127610.27,
       "ebit": 37584492.51,
       "equity": 448797389.81,
+      "gross_margin": 0.08475,
       "invested_capital": 224398381.94,
       "net_cash": 224399007.87,
       "net_income": 1562706.21,
@@ -80,6 +132,7 @@
       "deduct_net_income": 7702315.58,
       "ebit": 99502068.25,
       "equity": 515935954.21,
+      "gross_margin": 0.095191,
       "invested_capital": 376393292.58,
       "net_cash": 139542661.63,
       "net_income": 58586816.21,
@@ -94,23 +147,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600768-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-24",
+        "locator": "data/financials/600768-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600768-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（电网设备，2025年营收11.58亿元、扣非0.08亿元、OCF -1.12亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "富邦新材",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.066033,
       "average_roe": 0.066033,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": -0.004258,
       "cumulative_deduct_net_income": -12622102.5,
       "cumulative_fcf": -119780310.25,
       "cumulative_net_income": 81748026.35,
@@ -119,6 +205,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.006654,
+      "latest_returns": 0.1451,
       "ocf_to_net_income": -1.174767,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -141,6 +229,13 @@
         "code": "CUMULATIVE_DEDUCT_LOSS",
         "detail": "近三年扣非累计 -12,622,102.50 元为负。",
         "value": -12622102.5
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -0.4%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.004258
       },
       {
         "category": "cash_quality",
@@ -166,7 +261,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -12,622,102.50 元为负。；累计经营现金流 / 净利润 = -117.5%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -119,780,310.25 元 ≤ 0。；近三年平均 ROE = 6.6%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -12,622,102.50 元为负。；近三年累计扣非净利率 -0.4%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -117.5%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -119,780,310.25 元 ≤ 0。；近三年平均 ROE = 6.6%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -186,14 +281,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -12,622,102.50 元为负。；累计经营现金流 / 净利润 = -117.5%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -119,780,310.25 元 ≤ 0。；近三年平均 ROE = 6.6%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -12,622,102.50 元为负。；近三年累计扣非净利率 -0.4%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -117.5%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -119,780,310.25 元 ≤ 0。；近三年平均 ROE = 6.6%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 10.72,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600768.SH",
+        "total_shares": 133747200.0,
+        "valuation_market_cap": 1433769984.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -218,7 +346,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -12,622,102.50 元为负。；累计经营现金流 / 净利润 = -117.5%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -119,780,310.25 元 ≤ 0。；近三年平均 ROE = 6.6%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -12,622,102.50 元为负。；近三年累计扣非净利率 -0.4%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -117.5%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -119,780,310.25 元 ≤ 0。；近三年平均 ROE = 6.6%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

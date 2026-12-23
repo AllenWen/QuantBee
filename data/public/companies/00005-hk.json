@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,82 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "存户把周转款放在银行，借款人付息，企业另为跨境收付结算付费。存款留存、给存户的利率和贷款损失共同决定这门生意。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2026 年上半年银行业务净利息收入增 16 亿美元至 229 亿美元，剔除了交易账簿融资成本和保险净利息收入。存款增长及结构性对冲到期后按更高收益率再投资均有贡献。",
+      "issuer_id": "00005-hk",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "与报表净利息收入增量 14 亿美元不同；对冲到期重定价不是新客户带来的永久收益。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-00005-hk-20261223",
+      "reason": "先略过：待拆存款重定价、对冲到期梯度和信用损失，另查监管资本允许上划多少现金。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "USD",
+        "disclosed_on": "2026-08-04",
+        "id": "00005-hk-notes",
+        "issuer_id": "00005-hk",
+        "kind": "STATUTORY",
+        "locator": "PDF p.2 Financial performance in 1H26，NII、Banking NII 及 NIM",
+        "period_end": "2026-06-30",
+        "publisher": "HSBC Holdings Plc",
+        "sha256": "c494c0b8868b2f24aa6a5c47bff38635ada912fe211a8d3307d22a503ffd1150",
+        "title": "HSBC Holdings Plc 2026 年中期业绩",
+        "unit": "MILLION",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0804/2026080400325.pdf"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "00005-hk",
+            "name": "汇丰控股",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00005.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "00005-hk",
+            "name": "汇丰控股",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00005.HK"
+          }
+        },
+        "listing_shares": 17101994580.0,
+        "market_issues": [
+          "发行主体总股本口径冲突"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "00005.HK",
+        "total_shares": null,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +118,7 @@
       "deduct_net_income": null,
       "ebit": 101118602000.0,
       "equity": 1263982525000.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": null,
       "net_income": 80378449900.0,
@@ -61,6 +139,7 @@
       "deduct_net_income": null,
       "ebit": 99837541000.0,
       "equity": 1238535711800.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": null,
       "net_income": 99914151600.0,
@@ -81,6 +160,7 @@
       "deduct_net_income": null,
       "ebit": 216312740700.0,
       "equity": 1312629708300.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": null,
       "net_income": 158879126400.0,
@@ -101,6 +181,7 @@
       "deduct_net_income": null,
       "ebit": 211317394800.0,
       "equity": 1329659913200.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": null,
       "net_income": 164736562800.0,
@@ -121,6 +202,7 @@
       "deduct_net_income": null,
       "ebit": 196778284800.0,
       "equity": 1393283880000.0,
+      "gross_margin": null,
       "invested_capital": null,
       "net_cash": null,
       "net_income": 148321737600.0,
@@ -135,11 +217,44 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "00005-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-12-21",
+        "locator": "data/financials/00005-hk.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "汇丰控股 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "全球跨国银行高杠杆金融业态，不在本次非金融实体商业模式优先筛选范围。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "汇丰控股",
   "name_en": "HSBC Holdings Plc",
   "one_sentence_thesis": "",
@@ -148,17 +263,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.008023,
       "average_roe": null,
       "average_roic": 0.008023,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.350851,
       "cumulative_deduct_net_income": 471937426800.0,
       "cumulative_fcf": null,
       "cumulative_net_income": 471937426800.0,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.327549,
+      "latest_returns": 0.007372,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -205,7 +323,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -214,15 +332,48 @@
     "summary": "极速跳过：特殊行业：银行，不使用通用 DCF。；近三年平均 ROIC = 0.8%，低于 8%。",
     "working_capital_to_revenue": null
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 123.0,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "00005.HK",
+        "total_shares": 17101994580.0,
+        "valuation_market_cap": 2103545333340.0,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "HKD",
       "exchange": "HKEX",
       "fx": null,
       "market": "HK_CONNECT",
-      "market_cap": 2045785003288.0,
-      "price": 119.6,
-      "price_date": "2026-12-21",
+      "market_cap": 2103545333340.0,
+      "price": 123.0,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -241,7 +392,7 @@
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 17105225780.0,
+      "shares_outstanding": 17101994580.0,
       "ticker": "00005.HK"
     }
   ]

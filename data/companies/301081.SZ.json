@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "301081-sz",
   "issuer_name": "严牌股份",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.042267,
       "average_roe": 0.042267,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.043477,
       "cumulative_deduct_net_income": 104465014.04,
       "cumulative_fcf": -532368239.98,
       "cumulative_net_income": 125156158.42,
       "cumulative_ocf": 300345469.58,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.015279,
+      "latest_returns": 0.0162,
       "ocf_to_net_income": 2.399766,
       "return_metric": "ROE",
       "window_years": 3
@@ -42,6 +45,13 @@
       "FY2025"
     ],
     "reasons": [
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 4.3%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.015279
+      },
       {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
@@ -59,7 +69,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年累计自由现金流 -532,368,239.98 元 ≤ 0。；近三年平均 ROE = 4.2%，低于 8%。",
+    "summary": "极速跳过：近三年累计扣非净利率 4.3%（要求 ≥ 5.0%）或最新年度 1.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -532,368,239.98 元 ≤ 0。；近三年平均 ROE = 4.2%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -69,6 +79,6 @@
   "ticker": "301081.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "NON_POSITIVE_CUMULATIVE_FCF",
+  "valuation_reason": "THIN_CORE_MARGIN",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

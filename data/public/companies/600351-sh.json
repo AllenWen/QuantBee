@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600351-sh",
+            "name": "亚宝药业",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600351.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600351-sh",
+            "name": "亚宝药业",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600351.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600351.SH",
+        "total_shares": 692000046,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 180147228.32,
       "ebit": 222204359.19,
       "equity": 2993305895.25,
+      "gross_margin": 0.578543,
       "invested_capital": 2375663325.34,
       "net_cash": 617642569.91,
       "net_income": 199585789.8,
@@ -60,6 +111,7 @@
       "deduct_net_income": 215457408.25,
       "ebit": 292108127.74,
       "equity": 2894919529.79,
+      "gross_margin": 0.516815,
       "invested_capital": 2316325075.81,
       "net_cash": 578594453.98,
       "net_income": 242688462.41,
@@ -80,6 +132,7 @@
       "deduct_net_income": 231571401.19,
       "ebit": 374457679.18,
       "equity": 2825137536.37,
+      "gross_margin": 0.525108,
       "invested_capital": 2004625023.6999998,
       "net_cash": 820512512.67,
       "net_income": 320013385.64,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600351-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/600351-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600351-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（中药Ⅱ，2025年营收22.40亿元、ROE 11.2%、净利率14.3%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "IMPROVING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "亚宝药业",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.087467,
       "average_roe": 0.087467,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.080039,
       "cumulative_deduct_net_income": 627176037.76,
       "cumulative_fcf": 1359645380.93,
       "cumulative_net_income": 762287637.85,
       "cumulative_ocf": 1543013866.68,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.103377,
+      "latest_returns": 0.1117,
       "ocf_to_net_income": 2.024188,
       "return_metric": "ROE",
       "window_years": 3
@@ -178,6 +266,39 @@
       "previous": 0.190931
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 6.44,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600351.SH",
+        "total_shares": 692000046.0,
+        "valuation_market_cap": 4456480296.24,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -190,19 +311,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 7702124183.21,
+        "base_dcf": 5789648829.92,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 5274630098.78,
+        "conservative_dcf": 4036781973.67,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 7.6223,
-        "margin_of_safety": 0.15511,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 5.8335,
+        "margin_of_safety": -0.103969,
         "method": "ocf_minus_capex",
         "net_cash": 820512512.67,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 400870582.75,
-        "owner_earnings": 400870582.75,
+        "owner_earnings": 289464251.49,
         "period": "FY2025",
+        "profit_anchor": 231571401.19,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 289464251.49,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 524914364.77,
@@ -212,7 +337,9 @@
         "valuation_market_cap": 4456480296.24,
         "wc_delta": -124043782.02,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.792943,
           "reason": null,
           "wc_delta_to_ocf": 0.216192

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688785-sh",
+            "name": "恒运昌",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688785.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "688785-sh",
+            "name": "恒运昌",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "688785.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "688785.SH",
+        "total_shares": 67701688,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 68533819.12,
       "ebit": 87635123.63,
       "equity": 537025614.14,
+      "gross_margin": 0.458596,
       "invested_capital": 459949449.24,
       "net_cash": 77076164.9,
       "net_income": 79827335.07,
@@ -60,6 +111,7 @@
       "deduct_net_income": 128970946.06,
       "ebit": 159162127.98,
       "equity": 679967506.09,
+      "gross_margin": 0.485077,
       "invested_capital": 252854194.65000004,
       "net_cash": 427113311.44,
       "net_income": 141540222.6,
@@ -80,6 +132,7 @@
       "deduct_net_income": 104532083.12,
       "ebit": 121576783.8,
       "equity": 800252958.64,
+      "gross_margin": 0.479651,
       "invested_capital": 318846079.84,
       "net_cash": 481406878.8,
       "net_income": 113840339.46,
@@ -94,11 +147,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688785-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/688785-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (688785-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0014",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（半导体，2025年营收5.29亿元、扣非1.05亿元、ROE 15.4%、OCF 0.85亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "恒运昌",
   "name_en": null,
   "one_sentence_thesis": "",
@@ -107,12 +192,13 @@
       "GROWTH_WORKING_CAPITAL"
     ],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.2455,
       "average_roe": 0.2455,
       "average_roic": null,
       "cash_conversion_basis": "growth_wc_adjusted",
+      "cumulative_deduct_margin": 0.216432,
       "cumulative_deduct_net_income": 302036848.3,
       "cumulative_fcf": 107698067.91,
       "cumulative_net_income": 335207897.13,
@@ -121,6 +207,8 @@
       "growth_wc_allowance": 74841502.16,
       "growth_wc_eligible": true,
       "growth_wc_status": "GROWTH_WORKING_CAPITAL",
+      "latest_deduct_margin": 0.197428,
+      "latest_returns": 0.1542,
       "ocf_to_net_income": 0.685356,
       "return_metric": "ROE",
       "revenue_growth_2y": 0.627794,
@@ -191,6 +279,39 @@
       "previous": 0.362749
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 303.96,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "688785.SH",
+        "total_shares": 67701688.0,
+        "valuation_market_cap": 20578605084.48,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -208,6 +329,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 1378712711.13,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 20.3645,
         "margin_of_safety": -13.925956,
         "method": "ocf_minus_capex",
@@ -216,6 +338,9 @@
         "normalized_owner_earnings": 80757524.91,
         "owner_earnings": 80757524.91,
         "period": "FY2025",
+        "profit_anchor": 104532083.12,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 80757524.91,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门（成长性营运资金）：高营收增速同步扩表且比例稳定，自由现金流与平均回报达标。",
         "raw_owner_earnings": 58896500.03,
@@ -225,7 +350,9 @@
         "valuation_market_cap": 20578605084.48,
         "wc_delta": 21861024.88,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.744796,
           "reason": null,
           "wc_delta_to_ocf": 0.257832

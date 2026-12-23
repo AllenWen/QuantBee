@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:reading",
+  "title": "外部 Agent 对单个发行主体的原文阅读记录，缺原件不算读过",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reading_id",
+    "parent_reading_id",
+    "roster_version",
+    "package_id",
+    "issuer_id",
+    "decision_as_of",
+    "read_on",
+    "agent",
+    "status",
+    "fact",
+    "reason",
+    "source"
+  ],
+  "properties": {
+    "reading_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "parent_reading_id": {"anyOf": [{"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"}, {"type": "null"}]},
+    "roster_version": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "package_id": {"type": "string", "pattern": "^p-[0-9]{4,}$"},
+    "issuer_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "decision_as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "read_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "agent": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "status": {"enum": ["SKIP", "DEEP_DIVE", "NEEDS_SOURCE"]},
+    "fact": {"anyOf": [{"type": "string", "pattern": "\\S", "minLength": 12}, {"type": "null"}]},
+    "business": {"type":"string", "minLength":12, "pattern":"\\S"},
+    "pitfall": {"type":"string", "minLength":8, "pattern":"\\S"},
+    "reason": {"type": "string", "pattern": "\\S", "minLength": 8},
+    "source": {"anyOf": [{"$ref": "urn:quantbee:source"}, {"type": "null"}]}
+  },
+  "if": {"properties": {"status": {"const": "NEEDS_SOURCE"}}},
+  "then": {"properties": {"source": {"const": null}, "fact": {"const": null}}},
+  "else": {
+    "properties": {"source": {"$ref": "urn:quantbee:source"}, "fact": {"type": "string", "pattern": "\\S", "minLength": 12}}
+  }
+}

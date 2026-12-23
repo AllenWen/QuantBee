@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603665-sh",
+            "name": "康隆达",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603665.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "603665-sh",
+            "name": "康隆达",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603665.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603665.SH",
+        "total_shares": 160167707,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -186803201.7,
       "ebit": -194930537.20000002,
       "equity": 1316939137.78,
+      "gross_margin": 0.183678,
       "invested_capital": 969100395.42,
       "net_cash": 347838742.36,
       "net_income": -220275871.95,
@@ -60,6 +111,7 @@
       "deduct_net_income": -442024955.17,
       "ebit": -457686627.97999996,
       "equity": 748824758.33,
+      "gross_margin": 0.168364,
       "invested_capital": 534402601.34000003,
       "net_cash": 214422156.99,
       "net_income": -485527610.78,
@@ -80,6 +132,7 @@
       "deduct_net_income": -15722805.3,
       "ebit": 122078313.93,
       "equity": 698446626.73,
+      "gross_margin": 0.154114,
       "invested_capital": 541453846.03,
       "net_cash": 156992780.7,
       "net_income": 79539905.17,
@@ -94,28 +147,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "603665-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-23",
+        "locator": "data/financials/603665-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (603665-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0013",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（服装家纺，2025年营收14.06亿元、扣非-0.16亿元、OCF 0.84亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "康隆达",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.1965,
       "average_roe": -0.1965,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.143578,
       "cumulative_deduct_net_income": -644550962.17,
       "cumulative_fcf": -64491498.11,
       "cumulative_net_income": -626263577.56,
       "cumulative_ocf": 326130533.08,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.011181,
+      "latest_returns": 0.1251,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +222,13 @@
         "value": -644550962.17
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -14.4%（要求 ≥ 5.0%）或最新年度 -1.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.143578
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -64,491,498.11 元 ≤ 0。",
@@ -150,7 +245,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -644,550,962.17 元为负。；近三年累计自由现金流 -64,491,498.11 元 ≤ 0。；近三年平均 ROE = -19.7%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -644,550,962.17 元为负。；近三年累计扣非净利率 -14.4%（要求 ≥ 5.0%）或最新年度 -1.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -64,491,498.11 元 ≤ 0。；近三年平均 ROE = -19.7%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -170,14 +265,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -644,550,962.17 元为负。；近三年累计自由现金流 -64,491,498.11 元 ≤ 0。；近三年平均 ROE = -19.7%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -644,550,962.17 元为负。；近三年累计扣非净利率 -14.4%（要求 ≥ 5.0%）或最新年度 -1.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -64,491,498.11 元 ≤ 0。；近三年平均 ROE = -19.7%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 20.97,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603665.SH",
+        "total_shares": 160167707.0,
+        "valuation_market_cap": 3358716815.79,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -202,7 +330,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -644,550,962.17 元为负。；近三年累计自由现金流 -64,491,498.11 元 ≤ 0。；近三年平均 ROE = -19.7%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -644,550,962.17 元为负。；近三年累计扣非净利率 -14.4%（要求 ≥ 5.0%）或最新年度 -1.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -64,491,498.11 元 ≤ 0。；近三年平均 ROE = -19.7%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

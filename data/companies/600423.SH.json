@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600423-sh",
   "issuer_name": "*ST柳化",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.054467,
       "average_roe": 0.054467,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.080403,
       "cumulative_deduct_net_income": 35715419.27,
       "cumulative_fcf": 51755316.3,
       "cumulative_net_income": 77714034.34,
       "cumulative_ocf": 69818619.24,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.188938,
+      "latest_returns": -0.0477,
       "ocf_to_net_income": 0.898404,
       "return_metric": "ROE",
       "window_years": 3
@@ -48,6 +51,20 @@
         "detail": "证券简称或主体标记包含 ST/*ST 风险警示。"
       },
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -25,961,869.92 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -25961869.92
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 8.0%（要求 ≥ 5.0%）或最新年度 -18.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.188938
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 5.4%，低于 8%。",
@@ -57,7 +74,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年平均 ROE = 5.4%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；最新年度扣非净利润 -25,961,869.92 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 8.0%（要求 ≥ 5.0%）或最新年度 -18.9%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 5.4%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

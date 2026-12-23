@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "301136-sz",
   "issuer_name": "招标股份",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.001567,
       "average_roe": 0.001567,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": -0.0087,
       "cumulative_deduct_net_income": -16004143.92,
       "cumulative_fcf": 82949982.11,
       "cumulative_net_income": 7386487.58,
       "cumulative_ocf": 182488104.27,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.027635,
+      "latest_returns": -0.0065,
       "ocf_to_net_income": 24.705667,
       "return_metric": "ROE",
       "window_years": 3
@@ -49,6 +52,13 @@
         "value": -16004143.92
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -0.9%（要求 ≥ 5.0%）或最新年度 -2.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.027635
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 0.2%，低于 8%。",
@@ -58,7 +68,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -16,004,143.92 元为负。；近三年平均 ROE = 0.2%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -16,004,143.92 元为负。；近三年累计扣非净利率 -0.9%（要求 ≥ 5.0%）或最新年度 -2.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 0.2%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

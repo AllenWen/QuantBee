@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000592-sz",
+            "name": "平潭发展",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000592.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000592-sz",
+            "name": "平潭发展",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000592.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000592.SZ",
+        "total_shares": 1931780892,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": -268568428.41,
       "ebit": -137166872.33,
       "equity": 2143501167.97,
+      "gross_margin": 0.066942,
       "invested_capital": 1786565040.77,
       "net_cash": 356936127.2,
       "net_income": -307841201.35,
@@ -60,6 +111,7 @@
       "deduct_net_income": -63642207.06,
       "ebit": -114646962.36,
       "equity": 1969221890.71,
+      "gross_margin": 0.111599,
       "invested_capital": 1539894363.31,
       "net_cash": 429327527.4,
       "net_income": -116817604.14,
@@ -80,6 +132,7 @@
       "deduct_net_income": -66299193.44,
       "ebit": -198357060.69,
       "equity": 1758396157.14,
+      "gross_margin": 0.069049,
       "invested_capital": 1438474634.71,
       "net_cash": 319921522.43,
       "net_income": -112978987.95,
@@ -94,28 +147,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000592-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/000592-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (000592-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0003",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属林业Ⅱ强周期或高资本开支资源/能源行业（2025年营收13.2亿、扣非-0.66亿、OCF 2.23亿 vs CapEx 0.22亿），盈利高度锚定大宗商品价格或重资产折旧。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "平潭发展",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.0866,
       "average_roe": -0.0866,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.096808,
       "cumulative_deduct_net_income": -398509828.91,
       "cumulative_fcf": 87444472.45,
       "cumulative_net_income": -537637793.44,
       "cumulative_ocf": 244948917.66,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.050229,
+      "latest_returns": -0.0617,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -134,6 +222,13 @@
         "value": -398509828.91
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -9.7%（要求 ≥ 5.0%）或最新年度 -5.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.096808
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -8.7%，低于 8%。",
@@ -143,7 +238,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -398,509,828.91 元为负。；近三年平均 ROE = -8.7%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -398,509,828.91 元为负。；近三年累计扣非净利率 -9.7%（要求 ≥ 5.0%）或最新年度 -5.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -8.7%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -163,14 +258,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -398,509,828.91 元为负。；近三年平均 ROE = -8.7%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -398,509,828.91 元为负。；近三年累计扣非净利率 -9.7%（要求 ≥ 5.0%）或最新年度 -5.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -8.7%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 6.83,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000592.SZ",
+        "total_shares": 1931780892.0,
+        "valuation_market_cap": 13194063492.36,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -195,7 +323,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -398,509,828.91 元为负。；近三年平均 ROE = -8.7%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -398,509,828.91 元为负。；近三年累计扣非净利率 -9.7%（要求 ≥ 5.0%）或最新年度 -5.0%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -8.7%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },

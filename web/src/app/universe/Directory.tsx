@@ -105,7 +105,9 @@ function MarketTable({ index }: { index: MarketIndex }) {
             disabled={!Object.values(filters).some(Boolean)}><RotateCcw size={15} />重置</button>
         </div>
         {results.length ? (
-          <CompanyTable rows={results.slice((page - 1) * size, page * size)} directory threshold={thresholds.deep_value} />
+          <div className="overflow-x-auto">
+            <CompanyTable rows={results.slice((page - 1) * size, page * size)} directory threshold={thresholds.deep_value} />
+          </div>
         ) : (
           <Empty title="未找到符合条件的公司">
             <button className="btn" onClick={() => change(noFilters)}>清空筛选</button>

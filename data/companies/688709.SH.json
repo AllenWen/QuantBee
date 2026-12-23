@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "688709-sh",
   "issuer_name": "成都华微",
@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.124533,
       "average_roe": 0.124533,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.211256,
       "cumulative_deduct_net_income": 483761332.66,
       "cumulative_fcf": -835131020.79,
       "cumulative_net_income": 586840601.24,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.157203,
+      "latest_returns": 0.052,
       "ocf_to_net_income": -0.452504,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -63,11 +66,18 @@
         "detail": "近三年累计自由现金流 -835,131,020.79 元 ≤ 0。",
         "threshold": 0,
         "value": -835131020.79
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 5.2%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.052
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = -45.3%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -835,131,020.79 元 ≤ 0。",
+    "summary": "极速跳过：累计经营现金流 / 净利润 = -45.3%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -835,131,020.79 元 ≤ 0。；最新年度 ROE = 5.2%，低于 6%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

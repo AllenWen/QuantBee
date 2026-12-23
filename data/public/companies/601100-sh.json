@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601100-sh",
+            "name": "恒立液压",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601100.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601100-sh",
+            "name": "恒立液压",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601100.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "601100.SH",
+        "total_shares": 1340820992,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 2446533498.22,
       "ebit": 2830044214.23,
       "equity": 14443007894.45,
+      "gross_margin": 0.41743,
       "invested_capital": 6318714371.690001,
       "net_cash": 8124293522.76,
       "net_income": 2498729073.59,
@@ -60,6 +111,7 @@
       "deduct_net_income": 2284927895.59,
       "ebit": 2800482065.28,
       "equity": 15828379125.94,
+      "gross_margin": 0.428283,
       "invested_capital": 7945608366.8,
       "net_cash": 7882770759.14,
       "net_income": 2508706743.0,
@@ -80,6 +132,7 @@
       "deduct_net_income": 2495371026.73,
       "ebit": 3037920620.03,
       "equity": 17337994882.58,
+      "gross_margin": 0.415779,
       "invested_capital": 8466635511.840002,
       "net_cash": 8871359370.74,
       "net_income": 2734121067.32,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "601100-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "2025年OCF 18.11亿元低于净利24.95亿元，叠加国内外基建地产工程机械需求周期与海外墨西哥工厂爬坡成本。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-21",
+        "locator": "利润分配预案每10股派5.60元与主要报表 (2026-04-21披露), CNINFO PDF",
+        "title": "恒立液压 2025年年度报告全文",
+        "url": "http://static.cninfo.com.cn/finalpage/2026-04-21/1225127026.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/601100-sh.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (601100-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "凭借高压精密铸造与加工工艺壁垒向国内外工程机械与工业客户供应核心油缸及泵阀，进口替代支撑25%净利率与33.5% ROIC。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "高压液压油缸与液压泵阀国产替代龙头，2025年营收109.4亿元、扣非净利24.95亿元、净利率25.0%、ROIC 33.5%，拟每10股派5.60元。",
+    "why_overlooked": "工程机械板块周期波动常掩盖公司精密液压件与丝杠等线性驱动核心部件的跨行业复制能力（盾构机、海工、人形/工业自动化）。"
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "恒立液压",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.173767,
       "average_roe": 0.173767,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.24652,
       "cumulative_deduct_net_income": 7226832420.54,
       "cumulative_fcf": 3605642417.91,
       "cumulative_net_income": 7741556883.91,
       "cumulative_ocf": 6967068080.18,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.228075,
+      "latest_returns": 0.1663,
       "ocf_to_net_income": 0.899957,
       "return_metric": "ROE",
       "window_years": 3
@@ -181,6 +275,39 @@
       "previous": 0.23928
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 112.6,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "601100.SH",
+        "total_shares": 1340820992.0,
+        "valuation_market_cap": 150976443699.2,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -198,6 +325,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 27558549343.3,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 20.5535,
         "margin_of_safety": -4.478389,
         "method": "ocf_minus_capex",
@@ -206,6 +334,9 @@
         "normalized_owner_earnings": 1681847097.53,
         "owner_earnings": 1681847097.53,
         "period": "FY2025",
+        "profit_anchor": 2495371026.73,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 1681847097.53,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 886749223.08,
@@ -215,7 +346,9 @@
         "valuation_market_cap": 150976443699.2,
         "wc_delta": 795097874.45,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 0.66235,
           "reason": null,
           "wc_delta_to_ocf": 0.439051

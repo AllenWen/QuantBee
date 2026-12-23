@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002721-sz",
   "issuer_name": "金一文化",
@@ -19,12 +19,13 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.083933,
       "average_roe": -0.083933,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": -0.227625,
       "cumulative_deduct_net_income": -627406713.11,
       "cumulative_fcf": 15829323.9,
       "cumulative_net_income": 708551614.77,
@@ -33,6 +34,8 @@
       "growth_wc_allowance": 0.0,
       "growth_wc_eligible": false,
       "growth_wc_status": "NO_MATERIAL_REVENUE_GROWTH",
+      "latest_deduct_margin": 0.084564,
+      "latest_returns": 0.0137,
       "ocf_to_net_income": 0.041058,
       "return_metric": "ROE",
       "revenue_growth_2y": -0.417481,
@@ -57,6 +60,13 @@
         "value": -627406713.11
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -22.8%（要求 ≥ 5.0%）或最新年度 8.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.227625
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = 4.1%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。",
@@ -73,7 +83,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -627,406,713.11 元为负。；累计经营现金流 / 净利润 = 4.1%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；近三年平均 ROE = -8.4%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -627,406,713.11 元为负。；近三年累计扣非净利率 -22.8%（要求 ≥ 5.0%）或最新年度 8.5%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 4.1%（低于 70%），且不符合成长性营运资金例外（NO_MATERIAL_REVENUE_GROWTH）。；近三年平均 ROE = -8.4%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

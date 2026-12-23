@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002109-sz",
   "issuer_name": "ST兴化",
@@ -19,17 +19,20 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.0989,
       "average_roe": -0.0989,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.12001,
       "cumulative_deduct_net_income": -1356516832.64,
       "cumulative_fcf": 70663211.05,
       "cumulative_net_income": -1365127508.18,
       "cumulative_ocf": 1120954409.34,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.14643,
+      "latest_returns": -0.1236,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -53,6 +56,13 @@
         "value": -1356516832.64
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -12.0%（要求 ≥ 5.0%）或最新年度 -14.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.14643
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = -9.9%，低于 8%。",
@@ -62,7 +72,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -1,356,516,832.64 元为负。；近三年平均 ROE = -9.9%，低于 8%。",
+    "summary": "极速跳过：证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -1,356,516,832.64 元为负。；近三年累计扣非净利率 -12.0%（要求 ≥ 5.0%）或最新年度 -14.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = -9.9%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

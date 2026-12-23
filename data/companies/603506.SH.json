@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "603506-sh",
   "issuer_name": "南都物业",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0924,
       "average_roe": 0.0924,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.028359,
       "cumulative_deduct_net_income": 156501882.74,
       "cumulative_fcf": 443419079.25,
       "cumulative_net_income": 306922073.91,
       "cumulative_ocf": 469028313.37,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.024416,
+      "latest_returns": 0.0869,
       "ocf_to_net_income": 1.528167,
       "return_metric": "ROE",
       "window_years": 3
@@ -46,11 +49,18 @@
         "category": "special_industry",
         "code": "SPECIAL_INDUSTRY",
         "detail": "特殊行业：房地产服务，不使用通用 DCF。"
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.8%（要求 ≥ 5.0%）或最新年度 2.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.024416
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。",
+    "summary": "极速跳过：特殊行业：房地产服务，不使用通用 DCF。；近三年累计扣非净利率 2.8%（要求 ≥ 5.0%）或最新年度 2.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

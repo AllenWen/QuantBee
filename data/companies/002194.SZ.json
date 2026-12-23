@@ -4,7 +4,7 @@
   "currency": "CNY",
   "excellence_status": "NOT_TRACKED",
   "exchange": "SZSE",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "002194-sz",
   "issuer_name": "武汉凡谷",
@@ -19,18 +19,21 @@
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.016133,
       "average_roe": 0.016133,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.019871,
       "cumulative_deduct_net_income": 87869879.93,
       "cumulative_fcf": 169449937.59,
       "cumulative_net_income": 125746591.02,
       "cumulative_ocf": 453432321.93,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": -0.018263,
+      "latest_returns": -0.0047,
       "ocf_to_net_income": 3.605921,
       "return_metric": "ROE",
       "window_years": 3
@@ -43,6 +46,20 @@
     ],
     "reasons": [
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -24,690,185.64 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -24690185.64
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 2.0%（要求 ≥ 5.0%）或最新年度 -1.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.018263
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 1.6%，低于 8%。",
@@ -52,7 +69,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年平均 ROE = 1.6%，低于 8%。",
+    "summary": "极速跳过：最新年度扣非净利润 -24,690,185.64 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 2.0%（要求 ≥ 5.0%）或最新年度 -1.8%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 1.6%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -62,6 +79,6 @@
   "ticker": "002194.SZ",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "LOW_AVERAGE_RETURNS",
+  "valuation_reason": "LATEST_DEDUCT_LOSS",
   "valuation_status": "SKIPPED_QUALITY_GATE"
 }

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600729-sh",
+            "name": "重百集团",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600729.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600729-sh",
+            "name": "重百集团",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600729.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600729.SH",
+        "total_shares": 440453077,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1128743766.26,
       "ebit": 1555974351.97,
       "equity": 6862827726.11,
+      "gross_margin": 0.256885,
       "invested_capital": 2761962033.0799994,
       "net_cash": 4100865693.03,
       "net_income": 1308610897.95,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1227572839.29,
       "ebit": 1506759768.72,
       "equity": 7584849844.62,
+      "gross_margin": 0.265155,
       "invested_capital": 2733948444.8,
       "net_cash": 4850901399.82,
       "net_income": 1314640206.21,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1006219971.15,
       "ebit": 1191859071.45,
       "equity": 7952465383.05,
+      "gross_margin": 0.285922,
       "invested_capital": 3233248629.6100006,
       "net_cash": 4719216753.44,
       "net_income": 1045449435.21,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600729-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/600729-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600729-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "周期性、大宗资源或重资产竞争特征明显（一般零售，2025年营收146.98亿元、扣非10.06亿元、ROE 13.6%、OCF 18.08亿元），超额回报持续性难脱离行业景气独立成立。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "重百集团",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1779,
       "average_roe": 0.1779,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.066155,
       "cumulative_deduct_net_income": 3362536576.7,
       "cumulative_fcf": 4867949254.98,
       "cumulative_net_income": 3668700539.37,
       "cumulative_ocf": 5323107178.47,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.068459,
+      "latest_returns": 0.136,
       "ocf_to_net_income": 1.450952,
       "return_metric": "ROE",
       "window_years": 3
@@ -179,6 +267,39 @@
       "previous": 0.028365
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 20.12,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600729.SH",
+        "total_shares": 440453077.0,
+        "valuation_market_cap": 8861915909.24,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -191,19 +312,23 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 33348271888.76,
+        "base_dcf": 26311020301.08,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 23249349527.11,
+        "conservative_dcf": 18694494130.55,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 52.7851,
-        "margin_of_safety": 0.618832,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": 42.4438,
+        "margin_of_safety": 0.525961,
         "method": "ocf_minus_capex",
         "net_cash": 4719216753.44,
         "normalization_basis": "raw_ocf_minus_capex",
         "normalized_owner_earnings": 1667711949.63,
-        "owner_earnings": 1667711949.63,
+        "owner_earnings": 1257774963.94,
         "period": "FY2025",
+        "profit_anchor": 1006219971.15,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 1257774963.94,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1667711949.63,
@@ -213,7 +338,9 @@
         "valuation_market_cap": 8861915909.24,
         "wc_delta": 21849793.37,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.728945,
           "reason": null,
           "wc_delta_to_ocf": 0.012088

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,121 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "整车厂按车型采购底盘和热管理等零件，供应商先配工装、试制，再随车厂排产交货。单套现金要扣模具摊销、备货和车厂年降。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年智能底盘产品收入约 86.99 亿元，占 49.97%。前四名客户依次是一汽股份、一汽大众、一汽丰田、一汽解放，销售占比分别为 25.25%、17.20%、10.96%、9.06%。",
+      "issuer_id": "000030-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "车型认证带来的续单也可能只是客户集中、议价权在采购方。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000030-sz-20261223",
+      "reason": "先略过：待查非一汽平台重新定点、年降幅度以及车型停产时专用模具由谁买单。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-22",
+        "id": "000030-sz-notes",
+        "issuer_id": "000030-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.10 汽车零部件业务；p.23 分产品；p.26 前五大客户",
+        "period_end": "2025-12-31",
+        "publisher": "富奥汽车零部件股份有限公司",
+        "sha256": "52621ad6fb9dd0a66284ec027e43803a88f6a7afb1b23b7ffc95141fc317a9d9",
+        "title": "富奥汽车零部件股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225138419.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-22",
+            "category": "MISSING",
+            "issuer_id": "000030-sz",
+            "name": "富奥股份",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000030.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-22",
+            "category": "THRESHOLD",
+            "issuer_id": "000030-sz",
+            "name": "富奥股份",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "普通股 NCAV 非正"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000030.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000030.SZ",
+        "total_shares": 1719810845,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-22",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.91 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.86 合并报表，流动资产合计",
+          "equity": "PDF p.88 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.88 合并报表，少数股东权益",
+          "ocf": "PDF p.94 合并报表，经营活动产生的现金流量净额",
+          "senior_claims_ex_liabilities": "PDF p.87、88 权益段：合并总权益 − 归母普通股权益 8,415,991,564.06 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.87 合并报表，负债合计"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-22",
+          "id": "000030-sz-fy2025",
+          "issuer_id": "000030-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.86、87、88、91、94 合并资产负债表、利润表及现金流量表当期列，人民币元",
+          "period_end": "2025-12-31",
+          "publisher": "富奥汽车零部件股份有限公司",
+          "sha256": "52621ad6fb9dd0a66284ec027e43803a88f6a7afb1b23b7ffc95141fc317a9d9",
+          "title": "富奥汽车零部件股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225138419.PDF"
+        },
+        "statement_id": "fs-000030-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": 939635981.75,
+          "current_assets": 11118329527.53,
+          "equity": 10146396810.03,
+          "minority_interest": 1730405245.97,
+          "ocf": 536199267.13,
+          "senior_claims_ex_liabilities": 1730405245.97,
+          "total_liabilities": 9869837021.82
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +156,7 @@
       "deduct_net_income": 486737808.31,
       "ebit": 717762508.3,
       "equity": 8802131956.81,
+      "gross_margin": 0.100436,
       "invested_capital": 6843736749.369999,
       "net_cash": 1958395207.44,
       "net_income": 604140594.64,
@@ -60,6 +177,7 @@
       "deduct_net_income": 617412025.92,
       "ebit": 951124816.91,
       "equity": 9280301641.58,
+      "gross_margin": 0.115582,
       "invested_capital": 7180366108.22,
       "net_cash": 2099935533.36,
       "net_income": 676188915.08,
@@ -80,6 +198,7 @@
       "deduct_net_income": 633571937.01,
       "ebit": 1016428548.3199999,
       "equity": 10146396810.03,
+      "gross_margin": 0.124388,
       "invested_capital": 7568370014.660001,
       "net_cash": 2578026795.37,
       "net_income": 702615804.9,
@@ -94,23 +213,57 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000030-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/000030-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "富奥股份 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "整车厂配套零部件制造，净利率约 3.6%，三年累计 OCF 10.5 亿低于 CapEx 13.2 亿，现金全数再投入设备。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "富奥股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.084433,
       "average_roe": 0.084433,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.034949,
       "cumulative_deduct_net_income": 1737721771.24,
       "cumulative_fcf": -271419894.06,
       "cumulative_net_income": 1982945314.62,
@@ -119,6 +272,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": 0.03639,
+      "latest_returns": 0.0861,
       "ocf_to_net_income": 0.529681,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -137,6 +292,13 @@
     ],
     "reasons": [
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 3.5%（要求 ≥ 5.0%）或最新年度 3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": 0.034949
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = 53.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。",
@@ -153,7 +315,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 53.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -271,419,894.06 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 3.5%（要求 ≥ 5.0%）或最新年度 3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 53.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -271,419,894.06 元 ≤ 0。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -173,14 +335,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = 53.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -271,419,894.06 元 ≤ 0。",
+    "summary": "极速跳过：近三年累计扣非净利率 3.5%（要求 ≥ 5.0%）或最新年度 3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 53.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -271,419,894.06 元 ≤ 0。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 3.64,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000030.SZ",
+        "total_shares": 1719810845.0,
+        "valuation_market_cap": 6260111475.8,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -188,9 +383,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 6604000000.0,
-      "price": 3.84,
-      "price_date": "2026-12-21",
+      "market_cap": 6260111475.8,
+      "price": 3.64,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -205,11 +400,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = 53.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -271,419,894.06 元 ≤ 0。",
-        "reason": "LOW_CASH_CONVERSION",
+        "quality_summary": "极速跳过：近三年累计扣非净利率 3.5%（要求 ≥ 5.0%）或最新年度 3.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = 53.0%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -271,419,894.06 元 ≤ 0。",
+        "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1719791666.666667,
+      "shares_outstanding": 1719810845.0,
       "ticker": "000030.SZ"
     }
   ]

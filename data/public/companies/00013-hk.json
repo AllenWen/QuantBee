@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -24,6 +25,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00013-hk",
+            "name": "和黄医药",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00013.HK"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "00013-hk",
+            "name": "和黄医药",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "00013.HK"
+          }
+        },
+        "listing_shares": 872335120.0,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "00013.HK",
+        "total_shares": 872335120,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -41,6 +91,7 @@
       "deduct_net_income": null,
       "ebit": -1319814529.9,
       "equity": 6292133700.1,
+      "gross_margin": 0.274884,
       "invested_capital": null,
       "net_cash": 2235556320.9,
       "net_income": -1241017253.6,
@@ -61,6 +112,7 @@
       "deduct_net_income": null,
       "ebit": -2839418667.8,
       "equity": 4250962008.2,
+      "gross_margin": 0.270412,
       "invested_capital": null,
       "net_cash": 2055768840.4,
       "net_income": -2513071441.0,
@@ -81,6 +133,7 @@
       "deduct_net_income": null,
       "ebit": 130144612.5,
       "equity": 5174202740.7,
+      "gross_margin": 0.541232,
       "invested_capital": null,
       "net_cash": 1446606061.5,
       "net_income": 713794506.0,
@@ -101,6 +154,7 @@
       "deduct_net_income": null,
       "ebit": -314169022.0,
       "equity": 5462673623.6,
+      "gross_margin": 0.446393,
       "invested_capital": null,
       "net_cash": 511469036.79999995,
       "net_income": 271211143.6,
@@ -121,6 +175,7 @@
       "deduct_net_income": null,
       "ebit": 3076758796.8,
       "equity": 8701134268.8,
+      "gross_margin": 0.386797,
       "invested_capital": null,
       "net_cash": -153438704.0,
       "net_income": 3211521979.2,
@@ -135,11 +190,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "00013-hk",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-09",
+        "locator": "2025 Full Year Highlights (p.7-11: $415.8M SHPL divestment gain), HKEXnews PDF",
+        "title": "HUTCHMED 2025 Annual Report (Stock Code: 13)",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900579.pdf"
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0002",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2025年456.9百万美元净利主要来自出售上海和黄药业45%股权录得的一次性税后处置收益415.8百万美元，经营现金流为负(-4.54亿元口径)，尚属研发投入型创新药企。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "和黄医药",
   "name_en": "HUTCHMED (China) Limited",
   "one_sentence_thesis": "",
@@ -148,17 +235,20 @@
     "gaps": [
       "资本开支序列不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.161884,
       "average_roe": null,
       "average_roic": 0.161884,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": 0.293037,
       "cumulative_deduct_net_income": 4196527628.8,
       "cumulative_fcf": null,
       "cumulative_net_income": 4196527628.8,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_net_income_proxy",
+      "latest_deduct_margin": 0.832997,
+      "latest_returns": 0.329097,
       "ocf_to_net_income": null,
       "return_metric": "ROIC",
       "window_years": 3
@@ -192,7 +282,7 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
@@ -200,6 +290,39 @@
     "score": null,
     "summary": "质量证据不足，不进入精细估值：资本开支序列不完整。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "HKD",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "HKD",
+        "exchange": "HKEX",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "HK_CONNECT",
+        "normal_per_share": null,
+        "price": 21.74,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "00013.HK",
+        "total_shares": 872335120.0,
+        "valuation_market_cap": 18964565508.8,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {

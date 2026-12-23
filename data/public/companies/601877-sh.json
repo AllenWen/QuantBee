@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601877-sh",
+            "name": "正泰电器",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601877.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "601877-sh",
+            "name": "正泰电器",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "601877.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "601877.SH",
+        "total_shares": 2148968976,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 3829372374.26,
       "ebit": 7729808542.64,
       "equity": 46506387102.73,
+      "gross_margin": 0.218628,
       "invested_capital": 34412557779.39,
       "net_cash": 12093829323.34,
       "net_income": 3686138258.34,
@@ -60,6 +111,7 @@
       "deduct_net_income": 3678483733.37,
       "ebit": 8656063689.82,
       "equity": 50706615055.72,
+      "gross_margin": 0.235031,
       "invested_capital": 38524207072.2,
       "net_cash": 12182407983.52,
       "net_income": 3874293018.8,
@@ -80,6 +132,7 @@
       "deduct_net_income": 4025628797.15,
       "ebit": 9480561955.33,
       "equity": 53795281930.59,
+      "gross_margin": 0.260022,
       "invested_capital": 39748158064.81999,
       "net_cash": 14047123865.77,
       "net_income": 4501407070.08,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "601877-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/financials/601877-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (601877-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（电网设备，2025年营收591.45亿元、ROE 10.3%、净利率7.6%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "正泰电器",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0988,
       "average_roe": 0.0988,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.063751,
       "cumulative_deduct_net_income": 11533484904.78,
       "cumulative_fcf": 33232401712.01,
       "cumulative_net_income": 12061838347.22,
       "cumulative_ocf": 42432562920.04,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.068064,
+      "latest_returns": 0.1035,
       "ocf_to_net_income": 3.517918,
       "return_metric": "ROE",
       "window_years": 3
@@ -181,6 +269,39 @@
       "previous": 0.628629
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 23.02,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "601877.SH",
+        "total_shares": 2148968976.0,
+        "valuation_market_cap": 49469265827.52,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -198,6 +319,7 @@
         "basis": "SCREEN",
         "conservative_dcf": null,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": null,
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
@@ -206,6 +328,9 @@
         "normalized_owner_earnings": 21205074539.19,
         "owner_earnings": 21205074539.19,
         "period": "FY2025",
+        "profit_anchor": 4025628797.15,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 5032035996.44,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 21205074539.19,
@@ -215,7 +340,9 @@
         "valuation_market_cap": null,
         "wc_delta": 10632083232.59,
         "wc_distortion": {
+          "cashflow_profit_diverged": true,
           "distorted": true,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 5.129556,
           "reason": "WORKING_CAPITAL_DISTORTED",
           "wc_delta_to_ocf": 0.460458

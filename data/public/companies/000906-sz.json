@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000906-sz",
+            "name": "浙商中拓",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000906.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "000906-sz",
+            "name": "浙商中拓",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000906.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000906.SZ",
+        "total_shares": 709663179,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 544396671.73,
       "ebit": 1910084488.52,
       "equity": 9419246735.15,
+      "gross_margin": 0.015936,
       "invested_capital": 3164745095.1499996,
       "net_cash": 6254501640.0,
       "net_income": 682907575.9,
@@ -60,6 +111,7 @@
       "deduct_net_income": -109072210.82,
       "ebit": 1323485905.71,
       "equity": 9332616121.93,
+      "gross_margin": 0.011248,
       "invested_capital": 4007036986.1800003,
       "net_cash": 5325579135.75,
       "net_income": 368855101.9,
@@ -80,6 +132,7 @@
       "deduct_net_income": -168001280.93,
       "ebit": 1437329821.57,
       "equity": 10626479184.64,
+      "gross_margin": 0.009336,
       "invested_capital": 1620377549.0900002,
       "net_cash": 9006101635.55,
       "net_income": 222716219.56,
@@ -94,23 +147,56 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000906-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-28",
+        "locator": "data/financials/000906-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (000906-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0004",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "2024或2025年扣非盈利为负（物流，2025年营收2355.02亿元、扣非-1.68亿元、OCF 7.37亿元），主业尚未证明稳定跨周期盈利能力。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "浙商中拓",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.083167,
       "average_roe": 0.083167,
       "average_roic": null,
       "cash_conversion_basis": "failed",
+      "cumulative_deduct_margin": 0.000417,
       "cumulative_deduct_net_income": 267323179.98,
       "cumulative_fcf": -2661244626.46,
       "cumulative_net_income": 1274478897.36,
@@ -119,6 +205,8 @@
       "growth_wc_allowance": null,
       "growth_wc_eligible": false,
       "growth_wc_status": "NON_POSITIVE_FCF",
+      "latest_deduct_margin": -0.000713,
+      "latest_returns": 0.0389,
       "ocf_to_net_income": -1.231536,
       "return_metric": "ROE",
       "revenue_growth_2y": null,
@@ -137,6 +225,20 @@
     ],
     "reasons": [
       {
+        "category": "survival_loss",
+        "code": "LATEST_DEDUCT_LOSS",
+        "detail": "最新年度扣非净利润 -168,001,280.93 ≤ 0（核心主业转亏）。",
+        "threshold": 0,
+        "value": -168001280.93
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 0.0%（要求 ≥ 5.0%）或最新年度 -0.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.000713
+      },
+      {
         "category": "cash_quality",
         "code": "LOW_CASH_CONVERSION",
         "detail": "累计经营现金流 / 净利润 = -123.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。",
@@ -149,11 +251,18 @@
         "detail": "近三年累计自由现金流 -2,661,244,626.46 元 ≤ 0。",
         "threshold": 0,
         "value": -2661244626.46
+      },
+      {
+        "category": "returns",
+        "code": "LOW_LATEST_RETURNS",
+        "detail": "最新年度 ROE = 3.9%，低于 6%。",
+        "threshold": 0.06,
+        "value": 0.0389
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：累计经营现金流 / 净利润 = -123.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,661,244,626.46 元 ≤ 0。",
+    "summary": "极速跳过：最新年度扣非净利润 -168,001,280.93 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 0.0%（要求 ≥ 5.0%）或最新年度 -0.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -123.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,661,244,626.46 元 ≤ 0。；最新年度 ROE = 3.9%，低于 6%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -173,14 +282,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：累计经营现金流 / 净利润 = -123.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,661,244,626.46 元 ≤ 0。",
+    "summary": "极速跳过：最新年度扣非净利润 -168,001,280.93 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 0.0%（要求 ≥ 5.0%）或最新年度 -0.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -123.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,661,244,626.46 元 ≤ 0。；最新年度 ROE = 3.9%，低于 6%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 4.91,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000906.SZ",
+        "total_shares": 709663179.0,
+        "valuation_market_cap": 3484446208.89,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -205,8 +347,8 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：累计经营现金流 / 净利润 = -123.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,661,244,626.46 元 ≤ 0。",
-        "reason": "LOW_CASH_CONVERSION",
+        "quality_summary": "极速跳过：最新年度扣非净利润 -168,001,280.93 ≤ 0（核心主业转亏）。；近三年累计扣非净利率 0.0%（要求 ≥ 5.0%）或最新年度 -0.1%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；累计经营现金流 / 净利润 = -123.2%（低于 70%），且不符合成长性营运资金例外（NON_POSITIVE_FCF）。；近三年累计自由现金流 -2,661,244,626.46 元 ≤ 0。；最新年度 ROE = 3.9%，低于 6%。",
+        "reason": "LATEST_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
       "shares_outstanding": 709572301.425662,

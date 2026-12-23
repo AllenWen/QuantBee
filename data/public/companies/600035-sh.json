@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600035-sh",
+            "name": "楚天高速",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600035.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600035-sh",
+            "name": "楚天高速",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600035.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600035.SH",
+        "total_shares": 1610115901,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 923084561.17,
       "ebit": 1499710110.8000002,
       "equity": 9532136694.43,
+      "gross_margin": 0.460498,
       "invested_capital": 7900823794.54,
       "net_cash": 1631312899.89,
       "net_income": 942253104.29,
@@ -60,6 +111,7 @@
       "deduct_net_income": 723670979.93,
       "ebit": 1316307328.49,
       "equity": 10129058594.77,
+      "gross_margin": 0.321952,
       "invested_capital": 9177992932.91,
       "net_cash": 951065661.86,
       "net_income": 767634407.34,
@@ -80,6 +132,7 @@
       "deduct_net_income": 528646952.14,
       "ebit": 942174251.61,
       "equity": 10726724636.02,
+      "gross_margin": 0.184928,
       "invested_capital": 9891328983.15,
       "net_cash": 835395652.87,
       "net_income": 539892402.46,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600035-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/600035-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600035-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属高资本开支行业（铁路公路，2025年营收65.74亿元、OCF 14.96亿元 < CapEx 28.16亿元），自由现金流为负且持续吞噬资本。",
+    "why_overlooked": null
+  },
   "marginal_trend": "DETERIORATING",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "楚天高速",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.0912,
       "average_roe": 0.0912,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.153662,
       "cumulative_deduct_net_income": 2175402493.24,
       "cumulative_fcf": 79126399.27,
       "cumulative_net_income": 2249779914.09,
       "cumulative_ocf": 5270133963.84,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.080421,
+      "latest_returns": 0.0619,
       "ocf_to_net_income": 2.342511,
       "return_metric": "ROE",
       "window_years": 3
@@ -182,6 +270,39 @@
       "previous": -0.036861
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 3.68,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600035.SH",
+        "total_shares": 1610115901.0,
+        "valuation_market_cap": 5925226515.68,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -199,6 +320,7 @@
         "basis": "SCREEN",
         "conservative_dcf": null,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": null,
         "margin_of_safety": null,
         "method": "ocf_minus_capex",
@@ -207,6 +329,9 @@
         "normalized_owner_earnings": -1849849586.7,
         "owner_earnings": -1320082291.28,
         "period": "FY2025",
+        "profit_anchor": 528646952.14,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": -1849849586.7,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": -1320082291.28,
@@ -216,7 +341,9 @@
         "valuation_market_cap": null,
         "wc_delta": -529767295.42,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": true,
+          "negative_wc_float_risk": true,
           "ocf_to_net_income": 2.771154,
           "reason": "WORKING_CAPITAL_DISTORTED",
           "wc_delta_to_ocf": 0.354093

@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,121 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "电子商家为靠近买家而进驻赛格市场，另有物业和城市服务按合同收费。直营场地要付运营成本，授权别人使用招牌则不一定能分到铺位租金。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，采用控股、参股及授权等方式经营。2025 年电子市场流通收入约 5.37 亿元、增 0.40%；物业经营管理与城市服务约 7.98 亿元、降 11.57%。",
+      "issuer_id": "000058-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "挂赛格招牌的市场数量不等于能收租的自有面积，城市服务还要承担现场人力。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000058-sz-20261223",
+      "reason": "先略过：分深圳、长沙等项目核实际出租权、续摊费和人均服务成本，不能只按品牌覆盖范围估。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-03-27",
+        "id": "000058-sz-notes",
+        "issuer_id": "000058-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.10 电子市场经营模式；p.19 分行业收入",
+        "period_end": "2025-12-31",
+        "publisher": "深圳赛格股份有限公司",
+        "sha256": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "title": "深圳赛格股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225037485.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-03-27",
+            "category": "MISSING",
+            "issuer_id": "000058-sz",
+            "name": "深赛格",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000058.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-03-27",
+            "category": "THRESHOLD",
+            "issuer_id": "000058-sz",
+            "name": "深赛格",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "普通股 NCAV 非正"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000058.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000058.SZ",
+        "total_shares": 1231200672,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-03-27",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.94 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.89 合并报表，流动资产合计",
+          "equity": "PDF p.91 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.91 合并报表，少数股东权益",
+          "ocf": "PDF p.97 合并报表，经营活动产生的现金流量净额",
+          "senior_claims_ex_liabilities": "PDF p.91 权益段：合并总权益 − 归母普通股权益 2,013,432,638.88 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.91 合并报表，负债合计"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-03-27",
+          "id": "000058-sz-fy2025",
+          "issuer_id": "000058-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.89、91、94、97 合并资产负债表、利润表及现金流量表当期列，人民币元",
+          "period_end": "2025-12-31",
+          "publisher": "深圳赛格股份有限公司",
+          "sha256": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+          "title": "深圳赛格股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225037485.PDF"
+        },
+        "statement_id": "fs-000058-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": 65430642.51,
+          "current_assets": 2815761457.45,
+          "equity": 2445436347.23,
+          "minority_interest": 432003708.35,
+          "ocf": 297224389.69,
+          "senior_claims_ex_liabilities": 432003708.35,
+          "total_liabilities": 2529708375.01
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +156,7 @@
       "deduct_net_income": -77117634.13,
       "ebit": 215087466.7,
       "equity": 2504734885.07,
+      "gross_margin": 0.229784,
       "invested_capital": 1337778599.7300003,
       "net_cash": 1166956285.34,
       "net_income": 90467495.89,
@@ -60,6 +177,7 @@
       "deduct_net_income": 24402351.04,
       "ebit": 156307424.66,
       "equity": 2547802145.09,
+      "gross_margin": 0.257496,
       "invested_capital": 1507876476.6100001,
       "net_cash": 1039925668.48,
       "net_income": 45205937.86,
@@ -80,6 +198,7 @@
       "deduct_net_income": 11073317.26,
       "ebit": 170480989.51,
       "equity": 2445436347.23,
+      "gross_margin": 0.268918,
       "invested_capital": 1446030133.03,
       "net_cash": 999406214.2,
       "net_income": 69394739.7,
@@ -94,29 +213,65 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000058-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/000058-sz.json (FY2025 合并利润表及现金流量表)",
+        "note": "法定定期报告标准化汇总快照",
+        "title": "深赛格 FY2023–FY2025 年度报告标准化财务摘要",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0001",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "深圳区域专业市场物业与电子城运营，主业扣非净利微薄（FY2025 仅 0.11 亿），三年 ROE 仅 2.2%–5.0%。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "深赛格",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.034867,
       "average_roe": 0.034867,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": -0.007706,
       "cumulative_deduct_net_income": -41641965.83,
       "cumulative_fcf": 420242755.11,
       "cumulative_net_income": 205068173.45,
       "cumulative_ocf": 916403163.86,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.006561,
+      "latest_returns": 0.0332,
       "ocf_to_net_income": 4.468773,
       "return_metric": "ROE",
       "window_years": 3
@@ -135,6 +290,13 @@
         "value": -41641965.83
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -0.8%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.007706
+      },
+      {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
         "detail": "近三年平均 ROE = 3.5%，低于 8%。",
@@ -144,7 +306,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -41,641,965.83 元为负。；近三年平均 ROE = 3.5%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -41,641,965.83 元为负。；近三年累计扣非净利率 -0.8%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 3.5%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -164,14 +326,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：近三年扣非累计 -41,641,965.83 元为负。；近三年平均 ROE = 3.5%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -41,641,965.83 元为负。；近三年累计扣非净利率 -0.8%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 3.5%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 5.88,
+        "price_date": "2026-12-23",
+        "strong_per_share": null,
+        "ticker": "000058.SZ",
+        "total_shares": 1231200672.0,
+        "valuation_market_cap": 7239459951.36,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -179,9 +374,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 7621000000.0,
-      "price": 6.19,
-      "price_date": "2026-12-21",
+      "market_cap": 7239459951.36,
+      "price": 5.88,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -196,11 +391,11 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：近三年扣非累计 -41,641,965.83 元为负。；近三年平均 ROE = 3.5%，低于 8%。",
+        "quality_summary": "极速跳过：近三年扣非累计 -41,641,965.83 元为负。；近三年累计扣非净利率 -0.8%（要求 ≥ 5.0%）或最新年度 0.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROE = 3.5%，低于 8%。",
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1231179321.486268,
+      "shares_outstanding": 1231200672.0,
       "ticker": "000058.SZ"
     }
   ]

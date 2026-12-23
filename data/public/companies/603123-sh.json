@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,53 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "603123-sh",
+            "name": "翠微股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603123.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "603123-sh",
+            "name": "翠微股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "603123.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "603123.SH",
+        "total_shares": 798736665,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +88,7 @@
       "deduct_net_income": -286589145.68,
       "ebit": -488697415.49999994,
       "equity": 2847182465.43,
+      "gross_margin": 0.243413,
       "invested_capital": 971362966.0499997,
       "net_cash": 1875819499.38,
       "net_income": -584435038.9,
@@ -60,6 +109,7 @@
       "deduct_net_income": -680908771.53,
       "ebit": -559238943.06,
       "equity": 2145989178.61,
+      "gross_margin": 0.149467,
       "invested_capital": 113162605.01999998,
       "net_cash": 2032826573.59,
       "net_income": -686817534.59,
@@ -80,6 +130,7 @@
       "deduct_net_income": -527409402.72,
       "ebit": -338676155.84000003,
       "equity": 1658891558.04,
+      "gross_margin": 0.177966,
       "invested_capital": -474059784.1600001,
       "net_cash": 2132951342.2,
       "net_income": -480677442.19,
@@ -94,28 +145,63 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "603123-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-31",
+        "locator": "data/issuers/603123-sh.json & data/financials/603123-sh.json (is_financial_or_reit=true)",
+        "title": "QuantBee 标准化财务与主体档案 (603123-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0012",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属金融或REITs主体（多元金融，2025年营收23.20亿元），资产负债表与杠杆结构适用监管资本框架，按统一标准略过非实体商业估值池。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "翠微股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": -0.239033,
       "average_roe": -0.239033,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -0.182101,
       "cumulative_deduct_net_income": -1494907319.93,
       "cumulative_fcf": -1122793818.66,
       "cumulative_net_income": -1751930015.68,
       "cumulative_ocf": -634024036.43,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.227337,
+      "latest_returns": -0.2531,
       "ocf_to_net_income": null,
       "return_metric": "ROE",
       "window_years": 3
@@ -139,6 +225,13 @@
         "value": -1494907319.93
       },
       {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -18.2%（要求 ≥ 5.0%）或最新年度 -22.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -0.227337
+      },
+      {
         "category": "cash_quality",
         "code": "NON_POSITIVE_CUMULATIVE_FCF",
         "detail": "近三年累计自由现金流 -1,122,793,818.66 元 ≤ 0。",
@@ -155,7 +248,7 @@
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：多元金融，不使用通用 DCF。；近三年扣非累计 -1,494,907,319.93 元为负。；近三年累计自由现金流 -1,122,793,818.66 元 ≤ 0。；近三年平均 ROE = -23.9%，低于 8%。",
+    "summary": "极速跳过：特殊行业：多元金融，不使用通用 DCF。；近三年扣非累计 -1,494,907,319.93 元为负。；近三年累计扣非净利率 -18.2%（要求 ≥ 5.0%）或最新年度 -22.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,122,793,818.66 元 ≤ 0。；近三年平均 ROE = -23.9%，低于 8%。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -175,14 +268,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：多元金融，不使用通用 DCF。；近三年扣非累计 -1,494,907,319.93 元为负。；近三年累计自由现金流 -1,122,793,818.66 元 ≤ 0。；近三年平均 ROE = -23.9%，低于 8%。",
+    "summary": "极速跳过：特殊行业：多元金融，不使用通用 DCF。；近三年扣非累计 -1,494,907,319.93 元为负。；近三年累计扣非净利率 -18.2%（要求 ≥ 5.0%）或最新年度 -22.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,122,793,818.66 元 ≤ 0。；近三年平均 ROE = -23.9%，低于 8%。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 8.69,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "603123.SH",
+        "total_shares": 798736665.0,
+        "valuation_market_cap": 6941021618.85,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -207,7 +333,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：多元金融，不使用通用 DCF。；近三年扣非累计 -1,494,907,319.93 元为负。；近三年累计自由现金流 -1,122,793,818.66 元 ≤ 0。；近三年平均 ROE = -23.9%，低于 8%。",
+        "quality_summary": "极速跳过：特殊行业：多元金融，不使用通用 DCF。；近三年扣非累计 -1,494,907,319.93 元为负。；近三年累计扣非净利率 -18.2%（要求 ≥ 5.0%）或最新年度 -22.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -1,122,793,818.66 元 ≤ 0。；近三年平均 ROE = -23.9%，低于 8%。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },

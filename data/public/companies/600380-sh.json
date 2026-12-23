@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600380-sh",
+            "name": "健康元",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600380.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600380-sh",
+            "name": "健康元",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600380.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600380.SH",
+        "total_shares": 1829453386,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1374136730.41,
       "ebit": 3465554801.13,
       "equity": 22639530490.64,
+      "gross_margin": 0.621631,
       "invested_capital": 6947642175.809999,
       "net_cash": 15691888314.83,
       "net_income": 1442779722.23,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1319327822.48,
       "ebit": 3574886645.33,
       "equity": 23400142779.28,
+      "gross_margin": 0.626886,
       "invested_capital": 8548165657.339998,
       "net_cash": 14851977121.94,
       "net_income": 1386570192.56,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1306915498.07,
       "ebit": 3366308071.47,
       "equity": 24368148323.04,
+      "gross_margin": 0.624447,
       "invested_capital": 10757432568.400002,
       "net_cash": 13610715754.64,
       "net_income": 1335547730.75,
@@ -94,29 +147,64 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600380-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-27",
+        "locator": "data/financials/600380-sh.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (600380-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0010",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "资本回报率或净利率偏低（化学制药，2025年营收152.16亿元、ROE 9.1%、净利率8.8%），商业模式护城河与定价权不足。",
+    "why_overlooked": null
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "健康元",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.099567,
       "average_roe": 0.099567,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.084251,
       "cumulative_deduct_net_income": 4000380050.96,
       "cumulative_fcf": 8580594635.0,
       "cumulative_net_income": 4164897645.54,
       "cumulative_ocf": 11457073006.93,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.085892,
+      "latest_returns": 0.0913,
       "ocf_to_net_income": 2.750865,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +268,39 @@
       "previous": 0.274383
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 10.08,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600380.SH",
+        "total_shares": 1829453386.0,
+        "valuation_market_cap": 18440890130.88,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -192,31 +313,37 @@
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
-        "base_dcf": 66546216467.0,
+        "base_dcf": null,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 47873175762.64,
+        "conservative_dcf": null,
         "discount_rate": 0.09,
-        "intrinsic_value_per_share": 26.168,
-        "margin_of_safety": 0.614797,
+        "formula": "qb-dcf-v2",
+        "intrinsic_value_per_share": null,
+        "margin_of_safety": null,
         "method": "ocf_minus_capex",
         "net_cash": 13610715754.64,
         "normalization_basis": "wc_inflow_deducted",
         "normalized_owner_earnings": 3083621400.72,
-        "owner_earnings": 3083621400.72,
+        "owner_earnings": 3124644648.97,
         "period": "FY2025",
+        "profit_anchor": 1306915498.07,
+        "profit_cap_applied": true,
+        "profit_capped_owner_earnings": 1633644372.59,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 3124644648.97,
-        "reason": null,
-        "status": "OK",
+        "reason": "CASHFLOW_PROFIT_DIVERGENCE",
+        "status": "INSUFFICIENT_DATA",
         "total_shares": 1829453386.0,
-        "valuation_market_cap": 18440890130.88,
+        "valuation_market_cap": null,
         "wc_delta": -41023248.25,
         "wc_distortion": {
-          "distorted": false,
+          "cashflow_profit_diverged": true,
+          "distorted": true,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 2.914042,
-          "reason": null,
+          "reason": "CASHFLOW_PROFIT_DIVERGENCE",
           "wc_delta_to_ocf": 0.010541
         }
       },

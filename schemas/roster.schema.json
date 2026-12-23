@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:roster",
+  "title": "按判断基准日冻结的全部发行主体，版本为其余字段规范编码的 SHA-256",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["roster_version", "order", "package_size", "issuer_ids", "decision_as_of"],
+  "properties": {
+    "register_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "roster_version": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "order": {"const": "issuer_id_asc"},
+    "package_size": {"const": 50},
+    "issuer_ids": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "decision_as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+  }
+}

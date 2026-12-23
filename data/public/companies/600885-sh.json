@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,55 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600885-sh",
+            "name": "宏发股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600885.SH"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "MISSING",
+            "issuer_id": "600885-sh",
+            "name": "宏发股份",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "缺带原件和附注定位的合并年报",
+              "缺有效交易状态或复牌后报价"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "600885.SH"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "600885.SH",
+        "total_shares": 1547594313,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +90,7 @@
       "deduct_net_income": 1330024086.15,
       "ebit": 2293836732.8,
       "equity": 11057686958.97,
+      "gross_margin": 0.36804,
       "invested_capital": 9115716913.369999,
       "net_cash": 1941970045.6,
       "net_income": 1392966726.17,
@@ -60,6 +111,7 @@
       "deduct_net_income": 1514740406.78,
       "ebit": 2515176902.58,
       "equity": 12542394828.65,
+      "gross_margin": 0.362078,
       "invested_capital": 8588269125.48,
       "net_cash": 3954125703.17,
       "net_income": 1631016448.43,
@@ -80,6 +132,7 @@
       "deduct_net_income": 1642604139.69,
       "ebit": 2772568573.76,
       "equity": 16010465166.2,
+      "gross_margin": 0.343197,
       "invested_capital": 12386227121.230001,
       "net_cash": 3624238044.97,
       "net_income": 1757527714.75,
@@ -94,29 +147,70 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "600885-sh",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "quantbee-commercial-scanner",
+    "biggest_risk": "白银等贵金属触点原材料涨价与新能源汽车高压继电器竞争者增加导致的年降压力。",
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-04-02",
+        "locator": "主要会计数据: 营收172.02亿(+21.98%)/扣非16.43亿 (2026-04-02披露), CNINFO PDF",
+        "title": "宏发股份 2025年年度报告摘要",
+        "url": "http://static.cninfo.com.cn/finalpage/2026-04-02/1225071068.PDF"
+      },
+      {
+        "disclosed_on": "2026-10-30",
+        "locator": "data/financials/600885-sh.json (2023-2025 营收/扣非/OCF/ROE/ROIC)",
+        "title": "QuantBee 标准化财务库 (600885-sh)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": "向全球家电、新能源车高压平台、智能电表及工业控制客户供应百万分之几失效率的继电器，依靠自动化规模与零配件自制稳守利润率。",
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0011",
+    "scanned_on": "2026-12-21",
+    "status": "TO_DEEP_DIVE",
+    "summary": "全球继电器市占率第一龙头，2025年营收172.02亿元(+21.98%)、扣非净利16.43亿元(+8.44%)、OCF 29.69亿元、ROIC 23.0%。",
+    "why_overlooked": "继电器单价低、品类繁杂，市场常低估其精密模具自制、全自动化产线及车规高压直流继电器全球卡位带来的跨周期复利能力。"
+  },
   "marginal_trend": "STABLE",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "宏发股份",
   "name_en": null,
   "one_sentence_thesis": "",
   "quality_gate": {
     "flags": [],
     "gaps": [],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": 0.1765,
       "average_roe": 0.1765,
       "average_roic": null,
       "cash_conversion_basis": "raw_ocf",
+      "cumulative_deduct_margin": 0.101444,
       "cumulative_deduct_net_income": 4487368632.62,
       "cumulative_fcf": 4489474194.86,
       "cumulative_net_income": 4781510889.35,
       "cumulative_ocf": 7863988093.53,
       "deduct_net_income_basis": "reported_deduct_net_income",
       "growth_wc_status": "NOT_NEEDED",
+      "latest_deduct_margin": 0.095486,
+      "latest_returns": 0.1723,
       "ocf_to_net_income": 1.644666,
       "return_metric": "ROE",
       "window_years": 3
@@ -180,6 +274,39 @@
       "previous": 0.359147
     }
   },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚未完成经独立复核的区间估值与现价反推。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 34.32,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "600885.SH",
+        "total_shares": 1547594313.0,
+        "valuation_market_cap": 53113436822.16,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
+  },
   "valuations": [
     {
       "currency": "CNY",
@@ -197,6 +324,7 @@
         "basis": "SCREEN",
         "conservative_dcf": 23466418170.19,
         "discount_rate": 0.09,
+        "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 15.1632,
         "margin_of_safety": -1.263381,
         "method": "ocf_minus_capex",
@@ -205,6 +333,9 @@
         "normalized_owner_earnings": 1785796211.27,
         "owner_earnings": 1785796211.27,
         "period": "FY2025",
+        "profit_anchor": 1642604139.69,
+        "profit_cap_applied": false,
+        "profit_capped_owner_earnings": 1785796211.27,
         "quality_gate_status": "PASS",
         "quality_summary": "通过商业质量闸门：现金转化、累计自由现金流与平均回报均达到阈值。",
         "raw_owner_earnings": 1785796211.27,
@@ -214,7 +345,9 @@
         "valuation_market_cap": 53113436822.16,
         "wc_delta": 1096734034.04,
         "wc_distortion": {
+          "cashflow_profit_diverged": false,
           "distorted": false,
+          "negative_wc_float_risk": false,
           "ocf_to_net_income": 1.689113,
           "reason": null,
           "wc_delta_to_ocf": 0.369437

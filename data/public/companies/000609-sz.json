@@ -1,5 +1,6 @@
 {
   "assessments": [],
+  "curated": null,
   "data_quality": {
     "gaps": [
       "未取到折旧摊销（D&A）字段：估值使用 OCF−CapEx 口径，未做 EBIT 口径还原。"
@@ -23,6 +24,53 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": null,
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000609-sz",
+            "name": "*ST中迪",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000609.SZ"
+          },
+          "GRAHAM": {
+            "available_on": null,
+            "category": "INAPPLICABLE",
+            "issuer_id": "000609-sz",
+            "name": "*ST中迪",
+            "price_date": "2026-12-21",
+            "reasons": [
+              "金融、地产或 REIT 不适用合并工商口径"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000609.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [
+          "缺有效交易状态或复牌后报价"
+        ],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000609.SZ",
+        "total_shares": 299265522,
+        "trading_status": "UNKNOWN"
+      }
+    ],
+    "statements": []
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -40,6 +88,7 @@
       "deduct_net_income": -147710811.44,
       "ebit": -81495513.61,
       "equity": 389583108.3,
+      "gross_margin": 0.0159,
       "invested_capital": 354494865.18,
       "net_cash": 35088243.12,
       "net_income": -184217790.18,
@@ -60,6 +109,7 @@
       "deduct_net_income": -226030457.39,
       "ebit": -137483752.73,
       "equity": 141562817.46,
+      "gross_margin": 0.000623,
       "invested_capital": 97615734.62,
       "net_cash": 43947082.84,
       "net_income": -249728791.38,
@@ -80,6 +130,7 @@
       "deduct_net_income": -343748188.91,
       "ebit": -245994122.32,
       "equity": -274743261.99,
+      "gross_margin": -0.008807,
       "invested_capital": -315148745.65,
       "net_cash": 40405483.66,
       "net_income": -417563663.46,
@@ -94,11 +145,43 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": true,
   "issuer_id": "000609-sz",
   "kill_switch": "",
+  "latest_scan": {
+    "agent": "commercial-researcher-1",
+    "biggest_risk": null,
+    "evidence_refs": [
+      {
+        "disclosed_on": "2026-10-29",
+        "locator": "data/financials/000609-sz.json (2023-2025 营收/扣非/OCF/CapEx/ROE)",
+        "title": "QuantBee 标准化财务库 (000609-sz)",
+        "url": null
+      }
+    ],
+    "how_it_makes_money": null,
+    "linked_research_id": null,
+    "linked_task_id": null,
+    "round_id": "scan-0003",
+    "scanned_on": "2026-12-21",
+    "status": "SKIP",
+    "summary": "属房地产开发高杠杆周期/金融资产业务（2025年营收2.1亿、净利-4.18亿、ROE N/A），资产重估与信用风险难提供可预测自由现金流。",
+    "why_overlooked": null
+  },
   "marginal_trend": "NOT_EVALUATED",
+  "moat_judgement": {
+    "buffett_cash_test": null,
+    "competing_explanation": null,
+    "counter_evidence": "",
+    "decision_as_of": null,
+    "mechanism_framework": null,
+    "moat_trend": null,
+    "research_id": null,
+    "status": "UNRESEARCHED",
+    "summary": "尚未完成经独立复核的护城河深挖研究。",
+    "why_customers_pay": null
+  },
   "name": "*ST中迪",
   "name_en": null,
   "one_sentence_thesis": "",
@@ -108,17 +191,19 @@
       "资本开支序列不完整。",
       "近三年 ROIC 与 ROE 均不完整。"
     ],
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "metrics": {
       "average_returns": null,
       "average_roe": null,
       "average_roic": null,
       "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_margin": -1.257388,
       "cumulative_deduct_net_income": -717489457.74,
       "cumulative_fcf": null,
       "cumulative_net_income": -851510245.02,
       "cumulative_ocf": null,
       "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -1.655801,
       "ocf_to_net_income": null,
       "return_metric": null,
       "window_years": 3
@@ -145,11 +230,18 @@
         "code": "CUMULATIVE_DEDUCT_LOSS",
         "detail": "近三年扣非累计 -717,489,457.74 元为负。",
         "value": -717489457.74
+      },
+      {
+        "category": "profitability",
+        "code": "THIN_CORE_MARGIN",
+        "detail": "近三年累计扣非净利率 -125.7%（要求 ≥ 5.0%）或最新年度 -165.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "threshold": 0.04,
+        "value": -1.655801
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -717,489,457.74 元为负。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -717,489,457.74 元为负。；近三年累计扣非净利率 -125.7%（要求 ≥ 5.0%）或最新年度 -165.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "window_years": 3
   },
   "research_status": "UNRESEARCHED",
@@ -169,14 +261,47 @@
     "flags": {},
     "incremental_roic": null,
     "marginal_trend": "NOT_EVALUATED",
-    "method": "qb-quality-gate-v2",
+    "method": "qb-quality-gate-v3",
     "negative_flags": [],
     "ocf_capex_gap": null,
     "positive_flags": [],
     "previous_period": null,
     "score": null,
-    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -717,489,457.74 元为负。",
+    "summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -717,489,457.74 元为负。；近三年累计扣非净利率 -125.7%（要求 ≥ 5.0%）或最新年度 -165.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
     "working_capital_to_revenue": null
+  },
+  "valuation_judgement": {
+    "decision_as_of": null,
+    "error_tolerance_note": null,
+    "financial_currency": "CNY",
+    "key_drivers": [],
+    "normal_case": null,
+    "period": null,
+    "research_id": null,
+    "securities": [
+      {
+        "currency": "CNY",
+        "exchange": "SZSE",
+        "fx_date": null,
+        "fx_rate": null,
+        "implied_expectation_note": "尚无通过独立复核的估值研究（若属金融或 REIT，不适用现金流折现）。",
+        "implied_owner_earnings_yield": null,
+        "market": "A_SHARE",
+        "normal_per_share": null,
+        "price": 6.78,
+        "price_date": "2026-12-21",
+        "strong_per_share": null,
+        "ticker": "000609.SZ",
+        "total_shares": 299265522.0,
+        "valuation_market_cap": 2029020239.16,
+        "verdict": "UNRESEARCHED",
+        "weak_per_share": null
+      }
+    ],
+    "status": "UNRESEARCHED",
+    "strong_case": null,
+    "summary": "尚未完成经独立复核的估值深挖研究。",
+    "weak_case": null
   },
   "valuations": [
     {
@@ -201,7 +326,7 @@
         "owner_earnings": null,
         "period": null,
         "quality_gate_status": "FAIL",
-        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -717,489,457.74 元为负。",
+        "quality_summary": "极速跳过：特殊行业：房地产开发，不使用通用 DCF。；证券简称或主体标记包含 ST/*ST 风险警示。；近三年扣非累计 -717,489,457.74 元为负。；近三年累计扣非净利率 -125.7%（要求 ≥ 5.0%）或最新年度 -165.6%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
         "reason": "SPECIAL_INDUSTRY",
         "status": "SKIPPED_QUALITY_GATE"
       },

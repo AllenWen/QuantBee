@@ -13,7 +13,7 @@ export function CompanyTable({ rows, threshold, directory = false }: {
       <thead><tr>
         <th>公司 / 代码</th>
         {directory ? <><th>市场</th><th>行业</th></> : <><th>当前市值</th><th>保守估值 → 基准估值</th></>}
-        <th>安全边际</th><th>经营趋势</th><th>研究状态</th>
+        <th>毛利率</th><th>安全边际</th><th>经营趋势</th><th>研究状态</th>
         <th>{directory ? '入选情况 / 未入选原因' : '核心反证'}</th><th aria-label="查看详情" />
       </tr></thead>
       <tbody>
@@ -22,23 +22,26 @@ export function CompanyTable({ rows, threshold, directory = false }: {
             <td>
               <div className="flex items-center gap-3">
                 <Mark company={c} size={34} />
-                <div><CompanyLink company={c} className="text-[15px]" />
-                  <div className="mt-0.5 text-xs text-muted">{c.ticker}</div>
+                <div className="min-w-0"><CompanyLink company={c} className="text-[15px] whitespace-nowrap" />
+                  <div className="mt-0.5 text-xs text-muted whitespace-nowrap">{c.ticker}</div>
                 </div>
               </div>
             </td>
             {directory ? <>
-              <td data-label="市场">{markets[c.market]}</td>
-              <td data-label="行业">{c.sector}</td>
+              <td data-label="市场" className="whitespace-nowrap">{markets[c.market]}</td>
+              <td data-label="行业" className="whitespace-nowrap">{c.sector}</td>
             </> : <>
-              <td data-label="当前市值"><Money value={c.market_cap} currency={c.currency} /></td>
+              <td data-label="当前市值" className="whitespace-nowrap"><Money value={c.market_cap} currency={c.currency} /></td>
               <td data-label="估值区间">
-                {notApplicable(c) ? '估值不适用' : (
-                  <div><span className="whitespace-nowrap">{amount(c.conservative_dcf, c.currency)}</span> → <span className="whitespace-nowrap">{amount(c.base_dcf, c.currency)}</span></div>
+                {notApplicable(c) ? <span className="whitespace-nowrap">估值不适用</span> : (
+                  <div className="whitespace-nowrap">{amount(c.conservative_dcf, c.currency)} → {amount(c.base_dcf, c.currency)}</div>
                 )}
                 {valuationIssue(c) && <div className="text-xs text-muted">{valuationIssue(c)}</div>}
               </td>
             </>}
+            <td data-label="毛利率" className="whitespace-nowrap font-medium text-ink">
+              {percent(c.latest_gross_margin)}
+            </td>
             <td data-label="安全边际" className={`whitespace-nowrap text-sm font-semibold ${tone(margin(c))}`}>
               {percent(margin(c), true)}
             </td>

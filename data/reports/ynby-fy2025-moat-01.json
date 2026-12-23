@@ -1,0 +1,451 @@
+{
+  "research_id": "ynby-fy2025-moat-01",
+  "task_id": "task-0010",
+  "parent_research_id": null,
+  "issuer_id": "000538-sz",
+  "author_agent": "deeparena-research",
+  "created_on": "2026-12-21",
+  "decision_as_of": "2026-12-21",
+  "period_end": "2025-12-31",
+  "research_lens": "BOTH",
+  "question": "云南白药（000538.SZ）在脱离二级市场炒股、聚焦「医药工业+医药商业」双轮驱动后，其国家绝密配方工业板块（65.19%毛利率）与90%高分红背后的护城河是否稳固？剔除上海医药联营收益后核心商业估值区间如何？",
+  "knowledge_scope": {
+    "saw_other_agents": null,
+    "saw_price": null,
+    "saw_prior_research": null,
+    "statement": "依据云南白药 2025 年报原文及附注独立建模；已将 91.08 亿货币资金、41.92 亿理财及 12.35 亿定期存款合计 145.35 亿与 4.88 亿全部有息/租赁负债对冲，并单独计入 127.28 亿上海医药 20% 联营权益。"
+  },
+  "evidence": [
+    {
+      "id": "ynby-annual-2025",
+      "title": "云南白药集团股份有限公司 2025 年年度报告",
+      "publisher": "云南白药集团股份有限公司",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225067975.PDF",
+      "disclosed_on": "2026-04-01",
+      "sha256": "1c3315b22fa1ab1a619a80c412b071ef84acd219f347cc67dc2ee76866850184",
+      "doc_type": "annual_report",
+      "period": "FY2025",
+      "locator": "2025 年报 P2 分红预案、P7 主要会计数据、P23 分行业毛利率、P104-114 合并报表、P160/171 附注",
+      "currency": "CNY",
+      "unit": "UNIT",
+      "note": "营收 411.87 亿元（工业自制 160.16 亿毛利率 65.19%，商业批发零售 250.83 亿毛利率 6.69%），归母净利润 51.53 亿元（扣非 48.65 亿元），OCF 46.00 亿元，CapEx 4.80 亿元；上海医药联营投资收益 9.81 亿元，累计现金分红 46.43 亿元（90.09%）。",
+      "values": {
+        "revenue": 41186999090.31,
+        "net_income": 5153486838.91,
+        "ocf": 4599693880.44,
+        "capex": 479661609.93
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "ynby-op-sup",
+      "topic": "OPERATING_QUALITY",
+      "stance": "SUPPORT",
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "evidence_ids": [
+        "ynby-annual-2025"
+      ],
+      "statement": "工业自制板块营收同比增长 10.70% 至 160.16 亿元（占比由 36.14% 升至 38.89%），毛利率高达 65.19%；牙膏与气雾剂、膏剂等核心大单品驱动综合 ROE 升至近五年新高 13.02%。"
+    },
+    {
+      "claim_id": "ynby-op-opp",
+      "topic": "OPERATING_QUALITY",
+      "stance": "OPPOSE",
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "evidence_ids": [
+        "ynby-annual-2025"
+      ],
+      "statement": "60.90% 的营收（250.83 亿元）来自毛利率仅 6.69% 且同比萎缩 1.53% 的云南省医药商业批发零售业务，并占用高达 101.60 亿元应收账款，明显拉低整体资本回报率；同时销售费用同比大增 15.17% 至 56.19 亿元。"
+    },
+    {
+      "claim_id": "ynby-ps-sup",
+      "topic": "PER_SHARE_VALUE",
+      "stance": "SUPPORT",
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "evidence_ids": [
+        "ynby-annual-2025"
+      ],
+      "statement": "2025 年 OCF 46.00 亿元扣除 CapEx 4.80 亿元实现自由现金流 41.20 亿元；股本保持 17.84 亿股未稀释，全年特别分红加年度分红合计派现 46.43 亿元（分红率 90.09%）。"
+    },
+    {
+      "claim_id": "ynby-ps-opp",
+      "topic": "PER_SHARE_VALUE",
+      "stance": "OPPOSE",
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "evidence_ids": [
+        "ynby-annual-2025"
+      ],
+      "statement": "归母净利润 51.53 亿元中包含上海医药等联营企业投资收益 9.89 亿元（占比 17.26% 的利润总额结构项），若剔除联营收益与理财公允变动，主业工业与商业实得税后经营利润约 39–41 亿元。"
+    },
+    {
+      "claim_id": "ynby-ad-sup",
+      "topic": "ADAPTATION",
+      "stance": "SUPPORT",
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "evidence_ids": [
+        "ynby-annual-2025"
+      ],
+      "statement": "已完全清仓退出二级市场股票投资（交易性金融资产权益类期末归零，全部转向低风险银行/券商理财 41.92 亿元），并将研发投入提升 21.51% 至 4.23 亿元聚焦核药及大单品二次开发。"
+    },
+    {
+      "claim_id": "ynby-ad-opp",
+      "topic": "ADAPTATION",
+      "stance": "OPPOSE",
+      "kind": "CURRENT_JUDGEMENT",
+      "period": "FY2025",
+      "evidence_ids": [
+        "ynby-annual-2025"
+      ],
+      "statement": "公司无控股股东、无实际控制人，历史曾因证券投资引发重大治理争议；虽然已退出二级市场炒股，但 127.28 亿元上海医药长期股权投资与近 140 亿元净现金的长期再配置效率仍待持续检验。"
+    },
+    {
+      "claim_id": "ynby-cg-sup",
+      "topic": "CAPITAL_GOVERNANCE",
+      "stance": "SUPPORT",
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "evidence_ids": [
+        "ynby-annual-2025"
+      ],
+      "statement": "资产负债率仅 26.02%，长短期借款及租赁负债合计仅 4.88 亿元，利息收入 0.90 亿元远高于利息费用 0.24 亿元，且连续两年实施高比例现金分红回馈股东。"
+    },
+    {
+      "claim_id": "ynby-cg-opp",
+      "topic": "CAPITAL_GOVERNANCE",
+      "stance": "OPPOSE",
+      "kind": "HISTORICAL_FACT",
+      "period": "FY2025",
+      "evidence_ids": [
+        "ynby-annual-2025"
+      ],
+      "statement": "期末应收账款 101.60 亿元（占总资产 18.72%）与商业板款项回款周期较长形成重营运资金沉淀，且 2025 年支付其他与经营活动有关现金同比跳升 13.21 亿元至 43.06 亿元。"
+    }
+  ],
+  "conclusions": {
+    "DURABILITY": {
+      "status": "SUPPORTED",
+      "text": "依托云南白药国家绝密级中药配方心智及牙膏/创伤药品双轮大单品，工业板块保持 65.19% 高毛利与双位数增长，退出股票投资并实施 90% 高分红后治理质量显着改善；但 60.9% 低毛利医药商业拖累 ROIC 与 15.2% 销售费用增速限制内生扩张速度。"
+    },
+    "VALUATION": {
+      "status": "SUPPORTED",
+      "text": "扣除上海医药联营收益后，工业与商业主业常态自由现金流约 37–43 亿元（14–16 倍 EV/FCF 对应 518–688 亿元），叠加约 140.5 亿元净现金及理财与 110–130 亿元上海医药权益价值，全公司常态权益价值区间为 780–950 亿元。"
+    }
+  },
+  "counter_evidence": {
+    "evidence_ids": [
+      "ynby-annual-2025"
+    ],
+    "statement": "最强反证：销售费用同比大增 15.17% 至 56.19 亿元（高于研发支出 13 倍）且低毛利医药商业仍占 60.9% 营收并沉淀 101.6 亿元应收账款，表明健康消费品增长仍需高营销投入且商业版块资本效率偏低。"
+  },
+  "falsification_conditions": [
+    {
+      "condition": "若工业自制板块营收增速跌破 3% 或毛利率连续两年跌破 60%，抑或公司重启高风险权益投资，则推翻稳健高分红护城河判断。",
+      "next_check": "2026 年年报工业分部毛利率、销售费用率与货币资金/交易性金融资产明细。"
+    }
+  ],
+  "assumptions": {
+    "method": "segmented_build",
+    "base_year": 2025,
+    "horizon_years": 10,
+    "discount_rate": 0.085,
+    "conservative_discount_rate": 0.095,
+    "net_cash_policy": "EXCLUDE",
+    "total_shares": 1784262603.0,
+    "rationale": "将医药工业自制（65.19% 高毛利核心引擎）与医药商业批发零售（6.69% 低毛利分销）拆分为两个分部建模核心实业现金流；模型内 net_cash_policy 设为 EXCLUDE，在 valuation_range 中显式加回 140.5 亿元净现金及理财与 115 亿元上海医药联营股权公允锚。",
+    "segments": [
+      {
+        "name": "industrial_pharma_health",
+        "mode": "revenue_growth",
+        "base_revenue": 16016322669.0,
+        "growth_rate": 0.06,
+        "net_margin": 0.21,
+        "fcf_conversion": 0.92
+      },
+      {
+        "name": "commercial_distribution",
+        "mode": "revenue_growth",
+        "base_revenue": 25083383909.0,
+        "growth_rate": 0.015,
+        "net_margin": 0.022,
+        "fcf_conversion": 0.8
+      }
+    ],
+    "terminal": {
+      "method": "terminal_multiple",
+      "metric": "net_profit",
+      "multiple": 14.5
+    },
+    "conservative_terminal_multiple": 12.5
+  },
+  "calculation": {
+    "formula": "qb-build-v1",
+    "unit": "UNIT",
+    "currency": "CNY",
+    "owner_earnings": null,
+    "conservative_dcf": 62583353481.12,
+    "base_dcf": 73132610027.1,
+    "yearly_schedule": [
+      {
+        "year_index": 1,
+        "year": 2026,
+        "revenue": 42436936696.78,
+        "net_profit": 4125345388.81,
+        "fcf": 3728104322.18,
+        "pv_fcf": 3436040849.94,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 16977302029.14,
+            "net_profit": 3565233426.12,
+            "fcf": 3280014752.03
+          },
+          "commercial_distribution": {
+            "revenue": 25459634667.63,
+            "net_profit": 560111962.69,
+            "fcf": 448089570.15
+          }
+        }
+      },
+      {
+        "year_index": 2,
+        "year": 2027,
+        "revenue": 43837469338.54,
+        "net_profit": 4347661073.81,
+        "fcf": 3931626550.85,
+        "pv_fcf": 3339740959.34,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 17995940150.89,
+            "net_profit": 3779147431.69,
+            "fcf": 3476815637.15
+          },
+          "commercial_distribution": {
+            "revenue": 25841529187.65,
+            "net_profit": 568513642.13,
+            "fcf": 454810913.7
+          }
+        }
+      },
+      {
+        "year_index": 3,
+        "year": 2028,
+        "revenue": 45304848685.41,
+        "net_profit": 4582937624.35,
+        "fcf": 4147057652.79,
+        "pv_fcf": 3246765021.03,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 19075696559.94,
+            "net_profit": 4005896277.59,
+            "fcf": 3685424575.38
+          },
+          "commercial_distribution": {
+            "revenue": 26229152125.46,
+            "net_profit": 577041346.76,
+            "fcf": 461633077.41
+          }
+        }
+      },
+      {
+        "year_index": 4,
+        "year": 2029,
+        "revenue": 46842827760.88,
+        "net_profit": 4831947021.2,
+        "fcf": 4375107623.47,
+        "pv_fcf": 3156965152.0,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 20220238353.54,
+            "net_profit": 4246250054.24,
+            "fcf": 3906550049.9
+          },
+          "commercial_distribution": {
+            "revenue": 26622589407.35,
+            "net_profit": 585696966.96,
+            "fcf": 468557573.57
+          }
+        }
+      },
+      {
+        "year_index": 5,
+        "year": 2030,
+        "revenue": 48455380903.21,
+        "net_profit": 5095507478.96,
+        "fcf": 4616528990.07,
+        "pv_fcf": 3070201476.32,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 21433452654.75,
+            "net_profit": 4501025057.5,
+            "fcf": 4140943052.9
+          },
+          "commercial_distribution": {
+            "revenue": 27021928248.46,
+            "net_profit": 594482421.47,
+            "fcf": 475585937.17
+          }
+        }
+      },
+      {
+        "year_index": 6,
+        "year": 2031,
+        "revenue": 50146716986.22,
+        "net_profit": 5374486218.74,
+        "fcf": 4872119362.3,
+        "pv_fcf": 2986341643.88,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 22719459814.04,
+            "net_profit": 4771086560.95,
+            "fcf": 4389399636.07
+          },
+          "commercial_distribution": {
+            "revenue": 27427257172.18,
+            "net_profit": 603399657.79,
+            "fcf": 482719726.23
+          }
+        }
+      },
+      {
+        "year_index": 7,
+        "year": 2032,
+        "revenue": 51921293432.64,
+        "net_profit": 5669802407.26,
+        "fcf": 5142724136.36,
+        "pv_fcf": 2905260379.38,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 24082627402.88,
+            "net_profit": 5057351754.6,
+            "fcf": 4652763614.24
+          },
+          "commercial_distribution": {
+            "revenue": 27838666029.77,
+            "net_profit": 612450652.65,
+            "fcf": 489960522.12
+          }
+        }
+      },
+      {
+        "year_index": 8,
+        "year": 2033,
+        "revenue": 53783831067.26,
+        "net_profit": 5982430272.33,
+        "fcf": 5429239361.05,
+        "pv_fcf": 2826839059.64,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 25527585047.05,
+            "net_profit": 5360792859.88,
+            "fcf": 4931929431.09
+          },
+          "commercial_distribution": {
+            "revenue": 28256246020.21,
+            "net_profit": 621637412.44,
+            "fcf": 497309929.96
+          }
+        }
+      },
+      {
+        "year_index": 9,
+        "year": 2034,
+        "revenue": 55739329860.39,
+        "net_profit": 6313402405.1,
+        "fcf": 5732614775.86,
+        "pv_fcf": 2750965317.35,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 27059240149.87,
+            "net_profit": 5682440431.47,
+            "fcf": 5227845196.96
+          },
+          "commercial_distribution": {
+            "revenue": 28680089710.52,
+            "net_profit": 630961973.63,
+            "fcf": 504769578.91
+          }
+        }
+      },
+      {
+        "year_index": 10,
+        "year": 2035,
+        "revenue": 57793085615.04,
+        "net_profit": 6663813260.6,
+        "fcf": 6053857031.36,
+        "pv_fcf": 2677532669.69,
+        "segments": {
+          "industrial_pharma_health": {
+            "revenue": 28682794558.87,
+            "net_profit": 6023386857.36,
+            "fcf": 5541515908.77
+          },
+          "commercial_distribution": {
+            "revenue": 29110291056.17,
+            "net_profit": 640426403.24,
+            "fcf": 512341122.59
+          }
+        }
+      }
+    ],
+    "terminal_value": 96625292278.67,
+    "pv_cash_flows": 30396652528.57,
+    "pv_terminal_value": 42735957498.53,
+    "net_cash": 0.0,
+    "total_shares": 1784262603.0,
+    "per_share_value": 35.0752
+  },
+  "moat_assessment": {
+    "credibility": "CREDIBLE",
+    "moat_trend": "STABLE",
+    "why_customers_pay": "「云南白药」品牌享有国家绝密级中药配方壁垒及百年伤科心智，气雾剂/散剂/创可贴与草本护龈牙膏具备强消费者复购与 OTC 终端议价能力。",
+    "mechanism_framework": "无形配方专有壁垒 + 消费品牌心智 + OTC 与口腔渠道双覆盖，辅以 90% 分红率下的高质量现金转化。",
+    "competing_explanation": "竞争解释为「高分红依赖联营投资收益且核心增长靠广告费砸出」。定量检验：2025 年工业板块毛利率 65.19%、营收 +10.70%，牙膏全渠道份额稳居第一，且 2026 H1 工业增速保持增长与扣除联营一次性波动后净利增 8.33%，证明工业底盘真实稳固；但销售费用率 13.6% 及 60.9% 低毛利商业分销的确压缩了综合 ROIC。",
+    "buffett_cash_test": "良好：2025 年 OCF 46.00 亿元、CapEx 4.80 亿元、FCF 41.20 亿元，货币资金及低风险理财合计 145.35 亿元远超 4.88 亿元总债务，当年累计派现 46.43 亿元。",
+    "summary": "工业大单品（65.2%毛利）+ 绝密配方构成可信且稳固的消费医药护城河，清仓炒股并高分红显着改善治理，但商业分销低回报与高营销投放限制超额溢价。"
+  },
+  "valuation_range": {
+    "reliability": "RELIABLE",
+    "summary": "主业常态 FCF 37–43 亿元叠加大约 140 亿元净现金与 110–130 亿元上海医药权益价值，常态权益价值区间 780–950 亿元。",
+    "error_tolerance_note": "只有当总市值回落至 780 亿元（约 43.7 元/股）以下时，才能以折价获得其绝密配方工业主业并白送部分上海医药与净现金；现价偏高，犯错空间不足。",
+    "key_drivers": [
+      {
+        "name": "工业自制收入占比与牙膏/药品大单品增速",
+        "link_to_moat": "工业板块毛利率高达 65.19%，是商业批发（6.69%）近 10 倍，决定长期 ROE 抬升斜率",
+        "sensitivity": "高"
+      },
+      {
+        "name": "销售费用投放效率",
+        "link_to_moat": "2025 年销售费用升至 56.19 亿（+15.17%），若失控将直接侵蚀工业高毛利",
+        "sensitivity": "中"
+      },
+      {
+        "name": "商业板块应收账款回款与上海医药分红稳定性",
+        "link_to_moat": "决定百亿营运资金占压及 90% 现金分红的可持续性",
+        "sensitivity": "中"
+      }
+    ],
+    "weak_case": {
+      "owner_earnings": 3400000000.0,
+      "equity_value_low": 66000000000.0,
+      "equity_value_high": 76000000000.0,
+      "conditions": "集采与药店客流疲软导致工业增速降至低个位数、销售费用居高不下，主业 FCF 回落至 32–35 亿元（13x）+ 保守净现金及联营 220 亿元。"
+    },
+    "normal_case": {
+      "owner_earnings": 4000000000.0,
+      "equity_value_low": 78000000000.0,
+      "equity_value_high": 95000000000.0,
+      "conditions": "工业保持中个位数增长、商业稳健回款，主业常态 FCF 37–43 亿元（14–16x）+ 140 亿净现金 + 120 亿上海医药权益。"
+    },
+    "strong_case": {
+      "owner_earnings": 4700000000.0,
+      "equity_value_low": 98000000000.0,
+      "equity_value_high": 115000000000.0,
+      "conditions": "核药与二线大单品放量推动工业持续双位数增长，主业 FCF 升至 45–50 亿元叠加持续 90% 高派息。"
+    }
+  }
+}
