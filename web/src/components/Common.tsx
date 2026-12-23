@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type {
-  Excellence, Metric, Research, Track, Trend, Verdict,
+  Excellence, Metric, Research, ScanStatus, Track, Trend, Verdict,
 } from '@/lib/types';
 import {
   amountParts, companyUrl, excellence as excellenceLabels, number, research as researchLabels,
@@ -71,6 +71,19 @@ export function ResearchStatus({ status }: { status: Research }) {
       <span className={`size-1.5 rounded-full ${color[status]}`} />{researchLabels[status]}
     </span>
   );
+}
+
+export const scanStatusLabels: Record<ScanStatus, { label: string; badge: string }> = {
+  SKIP: { label: '快速略过', badge: 'bg-canvas text-muted' },
+  INSUFFICIENT_DATA: { label: '资料不足', badge: 'bg-[#fdf3dc] text-[#8b5b00]' },
+  TO_DEEP_DIVE: { label: '待深挖 · 未独立复核', badge: 'bg-[#e6f7f2] text-[#0b6b53]' },
+  PENDING_REVIEW: { label: '待复核', badge: 'bg-[#eef2ff] text-[#35469c]' },
+  REVIEWED: { label: '复核通过', badge: 'bg-gain-soft text-gain' },
+};
+
+export function ScanBadge({ status }: { status: ScanStatus }) {
+  const { badge, label } = scanStatusLabels[status];
+  return <span className={`badge ${badge}`}>{label}</span>;
 }
 
 const excellenceStyle: Record<Excellence, string> = {

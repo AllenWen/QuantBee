@@ -1,9 +1,5 @@
 .company-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .profile-header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-.quote-strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 20px 24px; }
-.quote-strip > div + div { border-left: 1px solid var(--color-line); padding-left: clamp(16px, 4vw, 60px); }
-.quote-strip dt { font-size: 13px; margin-bottom: 4px; color: var(--color-muted); }
-.quote-strip dd { font-size: clamp(16px, 1.5vw, 20px); letter-spacing: -.025em; font-weight: 630; }
 .sheet-panel { min-width: 0; padding: 22px 24px; overflow-wrap: anywhere; }
 .sheet-heading, .sheet-heading h2 { display: flex; align-items: center; gap: 9px; }
 .sheet-heading { justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
@@ -39,13 +35,9 @@
 @media screen and (max-width: 940px) {
   .company-sheet { grid-template-columns: minmax(0, 1fr); }
   .assumption-grid > div { flex-direction: row; justify-content: space-between; }
-  .quote-strip > div + div { padding-left: 18px; }
 }
 @media screen and (max-width: 680px) {
   .company-sheet { gap: 14px; }
-  .quote-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; row-gap: 15px; }
-  .quote-strip > div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .quote-strip dt { font-size: 12px; }
   .sheet-panel { padding: 17px 16px; }
   .sheet-heading h2 { font-size: 16px; }
   .sheet-heading { margin-bottom: 14px; }
@@ -63,9 +55,8 @@
   .shell { width: 100%; padding: 0; }
   .company-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .profile-header { margin: 0; }
-  .quote-strip, .sheet-panel { padding: 12px; border-radius: 10px; box-shadow: none; break-inside: avoid; }
-  .quote-strip > div + div { padding-left: 12px; }
-  .quote-strip dd, .sheet-heading h2 { font-size: 14px; }
+  .sheet-panel { padding: 12px; border-radius: 10px; box-shadow: none; break-inside: avoid; }
+  .sheet-heading h2 { font-size: 14px; }
   .sheet-heading { margin-bottom: 8px; }
   .bridge-note, .assumption-method, .assumption-grid > div, .metric-note { font-size: 10px; }
   .assumption-grid { gap: 0 10px; }

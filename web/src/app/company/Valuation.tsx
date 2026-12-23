@@ -8,12 +8,10 @@ export function ValuationSections({ security, issuer }: {
   security: SecurityValuation | undefined;
   issuer: PublicIssuer;
 }) {
-  const screen = security?.screen ?? null;
-  const research = security?.research ?? null;
   return (
     <>
-      {screen && <ScreenValuationPanel screen={screen} security={security!} issuer={issuer} />}
-      <ResearchValuationPanel research={research} security={security} />
+      {security?.screen && <ScreenValuationPanel screen={security.screen} security={security} issuer={issuer} />}
+      <ResearchValuationPanel research={security?.research ?? null} />
     </>
   );
 }
@@ -115,9 +113,7 @@ function Assumptions({ screen, security, issuer }: {
       <p className="mt-3 text-xs leading-relaxed text-muted">
         {issuer.financial_currency && issuer.financial_currency !== security.currency ? (
           fx && fx.fx_rate > 0 ? (
-            <>折算汇率：1 {fx.from_currency} = {fx.fx_rate} {security.currency}
-              {[' ', fx.fx_date, fx.fx_source].filter(Boolean).join(' · ') && ` · ${[fx.fx_date, fx.fx_source].filter(Boolean).join(' · ')}`}
-            </>
+            <>折算汇率：1 {fx.from_currency} = {fx.fx_rate} {security.currency} · {fx.fx_date} · {fx.fx_source}</>
           ) : <>缺少 {issuer.financial_currency} → {security.currency} 可用汇率，不能比较异币种金额。</>
         ) : <>财报与交易币种一致，均为 {security.currency}。估值数字来自初筛，不是研究结论。</>}
       </p>
@@ -125,9 +121,7 @@ function Assumptions({ screen, security, issuer }: {
   );
 }
 
-function ResearchValuationPanel({ research, security }: {
-  research: ResearchValuation | null; security: SecurityValuation | undefined;
-}) {
+function ResearchValuationPanel({ research }: { research: ResearchValuation | null }) {
   return (
     <section className="sheet-panel panel">
       <div className="sheet-heading">

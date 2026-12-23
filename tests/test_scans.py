@@ -1,7 +1,6 @@
 """商业翻查记录与 A->Z 断点层测试（仅使用 tmp_path 夹具）。"""
 
 import json
-from pathlib import Path
 
 from engine import publish, records
 from tests.test_records import base_world, write

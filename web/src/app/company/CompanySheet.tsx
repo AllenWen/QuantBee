@@ -8,28 +8,20 @@ import {
   Printer, Scale, Shield, ShieldAlert, ShieldCheck, Wallet,
 } from 'lucide-react';
 import {
-  Empty, ExcellenceBadge, LoadError, Loading, Mark, Money, TrendBadge,
+  Empty, LoadError, Loading, Mark, Money, ScanBadge, TrendBadge,
 } from '@/components/Common';
 import { TrendMetrics } from '@/components/TrendMetrics';
 import { issuerUrl, profileUrl, useCompany, validTicker } from '@/lib/data';
 import { amount, companyUrl, markets, number, percent } from '@/lib/format';
 import type {
   CompanyData, LatestScan, MoatJudgement, MoatStatus, MoatTrend, PublicIssuer,
-  ScanStatus, ScenarioBand, ValuationJudgement, ValuationVerdict,
+  ScenarioBand, ValuationJudgement, ValuationVerdict,
 } from '@/lib/types';
 import { ExcellenceEvidence, Research } from './Research';
 import { CuratedSection } from './CuratedSection';
 import { ValuationSections } from './Valuation';
 import { CompanyDossier } from './Dossier';
 import { Broken, useRelease } from '@/components/Desk';
-
-const scanBadges: Record<ScanStatus, { label: string; badge: string }> = {
-  SKIP: { label: '快速略过', badge: 'bg-canvas text-muted' },
-  INSUFFICIENT_DATA: { label: '资料不足', badge: 'bg-[#fdf3dc] text-[#8b5b00]' },
-  TO_DEEP_DIVE: { label: '待深挖 · 未独立复核', badge: 'bg-[#e6f7f2] text-[#0b6b53]' },
-  PENDING_REVIEW: { label: '待复核', badge: 'bg-[#eef2ff] text-[#35469c]' },
-  REVIEWED: { label: '复核通过', badge: 'bg-gain-soft text-gain' },
-};
 
 export function CompanySheet() {
   const id = useSearchParams().get('id')?.trim().toUpperCase();
@@ -334,13 +326,12 @@ function ExecutiveJudgement({ issuer, activeTicker }: { issuer: PublicIssuer; ac
 }
 
 function ScanSection({ scan, reviewed }: { scan: LatestScan; reviewed: boolean }) {
-  const st = scanBadges[scan.status];
   return (
     <section className="sheet-panel panel col-span-full" aria-label="商业翻查与初研记录">
       <div className="sheet-heading">
         <h2><Compass />商业翻查与初研记录</h2>
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`badge ${st.badge}`}>{st.label}</span>
+          <ScanBadge status={scan.status} />
           <span className="text-xs text-muted">{scan.scanned_on} · {scan.round_id}</span>
         </div>
       </div>
