@@ -68,11 +68,11 @@ function CasesList({ index }: { index: MarketIndex }) {
   return (
     <>
       <PageHeading
-        title="定性深度案例（人工假设）"
+        title="人工定性「毛估估」研究案例（历史假设）"
         date={index.generated_at ? index.generated_at.slice(0, 10) : null}
         caption={
           <span className="flex flex-wrap gap-x-4 gap-y-1">
-            <span>共收录 <strong className="text-ink">{number(curatedIssuers.length, 0)}</strong> 家深度研究案例（qb-build-v1）</span>
+            <span>历史档案 · 共收录 <strong className="text-ink">{number(curatedIssuers.length, 0)}</strong> 家深度研究案例（qb-build-v1）</span>
             <span>按商业模式与研究类别分组展示，不按安全边际推荐排序</span>
           </span>
         }
@@ -167,7 +167,7 @@ function CaseCard({ issuer }: { issuer: IssuerEntry }) {
             <thead>
               <tr className="border-b border-line text-muted">
                 <th className="py-1.5 pr-2">证券</th>
-                <th className="py-1.5 pr-2">现价</th>
+                <th className="py-1.5 pr-2">快照价</th>
                 <th className="py-1.5 pr-2">1.50% 国债</th>
                 <th className="py-1.5 pr-2">5% 压力</th>
                 <th className="py-1.5">8% 压力</th>

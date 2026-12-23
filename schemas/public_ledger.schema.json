@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:public_ledger",
+  "title": "不使用旧扫描标签计算原文覆盖率",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "roster_version",
+    "decision_as_of",
+    "package_size",
+    "total",
+    "read_count",
+    "next_issuer_id",
+    "packages",
+    "entries",
+    "follow_up",
+    "leads", "next_name", "next_tickers", "frozen", "register_sha256"
+  ],
+  "properties": {
+    "roster_version": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "decision_as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "package_size": {"type": "integer", "minimum": 0},
+    "total": {"type": "integer", "minimum": 0},
+    "read_count": {"type": "integer", "minimum": 0},
+    "next_issuer_id": {"anyOf": [{"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"}, {"type": "null"}]},
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "package_id",
+          "roster_version",
+          "decision_as_of",
+          "range_start",
+          "range_end",
+          "count",
+          "read_count",
+          "next_issuer_id"
+        ],
+        "properties": {
+          "package_id": {"type": "string", "pattern": "^p-[0-9]{4,}$"},
+          "roster_version": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "decision_as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "range_start": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+          "range_end": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+          "count": {"type": "integer", "minimum": 0},
+          "read_count": {"type": "integer", "minimum": 0},
+          "next_issuer_id": {"anyOf": [{"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"}, {"type": "null"}]}
+        }
+      },
+      "minItems": 0
+    },
+    "entries": {"type": "array", "items": {"type": "object"}, "minItems": 0},
+    "follow_up": {"type": "array", "items": {"type": "object"}, "minItems": 0},
+    "next_name":{"type":["string","null"]},
+    "next_tickers":{"type":"array","items":{"type":"string"}},
+    "frozen":{"type":"boolean"},
+    "register_sha256":{"type":["string","null"],"pattern":"^[a-f0-9]{64}$"},
+    "leads": {"type": "array", "items": {"type": "object"}, "minItems": 0}
+  }
+}

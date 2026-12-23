@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:public_dossier",
+  "title": "发行主体共享的研究及逐证券可用性",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["as_of", "reading", "statements", "events", "history", "securities"],
+  "properties": {
+    "as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "reading": {"anyOf": [{"$ref": "urn:quantbee:reading"}, {"type": "null"}]},
+    "statements": {"type": "array", "items": {"$ref": "urn:quantbee:statement"}, "minItems": 0},
+    "events": {"type": "array", "items": {"$ref": "urn:quantbee:event"}, "minItems": 0},
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["report", "reviews", "state", "current"],
+        "properties": {
+          "report": {"$ref": "urn:quantbee:route_report"},
+          "reviews": {"type": "array", "items": {"$ref": "urn:quantbee:route_review"}, "minItems": 0},
+          "state": {"type": "string", "pattern": "\\S", "minLength": 1},
+          "current": {"type": "boolean"}
+        }
+      },
+      "minItems": 0
+    },
+    "securities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ticker", "total_shares", "research_state", "routes", "paused", "factors", "market_issues", "trading_status", "listing_shares"],
+        "properties": {
+          "ticker": {"type": "string", "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"},
+          "total_shares": {"anyOf": [{"type": "number", "exclusiveMinimum": 0}, {"type": "null"}]},
+          "research_state": {"type": "string", "pattern": "\\S", "minLength": 1},
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "route",
+                "research_id",
+                "low",
+                "high",
+                "revisit",
+                "margin",
+                "meets_policy",
+                "offering",
+                "rationale",
+                "why_wait",
+                "counter",
+                "withdraw",
+                "price_test",
+                "decision_as_of",
+                "expires_on"
+              ],
+              "properties": {
+                "route": {"enum": ["GRAHAM", "BUFFETT"]},
+                "research_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+                "low": {"type": "number", "exclusiveMinimum": 0},
+                "high": {"type": "number", "exclusiveMinimum": 0},
+                "revisit": {"type": "number", "exclusiveMinimum": 0},
+                "margin": {"type": "number"},
+                "meets_policy": {"type": "boolean"},
+                "offering": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "rationale": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "why_wait": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "counter": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "withdraw": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "price_test": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "decision_as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+                "expires_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+              }
+            },
+            "minItems": 0
+          },
+          "paused": {"type": "array", "items": {"type": "object"}, "minItems": 0},
+          "market_issues":{"type":"array","items":{"type":"string"}},
+          "trading_status":{"enum":["TRADING","UNKNOWN","SUSPENDED"]},
+          "listing_shares":{"type":["number","null"],"exclusiveMinimum":0},
+          "factors": {"type": "object"}
+        }
+      },
+      "minItems": 0
+    }
+  }
+}

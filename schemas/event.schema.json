@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:event",
+  "title": "新财报、重大事项及停复牌等资格事件，以法定文件为准",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "agent", "source", "kind", "ticker", "detail"],
+  "properties": {
+    "event_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "agent": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "source": {"$ref": "urn:quantbee:source"},
+    "kind": {"enum": ["MATERIAL", "FILING", "SUSPENSION", "RESUMPTION", "SHARES_CHANGE"]},
+    "ticker": {"anyOf": [{"type": "string", "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"}, {"type": "null"}]},
+    "total_shares": {
+      "type": "integer", "minimum": 1,
+      "description": "股本变化公告所载的变更后全公司普通股数（股，不是本地挂牌数）。还须有变更后同口径行情。"
+    },
+    "detail": {"type": "string", "pattern": "\\S", "minLength": 6}
+  },
+  "if": {"required": ["total_shares"]},
+  "then": {"properties": {"kind": {"const": "SHARES_CHANGE"}}}
+}

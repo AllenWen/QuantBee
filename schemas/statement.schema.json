@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:statement",
+  "title": "附注补录：合并年报原币原单位；股数按股、税率小数。未披露的项不得填零。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["statement_id", "agent", "source", "available_on", "basis", "cycle_peak", "values", "locators"],
+  "properties": {
+    "statement_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "agent": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "source": {"$ref": "urn:quantbee:source"},
+    "available_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "basis": {"const": "CONSOLIDATED_FY"},
+    "cycle_peak": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+    "risk_notes": {"type":"array","uniqueItems":true,"items":{"type":"string","minLength":8}},
+    "values": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "current_assets": {"type": "number", "minimum": 0},
+        "total_liabilities": {"type": "number", "minimum": 0},
+        "senior_claims_ex_liabilities": {"type": "number", "minimum": 0},
+        "receivables": {"type": "number", "minimum": 0},
+        "inventories": {"type": "number", "minimum": 0},
+        "restricted_cash": {"type": "number", "minimum": 0},
+        "maintenance_capex": {"type": "number", "minimum": 0},
+        "growth_capex": {"type": "number", "minimum": 0},
+        "non_common_cash": {"type": "number", "minimum": 0},
+        "da": {"type": "number", "minimum": 0},
+        "capex": {"type": "number", "minimum": 0},
+        "interest_debt": {"type": "number", "minimum": 0},
+        "preferred_equity": {"type": "number", "minimum": 0},
+        "minority_interest": {"type": "number", "minimum": 0},
+        "excess_cash": {"type": "number", "minimum": 0},
+        "ocf": {"type": "number"},
+        "consolidated_net_income": {"type": "number"},
+        "operating_ebit": {"type": "number"},
+        "operating_wc_change": {"type": "number"},
+        "equity": {"type": "number"},
+        "diluted_shares": {"type": "number", "exclusiveMinimum": 0},
+        "average_invested_capital": {"type": "number", "exclusiveMinimum": 0},
+        "tax_rate": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "locators": {"type": "object", "additionalProperties": {"type": "string", "pattern": "\\S", "minLength": 6}}
+  }
+}

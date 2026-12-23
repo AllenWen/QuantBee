@@ -39,22 +39,21 @@ test.afterEach(async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('首页以定性研究为主线并严格隔离三层，深度案例与翻查记录页可查', async ({ page }) => {
+test('首页只列两张研究名单，旧扫描与深度案例可回看但不挪作新进度', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: '先看懂好生意，再谈估值与价格' })).toBeVisible();
-  await expect(page.getByText('待核实线索 · 尚未独立复核 · 不构成已确认好生意')).toBeVisible();
-  await expect(page.getByText('盐田港').first()).toBeVisible();
-  await expect(page.getByText('为什么容易被忽略').first()).toBeVisible();
-  await expect(page.getByText('它靠什么持续赚钱').first()).toBeVisible();
-  await expect(page.getByText(/最可能看错什么/).first()).toBeVisible();
-  await expect(page.getByText(/层 A · 数学初筛 · 仅供候选发现 · 非研究结论 · 非推荐/)).toBeVisible();
-  await expect(page.getByText('反面警示 · 未复核').first()).toBeVisible();
-
-  await page.goto('/scans/');
-  await expect(page.getByRole('heading', { name: '研究记录、略过理由与续查断点' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '公司研究台' })).toBeVisible();
+  await expect(page.getByRole('region', {name:'安全边际够'})).toBeVisible();
+  await expect(page.getByRole('region', {name:'值得跟踪'})).toBeVisible();
+  await expect(page.getByText(/待核实线索|反面警示|数学初筛/)).toHaveCount(0);
+  await page.getByRole('link', {name:'查看准入规则'}).click();
+  await expect(page.getByText(/30% 是准入政策，不是收益承诺/)).toBeVisible();
+  await page.getByRole('button', {name:'资料库'}).click();
+  await page.getByRole('link', {name:'历史翻查记录'}).click();
+  await expect(page.getByRole('heading', { name: '历史翻查记录（不计本轮进度）' })).toBeVisible();
   await expect(page.getByText('00012-hk').first()).toBeVisible();
 
   await page.goto('/company/?id=000088.SZ');
+  await page.locator('.legacy-dossier > summary').click();
   await expect(page.getByRole('heading', { name: '商业翻查与初研记录' })).toBeVisible();
   await expect(page.getByText(/未经独立复核，不标成已确认的好生意/)).toBeVisible();
 
@@ -149,13 +148,15 @@ test('经营边际分栏与全局搜索打开同一个详情路由', async ({ pa
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(`/company/?id=${quote.ticker}`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(issuer.name);
+  await expect(page.getByRole('heading', { name: '这家公司怎么赚钱' })).toBeVisible();
+  await page.locator('.legacy-dossier > summary').click();
   await expect(page.getByRole('heading', { name: /估值桥接/ })).toBeVisible();
   // 未研究公司如实展示空结论，不伪造研究叙述。
   await expect(page.getByText('尚未形成经复核的一句话结论。')).toBeVisible();
   await expect(page.getByText(/尚无研究报告/)).toBeVisible();
 });
 
-test('详情页只请求证券指针与公开档案，估值不适用时不画估值条，证据链接可打开', async ({ page, context }) => {
+test('详情页校验发布状态后只请求证券指针与公开档案，估值不适用时不画估值条，证据链接可打开', async ({ page, context }) => {
   const pointer: SecurityPointer = JSON.parse(readFileSync(`../data/companies/${quote.ticker}.json`, 'utf8'));
   const profile: PublicIssuer = JSON.parse(readFileSync(
     `../data/public/companies/${issuer.issuer_id}.json`, 'utf8'));
@@ -166,6 +167,7 @@ test('详情页只请求证券指针与公开档案，估值不适用时不画�
   const issuerFile = `/data/public/companies/${issuer.issuer_id}.json`;
   await page.route('**/data/**', route => {
     const path = new URL(route.request().url()).pathname;
+    if (path === '/data/status.json') return route.continue();
     requests.push(path);
     if (path === issuerFile) {
       return route.fulfill({ json: {
@@ -179,6 +181,7 @@ test('详情页只请求证券指针与公开档案，估值不适用时不画�
     return route.fulfill({ json: pointer });
   });
   await page.goto(`/company/?id=${quote.ticker}`);
+  await page.locator('.legacy-dossier > summary').click();
   await expect(page.getByText('金融、地产或 REIT 行业不适用现金流折现估值').first()).toBeVisible();
   await expect(page.locator('.value-bars')).toHaveCount(0);
   expect(requests).toEqual([pointerFile, issuerFile]);

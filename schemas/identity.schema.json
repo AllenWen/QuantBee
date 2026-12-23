@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:quantbee:identity",
+  "title":"巨潮机构代码及交易所临时代码离线底稿",
+  "type":"object", "additionalProperties":false,
+  "required":["as_of","registers","temporary_counters"],
+  "properties":{
+    "as_of":{"type":"string","format":"date"},
+    "registers":{
+      "type":"object","additionalProperties":false,"required":["a","h"],
+      "properties":{"a":{"$ref":"#/$defs/input"},"h":{"$ref":"#/$defs/input"},"connect":{"$ref":"#/$defs/input"}}
+    },
+    "temporary_counters":{
+      "type":"object", "propertyNames":{"pattern":"^[0-9]{5}\\.HK$"},
+      "additionalProperties":{"type":"string","pattern":"^[0-9]{5}\\.HK$"}
+    }
+  },
+  "$defs":{"input":{
+    "type":"object", "additionalProperties":false, "required":["sha256","url"],
+    "properties":{"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"url":{"type":"string","format":"uri"}}
+  }}
+}

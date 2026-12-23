@@ -3,7 +3,8 @@
 读取（只读输入层）::
 
     data/issuers/  data/securities/  data/financials/  data/prices/
-    data/tasks/    data/reports/     data/reviews/
+    data/tasks/    data/reports/     data/reviews/     data/scans/
+    data/identity/ data/rosters/     data/readings/    data/statements/ data/events/ data/sources/
 
 生成（只写这些公开路径，任何 Agent 不得手工修改）::
 
@@ -11,17 +12,20 @@
     data/companies/{ticker}.json             兼容的按证券轻量视图
     data/index.json                          兼容总索引（含覆盖范围与被拒清单）
     data/public/tasks.json                   公开研究任务列表
+    data/public/research.json                安全边际够 / 值得跟踪（互斥）
+    data/public/{graham,buffett}.json         独立因子榜（含排除明细）
+    data/public/ledger.json                  原文阅读、未核实线索和真实断点
 
 发布规则（全部程序化，详见 README）
 --------------------------------
-1. 只有通过独立复核（APPROVE，且内容哈希仍与研究报告一致）的研究才生成主要研究结论；
-   没有已复核研究时公开状态保持 UNRESEARCHED。
+1. 主名单仅由各证券当前有效的 v3 路线报告产生（见 boards）；旧版研究状态仅供回看。
+   以下 RESEARCHED、recommendable 等字段保持原 v2 语义，不作当前准入依据。
 2. 存在有效 DISPUTED 复核，或两份已复核研究的长期结论方向冲突时，双方报告都保留，
    公司标记为有争议并从主要推荐列表移除；不得平均两个估值。
 3. 研究估值数字冻结自研究文件（财报币种），发布时只按当前价格与汇率重算折价；
    价格刷新不修改研究或复核文件。
 4. 同一发行主体的每只上市证券分别计算价格、市值与折价；不同币种不合并、不平均。
-5. 输出全部由输入推导（generated_at 取输入中的最晚日期），重复运行逐字节一致。
+5. generated_at 记录原始输入日期；当前名单按 UTC 核验日处理时效。同输入、同日重发逐字节一致。
 """
 
 from __future__ import annotations
@@ -31,8 +35,17 @@ import json
 import sys
 from pathlib import Path
 
-from . import math_dcf, records
-from .records import Snapshot, encode, market_cap, require, resolve_total_shares, save, validate, valuation_market_cap
+from . import archive, boards, factors, math_dcf, reading, records
+from .records import (
+    Snapshot,
+    encode,
+    market_cap,
+    require,
+    resolve_total_shares,
+    save,
+    validate,
+    valuation_market_cap,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -782,13 +795,18 @@ def build(s: Snapshot, *,
     public_issuers: list[dict] = []
     compat_securities: list[dict] = []
     index_entries: list[dict] = []
+    # Validate completed legacy tasks before any new materialization (including --check).
+    tasks_public = _tasks(s)
     curated_map = _load_curated_map(curated_path)
+    by_issuer = {}
+    for sec in s.securities.values():
+        by_issuer.setdefault(sec['issuer_id'], []).append(sec)
+    latest_scans = _latest_scan_by_issuer(s, 'RESEARCHED')
 
     for issuer_id in sorted(s.issuers):
         issuer = s.issuers[issuer_id]
         fin = s.financials.get(issuer_id)
-        securities = sorted((sec for sec in s.securities.values() if sec['issuer_id'] == issuer_id),
-                            key=lambda sec: sec['ticker'])
+        securities = sorted(by_issuer.get(issuer_id, []), key=lambda sec: sec['ticker'])
         require(securities, f'{issuer_id}: 发行主体没有关联证券')
         years = _sorted_years(fin) if fin else []
         latest_available = years[-1]['available_on'] if years else None
@@ -845,7 +863,9 @@ def build(s: Snapshot, *,
                 (c['statement'] for c in current_durability['claims'] if c.get('stance') == 'OPPOSE'), None)
 
         pub_curated, idx_curated = _build_curated_blocks(curated_map.get(issuer_id), s.prices)
-        latest_scan = _latest_scan_by_issuer(s, research_status).get(issuer_id)
+        latest_scan = latest_scans.get(issuer_id)
+        if latest_scan and latest_scan['status'] == 'REVIEWED' and research_status != 'RESEARCHED':
+            latest_scan = {**latest_scan, 'status':'PENDING_REVIEW'}
         moat_judgement = _build_moat_judgement(current_durability, disputed, dispute_reason)
         valuation_judgement = _build_valuation_judgement(
             valued_research, moat_judgement, valuations, fin,
@@ -933,7 +953,6 @@ def build(s: Snapshot, *,
         doc['generated_at'] = index['generated_at']
     for doc in compat_securities:
         doc['generated_at'] = index['generated_at']
-    tasks_public = _tasks(s)
     tasks_public['generated_at'] = index['generated_at']
     return public_issuers, compat_securities, index, tasks_public
 
@@ -1000,6 +1019,11 @@ def _index(s: Snapshot, entries: list[dict]) -> dict:
     input_dates += [review['reviewed_on'] for review in s.reviews.values()]
     input_dates += [task['created_on'] for task in s.tasks.values()]
     input_dates += [scan['scanned_on'] for scan in getattr(s, 'scans', {}).values()]
+    input_dates += [d['created_on'] for d in s.route_reports.values()]
+    input_dates += [d['reviewed_on'] for d in s.route_reviews.values()]
+    input_dates += [d['read_on'] for d in s.readings.values()]
+    input_dates += [d['available_on'] for d in s.statements.values()]
+    input_dates += [d['source']['disclosed_on'] for d in s.events.values()]
     open_deadlines = sorted(task['decision_as_of'] for task in s.tasks.values() if task['status'] == 'OPEN')
 
     def count(key: str, rows) -> dict[str, int]:
@@ -1074,7 +1098,7 @@ def _latest_scan_by_issuer(s: Snapshot, research_status: str | None = None,
         for entry in scan_round['entries']:
             iid = entry['issuer_id']
             st = entry['status']
-            r_status = research_status_map[iid] if research_status_map else (research_status or 'UNRESEARCHED')
+            r_status = research_status_map.get(iid,'UNRESEARCHED') if research_status_map else (research_status or 'UNRESEARCHED')
             if st == 'REVIEWED' and r_status != 'RESEARCHED':
                 st = 'PENDING_REVIEW'
             latest[iid] = {
@@ -1100,6 +1124,16 @@ def build_scans(s: Snapshot, index: dict) -> dict:
         for c in index['companies']
     }
     scans = sorted(getattr(s, 'scans', {}).values(), key=lambda r: (r['scanned_on'], r['round_id']))
+    # The legacy scan page intentionally reports the historical scope and identifiers.
+    historical = s.legacy_issuers or s.issuers
+    old_links = {}
+    for ticker, sec in sorted(s.legacy_securities.items()):
+        iid = sec['issuer_id']
+        # Preserve the old counter after a join. On a split, never link A's
+        # legacy research to a different company just because H sorts first.
+        if iid not in s.issuers or s.securities[ticker]['issuer_id'] == iid:
+            old_links.setdefault(iid, ticker)
+    primary_ticker_map.update(old_links)
     latest = _latest_scan_by_issuer(s, research_status_map=research_status_map)
     rounds = []
     for scan_round in scans:
@@ -1118,7 +1152,7 @@ def build_scans(s: Snapshot, index: dict) -> dict:
     records_list = []
     for iid in sorted(latest):
         row = latest[iid]
-        issuer = s.issuers[iid]
+        issuer = historical.get(iid) or s.issuers[iid]
         records_list.append({
             'issuer_id': iid,
             'name': issuer['name'],
@@ -1131,9 +1165,9 @@ def build_scans(s: Snapshot, index: dict) -> dict:
     counts_by_status = {'SKIP': 0, 'INSUFFICIENT_DATA': 0, 'TO_DEEP_DIVE': 0, 'PENDING_REVIEW': 0, 'REVIEWED': 0}
     for r in records_list:
         counts_by_status[r['status']] = counts_by_status.get(r['status'], 0) + 1
-    total_issuers = len(s.issuers)
+    total_issuers = len(historical)
     last_round = rounds[-1] if rounds else None
-    all_sorted_issuers = sorted(s.issuers)
+    all_sorted_issuers = sorted(historical)
     checkpoint = {
         'last_round_id': last_round['round_id'] if last_round else None,
         'last_scanned_on': last_round['scanned_on'] if last_round else None,
@@ -1181,6 +1215,46 @@ def _tasks(s: Snapshot) -> dict:
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
+def web_status(s, state, error=None):
+    """Read-only diagnostic for the web build. Never a substitute for a successful publication."""
+    out = dict(
+        status=state,
+        error=error,
+        as_of=records.today(),
+        policy={**boards.FRESHNESS, **boards.POLICY},
+        methods=factors.POLICY,
+        market_date=None,
+        issuers=None,
+        securities=None,
+        missing=[],
+        rejected={},
+    )
+    if s is not None:
+        out.update(
+            issuers=len(s.issuers),
+            securities=len(s.securities),
+            market_date=max((v['price_date'] for v in s.prices.values()), default=None),
+        )
+        if state == 'FAILED':
+            log = reading.ledger(s)
+            nxt = log['next_issuer_id']
+            out.update(
+                missing=archive.gaps(s.root),
+                rejected={
+                    folder: sum(path.startswith(folder + '/') for path in s.rejected)
+                    for folder in ('reports', 'reviews', 'scans', 'readings', 'statements', 'events')
+                },
+                checkpoint=dict(
+                    read_count=log['read_count'],
+                    next_issuer_id=nxt,
+                    name=s.issuers[nxt]['name'] if nxt else None,
+                    package=next((p for p in log['packages'] if p['next_issuer_id']), None),
+                    follow_up=log['follow_up'],
+                ),
+            )
+    print(encode(out).decode(), end='')
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog='python -m engine.publish', description=__doc__)
     parser.add_argument('--data-dir', type=Path, default=DATA)
@@ -1188,59 +1262,120 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--quality-method', default=math_dcf.QUALITY_METHOD)
     parser.add_argument('--screen-formula', default=math_dcf.SCREEN_FORMULA_VERSION)
     parser.add_argument('--check', action='store_true', help='只校验并生成到内存，不写任何文件')
+    parser.add_argument(
+        '--web-status', action='store_true', help='只读：核验已发布快照；向构建器输出状态，不写榜单'
+    )
     args = parser.parse_args(argv)
+    s = None
     try:
-        s = records.collect(args.data_dir)
-        curated_path = args.curated_path
-        if curated_path is None and args.data_dir.resolve() == DATA.resolve() and DEFAULT_CURATED_PATH.exists():
-            curated_path = DEFAULT_CURATED_PATH
-        public_issuers, compat_securities, index, tasks_public = build(
-            s, quality_method=args.quality_method, screen_formula=args.screen_formula,
-            curated_path=curated_path,
-        )
-        scans_public = build_scans(s, index)
-        for doc in public_issuers:
-            validate('public_issuer', doc)
-        for doc in compat_securities:
-            validate('public_security', doc)
-        validate('public_index', index)
-        validate('public_tasks', tasks_public)
-        validate('public_scans', scans_public)
-        if args.check:
-            print(f"校验通过：{len(public_issuers)} 家发行主体，{len(compat_securities)} 只证券，"
-                  f"{len(index['rejected'])} 份输入被拒绝（详见 index.rejected）")
-            return 0
-
-        data = args.data_dir
-        for doc in public_issuers:
-            save(data / 'public' / 'companies' / f"{doc['issuer_id']}.json", encode(doc))
-        for doc in compat_securities:
-            save(data / 'companies' / f"{doc['ticker']}.json", encode(doc))
-        save(data / 'public' / 'tasks.json', encode(tasks_public))
-        save(data / 'public' / 'scans.json', encode(scans_public))
-        save(data / 'index.json', encode(index))
-
-        published = {f"{doc['issuer_id']}.json" for doc in public_issuers}
-        for stale in sorted((data / 'public' / 'companies').glob('*.json')):
-            if stale.name not in published:
-                stale.unlink()
-        tickers = {f"{doc['ticker']}.json" for doc in compat_securities}
-        for stale in sorted((data / 'companies').glob('*.json')):
-            if stale.name not in tickers:
-                stale.unlink()
-
-        counts = index['counts']
-        print(f"✓ 已发布 {counts['issuers']} 家发行主体 / {counts['securities']} 只证券 · 行情日期 {index['as_of']}")
-        print(f"  research: {counts['by_research_status']}")
-        print(f"  excellence: {counts['by_excellence_status']}")
-        print(f"  tasks: open={counts['open_tasks']} completed={counts['completed_tasks']} · "
-              f"最近研究截止 {index['research_deadline'] or '—'}")
-        for row in index['rejected']:
-            print(f"  拒绝 {row['path']}: {row['reason']}", file=sys.stderr)
-        return 0
+        with records.locked(args.data_dir):
+            s = records.collect(args.data_dir)
+            return _run(s, args)
     except (OSError, ValueError, ArithmeticError) as exc:
+        if args.web_status:
+            web_status(s, 'FAILED', str(exc))
         print(f'发布失败: {exc}', file=sys.stderr)
         return 1
+
+
+def _run(s, args):
+    _tasks(s)
+    # A rejected new input (especially a suspension, amendment or objection)
+    # must not silently restore yesterday's eligibility. Legacy rejections stay in index.rejected.
+    if s.blocked or (s.rejected and (args.web_status or s.route_reports or s.rosters or s.statements)):
+        first = sorted(s.blocked or s.rejected)[0]
+        raise ValueError(f'{first}: {s.rejected[first]}')
+    curated_path = args.curated_path
+    if curated_path is None and args.data_dir.resolve() == DATA.resolve() and DEFAULT_CURATED_PATH.exists():
+        curated_path = DEFAULT_CURATED_PATH
+    public_issuers, compat_securities, index, tasks_public = build(
+        s,
+        quality_method=args.quality_method,
+        screen_formula=args.screen_formula,
+        curated_path=curated_path,
+    )
+    scans_public = build_scans(s, index)
+    views = boards.assemble(s, public_issuers, index, records.today())
+    for name, doc in views.items():
+        validate('public_factor' if name in ('graham', 'buffett') else 'public_' + name, doc)
+    for doc in public_issuers:
+        validate('public_issuer', doc)
+    for doc in compat_securities:
+        validate('public_security', doc)
+    validate('public_index', index)
+    validate('public_tasks', tasks_public)
+    validate('public_scans', scans_public)
+    data = args.data_dir
+    profiles = {
+        data / 'public' / 'companies': {f"{doc['issuer_id']}.json": doc for doc in public_issuers},
+        data / 'companies': {f"{doc['ticker']}.json": doc for doc in compat_securities},
+    }
+    if args.web_status:
+        # Compare the actual bytes. No stale successful file, partial release or change
+        # to reviews/inputs may masquerade as a current empty list.
+        target = data / 'public' / 'research.json'
+        require(target.is_file(), '未找到正式发布的研究快照，请先运行 engine.publish。')
+        snapshot = records.read(target)
+        validate('public_research', snapshot, target)
+        if snapshot['as_of'] < records.today():
+            web_status(s, 'STALE', '已发布快照不在当前核验日，请重新发布。')
+            return 0
+        outputs = [(data / 'public' / f'{k}.json', v) for k, v in views.items()]
+        outputs += [
+            (data / 'index.json', index),
+            (data / 'public' / 'tasks.json', tasks_public),
+            (data / 'public' / 'scans.json', scans_public),
+        ]
+        for folder, files in profiles.items():
+            extra = {path.name for path in folder.glob('*.json')} - files.keys()
+            require(not extra, f'{folder.relative_to(data)} 有多余档案，请重新发布。')
+            outputs.extend((folder / name, doc) for name, doc in files.items())
+        for path, expected in outputs:
+            require(
+                path.is_file() and path.read_bytes() == encode(expected),
+                f'{path.relative_to(data)} 未发布或与最新校验不一致，请重新发布。',
+            )
+        web_status(s, views['research']['status'])
+        return 0
+    if args.check:
+        print(
+            f"校验通过：{len(public_issuers)} 家发行主体，{len(compat_securities)} 只证券，"
+            f"{len(index['rejected'])} 份输入被拒绝（详见 index.rejected）"
+        )
+        return 0
+
+    for folder, files in profiles.items():
+        for name, doc in files.items():
+            save(folder / name, encode(doc))
+    save(data / 'public' / 'tasks.json', encode(tasks_public))
+    save(data / 'public' / 'scans.json', encode(scans_public))
+    save(data / 'index.json', encode(index))
+    for name, doc in views.items():
+        save(data / 'public' / f'{name}.json', encode(doc))
+
+    for folder, files in profiles.items():
+        for stale in sorted(folder.glob('*.json')):
+            if stale.name not in files:
+                stale.unlink()
+
+    counts = index['counts']
+    print(
+        f"✓ 已发布 {counts['issuers']} 家发行主体 / {counts['securities']} 只证券 · 行情日期 {index['as_of']}"
+    )
+    print(
+        f"  安全边际够 {len(views['research']['safety'])} · 值得跟踪 {len(views['research']['watch'])} · "
+        f"格雷厄姆 {len(views['graham']['rows'])} · 巴菲特 {len(views['buffett']['rows'])} · "
+        f"原文 {views['ledger']['read_count']}/{views['ledger']['total']}"
+    )
+    print(f"  历史研究: {counts['by_research_status']}")
+    print(f"  excellence: {counts['by_excellence_status']}")
+    print(
+        f"  tasks: open={counts['open_tasks']} completed={counts['completed_tasks']} · "
+        f"最近研究截止 {index['research_deadline'] or '—'}"
+    )
+    for row in index['rejected']:
+        print(f"  拒绝 {row['path']}: {row['reason']}", file=sys.stderr)
+    return 0
 
 
 if __name__ == '__main__':

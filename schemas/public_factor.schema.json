@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:public_factor",
+  "title": "同一口径、公开门槛及逐证券排除原因",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "as_of", "market_date", "status", "policy", "route", "rows", "excluded", "coverage"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "market_date": {"anyOf": [{"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}, {"type": "null"}]},
+    "status": {"enum": ["READY", "STALE"]},
+    "coverage": {
+      "type":"object", "additionalProperties":false,
+      "required":["issuers", "securities", "complete_issuers", "market_ready_securities"],
+      "properties":{
+        "issuers":{"type":"integer","minimum":0}, "securities":{"type":"integer","minimum":0},
+        "complete_issuers":{"type":"integer","minimum":0}, "market_ready_securities":{"type":"integer","minimum":0}
+      }
+    },
+    "policy": {"type": "object"},
+    "route": {"enum": ["GRAHAM", "BUFFETT"]},
+    "rows": {"type": "array", "items": {"type": "object"}, "minItems": 0},
+    "excluded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ticker", "issuer_id", "name", "reasons", "research_state", "category", "price_date", "available_on"],
+        "properties": {
+          "ticker": {"type": "string", "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"},
+          "issuer_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+          "name": {"type": "string", "pattern": "\\S", "minLength": 1},
+          "category": {"enum":["MISSING","INAPPLICABLE","INCONSISTENT","THRESHOLD","PAUSED"]},
+          "price_date":{"type":["string","null"],"format":"date"},
+          "available_on":{"type":["string","null"],"format":"date"},
+          "reasons": {"type": "array", "items": {"type": "string", "pattern": "\\S", "minLength": 1}, "minItems": 1},
+          "research_state": {"type": "string", "pattern": "\\S", "minLength": 1}
+        }
+      },
+      "minItems": 0
+    }
+  },
+  "if": {"properties": {"route": {"const": "GRAHAM"}}},
+  "then": {
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ticker",
+            "issuer_id",
+            "name",
+            "currency",
+            "price",
+            "price_date",
+            "total_shares",
+            "financial_currency",
+            "fx",
+            "research_state",
+            "available_on",
+            "period_end",
+            "risks",
+            "reason",
+            "basis",
+            "rank",
+            "current_assets",
+            "total_liabilities",
+            "senior_claims_ex_liabilities",
+            "ncav",
+            "ncav_per_share",
+            "multiple",
+            "below_two_thirds",
+            "below_one",
+            "consolidated_net_income",
+            "ocf"
+          ],
+          "properties": {
+            "ticker": {"type": "string", "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"},
+            "issuer_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+            "name": {"type": "string", "pattern": "\\S", "minLength": 1},
+            "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+            "price": {"type": "number", "exclusiveMinimum": 0},
+            "price_date": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+            "total_shares": {"type": "number", "exclusiveMinimum": 0},
+            "financial_currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+            "fx": {"anyOf": [{"type": "object"}, {"type": "null"}]},
+            "research_state": {"type": "string", "pattern": "\\S", "minLength": 1},
+            "available_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+            "period_end": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+            "risks": {"type": "array", "items": {"type": "string", "pattern": "\\S", "minLength": 1}, "minItems": 0},
+            "reason": {"type": "string", "pattern": "\\S", "minLength": 1},
+            "basis": {"type": "string", "pattern": "\\S", "minLength": 1},
+            "rank": {"type": "integer", "minimum": 1},
+            "current_assets": {"type":"number","minimum":0},
+            "total_liabilities": {"type":"number","minimum":0},
+            "senior_claims_ex_liabilities": {"type":"number","minimum":0},
+            "ncav": {"type": "number", "exclusiveMinimum": 0},
+            "ncav_per_share": {"type": "number", "exclusiveMinimum": 0},
+            "multiple": {"type": "number", "exclusiveMinimum": 0},
+            "below_two_thirds": {"type": "boolean"},
+            "below_one": {"type": "boolean"},
+            "consolidated_net_income": {"type": "number"},
+            "ocf": {"type": "number"}
+          }
+        },
+        "minItems": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ticker",
+            "issuer_id",
+            "name",
+            "currency",
+            "price",
+            "price_date",
+            "total_shares",
+            "financial_currency",
+            "fx",
+            "research_state",
+            "available_on",
+            "period_end",
+            "risks",
+            "reason",
+            "basis",
+            "rank",
+            "median_roic",
+            "cash_conversion",
+            "leverage",
+            "interest_debt",
+            "equity",
+            "minority_interest",
+            "preferred_equity",
+            "excess_cash",
+            "normalized_fcff",
+            "fcff_yield",
+            "ev",
+            "series"
+          ],
+          "properties": {
+            "ticker": {"type": "string", "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"},
+            "issuer_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+            "name": {"type": "string", "pattern": "\\S", "minLength": 1},
+            "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+            "price": {"type": "number", "exclusiveMinimum": 0},
+            "price_date": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+            "total_shares": {"type": "number", "exclusiveMinimum": 0},
+            "financial_currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+            "fx": {"anyOf": [{"type": "object"}, {"type": "null"}]},
+            "research_state": {"type": "string", "pattern": "\\S", "minLength": 1},
+            "available_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+            "period_end": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+            "risks": {"type": "array", "items": {"type": "string", "pattern": "\\S", "minLength": 1}, "minItems": 0},
+            "reason": {"type": "string", "pattern": "\\S", "minLength": 1},
+            "basis": {"type": "string", "pattern": "\\S", "minLength": 1},
+            "rank": {"type": "integer", "minimum": 1},
+            "median_roic": {"type": "number"},
+            "cash_conversion": {"type": "number"},
+            "leverage": {"type": "number"},
+            "interest_debt": {"type":"number","minimum":0},
+            "equity": {"type":"number","minimum":0},
+            "minority_interest": {"type":"number","minimum":0},
+            "preferred_equity": {"type":"number","minimum":0},
+            "excess_cash": {"type":"number","minimum":0},
+            "normalized_fcff": {"type": "number"},
+            "fcff_yield": {"type": "number"},
+            "ev": {"type": "number", "exclusiveMinimum": 0},
+            "series": {"type": "array", "items": {
+              "type":"object", "additionalProperties":false,
+              "required":["period_end","available_on","tax_rate","operating_ebit","da","capex","operating_wc_change","average_invested_capital","ocf","consolidated_net_income","roic","fcff","normalized"],
+              "properties":{
+                "period_end":{"type":"string","format":"date"}, "available_on":{"type":"string","format":"date"},
+                "tax_rate":{"type":"number","minimum":0,"maximum":1},"operating_ebit":{"type":"number"},
+                "da":{"type":"number","minimum":0},"capex":{"type":"number","minimum":0},
+                "operating_wc_change":{"type":"number"},"average_invested_capital":{"type":"number","exclusiveMinimum":0},
+                "ocf":{"type":"number"},"consolidated_net_income":{"type":"number"},"roic":{"type":"number"},
+                "fcff":{"type":"number"},"normalized":{"type":"number"}
+              }
+            }, "minItems": 3, "maxItems": 3}
+          }
+        },
+        "minItems": 0
+      }
+    }
+  }
+}

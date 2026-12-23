@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:public_research",
+  "title": "互斥研究名单，同一证券的路线并列",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "as_of", "market_date", "status", "policy", "safety", "watch", "paused", "coverage"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "market_date": {"anyOf": [{"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}, {"type": "null"}]},
+    "status": {"enum": ["READY", "STALE"]},
+    "policy": {"type": "object"},
+    "coverage": {"type":"object","required":["issuers","securities","readings","leads","reports","statements","issuers_with_statements","next_issuer_id","next_name","next_package","graham","buffett"]},
+    "safety": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticker",
+          "issuer_id",
+          "name",
+          "currency",
+          "price",
+          "price_date",
+          "total_shares",
+          "financial_currency",
+          "fx",
+          "routes"
+        ],
+        "properties": {
+          "ticker": {"type": "string", "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"},
+          "issuer_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+          "name": {"type": "string", "pattern": "\\S", "minLength": 1},
+          "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "price": {"type": "number", "exclusiveMinimum": 0},
+          "price_date": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "total_shares": {"type": "number", "exclusiveMinimum": 0},
+          "financial_currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "fx": {"anyOf": [{"type": "object"}, {"type": "null"}]},
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "route",
+                "research_id",
+                "low",
+                "high",
+                "revisit",
+                "margin",
+                "meets_policy",
+                "offering",
+                "rationale",
+                "why_wait",
+                "counter",
+                "withdraw",
+                "price_test",
+                "decision_as_of",
+                "expires_on"
+              ],
+              "properties": {
+                "route": {"enum": ["GRAHAM", "BUFFETT"]},
+                "research_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+                "low": {"type": "number", "exclusiveMinimum": 0},
+                "high": {"type": "number", "exclusiveMinimum": 0},
+                "revisit": {"type": "number", "exclusiveMinimum": 0},
+                "margin": {"type": "number"},
+                "meets_policy": {"type": "boolean"},
+                "offering": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "rationale": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "why_wait": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "counter": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "withdraw": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "price_test": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "decision_as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+                "expires_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+              }
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "maxItems": 2
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "watch": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticker",
+          "issuer_id",
+          "name",
+          "currency",
+          "price",
+          "price_date",
+          "total_shares",
+          "financial_currency",
+          "fx",
+          "routes"
+        ],
+        "properties": {
+          "ticker": {"type": "string", "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"},
+          "issuer_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+          "name": {"type": "string", "pattern": "\\S", "minLength": 1},
+          "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "price": {"type": "number", "exclusiveMinimum": 0},
+          "price_date": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "total_shares": {"type": "number", "exclusiveMinimum": 0},
+          "financial_currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "fx": {"anyOf": [{"type": "object"}, {"type": "null"}]},
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "route",
+                "research_id",
+                "low",
+                "high",
+                "revisit",
+                "margin",
+                "meets_policy",
+                "offering",
+                "rationale",
+                "why_wait",
+                "counter",
+                "withdraw",
+                "price_test",
+                "decision_as_of",
+                "expires_on"
+              ],
+              "properties": {
+                "route": {"enum": ["GRAHAM", "BUFFETT"]},
+                "research_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+                "low": {"type": "number", "exclusiveMinimum": 0},
+                "high": {"type": "number", "exclusiveMinimum": 0},
+                "revisit": {"type": "number", "exclusiveMinimum": 0},
+                "margin": {"type": "number"},
+                "meets_policy": {"type": "boolean"},
+                "offering": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "rationale": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "why_wait": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "counter": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "withdraw": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "price_test": {"type": "string", "pattern": "\\S", "minLength": 1},
+                "decision_as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+                "expires_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+              }
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "maxItems": 2
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "paused": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ticker", "route", "research_id", "reasons"],
+        "properties": {
+          "ticker": {"type": "string", "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"},
+          "route": {"enum": ["GRAHAM", "BUFFETT"]},
+          "research_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+          "reasons": {"type": "array", "items": {"type": "string", "pattern": "\\S", "minLength": 1}, "minItems": 1}
+        }
+      },
+      "minItems": 0
+    }
+  }
+}

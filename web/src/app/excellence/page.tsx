@@ -1,9 +1,9 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { ExternalLink, ShieldAlert } from 'lucide-react';
 import {
-  Empty, ExcellenceBadge, LoadError, Loading, Mark, PageHeading, ResearchStatus,
+  Empty, ExcellenceBadge, LoadError, Loading, Mark, PageHeading, Pagination, ResearchStatus,
 } from '@/components/Common';
 import { flatten, useIndex } from '@/lib/data';
 import { companyUrl, number } from '@/lib/format';
@@ -59,19 +59,22 @@ function List({ index }: { index: MarketIndex }) {
 }
 
 function GroupBlock({ title, caption, items }: { title: string; caption: string; items: Entry[] }) {
+  const [page,setPage] = useState(1);
+  const size = 12;
   return (
     <section className="mb-6" aria-label={title}>
       <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold">
-        {title}<span className="text-sm font-medium text-muted">{number(items.length, 0)} 家</span>
+        {title}<span className="text-sm font-medium text-muted">{number(items.length, 0)} 只</span>
       </h2>
       <p className="mb-3 text-[13px] text-muted">{caption}</p>
       {items.length === 0 ? (
         <div className="panel"><Empty title="暂无公司" /></div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {items.map(item => <Card key={item.ticker} item={item} />)}
+          {items.slice((page - 1) * size, page * size).map(item => <Card key={item.ticker} item={item} />)}
         </div>
       )}
+      {items.length > size && <div className="mt-4"><Pagination page={page} pageSize={size} total={items.length} unit="只" onPage={setPage} /></div>}
     </section>
   );
 }

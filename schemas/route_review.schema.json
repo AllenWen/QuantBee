@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:route_review",
+  "title": "v3 逐件原文与金额重录、最强反证审查和独立复算",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "review_id",
+    "research_id",
+    "content_sha256",
+    "reviewer_agent",
+    "reviewed_on",
+    "checked_sources",
+    "checked_amounts",
+    "checks",
+    "recalculation",
+    "verdict",
+    "judgement",
+    "unresolved"
+  ],
+  "properties": {
+    "schema_version": {"const": "3.0"},
+    "review_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "research_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "content_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reviewer_agent": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+    "reviewed_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "checked_sources": {"type": "array", "items": {"$ref": "urn:quantbee:source"}, "minItems": 1, "uniqueItems": true},
+    "checked_amounts": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "number"}}},
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["original", "assumptions", "calculation", "counter", "specificity"],
+      "properties": {
+        "original": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["passed", "note"],
+          "properties": {"passed": {"type": "boolean"}, "note": {"type": "string", "pattern": "\\S", "minLength": 6}}
+        },
+        "assumptions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["passed", "note"],
+          "properties": {"passed": {"type": "boolean"}, "note": {"type": "string", "pattern": "\\S", "minLength": 6}}
+        },
+        "calculation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["passed", "note"],
+          "properties": {"passed": {"type": "boolean"}, "note": {"type": "string", "pattern": "\\S", "minLength": 6}}
+        },
+        "counter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["passed", "note"],
+          "properties": {"passed": {"type": "boolean"}, "note": {"type": "string", "pattern": "\\S", "minLength": 6}}
+        },
+        "specificity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["passed", "note"],
+          "properties": {"passed": {"type": "boolean"}, "note": {"type": "string", "pattern": "\\S", "minLength": 6}}
+        }
+      }
+    },
+    "recalculation": {"$ref": "urn:quantbee:route_calculation"},
+    "verdict": {"enum": ["APPROVE", "DISPUTED", "NEEDS_WORK"]},
+    "judgement": {"type": "string", "pattern": "\\S", "minLength": 6},
+    "unresolved": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "\\S", "minLength": 6},
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  }
+}

@@ -8,11 +8,11 @@ import {
   Printer, Scale, Shield, ShieldAlert, ShieldCheck, Wallet,
 } from 'lucide-react';
 import {
-  AsOf, Empty, ExcellenceBadge, LoadError, Loading, Mark, Money, TrackLabel, TrendBadge,
+  Empty, ExcellenceBadge, LoadError, Loading, Mark, Money, TrendBadge,
 } from '@/components/Common';
 import { TrendMetrics } from '@/components/TrendMetrics';
 import { issuerUrl, profileUrl, useCompany, validTicker } from '@/lib/data';
-import { amount, markets, number, percent } from '@/lib/format';
+import { amount, companyUrl, markets, number, percent } from '@/lib/format';
 import type {
   CompanyData, LatestScan, MoatJudgement, MoatStatus, MoatTrend, PublicIssuer,
   ScanStatus, ScenarioBand, ValuationJudgement, ValuationVerdict,
@@ -20,6 +20,8 @@ import type {
 import { ExcellenceEvidence, Research } from './Research';
 import { CuratedSection } from './CuratedSection';
 import { ValuationSections } from './Valuation';
+import { CompanyDossier } from './Dossier';
+import { Broken, useRelease } from '@/components/Desk';
 
 const scanBadges: Record<ScanStatus, { label: string; badge: string }> = {
   SKIP: { label: '快速略过', badge: 'bg-canvas text-muted' },
@@ -45,15 +47,17 @@ export function CompanySheet() {
 
 function Profile({ id }: { id: string }) {
   const { data, error, retry } = useCompany(id);
+  const status = useRelease();
   useEffect(() => {
     if (data) document.title = `${data.pointer.issuer_name} ${data.pointer.ticker} · 公司一页纸 · QuantBee 量化蜂`;
   }, [data]);
+  if (data && data.issuer.dossier.as_of !== status.as_of) return <Broken retry={retry} />;
   return (
     <>
-      <div className="sheet-toolbar mb-6 flex items-center justify-between gap-3">
+      <div className="sheet-toolbar mb-6 flex items-center justify-between gap-3 flex-wrap">
         <Link href="/universe/" prefetch={false} className="text-link"><ArrowLeft size={16} />全市场目录</Link>
         {data && (
-          <div className="flex gap-3">
+          <div className="flex gap-3 flex-wrap">
             <a className="text-link" href={profileUrl(id)} download={`${id}.json`}><Download size={15} />下载证券指针</a>
             <a className="text-link" href={issuerUrl(data.pointer.public_profile)} download={`${data.pointer.public_profile}.json`}>
               <Download size={15} />下载完整档案
@@ -70,9 +74,8 @@ function Profile({ id }: { id: string }) {
 
 function Sheet({ pointer, issuer }: { pointer: CompanyData['pointer']; issuer: CompanyData['issuer'] }) {
   const security = issuer.valuations.find(v => v.ticker === pointer.ticker);
-  const latest = issuer.financials.at(-1);
   return (
-    <article className="company-sheet">
+    <article key={pointer.ticker} className="company-sheet">
       <header className="profile-header">
         <div className="flex min-w-0 items-center gap-3.5">
           <Mark company={{ name: issuer.name, ticker: pointer.ticker }} size={54} />
@@ -82,21 +85,17 @@ function Sheet({ pointer, issuer }: { pointer: CompanyData['pointer']; issuer: C
               <span className="text-base font-medium text-muted">{pointer.ticker}</span>
             </div>
             <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[13px] text-secondary">
-              {markets[pointer.market]} · {issuer.sector} · <TrackLabel track={pointer.track} />
-              {issuer.securities.length > 1 && (
-                <span className="text-muted">（同一公司，共 {issuer.securities.length} 个上市地点，各自单独估值）</span>
-              )}
+              {markets[pointer.market]} · {issuer.sector} · {issuer.issuer_id}
+              {issuer.securities.length > 1 && <span>同一发行人，共享研究，分证券定价</span>}
             </p>
           </div>
         </div>
-        <div className="text-muted"><AsOf date={pointer.price_date} /></div>
+        {issuer.securities.length > 1 && <nav className="counter-switch" aria-label="选择挂牌证券">
+          {issuer.securities.map(s => <Link href={companyUrl(s.ticker)} prefetch={false} key={s.ticker}
+            aria-current={s.ticker === pointer.ticker ? 'page' : undefined}>{s.ticker} · {s.currency}</Link>)}
+        </nav>}
       </header>
-      <dl className="quote-strip panel">
-        <div><dt>最新价</dt><dd>{number(pointer.price)} <span className="unit">{pointer.currency}</span></dd></div>
-        <div><dt>总股本</dt><dd>{pointer.shares_outstanding == null ? '—' : number(pointer.shares_outstanding, 0)} <span className="unit">股</span></dd></div>
-        <div><dt>当前市值</dt><dd><Money value={pointer.market_cap} currency={pointer.currency} /></dd></div>
-        <div><dt>财报期</dt><dd>{latest?.period_end ?? issuer.trend_signals.current_period ?? '—'}</dd></div>
-      </dl>
+      <CompanyDossier issuer={issuer} pointer={pointer} />
       {issuer.disputed.active && (
         <section className="sheet-panel col-span-full flex flex-wrap items-center gap-3 rounded-xl bg-[#fde8e9] px-5 py-4 text-sm text-loss" aria-label="研究争议">
           <ShieldAlert size={18} />
@@ -104,23 +103,29 @@ function Sheet({ pointer, issuer }: { pointer: CompanyData['pointer']; issuer: C
           <span className="inline-flex items-center gap-1.5 text-[13px]"><Scale size={15} />各方结论均完整保留于下方，未被删除或平均。</span>
         </section>
       )}
-      <ExecutiveJudgement issuer={issuer} activeTicker={pointer.ticker} />
-      {issuer.latest_scan && <ScanSection scan={issuer.latest_scan} reviewed={issuer.research_status === 'RESEARCHED'} />}
-      <FinancialHistoryPanel issuer={issuer} />
-      <div className="col-span-full grid gap-5 lg:grid-cols-2">
-        <ValuationSections security={security} issuer={issuer} />
-      </div>
-      <QualityGatePanel issuer={issuer} />
-      <section className="sheet-panel panel">
-        <div className="sheet-heading"><h2><Activity />经营边际</h2><TrendBadge trend={issuer.marginal_trend} /></div>
-        {issuer.marginal_trend === 'NOT_EVALUATED'
-          ? <p className="text-sm leading-relaxed text-muted">{issuer.quality_gate.summary}</p>
-          : <TrendMetrics company={issuer} />}
-      </section>
-      {issuer.curated && <CuratedSection curated={issuer.curated} activeTicker={pointer.ticker} />}
-      <Research issuer={issuer} />
-      <ExcellenceEvidence issuer={issuer} />
-      <DataQuality issuer={issuer} />
+      <details className="panel col-span-full fold legacy-dossier">
+        <summary>历史研究、旧扫描与辅助财务工具 <ChevronDown /></summary>
+        <p className="notice caution mb-4">此处是历史口径，不作为当前研究名单、原文进度或两张因子榜的依据。旧估值、案例及初筛不可当作当前路线结论。</p>
+        <div className="company-sheet">
+          <ExecutiveJudgement issuer={issuer} activeTicker={pointer.ticker} />
+          {issuer.latest_scan && <ScanSection scan={issuer.latest_scan} reviewed={issuer.research_status === 'RESEARCHED'} />}
+          <FinancialHistoryPanel issuer={issuer} />
+          <div className="col-span-full grid gap-5 lg:grid-cols-2">
+            <ValuationSections security={security} issuer={issuer} />
+          </div>
+          <QualityGatePanel issuer={issuer} />
+          <section className="sheet-panel panel">
+            <div className="sheet-heading"><h2><Activity />经营边际</h2><TrendBadge trend={issuer.marginal_trend} /></div>
+            {issuer.marginal_trend === 'NOT_EVALUATED'
+              ? <p className="text-sm leading-relaxed text-muted">{issuer.quality_gate.summary}</p>
+              : <TrendMetrics company={issuer} />}
+          </section>
+          {issuer.curated && <CuratedSection curated={issuer.curated} activeTicker={pointer.ticker} />}
+          <Research issuer={issuer} />
+          <ExcellenceEvidence issuer={issuer} />
+          <DataQuality issuer={issuer} />
+        </div>
+      </details>
     </article>
   );
 }
@@ -143,7 +148,7 @@ const moatTrendMeta: Record<MoatTrend, { label: string; cls: string }> = {
 const valuationVerdictMeta: Record<ValuationVerdict, { label: string; cls: string }> = {
   ATTRACTIVE_MARGIN: { label: '具犯错空间', cls: 'bg-gain-soft text-gain' },
   FAIR_TIGHT: { label: '常态区间·空间有限', cls: 'bg-[#eef2ff] text-[#35469c]' },
-  WATCH_EXPENSIVE: { label: '好生意但太贵·观察', cls: 'bg-[#fdf3dc] text-[#8b5b00]' },
+  WATCH_EXPENSIVE: { label: '旧版观察 · 偏贵', cls: 'bg-[#fdf3dc] text-[#8b5b00]' },
   UNRELIABLE: { label: '目前无法可靠估值', cls: 'bg-[#fdf3dc] text-[#8b5b00]' },
   MOAT_UNCLEAR: { label: '护城河未清·不作发现', cls: 'bg-[#fde8e9] text-loss' },
   UNRESEARCHED: { label: '尚未估值', cls: 'bg-canvas text-muted' },
@@ -464,7 +469,7 @@ function QualityGatePanel({ issuer }: { issuer: PublicIssuer }) {
       <div className="sheet-heading">
         <h2><Icon />商业质量前置闸门</h2>
         <b className={passed ? 'text-gain' : failed ? 'text-loss' : 'text-secondary'}>
-          {passed ? 'PASS · 好生意' : failed ? 'FAIL · 差生意极速跳过' : 'INSUFFICIENT_DATA · 证据不足'}
+          {passed ? 'PASS · 通过旧版初筛' : failed ? 'FAIL · 未通过旧版初筛' : 'INSUFFICIENT_DATA · 证据不足'}
         </b>
       </div>
       <p className="text-[13px] leading-relaxed text-secondary">{gate.summary}</p>

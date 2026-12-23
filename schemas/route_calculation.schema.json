@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantbee:route_calculation",
+  "title": "程序计算：未舍入完整金额的十进制字符串，拒绝手填上下限",
+  "anyOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formula", "currency", "unit", "low", "high", "statement_sha256", "bridge"],
+      "properties": {
+        "formula": {"enum": ["qb-realization-v1", "qb-compound-v1"]},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "unit": {"const": "UNIT"},
+        "low": {"type": "string", "pattern": "^-?\\d+(\\.\\d+)?$"},
+        "high": {"type": "string", "pattern": "^-?\\d+(\\.\\d+)?$"},
+        "statement_sha256": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}},
+        "bridge": {"type": "object"}
+      }
+    },
+    {"type": "null"}
+  ]
+}

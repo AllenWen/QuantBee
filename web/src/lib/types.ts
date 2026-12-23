@@ -439,6 +439,7 @@ export interface Assessment {
 
 /** data/public/companies/{issuer_id}.json：发行主体完整公开档案。 */
 export interface PublicIssuer {
+  dossier: import('./desk').Dossier;
   schema_version: string;
   generated_at: string | null;
   issuer_id: string;

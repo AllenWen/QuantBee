@@ -1,6 +1,12 @@
 """引擎 · 全市场数据底座同步：拉取 A 股（沪深）与港股通名录、行情、核心财报 → 输入层 JSON。
 
-用法::
+已冻结名册的常用命令（不更新财务、名册或研究，不覆盖旧价）::
+
+    python -m engine.sync_universe --prices-only --package p-0001
+    python -m engine.sync_universe --prices-only --missing-fx
+    python -m engine.sync_universe --prices-only
+
+以下为未冻结的旧库初始化用法，当前库禁用::
 
     python -m engine.sync_universe --limit 20
     python -m engine.sync_universe --limit 20 --include 600519.SH 00700.HK
@@ -30,7 +36,6 @@ import hashlib
 import json
 import math
 import re
-import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -45,7 +50,7 @@ PRICES_DIR = DATA_DIR / "prices"
 ISSUER_MAP_PATH = DATA_DIR / "issuer_map.json"
 CACHE_DIR = DATA_DIR / "cache"
 
-DEFAULT_INCLUDE = ["600519.SH", "00700.HK"]
+DEFAULT_INCLUDE = []
 DEFAULT_LIMIT = 30
 DEFAULT_MIN_NET_MARGIN = 0.10
 
@@ -267,6 +272,8 @@ def parse_tencent_quote(ticker: str, body: str) -> dict | None:
     parts = body.split("~")
     if len(parts) < 50:
         return None
+    if parts[2] and parts[2] != ticker.split('.')[0]:
+        return None
     price = _to_float(parts[3])
     mcap_yi = _to_float(parts[45]) or _to_float(parts[44])
     if price is None or price <= 0 or mcap_yi is None or mcap_yi <= 0:
@@ -290,6 +297,13 @@ def parse_tencent_quote(ticker: str, body: str) -> dict | None:
         stamp = parts[30] if len(parts) > 30 else ""
         price_date = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}" if re.match(r"\d{8}", stamp or "") else None
 
+    # Field 6 is actual turnover in lots/shares for the stamped session. Never assume that
+    # a carried-forward close with no trades means tradable. A formal suspension overrides it.
+    status = "UNKNOWN"
+    if any(x.strip().upper() in {"停牌", "SUSPENDED", "HALTED"} for x in parts):
+        status = "SUSPENDED"
+    elif price_date and (_to_float(parts[6]) or 0) > 0:
+        status = "TRADING"
     if shares is None or shares <= 0:
         shares = market_cap / price
     if total_shares is not None and total_shares <= 0:
@@ -298,6 +312,7 @@ def parse_tencent_quote(ticker: str, body: str) -> dict | None:
         listing_shares = None
     return {
         "price": price,
+        "trading_status":status,
         "market_cap": market_cap,
         "shares_outstanding": shares,
         "total_shares": total_shares,
@@ -328,7 +343,7 @@ def fetch_quotes(tickers: Iterable[str], *, refresh: bool = False,
     for i in range(0, len(todo), TENCENT_QT_BATCH):
         batch = todo[i:i + TENCENT_QT_BATCH]
         code_to_ticker = {_tencent_code(t): t for t in batch}
-        url = "http://qt.gtimg.cn/q=" + ",".join(code_to_ticker)
+        url = "https://qt.gtimg.cn/q=" + ",".join(code_to_ticker)
         try:
             text = _get_text(url, headers={"Referer": "https://gu.qq.com/"}, encoding="gbk")
         except Exception as exc:  # noqa: BLE001
@@ -749,6 +764,38 @@ def resolve_issuer_id(ticker: str, issuer_map: dict[str, str]) -> str:
     return slug
 
 
+def _price_document(ticker, currency, financial_currency, quote, fx):
+    price_doc = None
+    if quote.get("price") and quote.get("price_date"):
+        price_doc = {
+            "ticker": ticker,
+            "currency": currency,
+            "price_date": quote["price_date"],
+            "price": quote["price"],
+            "shares_outstanding": quote["shares_outstanding"],
+            "total_shares": quote.get("total_shares") if (quote.get("total_shares") or 0) > 0 else None,
+            "price_source": quote["source"],
+            "trading_status":quote.get("trading_status", "UNKNOWN"),
+            "price_unit": "PER_SHARE",
+            "share_unit": "SHARE",
+            "shares_note": ("挂牌股数或市值反推数不得用于整司定价。只取直接返回的 total_shares；"
+                            "当日有成交才记交易，零成交或缺字段记未知；正式停牌公告优先。"),
+        }
+        if quote.get("listing_shares") and quote["listing_shares"] > 0:
+            price_doc["listing_shares"] = quote["listing_shares"]
+        if financial_currency and financial_currency != currency:
+            if fx and fx.get("rate") and fx.get("date") and fx["date"]<=quote["price_date"]:
+                price_doc["fx"] = {
+                    "from_currency": financial_currency,
+                    "fx_rate": fx["rate"],
+                    "fx_date": fx["date"],
+                    "fx_source": fx["source"],
+                }
+            else:
+                print(f"  ! {ticker}: 缺少 {financial_currency} → {currency} 汇率，价格快照暂无 fx，发布时该证券不计算折价。")
+    return price_doc
+
+
 def build_layer_documents(
     *,
     issuer_id: str,
@@ -835,33 +882,7 @@ def build_layer_documents(
             "synced_at": synced_at,
         },
     }
-    price_doc = None
-    if quote.get("price") and quote.get("price_date"):
-        price_doc = {
-            "ticker": ticker,
-            "currency": currency,
-            "price_date": quote["price_date"],
-            "price": quote["price"],
-            "shares_outstanding": quote["shares_outstanding"],
-            "total_shares": quote.get("total_shares") if (quote.get("total_shares") or 0) > 0 else None,
-            "price_source": quote["source"],
-            "price_unit": "PER_SHARE",
-            "share_unit": "SHARE",
-            "shares_note": ("shares_outstanding 为本地挂牌股本（港股 H 股分额或 A 股总股本）；"
-                            "total_shares 为行情源返回的全公司总股本，全公司估值分母统一取 total_shares。"),
-        }
-        if quote.get("listing_shares") and quote["listing_shares"] > 0:
-            price_doc["listing_shares"] = quote["listing_shares"]
-        if financial_currency != currency:
-            if fx and fx.get("rate"):
-                price_doc["fx"] = {
-                    "from_currency": financial_currency,
-                    "fx_rate": fx["rate"],
-                    "fx_date": fx["date"],
-                    "fx_source": fx["source"],
-                }
-            else:
-                print(f"  ! {ticker}: 缺少 {financial_currency} → {currency} 汇率，价格快照暂无 fx，发布时该证券不计算折价。")
+    price_doc = _price_document(ticker, currency, financial_currency, quote, fx)
     return {"issuer": issuer_doc, "security": security_doc, "financials": financials_doc, "price": price_doc}
 
 
@@ -1204,19 +1225,11 @@ def fetch_hk_bulk_financials(universe: dict[str, dict], *, refresh: bool = False
 
 
 def _resolved_issuer_map(universe: dict[str, dict], existing: dict[str, str]) -> dict[str, str]:
-    """保留人工归并；仅对跨市场完全同名证券做确定性归并，避免同公司双主体。"""
-    resolved = dict(existing)
-    by_name: dict[str, list[str]] = {}
-    for ticker, meta in universe.items():
-        by_name.setdefault(_clean_name(meta.get("name")), []).append(ticker)
-    for tickers in by_name.values():
-        markets = {universe[t]["market"] for t in tickers}
-        if len(tickers) > 1 and markets == {"A_SHARE", "HK_CONNECT"}:
-            primary = next(t for t in tickers if universe[t]["market"] == "A_SHARE")
-            issuer_id = resolved.get(primary) or re.sub(r"[^a-z0-9]+", "-", primary.lower()).strip("-")
-            for ticker in tickers:
-                resolved.setdefault(ticker, issuer_id)
-    return resolved
+    """Same-name mainland & offshore companies may be parents or subsidiaries.
+
+    Only the dated register (engine.identity) may change the existing physical mapping.
+    """
+    return dict(existing)
 
 
 def sync_full_market(universe: dict[str, dict], quotes: dict[str, dict], *, refresh: bool = False,
@@ -1384,15 +1397,70 @@ def refresh_total_shares_snapshot(*, refresh: bool = True) -> int:
     return 0
 
 
+def append_quotes(root: Path, package: str | None = None, *, missing_fx: bool = False) -> int:
+    """Refresh only the existing universe, no sampling or changes to frozen fundamentals."""
+    from . import reading, records
+
+    s = records.load(root)
+    plan = reading.plan(s, selected=package)
+    if package or missing_fx:
+        records.require(plan['frozen'], '须先冻结当前名册')
+    members = {iid for p in plan['packages'] for iid in p['issuer_ids']}
+    if missing_fx:
+        # A corrected identity can change the required pair. Re-observe every
+        # affected issuer (all counters), never graft today's FX onto an old quote.
+        affected = {
+            sec['issuer_id']
+            for t, sec in s.securities.items()
+            if sec['issuer_id'] in s.financials
+            and s.financials[sec['issuer_id']]['currency'] != sec['currency']
+            and not s.prices.get(t, {}).get('fx')
+        }
+        members &= affected
+    tickers = sorted(t for t, sec in s.securities.items() if sec['issuer_id'] in members)
+    if not tickers:
+        print('本次范围内无需追加。')
+        return 0
+    quotes = fetch_quotes(tickers, refresh=True)
+    fx_rates, additions = {}, {}
+    for ticker in tickers:
+        sec = s.securities[ticker]
+        q = quotes.get(ticker)
+        if not q or q.get('price_date') != records.today():
+            continue  # no invented update date
+        path = root / 'prices' / ticker / f"{q['price_date']}.json"
+        if path.exists():
+            continue
+        ccy = s.financials.get(sec['issuer_id'], {}).get('currency')
+        pair = (ccy, sec['currency'])
+        if ccy and ccy != sec['currency'] and pair not in fx_rates:
+            fx_rates[pair] = fetch_fx(*pair, refresh=True)
+        price = _price_document(ticker, sec['currency'], ccy, q, fx_rates.get(pair))
+        if missing_fx and ccy != sec['currency'] and not price.get('fx'):
+            continue  # leave the hole open for a verified same-day retry
+        records.validate('price', price)
+        additions[path] = price
+    with records.locked(root):
+        current = records.load(root)
+        records.require(
+            current.securities == s.securities and current.financials == s.financials,
+            '取价期间证券归属或财报变动，须重新取价',
+        )
+        for path, price in additions.items():
+            records.save(path, records.encode(price), append=True)
+    print(f'新增 {len(additions)} 条当日价格；范围 {len(tickers)} 只。未覆盖任何旧快照。')
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m engine.sync_universe",
-        description="同步全市场（A股 + 港股通）公司档案：名录 → 行情 → 行业 → 财报 → 数学初筛",
+        description="只写输入层；已冻结名册请用 --prices-only 追加行情。",
     )
     parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
                         help="本次最多写入/更新多少家公司（默认 30；0 = 不限量）")
     parser.add_argument("--include", nargs="+", default=list(DEFAULT_INCLUDE),
-                        help="强制纳入的 ticker（默认 600519.SH 00700.HK）")
+                        help="旧库初始化：强制纳入的 ticker（默认无）")
     parser.add_argument("--market", choices=["all", "A", "HK"], default="all",
                         help="限定市场：all / A=沪深A股 / HK=港股通")
     parser.add_argument("--min-net-margin", type=float, default=DEFAULT_MIN_NET_MARGIN,
@@ -1406,8 +1474,19 @@ def main(argv: list[str] | None = None) -> int:
                         help="仅补全现有价格与发行主体的 total_shares/listing_shares（不改历史财务或研究）")
     parser.add_argument("--sleep", type=float, default=0.25, help="每家公司之间的礼貌间隔（秒）")
     parser.add_argument("--workers", type=int, default=8, help="全市场批量模式的行业补全并发数（默认 8）")
+    parser.add_argument('--prices-only',action='store_true',help='只为现有名册追加当日价格、交易状态、股本及汇率')
+    parser.add_argument('--package',help='只为指定已冻结包取价，如 p-0001')
+    parser.add_argument('--missing-fx',action='store_true',help='只取财报币种与报价币种不同且尚缺外汇快照的主体，全柜台同步')
     args = parser.parse_args(argv)
+    if args.prices_only:
+        if args.refresh_shares or args.include:
+            parser.error('固定名册只支持 --prices-only [--package p-0001]')
+        return append_quotes(DATA_DIR, args.package, missing_fx=args.missing_fx)
+    if args.package or args.missing_fx:
+        parser.error('--package、--missing-fx 仅与 --prices-only 配合使用')
 
+    if any((DATA_DIR/'rosters').glob('*.json')):
+        parser.error('本库已冻结名册。行情请使用 --prices-only；新财报用 records submit-statement，禁止采样或覆盖历史。')
     if args.refresh_shares:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         return refresh_total_shares_snapshot(refresh=True)
