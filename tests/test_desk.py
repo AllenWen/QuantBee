@@ -205,11 +205,7 @@ def test_identity_overlay_joins_by_registered_id_and_splits_false_friends(root):
     """Do not change old scans, frozen packages or FX files to 'fix' an outdated map."""
     from engine import identity
     from engine import reading as book
-    from engine.sync_universe import _resolved_issuer_map
 
-    assert not _resolved_issuer_map(
-        {A: {'market': 'A_SHARE', 'name': '同名'}, H: {'market': 'HK_CONNECT', 'name': '同名'}}, {}
-    )
     first = book.freeze(root, CUT)
     # Same name, DIFFERENT registered issuers. Rehome H without borrowing alpha's financials.
     s = records.load(root)

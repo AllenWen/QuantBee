@@ -26,10 +26,10 @@ def base_world(root: Path) -> None:
     global SOURCE_SHAS
     SOURCE_SHAS = []
     (root / "sources").mkdir(parents=True, exist_ok=True)
-    for index, content in enumerate([
+    for content in [
         b"%PDF-1.4 test fixture original disclosure\n",
         b"%PDF-1.4 test fixture interim disclosure\n",
-    ]):
+    ]:
         sha = hashlib.sha256(content).hexdigest()
         (root / "sources" / f"{sha}.pdf").write_bytes(content)
         SOURCE_SHAS.append(sha)

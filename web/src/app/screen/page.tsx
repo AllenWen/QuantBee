@@ -67,7 +67,7 @@ function Radar({ index }: { index: MarketIndex }) {
           ))}
         </div>
         <Select label="商业质量" value={quality} icon={ShieldAlert}
-          onChange={v => { setQuality(v); setPage(1); }} className="quality-select">
+          onChange={v => { setQuality(v); setPage(1); }}>
           <option value="PASS">仅看好生意</option>
           <option value="FAIL">差生意 · 已跳过</option>
           <option value="INSUFFICIENT_DATA">质量证据不足</option>

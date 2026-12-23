@@ -50,7 +50,6 @@ PRICES_DIR = DATA_DIR / "prices"
 ISSUER_MAP_PATH = DATA_DIR / "issuer_map.json"
 CACHE_DIR = DATA_DIR / "cache"
 
-DEFAULT_INCLUDE = []
 DEFAULT_LIMIT = 30
 DEFAULT_MIN_NET_MARGIN = 0.10
 
@@ -749,10 +748,6 @@ def classify_track(market_cap: float | None, net_margin: float | None, financial
     return "OTHER"
 
 
-def _period_label(year: int) -> str:
-    return f"FY{year}"
-
-
 def resolve_issuer_id(ticker: str, issuer_map: dict[str, str]) -> str:
     """issuer_id 解析：先查人工归并表；缺失时按 ticker 派生并警告需要人工合并。"""
     mapped = issuer_map.get(ticker)
@@ -1016,11 +1011,6 @@ def _bulk_rows(report: str, filter_sql: str, *, hk: bool = False, refresh: bool 
     return rows
 
 
-def _sum_available(*values: float | None) -> float | None:
-    vals = [v for v in values if v is not None]
-    return float(sum(vals)) if vals else None
-
-
 def _annual_roic(row: dict, previous: dict | None) -> float | None:
     explicit = _to_float(row.get("roic"))
     if explicit is not None:
@@ -1105,11 +1095,11 @@ def fetch_a_bulk_financials(universe: dict[str, dict], *, refresh: bool = False)
             ocf = _to_float(cash.get("NETCASH_OPERATE"))
             capex = _to_float(cash.get("CONSTRUCT_LONG_ASSET"))
             equity = _to_float(balance.get("TOTAL_EQUITY"))
-            cash_like = _sum_available(_to_float(balance.get("MONETARYFUNDS")),
-                                       _to_float(balance.get("TRADE_FINASSET_NOTFVTPL")))
-            debt = _sum_available(*(_to_float(balance.get(k)) for k in
-                                    ("SHORT_LOAN", "LONG_LOAN", "BORROW_FUND", "BOND_PAYABLE",
-                                     "NONCURRENT_LIAB_1YEAR")))
+            cash_like = _sum_or_none(_to_float(balance.get("MONETARYFUNDS")),
+                                     _to_float(balance.get("TRADE_FINASSET_NOTFVTPL")))
+            debt = _sum_or_none(*(_to_float(balance.get(k)) for k in
+                                  ("SHORT_LOAN", "LONG_LOAN", "BORROW_FUND", "BOND_PAYABLE",
+                                   "NONCURRENT_LIAB_1YEAR")))
             net_cash = ((cash_like or 0.0) - (debt or 0.0)) if cash_like is not None or debt is not None else None
             ic = ((equity or 0.0) + (debt or 0.0) - (cash_like or 0.0)) if equity is not None else None
             ar = _to_float(balance.get("ACCOUNTS_RECE"))
@@ -1183,8 +1173,8 @@ def fetch_hk_bulk_financials(universe: dict[str, dict], *, refresh: bool = False
     grouped: dict[str, list[dict]] = {}
     for (ticker, period), item in sorted(main_rows.items()):
         balance = balance_rows.get((ticker, period), {})
-        cash_like = _sum_available(*(balance.get(code) for code in HK_BALANCE_ITEMS[:3]))
-        debt = _sum_available(*(balance.get(code) for code in HK_BALANCE_ITEMS[3:]))
+        cash_like = _sum_or_none(*(balance.get(code) for code in HK_BALANCE_ITEMS[:3]))
+        debt = _sum_or_none(*(balance.get(code) for code in HK_BALANCE_ITEMS[3:]))
         net_cash = ((cash_like or 0.0) - (debt or 0.0)) if cash_like is not None or debt is not None else None
         roic, roe = _to_float(item.get("ROIC_YEARLY")), _to_float(item.get("ROE_AVG"))
         tax = _to_float(item.get("TAX_EBT"))
@@ -1224,14 +1214,6 @@ def fetch_hk_bulk_financials(universe: dict[str, dict], *, refresh: bool = False
     return out
 
 
-def _resolved_issuer_map(universe: dict[str, dict], existing: dict[str, str]) -> dict[str, str]:
-    """Same-name mainland & offshore companies may be parents or subsidiaries.
-
-    Only the dated register (engine.identity) may change the existing physical mapping.
-    """
-    return dict(existing)
-
-
 def sync_full_market(universe: dict[str, dict], quotes: dict[str, dict], *, refresh: bool = False,
                      workers: int = 8) -> int:
     """全市场输入层同步；批量原始响应可断点续跑，价格历史只追加不覆盖。"""
@@ -1260,18 +1242,16 @@ def sync_full_market(universe: dict[str, dict], quotes: dict[str, dict], *, refr
         for ticker, profile in pool.map(profile_one, hk_tickers):
             profiles[ticker] = profile
 
-    issuer_map = _resolved_issuer_map(universe, _read_json(ISSUER_MAP_PATH, {}) or {})
-    _write_json(ISSUER_MAP_PATH, issuer_map)
+    # The physical map is read-only. Only engine.identity can resolve new A/H pairs, never names.
+    issuer_map = _read_json(ISSUER_MAP_PATH) or {}
+    issuer_ids = {ticker: resolve_issuer_id(ticker, issuer_map) for ticker in universe}
     synced_at = _now()
     written: list[str] = []
     failed: list[dict] = []
-    financial_by_issuer: dict[str, dict] = {}
     primary_by_issuer: dict[str, str] = {}
-    for ticker, meta in universe.items():
-        issuer_id = resolve_issuer_id(ticker, issuer_map)
-        if issuer_id not in primary_by_issuer or meta["market"] == "A_SHARE":
+    for ticker, issuer_id in issuer_ids.items():
+        if issuer_id not in primary_by_issuer or universe[ticker]["market"] == "A_SHARE":
             primary_by_issuer[issuer_id] = ticker
-            financial_by_issuer[issuer_id] = financials.get(ticker)
 
     fx_cache: dict[tuple[str, str], dict | None] = {}
     for ticker in sorted(universe):
@@ -1280,9 +1260,9 @@ def sync_full_market(universe: dict[str, dict], quotes: dict[str, dict], *, refr
         if not quote:
             failed.append({"ticker": ticker, "error": "no_quote"})
             continue
-        issuer_id = resolve_issuer_id(ticker, issuer_map)
+        issuer_id = issuer_ids[ticker]
         primary = primary_by_issuer[issuer_id]
-        fin = financial_by_issuer.get(issuer_id)
+        fin = financials.get(primary)
         if meta["market"] == "A_SHARE":
             profile = {"sector": a_industries.get(ticker) or "未分类", "name_en": None,
                        "source": "eastmoney_bulk_industry"}
@@ -1459,7 +1439,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
                         help="本次最多写入/更新多少家公司（默认 30；0 = 不限量）")
-    parser.add_argument("--include", nargs="+", default=list(DEFAULT_INCLUDE),
+    parser.add_argument("--include", nargs="+",
                         help="旧库初始化：强制纳入的 ticker（默认无）")
     parser.add_argument("--market", choices=["all", "A", "HK"], default="all",
                         help="限定市场：all / A=沪深A股 / HK=港股通")
@@ -1496,7 +1476,6 @@ def main(argv: list[str] | None = None) -> int:
     FINANCIALS_DIR.mkdir(parents=True, exist_ok=True)
     PRICES_DIR.mkdir(parents=True, exist_ok=True)
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    issuer_map: dict[str, str] = _read_json(ISSUER_MAP_PATH, {}) or {}
 
     include: list[str] = []
     for item in args.include or []:
@@ -1520,6 +1499,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.limit == 0:
         return sync_full_market(universe, quotes, refresh=args.refresh, workers=args.workers)
 
+    issuer_map = _read_json(ISSUER_MAP_PATH) or {}
     candidates = order_candidates(universe, quotes, include, args.seed)
     limit = args.limit if args.limit and args.limit > 0 else len(candidates)
     target = min(limit, len(candidates))
@@ -1532,7 +1512,7 @@ def main(argv: list[str] | None = None) -> int:
     synced_at = _now()
     started = time.time()
 
-    for idx, ticker in enumerate(candidates):
+    for ticker in candidates:
         if len(written) >= target:
             break
         meta = universe[ticker]

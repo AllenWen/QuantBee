@@ -8,16 +8,8 @@ import {
 } from 'lucide-react';
 import { useScans } from '@/lib/data';
 import { companyUrl, number } from '@/lib/format';
-import { AsOf, Empty, LoadError, Loading, Pagination, Select } from '@/components/Common';
-import type { PublicScans, PublishedScanRecord, ScanStatus } from '@/lib/types';
-
-export const scanStatusLabels: Record<ScanStatus, { label: string; badge: string }> = {
-  SKIP: { label: '快速略过', badge: 'bg-canvas text-muted' },
-  INSUFFICIENT_DATA: { label: '资料不足', badge: 'bg-[#fdf3dc] text-[#8b5b00]' },
-  TO_DEEP_DIVE: { label: '待深挖 · 未独立复核', badge: 'bg-[#e6f7f2] text-[#0b6b53]' },
-  PENDING_REVIEW: { label: '待复核', badge: 'bg-[#eef2ff] text-[#35469c]' },
-  REVIEWED: { label: '复核通过', badge: 'bg-gain-soft text-gain' },
-};
+import { AsOf, Empty, LoadError, Loading, Pagination, ScanBadge, scanStatusLabels, Select } from '@/components/Common';
+import type { PublicScans, PublishedScanRecord } from '@/lib/types';
 
 export default function ScansPage() {
   return (
@@ -177,7 +169,6 @@ function ScansView({ scans, initialStatus }: { scans: PublicScans; initialStatus
 }
 
 function ScanRow({ record: r }: { record: PublishedScanRecord }) {
-  const st = scanStatusLabels[r.status];
   return (
     <article className="py-4 text-sm" aria-label={`翻查记录 ${r.name}`}>
       <div className="flex flex-wrap items-center gap-2.5">
@@ -190,7 +181,7 @@ function ScanRow({ record: r }: { record: PublishedScanRecord }) {
           ) : r.name}
         </h3>
         <span className="text-xs text-muted">{r.sector}</span>
-        <span className={`badge ${st.badge}`}>{st.label}</span>
+        <ScanBadge status={r.status} />
         {r.research_status === 'UNRESEARCHED' && r.status === 'TO_DEEP_DIVE' && (
           <span className="inline-flex items-center gap-1 text-xs text-[#8b5b00]">
             <ShieldAlert size={13} />待独立复核

@@ -9,7 +9,7 @@ export function CompanyTable({ rows, threshold, directory = false }: {
   rows: Entry[]; threshold: number; directory?: boolean;
 }) {
   return (
-    <table className={`company-table ${directory ? 'directory' : 'compact'}`}>
+    <table className={directory ? 'company-table directory' : 'company-table'}>
       <thead><tr>
         <th>公司 / 代码</th>
         {directory ? <><th>市场</th><th>行业</th></> : <><th>当前市值</th><th>保守估值 → 基准估值</th></>}

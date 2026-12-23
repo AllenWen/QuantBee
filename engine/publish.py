@@ -699,25 +699,17 @@ def _build_valuation_judgement(
     }
 
 
-def _curated_tier(tier: dict, price: float | None, total_shares: float | None, *, include_details: bool = False) -> dict:
+def _curated_tier(tier: dict, price: float | None) -> dict:
     iv = tier.get('intrinsic_value_per_share')
     mos = tier.get('margin_of_safety')
     if iv and iv > 0 and price is not None and price > 0:
         mos = round(1.0 - price / iv, 6)
-    base = {
+    return {
         'discount_rate': tier.get('discount_rate'),
         'conservative_dcf': tier.get('conservative_dcf'),
         'intrinsic_value_per_share': round(iv, 4) if iv is not None else None,
         'margin_of_safety': mos,
     }
-    if include_details:
-        base.update({
-            'pv_cash_flows': tier.get('pv_cash_flows_financial_currency'),
-            'pv_terminal_value': tier.get('pv_terminal_value_financial_currency'),
-            'net_cash': tier.get('net_cash'),
-            'equity_value': tier.get('equity_value_financial_currency'),
-        })
-    return base
 
 
 def _build_curated_blocks(item: dict | None, prices: dict[str, dict]) -> tuple[dict | None, dict | None]:
@@ -748,28 +740,28 @@ def _build_curated_blocks(item: dict | None, prices: dict[str, dict]) -> tuple[d
         ticker = sec['ticker']
         quote = prices.get(ticker)
         price = float(quote['price']) if (quote and quote.get('price') is not None) else sec.get('price')
-        total_shares = sec.get('total_shares')
-        cgb = _curated_tier(sec_row['cgb_1_5pct'], price, total_shares, include_details=True)
-        s5 = _curated_tier(sec_row['stress_5pct'], price, total_shares, include_details=False)
-        s8 = _curated_tier(sec_row['stress_8pct'], price, total_shares, include_details=False)
+        cgb = sec_row['cgb_1_5pct']
+        summary = {
+            'ticker': ticker,
+            'currency': sec['currency'],
+            'price': price,
+            'cgb_1_5pct': _curated_tier(cgb, price),
+            'stress_5pct': _curated_tier(sec_row['stress_5pct'], price),
+            'stress_8pct': _curated_tier(sec_row['stress_8pct'], price),
+        }
+        idx_secs.append(summary)
         pub_vals.append({
-            'ticker': ticker,
+            **summary,
             'market': sec['market'],
-            'currency': sec['currency'],
-            'price': price,
-            'total_shares': total_shares,
+            'total_shares': sec.get('total_shares'),
             'fx_rate': sec.get('fx_rate'),
-            'cgb_1_5pct': cgb,
-            'stress_5pct': s5,
-            'stress_8pct': s8,
-        })
-        idx_secs.append({
-            'ticker': ticker,
-            'currency': sec['currency'],
-            'price': price,
-            'cgb_1_5pct': _curated_tier(sec_row['cgb_1_5pct'], price, total_shares, include_details=False),
-            'stress_5pct': s5,
-            'stress_8pct': s8,
+            'cgb_1_5pct': {
+                **summary['cgb_1_5pct'],
+                'pv_cash_flows': cgb.get('pv_cash_flows_financial_currency'),
+                'pv_terminal_value': cgb.get('pv_terminal_value_financial_currency'),
+                'net_cash': cgb.get('net_cash'),
+                'equity_value': cgb.get('equity_value_financial_currency'),
+            },
         })
     pub_curated = {
         **common,
@@ -818,8 +810,8 @@ def build(s: Snapshot, *,
         issuer_tasks = [task for task in s.tasks.values() if task['issuer_id'] == issuer_id]
 
         disputed, dispute_reason = issuer_dispute(issuer_reports, s.reviews)
-        approved = [r for r in issuer_reports if review_state(s.reviews, r) == 'APPROVED']
-        research_status = 'DISPUTED' if disputed else ('RESEARCHED' if approved else 'UNRESEARCHED')
+        current_any = latest_approved(issuer_reports, s.reviews)
+        research_status = 'DISPUTED' if disputed else ('RESEARCHED' if current_any else 'UNRESEARCHED')
 
         quality = math_dcf.assess_business_quality(issuer, fin, method=quality_method)
         trend = (math_dcf.analyze_trend(_trend_period(years, -1), _trend_period(years, -2),
@@ -856,7 +848,6 @@ def build(s: Snapshot, *,
 
         excellence, current_durability, excellence_reason = excellence_status(
             issuer_reports, issuer_tasks, s.reviews, latest_available)
-        current_any = latest_approved(issuer_reports, s.reviews)
         support_claim = counter = None
         if current_durability is not None:
             support_claim = next((c['statement'] for c in current_durability['claims']
@@ -884,21 +875,26 @@ def build(s: Snapshot, *,
         sec_verdicts = [row['verdict'] for row in valuation_judgement['securities']]
         best_verdict = min(sec_verdicts, key=lambda vd: verdict_rank.get(vd, 9)) if sec_verdicts else 'UNRESEARCHED'
 
-        public_issuers.append({
-            'schema_version': '3.0',
-            'generated_at': None,  # filled after all inputs are seen
+        summary = {
             'issuer_id': issuer_id,
             'name': issuer['name'],
             'name_en': issuer.get('name_en'),
             'sector': issuer['sector'],
             'is_financial_or_reit': issuer['is_financial_or_reit'],
             'quality_gate': quality,
-            'financial_currency': fin['currency'] if fin else None,
             'marginal_trend': trend['marginal_trend'],
+            'research_status': research_status,
+            'kill_switch': _published_counter(current_any),
+            'one_sentence_thesis': _published_thesis(current_any),
+        }
+        public_issuers.append({
+            **summary,
+            'schema_version': '3.0',
+            'generated_at': None,  # filled after all inputs are seen
+            'financial_currency': fin['currency'] if fin else None,
             'trend_signals': trend,
             'financials': years,
             'data_quality': fin['data_quality'] if fin else {'sources': [], 'synced_at': None},
-            'research_status': research_status,
             'disputed': {'active': disputed, 'reason': dispute_reason},
             'excellence': {'status': excellence,
                            'research_id': current_durability['research_id'] if current_durability else None,
@@ -912,8 +908,6 @@ def build(s: Snapshot, *,
             'valuations': valuations,
             'securities': [{'ticker': sec['ticker'], 'exchange': sec['exchange'], 'market': sec['market'],
                             'currency': sec['currency'], 'track': sec['track']} for sec in securities],
-            'kill_switch': _published_counter(current_any),
-            'one_sentence_thesis': _published_thesis(current_any),
             'curated': pub_curated,
             'latest_scan': latest_scan,
             'moat_judgement': moat_judgement,
@@ -921,21 +915,12 @@ def build(s: Snapshot, *,
         })
 
         index_entries.append({
-            'issuer_id': issuer_id,
-            'name': issuer['name'],
-            'name_en': issuer.get('name_en'),
-            'sector': issuer['sector'],
+            **summary,
             'track': max((sec['track'] for sec in securities), key=lambda t: TRACK_RANK[t]),
-            'is_financial_or_reit': issuer['is_financial_or_reit'],
             'latest_gross_margin': years[-1].get('gross_margin') if years else None,
-            'quality_gate': quality,
-            'marginal_trend': trend['marginal_trend'],
             'trend_score': trend['score'],
-            'research_status': research_status,
             'excellence_status': excellence,
             'recommendable': not disputed,
-            'kill_switch': _published_counter(current_any),
-            'one_sentence_thesis': _published_thesis(current_any),
             'excellence_support': support_claim,
             'excellence_counter': counter,
             'excellence_research_id': current_durability['research_id'] if current_durability else None,
@@ -1292,10 +1277,11 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _run(s, args):
-    _tasks(s)
     # A rejected new input (especially a suspension, amendment or objection)
     # must not silently restore yesterday's eligibility. Legacy rejections stay in index.rejected.
     if s.blocked or (s.rejected and (args.web_status or s.route_reports or s.rosters or s.statements)):
+        # Preserve the completed-task diagnostic on early failure. Otherwise build() checks it once.
+        _tasks(s)
         first = min(s.blocked or s.rejected)
         raise ValueError(f'{first}: {s.rejected[first]}')
     curated_path = args.curated_path

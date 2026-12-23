@@ -1,6 +1,6 @@
 import type {
-  Claim, ClaimKind, ClaimTopic, ConclusionStatus, Entry, Excellence, Lens, Market, Metric,
-  Quote, Research, Track, Trend, Verdict,
+  ClaimKind, ClaimTopic, ConclusionStatus, Entry, Excellence, Lens, Market, Metric,
+  Research, Track, Trend, Verdict,
 } from './types';
 
 export const markets: Record<Market, string> = { A_SHARE: '沪深 A 股', HK_CONNECT: '港股通' };
@@ -107,7 +107,3 @@ export function reasonText(key: string, threshold: number) {
   if (key === 'shallow_discount') return `折价不足 ${percent(threshold, false, '%', 0)}`;
   return reasons[key] || key;
 }
-
-/** 初筛与研究结论的展示区分：未复核公司不得以研究结论样式展示。 */
-export const isScreenOnly = (c: Entry) =>
-  c.research_status === 'UNRESEARCHED' || c.research_margin_of_safety == null;

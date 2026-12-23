@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, BookOpenText, ChevronDown, FileText, Scale, Shield, Wallet } from 'lucide-react';
 import { Citation, Interval, Pauses, quote, unitName, useRelease } from '@/components/Desk';
-import { companyUrl, conclusionStatus, number, percent, verdicts } from '@/lib/format';
+import { conclusionStatus, number, percent, verdicts } from '@/lib/format';
 import { categories, factorUrls, methodNames, type Assertion, type Revision, type Statement, type Thesis } from '@/lib/desk';
 import type { CompanyData } from '@/lib/types';
 

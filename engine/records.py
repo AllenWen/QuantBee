@@ -44,7 +44,6 @@ DURABILITY_TOPICS = ('OPERATING_QUALITY', 'PER_SHARE_VALUE', 'ADAPTATION', 'CAPI
 #: 实质性长期结论必须覆盖全部四类证据；证据不足时应给 INSUFFICIENT_EVIDENCE 并写明缺口
 MATERIAL_DURABILITY_CONCLUSIONS = ('SUPPORTED', 'NOT_SUPPORTED', 'SUPERSEDED')
 
-LENS = ('DURABILITY', 'VALUATION', 'BOTH')
 MARKET_BY_SUFFIX = {'SH': ('A_SHARE', 'SSE'), 'SZ': ('A_SHARE', 'SZSE'), 'HK': ('HK_CONNECT', 'HKEX')}
 
 
@@ -863,9 +862,9 @@ def main(argv=None):
     plan.add_argument('--roster-version', help='按已冻结版本复看只读工作包')
     freeze = commands.add_parser('freeze-roster', help='通过体检后追加冻结全量名册，供外部 Agent 分包执行')
     freeze.add_argument('--as-of', required=True)
-    for action_name in COMMANDS:
+    for action_name, kind in COMMANDS.items():
         command = commands.add_parser(action_name, help='检查并追加文件，不发布')
-        if COMMANDS[action_name] in ('reading', 'statement', 'event'):
+        if kind in ('reading', 'statement', 'event'):
             command.add_argument('path', type=Path, nargs='+')
         else:
             command.add_argument('path', type=Path)

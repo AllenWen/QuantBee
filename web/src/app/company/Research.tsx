@@ -1,5 +1,5 @@
 import {
-  BookOpen, ChevronDown, CircleHelp, Database, ExternalLink, FileSearch, GitBranch,
+  ChevronDown, CircleHelp, Database, ExternalLink, FileSearch, GitBranch,
   MessageSquareWarning, Scale, ShieldAlert,
 } from 'lucide-react';
 import { ResearchStatus, ExcellenceBadge, VerdictBadge } from '@/components/Common';
@@ -242,7 +242,7 @@ function KnowledgeScope({ scope }: { scope: Assessment['knowledge_scope'] }) {
   );
 }
 
-export function ReviewStateBadge({ state }: { state: Assessment['review_state'] }) {
+function ReviewStateBadge({ state }: { state: Assessment['review_state'] }) {
   if (state === 'UNREVIEWED') {
     return <span className="badge bg-canvas text-muted">未经独立复核</span>;
   }

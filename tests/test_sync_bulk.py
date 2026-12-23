@@ -1,6 +1,29 @@
+import json
 import re
 
 from engine import sync_universe
+
+
+def test_bulk_sync_uses_existing_pairs_without_joining_names_or_rewriting_map(tmp_path, monkeypatch):
+    sync = sync_universe
+    for attr in ('ISSUERS_DIR', 'SECURITIES_DIR', 'FINANCIALS_DIR', 'PRICES_DIR', 'CACHE_DIR'):
+        monkeypatch.setattr(sync, attr, tmp_path / attr)
+    mapping = tmp_path / 'issuer_map.json'
+    original = b'{"000001.SZ":"alpha","00002.HK":"alpha"}\n'
+    mapping.write_bytes(original)
+    monkeypatch.setattr(sync, 'ISSUER_MAP_PATH', mapping)
+    monkeypatch.setattr(sync, 'fetch_a_bulk_financials', lambda *_a, **_kw: ({}, {}))
+    monkeypatch.setattr(sync, 'fetch_hk_bulk_financials', lambda *_a, **_kw: {})
+    monkeypatch.setattr(sync, 'fetch_profile', lambda *_a, **_kw: {})
+    universe = {
+        '000001.SZ': {'ticker': '000001.SZ', 'market': 'A_SHARE', 'exchange': 'SZSE', 'name': '同名'},
+        '00001.HK': {'ticker': '00001.HK', 'market': 'HK_CONNECT', 'exchange': 'HKEX', 'name': '同名'},
+        '00002.HK': {'ticker': '00002.HK', 'market': 'HK_CONNECT', 'exchange': 'HKEX', 'name': '甲集团'},
+    }
+    assert sync.sync_full_market(universe, {t: {'market_cap': 100} for t in universe}) == 0
+    issuers = {p.stem: json.loads(p.read_text())['issuer_id'] for p in sync.SECURITIES_DIR.glob('*.json')}
+    assert issuers == {'000001.SZ': 'alpha', '00001.HK': '00001-hk', '00002.HK': 'alpha'}
+    assert mapping.read_bytes() == original
 
 
 def test_a_bulk_loads_all_gate_years_and_roe(monkeypatch):

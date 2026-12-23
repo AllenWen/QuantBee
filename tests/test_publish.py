@@ -126,7 +126,7 @@ def test_late_evidence_rejected_at_publication(world):
 # 6) 更新价格后重新发布：研究文件 hash 不变，折价按新价格重算
 # ---------------------------------------------------------------------------
 def test_price_refresh_recomputes_discount_only(world):
-    report = priced_world(world)
+    priced_world(world)
     report_sha = records.digest(world / "reports" / "r1.json")
     review_sha = records.digest(world / "reviews" / "v1.json")
     assert run(world) == 0
@@ -914,6 +914,13 @@ def test_p1_curated_cases_published_as_separate_layer_with_ah_currency_separatio
     gwm_idx = next(c for c in idx["companies"] if c["issuer_id"] == "601633-sh")
     assert gwm_idx["curated"]["is_cautionary"] is True
     assert gwm_idx["quality_gate"]["status"] == "FAIL"
+    for row in gwm_idx["curated"]["securities"]:
+        profile = by_t[row["ticker"]]
+        assert profile["total_shares"] == 8578203824
+        assert "pv_cash_flows" in profile["cgb_1_5pct"]
+        assert row["cgb_1_5pct"] == {key: profile["cgb_1_5pct"][key] for key in (
+            "discount_rate", "conservative_dcf", "intrinsic_value_per_share", "margin_of_safety"
+        )}
 
 
 def test_moat_and_valuation_judgements_separate_and_per_security_ah(world):
