@@ -19,6 +19,7 @@ type MethodPolicy = { version: string; formula: string; requirements: string; or
 type View = { as_of: string; market_date: string | null; status: 'READY' | 'STALE' };
 export type PublicationStatus = {
   status: 'READY' | 'STALE' | 'FAILED'; error: string | null; as_of: string; market_date: string | null;
+  issuers: number | null; securities: number | null;
   policy: Admission; methods: Record<Method, MethodPolicy>;
   missing: { sha256: string; title: string; issuer_id: string; task_id: string | null; input_id: string }[];
   checkpoint?: { read_count: number; next_issuer_id: string | null; name: string | null; package: Packet | null };
@@ -32,6 +33,11 @@ export type Pause = { ticker: string; route: Method; research_id: string; reason
 export type ResearchRow = Identity & QuoteBasis & { routes: RoutePrice[] };
 export type ResearchView = View & {
   policy: Admission; safety: ResearchRow[]; watch: ResearchRow[]; paused: Pause[];
+  preview: {
+    leads: Ledger['leads'];
+    graham: { complete_issuers: number; rows: Graham[] };
+    buffett: { complete_issuers: number; rows: Buffett[] };
+  };
   coverage: {
     issuers: number; securities: number; readings: number; leads: number; reports: number;
     statements: number; issuers_with_statements: number; graham: number; buffett: number;

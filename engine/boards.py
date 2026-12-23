@@ -439,6 +439,18 @@ def _assemble(s, profiles, index, day):
         'graham': len(screens['GRAHAM']['rows']),
         'buffett': len(screens['BUFFETT']['rows']),
     }
+    # Keep the front page small: no multi-MB exclusion lists, new ranking or
+    # promotion of leads to the independently reviewed safety/watch lists.
+    research['preview'] = {
+        'leads': ledger['leads'][:3],
+        **{
+            key.lower(): {
+                'complete_issuers': screen['coverage']['complete_issuers'],
+                'rows': screen['rows'][:4],
+            }
+            for key, screen in screens.items()
+        },
+    }
     return {
         'research': research,
         'graham': screens['GRAHAM'],

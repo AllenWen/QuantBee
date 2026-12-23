@@ -13,6 +13,7 @@ export function FactorBoard({ method }: { method: Method }) {
   const { data, error, retry } = useFactor(method);
   const release = useRelease();
   if (error || (data && (data.route !== method || data.status !== release.status || data.as_of !== release.as_of ||
+      data.market_date !== release.market_date || data.coverage?.securities !== release.securities ||
       !data.coverage || !data.policy || !Array.isArray(data.rows) || !Array.isArray(data.excluded) ||
       data.rows.length + data.excluded.length !== data.coverage.securities))) return <Broken retry={retry} />;
   if (!data) return <Loading label="正在读取已发布的因子线索" />;
@@ -26,14 +27,14 @@ export function FactorBoard({ method }: { method: Method }) {
       <details className="fold"><summary>完整公式、门槛与数据要求 <ChevronDown /></summary>
         <p>{method === 'GRAHAM' ? p.requirements : p.formula}</p>
         <p>{p.market_basis} 合并财务按财报币种列示；1 单位财报币种兑相应报价币种。股本按股，报价按股，排序和标记不使用显示舍入值。</p>
-        <p>仅用有原件定位的合并年报，按可用日取每年最新版本。财年末不早于 {p.max_annual_days} 天前，行情不超过 {p.max_quote_days} 天，汇率不超过 {p.max_fx_days} 天。未披露不填零。</p>
+        <p>仅用有原件定位的合并年报，按可用日取每年最新版本。财年末距核验日不超过 {p.max_annual_days} 天，行情不超过 {p.max_quote_days} 天，汇率不超过 {p.max_fx_days} 天。未披露不填零。</p>
       </details>
     </section>
     <div className="coverage-line">
       <span>本榜财务字段齐备 <b>{number(data.coverage.complete_issuers,0)} / {number(data.coverage.issuers,0)}</b> 家</span>
       <span>具备可用行情、股本与汇率 <b>{number(data.coverage.market_ready_securities,0)} / {number(data.coverage.securities,0)}</b> 只</span>
     </div>
-    <div className="section-line"><h2>排序结果 <span>{data.status === 'READY' ? `${number(data.rows.length, 0)} 只` : '暂停'}</span></h2>
+    <div className="section-line"><h2>{release.historical ? `历史排序 · ${release.as_of}` : '排序结果'} <span>{data.status === 'READY' ? `${number(data.rows.length, 0)} 只` : '暂停'}</span></h2>
       <a className="ink-link" href="#excluded">查看未入榜原因 <ChevronDown size={15} /></a></div>
     {data.status === 'STALE' ? <p className="notice caution">等待有效报价后重新排序。</p> :
       data.rows.length === 0 ? <div className="panel no-rows" role="status"><FileSpreadsheet />

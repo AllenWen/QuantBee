@@ -2,6 +2,8 @@
 
 先区分角色，再操作。研究、独立审阅、资料归档和开发不是同一个权限。原件、阅读、财报与观点分层追加。**不覆盖、不删除他人记录，不假冒独立复核，不手改发布文件。** 名单政策与估值公式见 [README](README.md)。
 
+只浏览已发布快照或只开发界面时，执行 `(cd web && npm ci && npm run dev)`，不需要恢复原件或运行发布器。详见 [前端说明](web/README.md)。下面的体检和原件要求适用于研究、归档、引擎和正式发布工作。
+
 ## 0. 先体检，再从真实断点续读
 
 ```bash
@@ -81,11 +83,11 @@ python3 -m pytest -q
 python3 -m engine.records check && python3 -m engine.publish --check
 # 只有以上通过后才可正式发布；只有此程序可写 data/index.json、data/companies/、data/public/
 python3 -m engine.publish && python3 -m engine.publish --web-status
-(cd web && npm run typecheck && npm run build && npx playwright test)
+(cd web && npm run test:snapshot && npm run typecheck && npm run build && npx playwright test)
 git diff --check
 # git add -- <只列本次相关路径>，再 git diff --cached --check
 git commit -m '类型: 简述本次改动和依据'
 git push -u origin HEAD    # 失败保留本地提交并报告，禁止强推
 ```
 
-`--check` 和 `--web-status` 均只读。别把旧快照当验证成功，不在失败时手改结果。提交不得包含 PDF、缓存、依赖、测试或前端构建产物。交接列出任务或名册版本与包号、实际进度、最早缺口、主体及记录 ID、证据与复核状态、未决问题、两检与测试结果、提交号和推送结果。估值仅为假设下的研究快照，不构成投资建议。
+`--check` 和 `--web-status` 均只读。提交公开快照时，必须同时提交发布器生成的 `data/public/release.json` 及其绑定的全部变动文件。不要把前端复制成功当作原件核验通过，不在失败时手改结果。提交不得包含 PDF、缓存、依赖、测试或前端构建产物。交接列出任务或名册版本与包号、实际进度、最早缺口、主体及记录 ID、证据与复核状态、未决问题、两检与测试结果、提交号和推送结果。估值仅为假设下的研究快照，不构成投资建议。

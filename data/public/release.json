@@ -1,0 +1,45 @@
+{
+  "as_of": "2026-12-23",
+  "error": null,
+  "issuers": 5680,
+  "market_date": "2026-12-23",
+  "methods": {
+    "BUFFETT": {
+      "formula": "ROIC = 税后经营利润 / 期初期末平均投入资本。FCFF = 经营 EBIT × (1 − 税率) + 折旧摊销 − 全部资本支出 − 经营营运资金增量；正常化时只扣正增量，剔除营运资金释放。EV = 全股本市值 + 含租赁有息债务 + 优先股 + 少数权益 − 可用超额现金。折旧摊销、税率、投资和净债务分项不能缺。披露标记高点或最新正 EBIT 达三年中位数 125% 时提示周期风险。",
+      "max_debt_equity": 0.8,
+      "min_cash_conversion": 0.9,
+      "min_median_roic": 0.12,
+      "order": "三年正常化 FCFF 中位数 ÷ 同口径 EV 降序，不截取固定名次。",
+      "requirements": "连续三年 ROIC 中位数 ≥ 12%；累计 OCF / 累计合并净利 ≥ 90%（分母为正）；最新有息债务 / 总权益 ≤ 80%。",
+      "version": "qb-fcff-v1"
+    },
+    "GRAHAM": {
+      "formula": "普通股 NCAV = 流动资产 − 总负债 − 负债外优先索偿（含少数权益）。仅计正值。",
+      "order": "股价 ÷ 同币种每股 NCAV 升序；严格低于 2/3 倍及 1 倍分别标记。",
+      "requirements": "需要流动资产、全部负债、负债外优先索偿、合并净利及经营净现金流。前四项金额和现金流须有合并年报原文定位。亏损、现金净流出另标；账面 NCAV 不是可回收价值。",
+      "version": "qb-ncav-v1"
+    }
+  },
+  "missing": [],
+  "policy": {
+    "duration": "有效期最长一年。新财报、重大事项、股本变化或实质争议须先复核，价格变化不改变经营判断。",
+    "market_basis": "发行主体普通股总股本，按证券报价币种分别换算；缺失、停牌或过期暂停。",
+    "max_annual_days": 550,
+    "max_band_multiple": 2,
+    "max_fx_days": 5,
+    "max_price_fraction": 0.7,
+    "max_quote_days": 3,
+    "min_margin": 0.3,
+    "rule": "至少一条路线独立复核通过，现价不高于该路线保守每股价值下限的 70%。同一证券只列一次，路线不合并。",
+    "scope": "仅限仓库内沪深 A 股与港股通。30% 是准入政策，不是收益承诺。",
+    "version": "qb-admission-v1"
+  },
+  "rejected": {},
+  "securities": 5891,
+  "snapshot": {
+    "file_count": 11578,
+    "sha256": "bf857bc7de8d96c3e7d1b3598de0bd9bf68300075e5791aba8578ef70ffcdc07",
+    "version": 1
+  },
+  "status": "READY"
+}

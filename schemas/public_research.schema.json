@@ -4,8 +4,29 @@
   "title": "互斥研究名单，同一证券的路线并列",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "as_of", "market_date", "status", "policy", "safety", "watch", "paused", "coverage"],
+  "required": ["schema_version", "as_of", "market_date", "status", "policy", "safety", "watch", "paused", "coverage", "preview"],
   "properties": {
+    "preview": {
+      "description": "原文台账和两张独立因子榜的首页节选，不属于研究名单。",
+      "type": "object", "additionalProperties": false, "required": ["leads", "graham", "buffett"],
+      "properties": {
+        "leads": {"$ref": "urn:quantbee:public_ledger#/properties/leads", "maxItems": 3},
+        "graham": {
+          "type": "object", "additionalProperties": false, "required": ["complete_issuers", "rows"],
+          "properties": {
+            "complete_issuers": {"type": "integer", "minimum": 0},
+            "rows": {"$ref": "urn:quantbee:public_factor#/then/properties/rows", "maxItems": 4}
+          }
+        },
+        "buffett": {
+          "type": "object", "additionalProperties": false, "required": ["complete_issuers", "rows"],
+          "properties": {
+            "complete_issuers": {"type": "integer", "minimum": 0},
+            "rows": {"$ref": "urn:quantbee:public_factor#/else/properties/rows", "maxItems": 4}
+          }
+        }
+      }
+    },
     "schema_version": {"const": "1.0"},
     "as_of": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
     "market_date": {"anyOf": [{"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}, {"type": "null"}]},

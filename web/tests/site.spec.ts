@@ -39,7 +39,7 @@ test.afterEach(async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('首页只列两张研究名单，旧扫描与深度案例可回看但不挪作新进度', async ({ page }) => {
+test('首页把两张研究名单与线索分开，旧扫描与案例不挪作新进度', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: '公司研究台' })).toBeVisible();
   await expect(page.getByRole('region', {name:'安全边际够'})).toBeVisible();
