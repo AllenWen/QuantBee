@@ -24,6 +24,121 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "买入原油加工成油品、聚烯烃等卖给下游，按吨赚售价与原料、能源成本的差。炼厂多开一天会占用原油和成品库存。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年石化行业销量 560.66 万吨，增 33.82%；库存量 22.90 万吨，增 73.78%。原油加工及石油制品占集团收入 72.68%。",
+      "issuer_id": "000059-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "出货增速快不代表裂解价差扩大，积下的库存还会在油价回落时折价。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000059-sz-20261223",
+      "reason": "先略过：需对照检修周期、原油采购批次和年末库存后续售价，先剥离库存损益。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-23",
+        "id": "000059-sz-notes",
+        "issuer_id": "000059-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.11 石化行业、原油加工及石油制品；p.12 实物销售及库存",
+        "period_end": "2025-12-31",
+        "publisher": "北方华锦化学工业股份有限公司",
+        "sha256": "6148d5c282c7295256fad060a116107d18fbdd0e34e6308fec42222a2a1ccf25",
+        "title": "北方华锦化学工业股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225144735.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-23",
+            "category": "MISSING",
+            "issuer_id": "000059-sz",
+            "name": "华锦股份",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000059.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-23",
+            "category": "THRESHOLD",
+            "issuer_id": "000059-sz",
+            "name": "华锦股份",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "普通股 NCAV 非正"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000059.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000059.SZ",
+        "total_shares": 1599442537,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-23",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.46 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.41 合并报表，流动资产合计",
+          "equity": "PDF p.43 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.43 合并报表，少数股东权益",
+          "ocf": "PDF p.49 合并报表，经营活动产生的现金流量净额",
+          "senior_claims_ex_liabilities": "PDF p.43 权益段：合并总权益 − 归母普通股权益 9,684,194,062.33 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.43 合并报表，负债合计"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-23",
+          "id": "000059-sz-fy2025",
+          "issuer_id": "000059-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.41、43、46、49 合并资产负债表、利润表及现金流量表当期列，人民币元",
+          "period_end": "2025-12-31",
+          "publisher": "北方华锦化学工业股份有限公司",
+          "sha256": "6148d5c282c7295256fad060a116107d18fbdd0e34e6308fec42222a2a1ccf25",
+          "title": "北方华锦化学工业股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225144735.PDF"
+        },
+        "statement_id": "fs-000059-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": -1729440642.82,
+          "current_assets": 11717435572.46,
+          "equity": 10358430684.58,
+          "minority_interest": 674236622.25,
+          "ocf": -2567271889.58,
+          "senior_claims_ex_liabilities": 674236622.25,
+          "total_liabilities": 14474815856.5
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -98,7 +213,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000059-sz",
   "kill_switch": "",
@@ -244,12 +359,12 @@
         "implied_owner_earnings_yield": null,
         "market": "A_SHARE",
         "normal_per_share": null,
-        "price": 4.22,
-        "price_date": "2026-12-21",
+        "price": 4.14,
+        "price_date": "2026-12-23",
         "strong_per_share": null,
         "ticker": "000059.SZ",
         "total_shares": 1599442537.0,
-        "valuation_market_cap": 6749647506.14,
+        "valuation_market_cap": 6621692103.18,
         "verdict": "UNRESEARCHED",
         "weak_per_share": null
       }
@@ -265,9 +380,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 6750000000.0,
-      "price": 4.22,
-      "price_date": "2026-12-21",
+      "market_cap": 6621692103.18,
+      "price": 4.14,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -286,7 +401,7 @@
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1599526066.350711,
+      "shares_outstanding": 1599442537.0,
       "ticker": "000059.SZ"
     }
   ]

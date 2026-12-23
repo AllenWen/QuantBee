@@ -24,6 +24,121 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "向政企和设备厂交付计算整机与部件，服务器电源要在高负载下可靠供电。通过客户验证后才可能批量配套，每代方案还要重新研发备料。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，CRPS 服务器电源已通过红宝石认证。2025 年计算产业收入 119.05 亿元，占 75.31%；系统装备占 19.53%。",
+      "issuer_id": "000066-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "计算产业口径远大于一款电源，认证本身不能证明整机订单的议价权。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000066-sz-20261223",
+      "reason": "先略过：找主机厂同平台第二供货商、每瓦报价和保修损失，单列电源现金贡献再看。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-29",
+        "id": "000066-sz-notes",
+        "issuer_id": "000066-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.11 整机部件、CRPS 服务器电源；p.15 分行业及产品",
+        "period_end": "2025-12-31",
+        "publisher": "中国长城科技集团股份有限公司",
+        "sha256": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+        "title": "中国长城科技集团股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225240982.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-29",
+            "category": "MISSING",
+            "issuer_id": "000066-sz",
+            "name": "中国长城",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000066.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-29",
+            "category": "THRESHOLD",
+            "issuer_id": "000066-sz",
+            "name": "中国长城",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "普通股 NCAV 非正"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000066.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000066.SZ",
+        "total_shares": 3225799088,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-29",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.85 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.81 合并报表，流动资产合计",
+          "equity": "PDF p.82 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.82 合并报表，少数股东权益",
+          "ocf": "PDF p.87 合并报表，经营活动产生的现金流量净额",
+          "senior_claims_ex_liabilities": "PDF p.82 权益段：合并总权益 − 归母普通股权益 11,026,834,069.59 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.82 合并报表，负债合计"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-29",
+          "id": "000066-sz-fy2025",
+          "issuer_id": "000066-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.81、82、85、87 合并资产负债表、利润表及现金流量表当期列，人民币元",
+          "period_end": "2025-12-31",
+          "publisher": "中国长城科技集团股份有限公司",
+          "sha256": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+          "title": "中国长城科技集团股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225240982.PDF"
+        },
+        "statement_id": "fs-000066-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": -13751299.19,
+          "current_assets": 19230364114.65,
+          "equity": 12200126247.35,
+          "minority_interest": 1173292177.76,
+          "ocf": -325785004.2,
+          "senior_claims_ex_liabilities": 1173292177.76,
+          "total_liabilities": 19791016147.17
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -98,7 +213,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000066-sz",
   "kill_switch": "",
@@ -244,12 +359,12 @@
         "implied_owner_earnings_yield": null,
         "market": "A_SHARE",
         "normal_per_share": null,
-        "price": 13.77,
-        "price_date": "2026-12-21",
+        "price": 12.9,
+        "price_date": "2026-12-23",
         "strong_per_share": null,
         "ticker": "000066.SZ",
         "total_shares": 3225799088.0,
-        "valuation_market_cap": 44419253441.76,
+        "valuation_market_cap": 41612808235.2,
         "verdict": "UNRESEARCHED",
         "weak_per_share": null
       }
@@ -265,9 +380,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 44419000000.0,
-      "price": 13.77,
-      "price_date": "2026-12-21",
+      "market_cap": 41612808235.2,
+      "price": 12.9,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -286,7 +401,7 @@
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 3225780682.643428,
+      "shares_outstanding": 3225799088.0,
       "ticker": "000066.SZ"
     }
   ]

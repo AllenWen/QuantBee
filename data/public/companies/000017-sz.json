@@ -24,6 +24,146 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "珠宝品牌商和经销商下单，企业采购金银钻石，设计、委外加工、质检出证后批量交货。每批货赚加工和周转差价，先占用贵金属货款。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年黄金珠宝收入约 7.35 亿元，毛利率 10.52%；自行车、电动自行车及其他只有约 71.67 万元。",
+      "issuer_id": "000017-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "金价变化可能放大销售额。表内珠宝收入与总额相除也不等于所列 99.36%，不能照抄占比。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000017-sz-20261223",
+      "reason": "先略过：需分清锁价时间、按克加工费与自营金料敞口，先核对收入分母。用自行车品牌解释利润会看错业务。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-21",
+        "id": "000017-sz-notes",
+        "issuer_id": "000017-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.10、13 珠宝黄金采购加工流程；p.14 分行业收入、成本和毛利率",
+        "period_end": "2025-12-31",
+        "publisher": "深圳中华自行车（集团）股份有限公司",
+        "sha256": "a9d3d8ab874aeee9764986f3988f5a51ab4146d32cfff5617e145e52d3e275c0",
+        "title": "深圳中华自行车（集团）股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225132602.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-21",
+            "category": "MISSING",
+            "issuer_id": "000017-sz",
+            "name": "深中华A",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000017.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-21",
+            "basis": "合并年报 · 负债外索偿只扣一次",
+            "below_one": false,
+            "below_two_thirds": false,
+            "consolidated_net_income": 41395980.87,
+            "currency": "CNY",
+            "current_assets": 467233987.04,
+            "financial_currency": "CNY",
+            "fx": null,
+            "issuer_id": "000017-sz",
+            "multiple": 9.392358424408,
+            "name": "深中华A",
+            "ncav": 373489931.97,
+            "ncav_per_share": 0.5419299147243546,
+            "ocf": -19515276.55,
+            "period_end": "2025-12-31",
+            "price": 5.09,
+            "price_date": "2026-12-23",
+            "rank": 6,
+            "reason": "普通股 NCAV 为正，已核对账面三项、合并净利和经营现金流。",
+            "research_state": "尚无路线研究",
+            "risks": [
+              "存货账面价值 1.85 亿元，高于上年约 0.84 亿元，须核金料跌价。",
+              "经营现金净流出",
+              "受限资金待核"
+            ],
+            "senior_claims_ex_liabilities": 9619722.67,
+            "ticker": "000017.SZ",
+            "total_liabilities": 84124332.4,
+            "total_shares": 689184933
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000017.SZ",
+        "total_shares": 689184933,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-21",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.61 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.56 合并报表，流动资产合计",
+          "equity": "PDF p.58 合并报表，所有者权益合计（含少数股东）",
+          "inventories": "PDF p.56 合并报表，存货",
+          "minority_interest": "PDF p.58 合并报表，少数股东权益",
+          "ocf": "PDF p.64 合并报表，经营活动产生的现金流量净额",
+          "senior_claims_ex_liabilities": "PDF p.57、58 权益段：合并总权益 − 归母普通股权益 384,260,187.21 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.57 合并报表，负债合计"
+        },
+        "risk_notes": [
+          "存货账面价值 1.85 亿元，高于上年约 0.84 亿元，须核金料跌价。"
+        ],
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-21",
+          "id": "000017-sz-fy2025",
+          "issuer_id": "000017-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.56、57、58、61、64 合并资产负债表、利润表及现金流量表当期列，人民币元；p.56",
+          "period_end": "2025-12-31",
+          "publisher": "深圳中华自行车（集团）股份有限公司",
+          "sha256": "a9d3d8ab874aeee9764986f3988f5a51ab4146d32cfff5617e145e52d3e275c0",
+          "title": "深圳中华自行车（集团）股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225132602.PDF"
+        },
+        "statement_id": "fs-000017-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": 41395980.87,
+          "current_assets": 467233987.04,
+          "equity": 393879909.88,
+          "inventories": 184690307.34,
+          "minority_interest": 9619722.67,
+          "ocf": -19515276.55,
+          "senior_claims_ex_liabilities": 9619722.67,
+          "total_liabilities": 84124332.4
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -98,7 +238,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000017-sz",
   "kill_switch": "",
@@ -254,12 +394,12 @@
         "implied_owner_earnings_yield": null,
         "market": "A_SHARE",
         "normal_per_share": null,
-        "price": 5.41,
-        "price_date": "2026-12-21",
+        "price": 5.09,
+        "price_date": "2026-12-23",
         "strong_per_share": null,
         "ticker": "000017.SZ",
         "total_shares": 689184933.0,
-        "valuation_market_cap": 3728490487.53,
+        "valuation_market_cap": 3507951308.97,
         "verdict": "UNRESEARCHED",
         "weak_per_share": null
       }
@@ -275,9 +415,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 3728000000.0,
-      "price": 5.41,
-      "price_date": "2026-12-21",
+      "market_cap": 3507951308.97,
+      "price": 5.09,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -296,7 +436,7 @@
         "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 689094269.87061,
+      "shares_outstanding": 689184933.0,
       "ticker": "000017.SZ"
     }
   ]

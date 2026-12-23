@@ -24,6 +24,121 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "给市政项目做水系统设计、施工，也集中采购建材卖给工程客户。做工程靠项目结算，倒手一批材料只留进销差，两边都可能要先付款。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年贸易收入约 4.11 亿元、占 49.32%，毛利率仅 4.10%；建筑工程收入约 2.99 亿元、毛利率 14.65%。环保行业占收入 6.98%。",
+      "issuer_id": "000068-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "海绵城市业务不能代表全部收入，薄利的建材贸易一次坏账就会吃掉多笔利润。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000068-sz-20261223",
+      "reason": "先略过：先核集采客户账期、预付供应商保证和工程质保金，否则无法判断多做一单能否留下现金。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-03-26",
+        "id": "000068-sz-notes",
+        "issuer_id": "000068-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.10 主营业务；p.13–14 分行业及分产品毛利率",
+        "period_end": "2025-12-31",
+        "publisher": "深圳华控赛格股份有限公司",
+        "sha256": "66ea1b8ca7434f67773642f23e8ea0e9f2024172d3815c321af83ffc214dd88e",
+        "title": "深圳华控赛格股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225032333.PDF"
+      },
+      "status": "SKIP"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-03-26",
+            "category": "MISSING",
+            "issuer_id": "000068-sz",
+            "name": "华控赛格",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000068.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-03-26",
+            "category": "THRESHOLD",
+            "issuer_id": "000068-sz",
+            "name": "华控赛格",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "普通股 NCAV 非正"
+            ],
+            "research_state": "尚无路线研究",
+            "ticker": "000068.SZ"
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "尚无路线研究",
+        "routes": [],
+        "ticker": "000068.SZ",
+        "total_shares": 1006671464,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-03-26",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "consolidated_net_income": "PDF p.82 合并报表，合并净利润（持续与终止经营，不取归母行）",
+          "current_assets": "PDF p.77 合并报表，流动资产合计",
+          "equity": "PDF p.79 合并报表，所有者权益合计（含少数股东）",
+          "minority_interest": "PDF p.79 合并报表，少数股东权益",
+          "ocf": "PDF p.85 合并报表，经营活动产生的现金流量净额",
+          "senior_claims_ex_liabilities": "PDF p.79 权益段：合并总权益 − 归母普通股权益 603,529,726.35 元；差额与列示少数权益一致。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "total_liabilities": "PDF p.79 合并报表，负债合计"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-03-26",
+          "id": "000068-sz-fy2025",
+          "issuer_id": "000068-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.77、79、82、85 合并资产负债表、利润表及现金流量表当期列，人民币元",
+          "period_end": "2025-12-31",
+          "publisher": "深圳华控赛格股份有限公司",
+          "sha256": "66ea1b8ca7434f67773642f23e8ea0e9f2024172d3815c321af83ffc214dd88e",
+          "title": "深圳华控赛格股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225032333.PDF"
+        },
+        "statement_id": "fs-000068-sz-fy2025-01",
+        "values": {
+          "consolidated_net_income": -91595924.23,
+          "current_assets": 1351845043.48,
+          "equity": 1003338497.17,
+          "minority_interest": 399808770.82,
+          "ocf": 313119421.88,
+          "senior_claims_ex_liabilities": 399808770.82,
+          "total_liabilities": 2800946568.53
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -98,7 +213,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000068-sz",
   "kill_switch": "",
@@ -238,12 +353,12 @@
         "implied_owner_earnings_yield": null,
         "market": "A_SHARE",
         "normal_per_share": null,
-        "price": 2.81,
-        "price_date": "2026-12-21",
+        "price": 2.63,
+        "price_date": "2026-12-23",
         "strong_per_share": null,
         "ticker": "000068.SZ",
         "total_shares": 1006671464.0,
-        "valuation_market_cap": 2828746813.84,
+        "valuation_market_cap": 2647545950.32,
         "verdict": "UNRESEARCHED",
         "weak_per_share": null
       }
@@ -259,9 +374,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 2829000000.0,
-      "price": 2.81,
-      "price_date": "2026-12-21",
+      "market_cap": 2647545950.32,
+      "price": 2.63,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -280,7 +395,7 @@
         "reason": "CUMULATIVE_DEDUCT_LOSS",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 1006761565.836299,
+      "shares_outstanding": 1006671464.0,
       "ticker": "000068.SZ"
     }
   ]

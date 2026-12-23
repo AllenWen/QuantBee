@@ -4,39 +4,37 @@
   "currency": "HKD",
   "excellence_status": "NOT_TRACKED",
   "exchange": "HKEX",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
-  "issuer_id": "00553-hk",
-  "issuer_name": "南京熊猫电子股份",
+  "issuer_id": "600775-sh",
+  "issuer_name": "南京熊猫",
   "margin_of_safety": null,
   "marginal_trend": "NOT_EVALUATED",
   "market": "HK_CONNECT",
-  "market_cap": 665500000.0,
-  "price": 2.75,
-  "price_date": "2026-12-21",
+  "market_cap": 641300000.0,
+  "price": 2.65,
+  "price_date": "2026-12-23",
   "price_source": "tencent_qt",
-  "public_profile": "00553-hk",
+  "public_profile": "600775-sh",
   "quality_gate": {
     "flags": [],
-    "gaps": [
-      "资本开支序列不完整。"
-    ],
+    "gaps": [],
     "method": "qb-quality-gate-v3",
     "metrics": {
-      "average_returns": -0.031394,
-      "average_roe": null,
-      "average_roic": -0.031394,
+      "average_returns": -0.041567,
+      "average_roe": -0.041567,
+      "average_roic": null,
       "cash_conversion_basis": "not_applicable",
-      "cumulative_deduct_margin": -0.0517,
-      "cumulative_deduct_net_income": -415985076.26,
-      "cumulative_fcf": null,
+      "cumulative_deduct_margin": -0.0892,
+      "cumulative_deduct_net_income": -717712443.07,
+      "cumulative_fcf": -427231339.61,
       "cumulative_net_income": -415985076.26,
-      "cumulative_ocf": null,
-      "deduct_net_income_basis": "reported_net_income_proxy",
-      "latest_deduct_margin": 0.004314,
-      "latest_returns": 0.002571,
+      "cumulative_ocf": -328477120.79,
+      "deduct_net_income_basis": "reported_deduct_net_income",
+      "latest_deduct_margin": -0.103876,
+      "latest_returns": 0.0034,
       "ocf_to_net_income": null,
-      "return_metric": "ROIC",
+      "return_metric": "ROE",
       "window_years": 3
     },
     "passed": false,
@@ -49,27 +47,34 @@
       {
         "category": "survival_loss",
         "code": "CUMULATIVE_DEDUCT_LOSS",
-        "detail": "近三年扣非累计 -415,985,076.26 元为负。",
-        "value": -415985076.26
+        "detail": "近三年扣非累计 -717,712,443.07 元为负。",
+        "value": -717712443.07
       },
       {
         "category": "profitability",
         "code": "THIN_CORE_MARGIN",
-        "detail": "近三年累计扣非净利率 -5.2%（要求 ≥ 5.0%）或最新年度 0.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+        "detail": "近三年累计扣非净利率 -8.9%（要求 ≥ 5.0%）或最新年度 -10.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
         "threshold": 0.04,
-        "value": -0.0517
+        "value": -0.103876
+      },
+      {
+        "category": "cash_quality",
+        "code": "NON_POSITIVE_CUMULATIVE_FCF",
+        "detail": "近三年累计自由现金流 -427,231,339.61 元 ≤ 0。",
+        "threshold": 0,
+        "value": -427231339.61
       },
       {
         "category": "returns",
         "code": "LOW_AVERAGE_RETURNS",
-        "detail": "近三年平均 ROIC = -3.1%，低于 8%。",
+        "detail": "近三年平均 ROE = -4.2%，低于 8%。",
         "threshold": 0.08,
-        "value": -0.031394
+        "value": -0.041567
       }
     ],
     "skipped": true,
     "status": "FAIL",
-    "summary": "极速跳过：近三年扣非累计 -415,985,076.26 元为负。；近三年累计扣非净利率 -5.2%（要求 ≥ 5.0%）或最新年度 0.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年平均 ROIC = -3.1%，低于 8%。",
+    "summary": "极速跳过：近三年扣非累计 -717,712,443.07 元为负。；近三年累计扣非净利率 -8.9%（要求 ≥ 5.0%）或最新年度 -10.4%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。；近三年累计自由现金流 -427,231,339.61 元 ≤ 0。；近三年平均 ROE = -4.2%，低于 8%。",
     "window_years": 3
   },
   "research_margin_of_safety": null,

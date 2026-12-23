@@ -4,9 +4,9 @@
   "currency": "HKD",
   "excellence_status": "NOT_TRACKED",
   "exchange": "HKEX",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
-  "issuer_id": "000951-sz",
+  "issuer_id": "03808-hk",
   "issuer_name": "中国重汽",
   "margin_of_safety": null,
   "marginal_trend": "NOT_EVALUATED",
@@ -15,47 +15,33 @@
   "price": 35.52,
   "price_date": "2026-12-21",
   "price_source": "tencent_qt",
-  "public_profile": "000951-sz",
+  "public_profile": "03808-hk",
   "quality_gate": {
     "flags": [],
-    "gaps": [],
+    "gaps": [
+      "仅 0 个年度，不足 3 年。"
+    ],
     "method": "qb-quality-gate-v3",
     "metrics": {
-      "average_returns": 0.0934,
-      "average_roe": 0.0934,
+      "average_returns": null,
+      "average_roe": null,
       "average_roic": null,
-      "cash_conversion_basis": "raw_ocf",
-      "cumulative_deduct_margin": 0.027129,
-      "cumulative_deduct_net_income": 3926531848.78,
-      "cumulative_fcf": 6828118321.65,
-      "cumulative_net_income": 4225835742.09,
-      "cumulative_ocf": 7952976837.61,
-      "deduct_net_income_basis": "reported_deduct_net_income",
-      "growth_wc_status": "NOT_NEEDED",
-      "latest_deduct_margin": 0.02698,
-      "latest_returns": 0.1058,
-      "ocf_to_net_income": 1.881989,
-      "return_metric": "ROE",
+      "cash_conversion_basis": "not_applicable",
+      "cumulative_deduct_net_income": null,
+      "cumulative_fcf": null,
+      "cumulative_net_income": null,
+      "cumulative_ocf": null,
+      "deduct_net_income_basis": null,
+      "ocf_to_net_income": null,
+      "return_metric": null,
       "window_years": 3
     },
     "passed": false,
-    "periods": [
-      "FY2023",
-      "FY2024",
-      "FY2025"
-    ],
-    "reasons": [
-      {
-        "category": "profitability",
-        "code": "THIN_CORE_MARGIN",
-        "detail": "近三年累计扣非净利率 2.7%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
-        "threshold": 0.04,
-        "value": 0.02698
-      }
-    ],
-    "skipped": true,
-    "status": "FAIL",
-    "summary": "极速跳过：近三年累计扣非净利率 2.7%（要求 ≥ 5.0%）或最新年度 2.7%（要求 ≥ 4.0%）过薄，抗周期与定价护城河不足。",
+    "periods": [],
+    "reasons": [],
+    "skipped": false,
+    "status": "INSUFFICIENT_DATA",
+    "summary": "质量证据不足，不进入精细估值：仅 0 个年度，不足 3 年。",
     "window_years": 3
   },
   "research_margin_of_safety": null,
@@ -65,6 +51,6 @@
   "ticker": "03808.HK",
   "track": "OTHER",
   "valuation_basis": "SCREEN",
-  "valuation_reason": "THIN_CORE_MARGIN",
-  "valuation_status": "SKIPPED_QUALITY_GATE"
+  "valuation_reason": "quality_data_insufficient",
+  "valuation_status": "INSUFFICIENT_DATA"
 }

@@ -24,6 +24,151 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "门店先压一辆车，卖给车主收车款，还等厂商返利；车主回来保养，另付配件和工时费。要分开看一辆新车和一张售后工单各能留下多少钱。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年汽车销售及相关服务收入 29,973.36 万元，毛利约 122 万元；售后只卖了 2,949.85 万元，毛利却约 1,027 万元。期末对上汽通用和一汽大众的销售返利共 1,494.99 万元。",
+      "issuer_id": "000007-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "经营现金净流入 3.60 亿元，调节表中经营性应付增加就有 4.31 亿元；不能把拖后付款当成每年可分的钱。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000007-sz-20261223",
+      "reason": "深挖：先查应付变动与偿债流出为何同时很大，再按门店核新车让利、返利到账和过保后的回店率。若售后留存靠免费保养，毛利差就不是壁垒。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-29",
+        "id": "000007-sz-notes",
+        "issuer_id": "000007-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.77 按商品类型分解收入与成本；p.61、63 汽车销售返利；p.12 合并现金流量表；p.83 现金流量表补充资料",
+        "period_end": "2025-12-31",
+        "publisher": "深圳市全新好股份有限公司",
+        "sha256": "15dc8a775bb9f1ff48e256e1145445980caf4df846467b682c7b67bb018582f0",
+        "title": "深圳市全新好股份有限公司 2025 年度审计报告及财务报表（大华）",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225232780.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-04-29",
+            "category": "MISSING",
+            "issuer_id": "000007-sz",
+            "name": "全新好",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "缺连续三个合并财年"
+            ],
+            "research_state": "待深挖",
+            "ticker": "000007.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-04-29",
+            "basis": "合并年报 · 负债外索偿只扣一次",
+            "below_one": false,
+            "below_two_thirds": false,
+            "consolidated_net_income": 628258.57,
+            "currency": "CNY",
+            "current_assets": 264093443.89,
+            "financial_currency": "CNY",
+            "fx": null,
+            "issuer_id": "000007-sz",
+            "multiple": 40.95950056712562,
+            "name": "全新好",
+            "ncav": 69611869.35,
+            "ncav_per_share": 0.2009301843539922,
+            "ocf": 360419910.74,
+            "period_end": "2025-12-31",
+            "price": 8.23,
+            "price_date": "2026-12-23",
+            "rank": 8,
+            "reason": "普通股 NCAV 为正，已核对账面三项、合并净利和经营现金流。",
+            "research_state": "待深挖",
+            "risks": [
+              "经营性应付增加 4.31 亿元，超过经营净现金流；须查付款节奏，非可持续现金。",
+              "存在受限资金"
+            ],
+            "senior_claims_ex_liabilities": 14061502.44,
+            "ticker": "000007.SZ",
+            "total_liabilities": 180420072.1,
+            "total_shares": 346448044
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "待深挖",
+        "routes": [],
+        "ticker": "000007.SZ",
+        "total_shares": 346448044,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-04-29",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "capex": "PDF p.12 合并口径，购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.11 合并口径，合并净利润（不是归母）",
+          "current_assets": "PDF p.9 合并口径，流动资产合计",
+          "equity": "PDF p.10 合并口径，股东或所有者权益合计",
+          "inventories": "PDF p.9 合并口径，存货",
+          "minority_interest": "PDF p.10 合并口径，少数股东权益",
+          "ocf": "PDF p.12 合并口径，经营活动产生的现金流量净额",
+          "receivables": "PDF p.9 合并口径，应收账款账面额（限该行，其他应收列入其余流动资产）",
+          "restricted_cash": "PDF p.57 合并口径，受限货币资金合计",
+          "senior_claims_ex_liabilities": "PDF p.10 合并权益减归母权益 181263130.01 元，差额与少数股东权益核平；权益段无另列优先股或永续债余额。已列负债不重扣。仅作表内筛查，未核表外安排。",
+          "total_liabilities": "PDF p.10 合并口径，负债合计（流动及非流动）"
+        },
+        "risk_notes": [
+          "经营性应付增加 4.31 亿元，超过经营净现金流；须查付款节奏，非可持续现金。"
+        ],
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-04-29",
+          "id": "000007-sz-fy2025",
+          "issuer_id": "000007-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.9、10、10、11、12、57 合并报表（人民币元）；p.57 注释1；p.83 现金流量表补充资料",
+          "period_end": "2025-12-31",
+          "publisher": "深圳市全新好股份有限公司",
+          "sha256": "15dc8a775bb9f1ff48e256e1145445980caf4df846467b682c7b67bb018582f0",
+          "title": "深圳市全新好股份有限公司 2025 年度审计报告及财务报表（大华）",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225232780.PDF"
+        },
+        "statement_id": "fs-000007-sz-fy2025-01",
+        "values": {
+          "capex": 760333.04,
+          "consolidated_net_income": 628258.57,
+          "current_assets": 264093443.89,
+          "equity": 195324632.45,
+          "inventories": 62571850.09,
+          "minority_interest": 14061502.44,
+          "ocf": 360419910.74,
+          "receivables": 57543659.67,
+          "restricted_cash": 2108348.42,
+          "senior_claims_ex_liabilities": 14061502.44,
+          "total_liabilities": 180420072.1
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -98,7 +243,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000007-sz",
   "kill_switch": "",
@@ -232,12 +377,12 @@
         "implied_owner_earnings_yield": null,
         "market": "A_SHARE",
         "normal_per_share": null,
-        "price": 8.7,
-        "price_date": "2026-12-21",
+        "price": 8.23,
+        "price_date": "2026-12-23",
         "strong_per_share": null,
         "ticker": "000007.SZ",
         "total_shares": 346448044.0,
-        "valuation_market_cap": 3014097982.8,
+        "valuation_market_cap": 2851267402.12,
         "verdict": "UNRESEARCHED",
         "weak_per_share": null
       }
@@ -253,9 +398,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 3014000000.0,
-      "price": 8.7,
-      "price_date": "2026-12-21",
+      "market_cap": 2851267402.12,
+      "price": 8.23,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -274,7 +419,7 @@
         "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 346436781.6091954,
+      "shares_outstanding": 346448044.0,
       "ticker": "000007.SZ"
     }
   ]

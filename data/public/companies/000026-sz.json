@@ -24,6 +24,252 @@
     "active": false,
     "reason": null
   },
+  "dossier": {
+    "as_of": "2026-12-23",
+    "events": [],
+    "history": [],
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "顾客在亨吉利门店买品牌名表，也可以选公司的自有品牌。经销一只外牌表要先占用货款和柜台，再靠进销差与服务收钱。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年名表全面服务收入约 26.62 亿元、毛利率 28.57%；手表品牌业务约 5.70 亿元、毛利率 67.22%，后者收入下降 20.96%。",
+      "issuer_id": "000026-sz",
+      "package_id": "p-0001",
+      "parent_reading_id": null,
+      "pitfall": "品牌端高毛利若压在库存里，或经销授权到期被收回，就不是股东现金。",
+      "read_on": "2026-12-23",
+      "reading_id": "rd-000026-sz-20261223",
+      "reason": "深挖：分别找滞销款折价、品牌收回门店的条款和老客付费保养记录，用同店售罄检验柜台价值。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-03-14",
+        "id": "000026-sz-notes",
+        "issuer_id": "000026-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.9 亨吉利业务模式；p.11–12 手表品牌及名表全面服务分产品表",
+        "period_end": "2025-12-31",
+        "publisher": "飞亚达精密科技股份有限公司",
+        "sha256": "d54a7b9856b41776e3084c7d06fca0e7718200104d0821684ab58407947e4864",
+        "title": "飞亚达精密科技股份有限公司 2025年年度报告",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-14/1225009595.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
+    "securities": [
+      {
+        "factors": {
+          "BUFFETT": {
+            "available_on": "2026-03-14",
+            "category": "MISSING",
+            "issuer_id": "000026-sz",
+            "name": "飞亚达",
+            "price_date": "2026-12-23",
+            "reasons": [
+              "三年 ROIC 中位数低于 12%（约 6.15%）",
+              "缺少可用超额现金",
+              "缺少少数权益",
+              "缺少优先股"
+            ],
+            "research_state": "待深挖",
+            "ticker": "000026.SZ"
+          },
+          "GRAHAM": {
+            "available_on": "2026-03-14",
+            "basis": "合并年报 · 负债外索偿只扣一次",
+            "below_one": false,
+            "below_two_thirds": false,
+            "consolidated_net_income": 87317829.63,
+            "currency": "CNY",
+            "current_assets": 2745170957.67,
+            "financial_currency": "CNY",
+            "fx": null,
+            "issuer_id": "000026-sz",
+            "multiple": 4.869217481613498,
+            "name": "飞亚达",
+            "ncav": 2348309509.78,
+            "ncav_per_share": 5.787377562495335,
+            "ocf": 541872287.53,
+            "period_end": "2025-12-31",
+            "price": 28.18,
+            "price_date": "2026-12-23",
+            "rank": 2,
+            "reason": "普通股 NCAV 为正，已核对账面三项、合并净利和经营现金流。",
+            "research_state": "待深挖",
+            "risks": [
+              "存货账面约 17.28 亿元；存货减少贡献现金，境外资金另有汇回限制。",
+              "受限资金待核"
+            ],
+            "senior_claims_ex_liabilities": 0.0,
+            "ticker": "000026.SZ",
+            "total_liabilities": 396861447.89,
+            "total_shares": 405764007
+          }
+        },
+        "listing_shares": null,
+        "market_issues": [],
+        "paused": [],
+        "research_state": "待深挖",
+        "routes": [],
+        "ticker": "000026.SZ",
+        "total_shares": 405764007,
+        "trading_status": "TRADING"
+      }
+    ],
+    "statements": [
+      {
+        "agent": "corpus-agent",
+        "available_on": "2024-03-14",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "average_invested_capital": "PDF p.58–59、p.131 同表两期，含现金总投入（合并总权益＋短借＋流动及非流动租赁），期初 3,136,423,492.15 + 290,237,111.11 + 71,546,316.16 + 41,642,561.58 与期末 3,333,805,752.19 + 250,187,763.87 + 66,399,004.20 + 43,526,352.52 之和除以二。未确认富余资金，不减现金。",
+          "capex": "PDF p.65 合并报表购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.62 合并报表合并净利润（含少数股东）",
+          "da": "PDF p.143–143 经营现金调节表：固定资产等折旧、使用权折旧、无形及长期待摊摊销相加：41,658,377.46 + 103,958,386.94 + 3,689,183.21 + 91,039,489.52",
+          "equity": "PDF p.59 合并所有者权益合计，与归母权益相等。",
+          "interest_debt": "PDF p.58–59 短借（含未到期利息等）、一年内到期租赁、非流动租赁相加：250,187,763.87 + 66,399,004.20 + 43,526,352.52。到期项拆分 p.131。",
+          "ocf": "PDF p.65 合并报表经营活动产生的现金流量净额",
+          "operating_ebit": "PDF p.61–62 合并营收减营业总成本，加回财务费用，保留信用及资产减值的原表符号，不含投资、处置和其他收益：4,569,690,002.99 + (-4,150,297,794.32) + 21,469,772.77 + 6,827,575.82 + 571,980.37",
+          "operating_wc_change": "PDF p.143 合并现金流量表补充资料，存货减少、经营性应收减少与经营性应付增加之和取反：−(82,605,123.05 + 34,507,754.85 + (-77,781,831.49))",
+          "tax_rate": "PDF p.62 所得税费用 103,826,161.94 ÷ 合并利润总额 437,004,264.31，实际税率（非百分数）。"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2024-03-14",
+          "id": "000026-sz-fy2023",
+          "issuer_id": "000026-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.62、65、143 合并利润表、现金流量表与补充资料（人民币元）；p.58–59、p.131 权益及租赁。",
+          "period_end": "2023-12-31",
+          "publisher": "飞亚达精密科技股份有限公司",
+          "sha256": "b306f7ed65a8bb1ef1c600bf3d659cc37d66b0cbeca9e67ba0d08b6b331e616b",
+          "title": "飞亚达精密科技股份有限公司 2023年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2024-03-14/1219302471.PDF"
+        },
+        "statement_id": "fs-000026-sz-fy2023-01",
+        "values": {
+          "average_invested_capital": 3616884176.89,
+          "capex": 91104776.03,
+          "consolidated_net_income": 333178102.37,
+          "da": 240345437.13,
+          "equity": 3333805752.19,
+          "interest_debt": 360113120.59,
+          "ocf": 632401487.98,
+          "operating_ebit": 448261537.63,
+          "operating_wc_change": -39331046.41,
+          "tax_rate": 0.23758615285810641
+        }
+      },
+      {
+        "agent": "corpus-agent",
+        "available_on": "2025-03-14",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "average_invested_capital": "PDF p.58–59、p.129 同表两期，含现金总投入（合并总权益＋短借＋流动及非流动租赁），期初 3,333,805,752.19 + 250,187,763.87 + 66,399,004.20 + 43,526,352.52 与期末 3,391,843,200.61 + 124,087,754.51 + 63,538,231.06 + 35,065,292.04 之和除以二。未确认富余资金，不减现金。",
+          "capex": "PDF p.65 合并报表购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.62 合并报表合并净利润（含少数股东）",
+          "da": "PDF p.140–141 经营现金调节表：固定资产等折旧、使用权折旧、无形及长期待摊摊销相加：42,123,553.82 + 107,301,685.07 + 3,623,865.56 + 72,228,172.82",
+          "equity": "PDF p.59 合并所有者权益合计，与归母权益相等。",
+          "interest_debt": "PDF p.58–59 短借（含未到期利息等）、一年内到期租赁、非流动租赁相加：124,087,754.51 + 63,538,231.06 + 35,065,292.04。到期项拆分 p.129。",
+          "ocf": "PDF p.65 合并报表经营活动产生的现金流量净额",
+          "operating_ebit": "PDF p.61–62 合并营收减营业总成本，加回财务费用，保留信用及资产减值的原表符号，不含投资、处置和其他收益：3,940,530,934.07 + (-3,647,655,677.55) + 17,924,871.34 + 266,485.96 + (-19,289,865.31)",
+          "operating_wc_change": "PDF p.141 合并现金流量表补充资料，存货减少、经营性应收减少与经营性应付增加之和取反：−(114,705,609.37 + 55,993,621.50 + (-106,350,875.18))",
+          "tax_rate": "PDF p.62 所得税费用 65,765,483.60 ÷ 合并利润总额 286,115,668.59，实际税率（非百分数）。"
+        },
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2025-03-14",
+          "id": "000026-sz-fy2024",
+          "issuer_id": "000026-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.62、65、140、141 合并利润表、现金流量表与补充资料（人民币元）；p.58–59、p.129 权益及租赁。",
+          "period_end": "2024-12-31",
+          "publisher": "飞亚达精密科技股份有限公司",
+          "sha256": "57f612677d8fc6b3667aa8fa2df09d6fdc12b5fa2d8db746290dd2d37cc09cab",
+          "title": "飞亚达精密科技股份有限公司 2024年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2025-03-14/1222788741.PDF"
+        },
+        "statement_id": "fs-000026-sz-fy2024-01",
+        "values": {
+          "average_invested_capital": 3654226675.5,
+          "capex": 86818686.04,
+          "consolidated_net_income": 220350184.99,
+          "da": 225277277.27,
+          "equity": 3391843200.61,
+          "interest_debt": 222691277.61,
+          "ocf": 536730960.29,
+          "operating_ebit": 291776748.51,
+          "operating_wc_change": -64348355.69,
+          "tax_rate": 0.2298562812868563
+        }
+      },
+      {
+        "agent": "corpus-agent",
+        "available_on": "2026-03-14",
+        "basis": "CONSOLIDATED_FY",
+        "cycle_peak": null,
+        "locators": {
+          "average_invested_capital": "PDF p.55–56、p.128 同表两期，含现金总投入（合并总权益＋短借＋流动及非流动租赁），期初 3,391,843,200.61 + 124,087,754.51 + 63,538,231.06 + 35,065,292.04 与期末 3,336,540,162.45 + 0.00 + 57,044,492.54 + 17,892,390.31 之和除以二。未确认富余资金，不减现金。",
+          "capex": "PDF p.62 合并报表购建固定资产、无形资产和其他长期资产支付的现金",
+          "consolidated_net_income": "PDF p.59 合并报表合并净利润（含少数股东）",
+          "current_assets": "PDF p.54 合并报表，流动资产合计",
+          "da": "PDF p.139–140 经营现金调节表：固定资产等折旧、使用权折旧、无形及长期待摊摊销相加：40,707,711.30 + 102,674,310.42 + 3,031,365.22 + 71,194,676.04",
+          "equity": "PDF p.56 合并所有者权益合计，与归母权益相等。",
+          "interest_debt": "PDF p.55–56 短借（含未到期利息等）、一年内到期租赁、非流动租赁相加：0.00 + 57,044,492.54 + 17,892,390.31。到期项拆分 p.128。短借清零见 p.125。",
+          "inventories": "PDF p.54 合并报表，存货",
+          "ocf": "PDF p.62 合并报表经营活动产生的现金流量净额",
+          "operating_ebit": "PDF p.58–59 合并营收减营业总成本，加回财务费用，保留信用及资产减值的原表符号，不含投资、处置和其他收益：3,508,487,911.40 + (-3,332,189,652.38) + 11,395,885.23 + (-3,062,496.54) + (-53,936,941.10)",
+          "operating_wc_change": "PDF p.140 合并现金流量表补充资料，存货减少、经营性应收减少与经营性应付增加之和取反：−(226,906,877.55 + 37,261,097.03 + (-81,807,703.33))",
+          "senior_claims_ex_liabilities": "PDF p.56 权益段：合并总权益 − 归母普通股权益 3,336,540,162.45 元；股本、公积、其他综合收益等归母分项与总权益核平，差额为零。无另列优先股或永续债权益余额，不再扣负债内债务。仅为表内口径。",
+          "tax_rate": "PDF p.59 所得税费用 32,786,008.09 ÷ 合并利润总额 120,103,837.72，实际税率（非百分数）。",
+          "total_liabilities": "PDF p.56 合并报表，负债合计"
+        },
+        "risk_notes": [
+          "存货账面约 17.28 亿元；存货减少贡献现金，境外资金另有汇回限制。"
+        ],
+        "source": {
+          "attribution": "DISCLOSURE",
+          "currency": "CNY",
+          "disclosed_on": "2026-03-14",
+          "id": "000026-sz-fy2025",
+          "issuer_id": "000026-sz",
+          "kind": "STATUTORY",
+          "locator": "PDF p.54、56、59、62 合并资产负债表、利润表及现金流量表当期列，人民币元；p.54 存货、p.105 资金限制、p.140 补充资料；p.59、62、139、140 合并利润表、现金流量表与补充资料（人民币元）；p.55–56、p.128 权益及租赁。",
+          "period_end": "2025-12-31",
+          "publisher": "飞亚达精密科技股份有限公司",
+          "sha256": "d54a7b9856b41776e3084c7d06fca0e7718200104d0821684ab58407947e4864",
+          "title": "飞亚达精密科技股份有限公司 2025年年度报告",
+          "unit": "UNIT",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-14/1225009595.PDF"
+        },
+        "statement_id": "fs-000026-sz-fy2025-01",
+        "values": {
+          "average_invested_capital": 3513005761.76,
+          "capex": 69824736.52,
+          "consolidated_net_income": 87317829.63,
+          "current_assets": 2745170957.67,
+          "da": 217608062.98,
+          "equity": 3336540162.45,
+          "interest_debt": 74936882.85,
+          "inventories": 1727982404.66,
+          "ocf": 541872287.53,
+          "operating_ebit": 130694706.61,
+          "operating_wc_change": -182360271.25,
+          "senior_claims_ex_liabilities": 0.0,
+          "tax_rate": 0.27298052012654705,
+          "total_liabilities": 396861447.89
+        }
+      }
+    ]
+  },
   "excellence": {
     "as_of": null,
     "reason": null,
@@ -98,7 +344,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-23",
   "is_financial_or_reit": false,
   "issuer_id": "000026-sz",
   "kill_switch": "",
@@ -232,12 +478,12 @@
         "implied_owner_earnings_yield": null,
         "market": "A_SHARE",
         "normal_per_share": null,
-        "price": 29.0,
-        "price_date": "2026-12-21",
+        "price": 28.18,
+        "price_date": "2026-12-23",
         "strong_per_share": null,
         "ticker": "000026.SZ",
         "total_shares": 405764007.0,
-        "valuation_market_cap": 11767156203.0,
+        "valuation_market_cap": 11434429717.26,
         "verdict": "UNRESEARCHED",
         "weak_per_share": null
       }
@@ -253,9 +499,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 11767000000.0,
-      "price": 29.0,
-      "price_date": "2026-12-21",
+      "market_cap": 11434429717.26,
+      "price": 28.18,
+      "price_date": "2026-12-23",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -274,7 +520,7 @@
         "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 405758620.6896552,
+      "shares_outstanding": 405764007.0,
       "ticker": "000026.SZ"
     }
   ]
