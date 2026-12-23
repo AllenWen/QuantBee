@@ -57,6 +57,20 @@
     "next_tickers":{"type":"array","items":{"type":"string"}},
     "frozen":{"type":"boolean"},
     "register_sha256":{"type":["string","null"],"pattern":"^[a-f0-9]{64}$"},
-    "leads": {"type": "array", "items": {"type": "object"}, "minItems": 0}
+    "leads": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["issuer_id", "name", "ticker", "state", "fact", "reason"],
+        "properties": {
+          "issuer_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"},
+          "name": {"type": "string", "minLength": 1},
+          "ticker": {"type": "string", "pattern": "^(?:[0-9]{6}\\.(SH|SZ)|[0-9]{5}\\.HK)$"},
+          "state": {"type": "string", "minLength": 1},
+          "fact": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    }
   }
 }

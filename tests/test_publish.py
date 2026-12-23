@@ -74,6 +74,7 @@ def test_self_review_is_excluded_from_publication(world):
     assert run(world) == 0
     index = load(world / "index.json")
     assert any(row["path"] == "reviews/v1.json" for row in index["rejected"])
+    assert not (world / "public" / "release.json").exists()  # rejected legacy output is not a web release
     public = load(world / "public" / "companies" / "alpha.json")
     assert public["research_status"] == "UNRESEARCHED"
 

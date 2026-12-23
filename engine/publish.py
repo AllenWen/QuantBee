@@ -15,6 +15,7 @@
     data/public/research.json                安全边际够 / 值得跟踪（互斥）
     data/public/{graham,buffett}.json         独立因子榜（含排除明细）
     data/public/ledger.json                  原文阅读、未核实线索和真实断点
+    data/public/release.json                 最后写入的发布回执，绑定整份公开快照的文件名和字节
 
 发布规则（全部程序化，详见 README）
 --------------------------------
@@ -31,6 +32,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -1215,20 +1217,20 @@ def _tasks(s: Snapshot) -> dict:
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
-def web_status(s, state, error=None):
-    """Read-only diagnostic for the web build. Never a substitute for a successful publication."""
-    out = dict(
-        status=state,
-        error=error,
-        as_of=records.today(),
-        policy={**boards.FRESHNESS, **boards.POLICY},
-        methods=factors.POLICY,
-        market_date=None,
-        issuers=None,
-        securities=None,
-        missing=[],
-        rejected={},
-    )
+def _status(s, state, error=None, *, as_of=None):
+    """Metadata shared by the archived release and the separate live audit."""
+    out = {
+        'status': state,
+        'error': error,
+        'as_of': as_of or records.today(),
+        'policy': {**boards.FRESHNESS, **boards.POLICY},
+        'methods': factors.POLICY,
+        'market_date': None,
+        'issuers': None,
+        'securities': None,
+        'missing': [],
+        'rejected': {},
+    }
     if s is not None:
         out.update(
             issuers=len(s.issuers),
@@ -1244,15 +1246,26 @@ def web_status(s, state, error=None):
                     folder: sum(path.startswith(folder + '/') for path in s.rejected)
                     for folder in ('reports', 'reviews', 'scans', 'readings', 'statements', 'events')
                 },
-                checkpoint=dict(
-                    read_count=log['read_count'],
-                    next_issuer_id=nxt,
-                    name=s.issuers[nxt]['name'] if nxt else None,
-                    package=next((p for p in log['packages'] if p['next_issuer_id']), None),
-                    follow_up=log['follow_up'],
-                ),
+                checkpoint={
+                    'read_count': log['read_count'],
+                    'next_issuer_id': nxt,
+                    'name': s.issuers[nxt]['name'] if nxt else None,
+                    'package': next((p for p in log['packages'] if p['next_issuer_id']), None),
+                    'follow_up': log['follow_up'],
+                },
             )
-    print(encode(out).decode(), end='')
+    return out
+
+
+def _emit(data, name, payload, *, verify):
+    path = data / name
+    if verify:
+        require(
+            path.is_file() and path.read_bytes() == payload,
+            f'{name} 未发布或与最新校验不一致，请重新发布。',
+        )
+    else:
+        save(path, payload)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1263,7 +1276,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--screen-formula', default=math_dcf.SCREEN_FORMULA_VERSION)
     parser.add_argument('--check', action='store_true', help='只校验并生成到内存，不写任何文件')
     parser.add_argument(
-        '--web-status', action='store_true', help='只读：核验已发布快照；向构建器输出状态，不写榜单'
+        '--web-status', action='store_true', help='只读：用本地原件重算并核验已发布快照，输出诊断，不写文件'
     )
     args = parser.parse_args(argv)
     s = None
@@ -1273,7 +1286,7 @@ def main(argv: list[str] | None = None) -> int:
             return _run(s, args)
     except (OSError, ValueError, ArithmeticError) as exc:
         if args.web_status:
-            web_status(s, 'FAILED', str(exc))
+            print(encode(_status(s, 'FAILED', str(exc))).decode(), end='')
         print(f'发布失败: {exc}', file=sys.stderr)
         return 1
 
@@ -1283,7 +1296,7 @@ def _run(s, args):
     # A rejected new input (especially a suspension, amendment or objection)
     # must not silently restore yesterday's eligibility. Legacy rejections stay in index.rejected.
     if s.blocked or (s.rejected and (args.web_status or s.route_reports or s.rosters or s.statements)):
-        first = sorted(s.blocked or s.rejected)[0]
+        first = min(s.blocked or s.rejected)
         raise ValueError(f'{first}: {s.rejected[first]}')
     curated_path = args.curated_path
     if curated_path is None and args.data_dir.resolve() == DATA.resolve() and DEFAULT_CURATED_PATH.exists():
@@ -1306,57 +1319,58 @@ def _run(s, args):
     validate('public_tasks', tasks_public)
     validate('public_scans', scans_public)
     data = args.data_dir
-    profiles = {
-        data / 'public' / 'companies': {f"{doc['issuer_id']}.json": doc for doc in public_issuers},
-        data / 'companies': {f"{doc['ticker']}.json": doc for doc in compat_securities},
-    }
     if args.web_status:
-        # Compare the actual bytes. No stale successful file, partial release or change
-        # to reviews/inputs may masquerade as a current empty list.
         target = data / 'public' / 'research.json'
         require(target.is_file(), '未找到正式发布的研究快照，请先运行 engine.publish。')
         snapshot = records.read(target)
         validate('public_research', snapshot, target)
         if snapshot['as_of'] < records.today():
-            web_status(s, 'STALE', '已发布快照不在当前核验日，请重新发布。')
+            diagnostic = _status(s, 'STALE', '已发布快照不在当前核验日，请重新发布。')
+            print(encode(diagnostic).decode(), end='')
             return 0
-        outputs = [(data / 'public' / f'{k}.json', v) for k, v in views.items()]
-        outputs += [
-            (data / 'index.json', index),
-            (data / 'public' / 'tasks.json', tasks_public),
-            (data / 'public' / 'scans.json', scans_public),
-        ]
-        for folder, files in profiles.items():
-            extra = {path.name for path in folder.glob('*.json')} - files.keys()
-            require(not extra, f'{folder.relative_to(data)} 有多余档案，请重新发布。')
-            outputs.extend((folder / name, doc) for name, doc in files.items())
-        for path, expected in outputs:
-            require(
-                path.is_file() and path.read_bytes() == encode(expected),
-                f'{path.relative_to(data)} 未发布或与最新校验不一致，请重新发布。',
-            )
-        web_status(s, views['research']['status'])
-        return 0
-    if args.check:
+    elif args.check:
         print(
             f"校验通过：{len(public_issuers)} 家发行主体，{len(compat_securities)} 只证券，"
             f"{len(index['rejected'])} 份输入被拒绝（详见 index.rejected）"
         )
         return 0
 
-    for folder, files in profiles.items():
-        for name, doc in files.items():
-            save(folder / name, encode(doc))
-    save(data / 'public' / 'tasks.json', encode(tasks_public))
-    save(data / 'public' / 'scans.json', encode(scans_public))
-    save(data / 'index.json', encode(index))
-    for name, doc in views.items():
-        save(data / 'public' / f'{name}.json', encode(doc))
+    # The publisher and --web-status share exactly one inventory. A web build
+    # can check these published bytes without reading any inputs or PDFs.
+    outputs = {
+        'index.json': index,
+        'public/tasks.json': tasks_public,
+        'public/scans.json': scans_public,
+        **{f'public/{name}.json': doc for name, doc in views.items()},
+        **{f"public/companies/{doc['issuer_id']}.json": doc for doc in public_issuers},
+        **{f"companies/{doc['ticker']}.json": doc for doc in compat_securities},
+    }
+    digest = hashlib.sha256()
+    for name, doc in sorted(outputs.items()):
+        payload = encode(doc)
+        _emit(data, name, payload, verify=args.web_status)
+        # SHA-256 of the sorted sha256sum lines, with POSIX relative paths and LF.
+        digest.update(f'{hashlib.sha256(payload).hexdigest()}  {name}\n'.encode())
 
-    for folder, files in profiles.items():
-        for stale in sorted(folder.glob('*.json')):
-            if stale.name not in files:
-                stale.unlink()
+    for folder in ('public/companies', 'companies'):
+        for path in (data / folder).glob('*.json'):
+            if path.relative_to(data).as_posix() not in outputs:
+                require(not args.web_status, f'{folder} 有多余档案，请重新发布。')
+                path.unlink()
+
+    # Commit marker last, never issue it for a legacy export with rejected inputs.
+    receipt = 'public/release.json'
+    if s.rejected:
+        (data / receipt).unlink(missing_ok=True)
+    else:
+        research = views['research']
+        release = _status(s, research['status'], as_of=research['as_of'])
+        release['snapshot'] = {'version': 1, 'file_count': len(outputs), 'sha256': digest.hexdigest()}
+        payload = encode(release)
+        _emit(data, receipt, payload, verify=args.web_status)
+        if args.web_status:
+            print(payload.decode(), end='')
+            return 0
 
     counts = index['counts']
     print(

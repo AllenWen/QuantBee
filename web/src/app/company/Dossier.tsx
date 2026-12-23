@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowUpRight, BookOpenText, ChevronDown, FileText, Scale, Shield, Wallet } from 'lucide-react';
-import { Citation, Interval, Pauses, quote, unitName } from '@/components/Desk';
+import { Citation, Interval, Pauses, quote, unitName, useRelease } from '@/components/Desk';
 import { companyUrl, conclusionStatus, number, percent, verdicts } from '@/lib/format';
 import { categories, factorUrls, methodNames, type Assertion, type Revision, type Statement, type Thesis } from '@/lib/desk';
 import type { CompanyData } from '@/lib/types';
@@ -27,6 +27,7 @@ const labels: Record<string, string> = {
 };
 
 export function CompanyDossier({ issuer, pointer }: CompanyData) {
+  const { historical } = useRelease();
   const d = issuer.dossier;
   const view = d.securities.find(r => r.ticker === pointer.ticker)!;
   const rd = d.reading;
@@ -66,8 +67,8 @@ export function CompanyDossier({ issuer, pointer }: CompanyData) {
           {rd?.source && <p>{rd.reason}</p>}
           {!rd?.source && <p className="micro">客户选择、替换难度和反面解释待查。资产回收路线不要求强护城河。</p>}</>}
       </section>
-      <section className="panel reasoning price-view" aria-label="现价与保守区间">
-        <h2><Wallet size={18} />按这个价格有多少余地</h2>
+      <section className="panel reasoning price-view" aria-label={historical ? '历史报价与保守区间' : '现价与保守区间'}>
+        <h2><Wallet size={18} />{historical ? `历史报价与估值 · ${d.as_of}` : '按这个价格有多少余地'}</h2>
         <div className="flex flex-wrap justify-between gap-2 items-end">
           <b className="text-xl">{quote(pointer.price,pointer.currency)}</b>
           <span className="micro">{pointer.price_date || '缺行情'} · {trading[view.trading_status]}</span></div>
@@ -110,7 +111,7 @@ export function CompanyDossier({ issuer, pointer }: CompanyData) {
           return <div key={k} className="factor-check">
             <Link className="ink-link" href={factorUrls[k]} prefetch={false}>{methodNames[k]}因子榜 <ArrowUpRight size={14} /></Link>
             {'reasons' in f ? <p>{categories[f.category]} · {f.reasons.join('；')}</p> : <>
-              <p>第 {f.rank} 名 · {'ncav' in f ? `每股 NCAV ${number(f.ncav_per_share,3)} ${f.currency}，价格为其 ${number(f.multiple,3)} 倍` : `正常化 FCFF / EV ${percent(f.fcff_yield)}`} · 财报可用 {f.available_on}</p>
+              <p>{historical && `${d.as_of} 历史排名 · `}第 {f.rank} 名 · {'ncav' in f ? `每股 NCAV ${number(f.ncav_per_share,3)} ${f.currency}，价格为其 ${number(f.multiple,3)} 倍` : `正常化 FCFF / EV ${percent(f.fcff_yield)}`} · 财报可用 {f.available_on}</p>
               <p>{f.reason} {f.risks.join('；')}</p></>}
           </div>;
         })}

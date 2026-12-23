@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpenText, ChevronDown, FileSearch, FolderArchive, ListOrdered, Search } from 'lucide-react';
 import { Broken, Citation, DeskHeading } from '@/components/Desk';
@@ -19,7 +20,9 @@ export default function LedgerPage() {
   return <div className="desk">
     <DeskHeading title="研究台账">按发行主体编号从 A 到 Z 读原件。A / H 只读一次，财务预筛、历史标签和待补原文都不计入进度。</DeskHeading>
     <Progress book={data} />
-    <Notes book={data} />
+    <Suspense fallback={<Loading label="正在读取明细" />}>
+      <ReadingList book={data} />
+    </Suspense>
     <div className="archive-bar"><FolderArchive size={16} />旧记录单独保存
       <Link className="ink-link" href="/archive/" prefetch={false}>历史翻查记录 <ArrowUpRight size={14} /></Link>
       <Link className="ink-link" href="/tasks/" prefetch={false}>历史任务 <ArrowUpRight size={14} /></Link>
@@ -58,8 +61,13 @@ function Progress({ book: b }: { book: Ledger }) {
   </section>;
 }
 
-function Notes({ book: b }: { book: Ledger }) {
-  const [mode,setMode] = useState('all');
+function ReadingList({ book }: { book: Ledger }) {
+  const initial = useSearchParams().get('view') === 'leads' ? 'DEEP_DIVE' : 'all';
+  return <Notes key={initial} book={book} initial={initial} />;
+}
+
+function Notes({ book: b, initial }: { book: Ledger; initial: string }) {
+  const [mode,setMode] = useState(initial);
   const [page,setPage] = useState(1);
   const [text,setText] = useState('');
   const size = 10;

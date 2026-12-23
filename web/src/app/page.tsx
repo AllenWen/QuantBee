@@ -1,26 +1,41 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, BookOpenText, ChevronDown, CircleDollarSign, Eye, Layers3, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight, ArrowUpRight, BookOpenText, Building2, ChartColumn, ChevronDown, Eye,
+  FileSpreadsheet, Layers3, NotebookPen, ShieldCheck,
+} from 'lucide-react';
 import { Loading } from '@/components/Common';
 import { AdmissionRule, Basis, Broken, DeskHeading, Interval, Pauses, quote, useRelease } from '@/components/Desk';
 import { useResearch } from '@/lib/data';
 import type { ResearchRow, ResearchView } from '@/lib/desk';
 import { companyUrl, number, percent } from '@/lib/format';
 
+function complete({ coverage: c, preview: p, policy, safety, watch, paused }: ResearchView) {
+  return c && policy && [safety, watch, paused].every(Array.isArray) &&
+    Array.isArray(p?.leads) && p.leads.length === Math.min(c.leads, 3) &&
+    (['graham', 'buffett'] as const).every(key => Array.isArray(p[key]?.rows) &&
+      p[key].rows.length === Math.min(c[key], 4) && Number.isInteger(p[key].complete_issuers));
+}
+
 export default function Home() {
   const release = useRelease();
   const { data, error, retry } = useResearch();
-  if (error || (data && (data.as_of !== release.as_of || data.status !== release.status || !data.coverage ||
-      !data.policy || !Array.isArray(data.paused) || !Array.isArray(data.safety) || !Array.isArray(data.watch)))) return <Broken retry={retry} />;
+  if (error || (data && (!complete(data) || data.as_of !== release.as_of || data.status !== release.status ||
+    data.market_date !== release.market_date || data.coverage.issuers !== release.issuers ||
+    data.coverage.securities !== release.securities))) return <Broken retry={retry} />;
   if (!data) return <Loading label="正在读取研究名单" />;
-  const c = data.coverage;
+
+  const showListsFirst = !release.historical && (data.safety.length > 0 || data.watch.length > 0);
+  const previews = <div className="desk-previews"><Leads data={data} /><Factors data={data} /></div>;
   return <div className="desk">
-    <DeskHeading title="公司研究台">沪深 A 股与港股通 · 先弄清一笔生意如何赚钱，再看优势能保持多久、现价留了多少余地。</DeskHeading>
+    <DeskHeading title="公司研究台">沪深 A 股与港股通 · 从原始披露理解生意，区分初读线索、财报因子和经独立复核的研究。</DeskHeading>
+    <Overview data={data} />
+    {!showListsFirst && previews}
     <div className="policy-bar">
-      <span><ShieldCheck size={16} />入选须有至少一条路线通过独立复核</span>
-      <span className="policy-divider" />
-      <span>相对保守下限至少折价 <b>{percent(data.policy.min_margin, false, '%', 0)}</b></span>
+      <h2>{release.historical ? `历史研究名单 · ${release.as_of}` : '研究名单'}</h2>
+      <span><ShieldCheck size={16} />至少一条路线通过独立复核</span>
       <a href="#rule" onClick={() => { document.querySelector('#rule details')?.setAttribute('open', ''); }}>查看准入规则 <ChevronDown size={14} /></a>
     </div>
     <div className="shortlists">
@@ -29,45 +44,101 @@ export default function Home() {
     </div>
     {!!data.paused.length && <details className="fold rule-card mt-4"><summary>已暂停的研究路线 · {data.paused.length}<ChevronDown /></summary>
       <Pauses rows={data.paused} link /></details>}
-    <div className="desk-links">
-      <Link prefetch={false} href="/ledger/" className="read-progress">
-        <div className="flex justify-between items-center"><span><BookOpenText />原文阅读进度</span><ArrowUpRight size={18} /></div>
-        <p><strong>{number(c.readings,0)}</strong> / {number(c.issuers,0)} 家发行主体</p>
-        <progress value={c.readings} max={c.issuers} aria-label="原文阅读进度" />
-        <footer>{c.next_issuer_id ? `续读 ${c.next_package} · ${c.next_name} ${c.next_issuer_id}` : '本版名册已读完'}<ArrowRight size={15} /></footer>
-      </Link>
-      <section className="factor-links panel" aria-label="因子线索">
-        <div className="flex flex-wrap items-center justify-between gap-1"><h2>从财报找线索</h2>
-          <span className="micro">有合并摘录 {c.issuers_with_statements} 家 · 排名不代表研究结论</span></div>
-        <Link href="/graham/" prefetch={false}>
-          <i><Layers3 /></i><div><strong>格雷厄姆因子榜</strong><p>股价相当于每股账面净流动资产的几倍？</p></div>
-          <b>{data.status === 'READY' ? `${c.graham} 只` : '暂停'}</b><ArrowRight /></Link>
-        <Link href="/buffett/" prefetch={false}>
-          <i><CircleDollarSign /></i><div><strong>巴菲特因子榜</strong><p>满足三年经营门槛后，企业现金流相对价格有多高？</p></div>
-          <b>{data.status === 'READY' ? `${c.buffett} 只` : '暂停'}</b><ArrowRight /></Link>
-      </section>
-    </div>
-    <div id="rule"><AdmissionRule /></div>
+    <div id="rule" className="mt-4"><AdmissionRule /></div>
+    {showListsFirst && previews}
   </div>;
 }
 
+function Overview({ data: { coverage: c, status, preview } }: { data: ResearchView }) {
+  const paused = status === 'STALE';
+  const items = [
+    { href: '/universe/', label: '覆盖发行主体', icon: Building2, count: c.issuers, unit: '家', note: `${number(c.securities, 0)} 只证券` },
+    { href: '/ledger/', label: '已读原文', icon: BookOpenText, count: c.readings, unit: '家', note: `${number(c.leads, 0)} 家有深挖线索` },
+    { href: '/graham/', label: '格雷厄姆因子榜', icon: Layers3, count: paused ? null : c.graham, unit: '只', note: '股价与净流动资产' },
+    { href: '/buffett/', label: '巴菲特因子榜', icon: ChartColumn, count: paused ? null : c.buffett, unit: '只',
+      note: preview.buffett.complete_issuers ? '经营质量与现金流' : '三年财务字段未齐' },
+  ];
+  return <section className="desk-overview" aria-label="研究概览">
+    {items.map(({ href, label, icon: Icon, count, unit, note }) => <Link key={href} href={href} prefetch={false}>
+      <span><Icon size={17} />{label}<ArrowUpRight size={15} /></span>
+      <strong>{count === null ? '暂停' : <>{number(count, 0)} <small>{unit}</small></>}</strong>
+      <p>{note}</p>
+    </Link>)}
+  </section>;
+}
+
+function Leads({ data: { coverage: c, preview: { leads } } }: { data: ResearchView }) {
+  return <section className="panel preview-card lead-preview" aria-label="深挖线索">
+    <header>
+      <h2><NotebookPen />深挖线索 <small>{number(c.leads, 0)} 家</small></h2>
+      <Link href="/ledger/?view=leads" prefetch={false} className="ink-link">全部线索 <ArrowRight size={15} /></Link>
+    </header>
+    <p className="micro">按名册顺序摘录初读问题，不作为入榜依据。</p>
+    {leads.map(lead => <Link key={lead.issuer_id} className="lead-row" href={companyUrl(lead.ticker)} prefetch={false}>
+      <div><b>{lead.name}</b><span className="micro">{lead.ticker}</span><span className="stamp gold">{lead.state}</span><ArrowUpRight size={15} /></div>
+      <p>{lead.reason}</p>
+    </Link>)}
+    {!leads.length && <p className="preview-empty">本次阅读尚未标记深挖线索。可在台账中查看略过理由与待补原文。</p>}
+    <Link href="/ledger/" className="preview-foot" prefetch={false}>
+      {c.next_issuer_id ? `续读 ${c.next_package} · ${c.next_name} ${c.next_issuer_id}` : '本版名册已读完'} <ArrowRight size={15} />
+    </Link>
+  </section>;
+}
+
+function Factors({ data: { coverage: c, preview, status } }: { data: ResearchView }) {
+  const { historical, as_of } = useRelease();
+  const [method, select] = useState<'graham' | 'buffett'>(!c.graham && c.buffett ? 'buffett' : 'graham');
+  const { rows, complete_issuers } = preview[method];
+  const graham = method === 'graham';
+  return <section className="panel preview-card factor-preview" aria-label="财报因子">
+    <header>
+      <h2><FileSpreadsheet />财报因子 <small>{number(c.issuers_with_statements, 0)} 家 · {number(c.statements, 0)} 份摘录</small></h2>
+      <Link href={`/${method}/`} prefetch={false} className="ink-link">完整榜单 <ArrowRight size={15} /></Link>
+    </header>
+    <div className="preview-tabs" role="group" aria-label="切换因子预览">
+      {(['graham', 'buffett'] as const).map(key => <button key={key} aria-pressed={key === method} onClick={() => select(key)}>
+        {key === 'graham' ? '格雷厄姆' : '巴菲特'} <span>{status === 'STALE' ? '暂停' : number(c[key], 0)}</span>
+      </button>)}
+    </div>
+    {status === 'STALE' ? <p className="preview-empty">行情过期，因子排名已暂停。完整榜单保留缺项与排除理由。</p> :
+      !rows.length ? <div className="preview-empty" role="status">
+        <b>本期没有证券入榜</b>
+        <p>{complete_issuers ? '未同时满足财务门槛和定价条件。' : `尚无公司备齐${graham ? '本榜所需的' : '连续三年的'}财务字段，缺失值不按零计算。`}</p>
+        <Link prefetch={false} href={`/${method}/`} className="ink-link">查看未入榜原因 <ArrowRight size={15} /></Link>
+      </div> : <table aria-label={graham ? '格雷厄姆榜节选' : '巴菲特榜节选'}>
+        <thead><tr><th>证券</th><th>{graham ? '股价' : 'ROIC 中位'}</th><th>{graham ? '每股 NCAV' : '现金转化'}</th>
+          <th>{graham ? '价格 / NCAV ↑' : 'FCFF / EV ↓'}</th></tr></thead>
+        <tbody>{rows.map(row => <tr key={row.ticker}>
+          <th scope="row"><Link prefetch={false} href={companyUrl(row.ticker)} className="company-link">{row.name} <ArrowUpRight /><span>{row.ticker}</span></Link></th>
+          {'multiple' in row ? <>
+            <td>{quote(row.price, row.currency)}</td><td>{number(row.ncav_per_share, 3)}</td><td>{number(row.multiple, 3)}×</td>
+          </> : <>
+            <td>{percent(row.median_roic)}</td><td>{percent(row.cash_conversion)}</td><td>{percent(row.fcff_yield)}</td>
+          </>}
+        </tr>)}</tbody>
+      </table>}
+    <p className="preview-foot">{historical && `${as_of} 历史排序 · `}{graham ? '每股 NCAV 与股价同币种，账面值不等于回收价值。' : '按正常化企业自由现金流收益率排序，不代表研究结论。'}</p>
+  </section>;
+}
+
 function List({ kind, data }: { kind: 'safety' | 'watch'; data: ResearchView }) {
+  const { historical } = useRelease();
   const safe = kind === 'safety', title = safe ? '安全边际够' : '值得跟踪';
   const rows = data[kind];
+  const picks = rows.map(row => <Pick row={row} key={row.ticker} />);
   return <section className={`panel research-list ${kind}`} aria-label={title}>
     <header>
       <i>{safe ? <ShieldCheck /> : <Eye />}</i>
-      <div><h2>{title}</h2><p>{safe ? '现价不高于保守下限的 ' + percent(data.policy.max_price_fraction, false, '%', 0) : '生意与估值经得起复核，价格还需等待'}</p></div>
+      <div><h2>{title}</h2><p>{safe ? `股价不高于保守下限的 ${percent(data.policy.max_price_fraction, false, '%', 0)}` : '生意与估值经得起复核，价格还需等待'}</p></div>
       <span>{data.status === 'READY' ? `${rows.length} 只` : '暂停'}</span>
     </header>
-    {data.status === 'STALE' ? <div className="blank"><b>行情过期，等待重新定价</b></div> : !rows.length ? (
-      <div className="blank" role="status">
-        <BlankArt safe={safe} />
-        <b>{safe ? '暂无符合条件的证券' : '暂无经复核的跟踪对象'}</b>
-        <p>{!data.coverage.reports ? safe ? '还没有经独立复核的路线估值，不能判断折价。' : '初读线索留在研究台账，等待进一步核实。'
-          : safe ? '当前没有通过复核且达到折价线的有效估值。' : '只收录有复看价和停止跟踪条件的研究。'}</p>
-      </div>
-    ) : rows.map(row => <Pick row={row} key={row.ticker} />)}
+    {data.status === 'STALE' ? <p role="status" className="blank">行情过期，等待重新定价。</p> : !rows.length ? (
+      <p className="blank" role="status">{!data.coverage.reports
+        ? safe ? '还没有经独立复核的路线估值，不能判断折价。' : '初读线索留在研究台账，完成研究和独立复核后再判断。'
+        : safe ? '本期没有通过复核且达到折价线的有效估值。' : '本期暂无经复核且需要等待价格的证券。'}</p>
+    ) : historical ? <details className="fold past-picks">
+      <summary>回看当时的名单 · {data.as_of}<ChevronDown /></summary>{picks}
+    </details> : picks}
   </section>;
 }
 
@@ -89,20 +160,4 @@ function Pick({ row }: { row: ResearchRow }) {
     <Basis row={row} />
     <Link href={companyUrl(row.ticker)} prefetch={false} className="ink-link mt-3">展开公司研究 <ArrowRight size={15} /></Link>
   </article>;
-}
-
-/** Small line drawings of an unfilled report and an observation lens. */
-function BlankArt({ safe }: { safe: boolean }) {
-  return <svg viewBox="0 0 130 76" width="120" height="70" fill="none" aria-hidden="true" strokeLinecap="round" strokeLinejoin="round">
-    <ellipse cx="64" cy="67" rx="49" ry="4" fill="currentColor" opacity=".09" />
-    <g stroke="currentColor" strokeWidth="1.6">
-      <path d="M17 47h6m-3-3v6m80-33h7m-3.5-3.5v7" opacity=".6" />
-      <path d="M37 18l35-8 10 46-35 8z" fill="currentColor" opacity=".16" />
-      <path d="M47 9h29l10 10v43H47z" fill="white" /><path d="M76 9v11h10M55 26h22M55 33h14M55 40h17M55 47h9" />
-      {safe ? <g><path d="M85 34c5 4 11 6 16 6 0 14-5 20-16 25-11-5-16-11-16-25 5 0 11-2 16-6Z" fill="#e0f3ed" />
-        <path d="M78 49l5 5 9-10" strokeWidth="2.4" /></g> : <g>
-        <path d="M91 53l11 10-4 4-11-10" fill="#f8d281" />
-        <circle cx="81" cy="45" r="14" fill="#fff6de" /><path d="M74 45a7 7 0 0 1 7-7" strokeWidth="2.3" /></g>}
-    </g>
-  </svg>;
 }

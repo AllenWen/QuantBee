@@ -32,6 +32,7 @@ async function example(page: Page) {
 
 test('真实首页如实展示发布计数，因子页按发布顺序展示、明细可搜，可返回研究页', async ({ page }) => {
   const r: ResearchView = live('research');
+  await page.clock.setFixedTime(new Date(`${r.as_of}T12:00:00Z`));
   await page.goto('/');
   for (const key of ['safety','watch'] as const) {
     const section = page.locator(`.${key}`);
@@ -147,7 +148,7 @@ test('临时发布：正 NCAV 两级标识、三年 FCFF 和 EV 分解均来自�
   await expect(first.locator('.raw-data')).toContainText('合并 EV800');
 });
 
-test('过期、发布失败不显示上一次的名单，也不伪装成双空榜', async ({page}) => {
+test('只有错误诊断而无可用快照时不显示上一次的名单，也不伪装成双空榜', async ({page}) => {
   const status:PublicationStatus=sample['/data/status.json'];
   const requests: string[]=[];
   await page.route('**/data/**',route => {
@@ -166,17 +167,48 @@ test('过期、发布失败不显示上一次的名单，也不伪装成双空�
   expect(requests).toEqual(['/data/status.json','/data/status.json']);
 });
 
-test('核验日过后，即使静态服务器还留有原名单，也不能继续显示', async ({ page }) => {
+test('跨 UTC 日自动切换到回看模式，旧名单需主动展开，因子与公司页不再给出现时结论', async ({ page }) => {
   await example(page);
   await page.goto('/');
   await expect(page.locator('.safety')).toContainText('000001.SZ');
   await page.clock.setFixedTime(new Date('2026-12-24T00:01:00Z'));
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-  await expect(page.getByRole('heading',{name:'数据过期'})).toBeVisible();
-  await expect(page.locator('.research-list')).toHaveCount(0);
+  await expect(page.locator('main').getByRole('alert')).toContainText('历史快照');
+  await expect(page.locator('main').getByRole('alert')).toContainText('2026-12-23');
+  await expect(page.locator('.desk-asof .ready')).toHaveCount(0);
+  await expect(page.locator('.research-list .pick:visible')).toHaveCount(0);
+  await page.locator('.safety').getByText(/回看当时的名单/).click();
+  await expect(page.locator('.safety .pick')).toContainText('当时达到折价线');
+  await page.locator('.safety').getByRole('link', { name: /展开公司研究/ }).click();
+  await expect(page.locator('.price-view')).toContainText('历史报价');
+  await expect(page.locator('.price-view')).toContainText('当时达到折价线');
+  await page.goto('/graham/');
+  await expect(page.getByRole('heading', { name: /历史排序/ })).toBeVisible();
+  await expect(page.locator('.ranked').first()).toBeVisible();
+  await page.goto('/ledger/');
+  await expect(page.locator('.reading-note').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: '搜索公司或代码' })).toBeEnabled();
 });
 
-test('公司行情指针和主体报价不一致，或因子快照缺行时拒绝拼接展示', async ({page}) => {
+test('发布时行情就已过期：台账可查，定价与因子排名保持暂停', async ({ page }) => {
+  await example(page);
+  const meta = { status: 'STALE', market_date: '2026-12-10' };
+  const research = sample['/data/public/research.json'];
+  const empty = { complete_issuers: 1, rows: [] };
+  await page.route('**/status.json', route => route.fulfill({ json: { ...sample['/data/status.json'], ...meta } }));
+  await page.route('**/research.json', route => route.fulfill({ json: {
+    ...research, ...meta, safety: [], watch: [], coverage: { ...research.coverage, graham: 0, buffett: 0 },
+    preview: { leads: research.preview.leads, graham: empty, buffett: empty },
+  } }));
+  await page.goto('/');
+  await expect(page.locator('main').getByRole('alert')).toContainText('定价已暂停');
+  await expect(page.locator('.safety')).toContainText('暂停');
+  await expect(page.locator('.factor-preview')).toContainText('暂停');
+  await expect(page.locator('.lead-row').first()).toBeVisible();
+  await expect(page.locator('.pick')).toHaveCount(0);
+});
+
+test('指针报价不一致、因子榜缺行或首页节选不完整时拒绝拼接展示', async ({page}) => {
   await example(page);
   const pointer = '/data/companies/000001.SZ.json';
   await page.route('**' + pointer, route => route.fulfill({json:{...sample[pointer], price:0.01}}));
@@ -188,4 +220,11 @@ test('公司行情指针和主体报价不一致，或因子快照缺行时拒�
   await page.goto('/graham/');
   await expect(page.getByText('发布文件读取失败')).toBeVisible();
   await expect(page.locator('.no-rows')).toHaveCount(0);
+  const research = sample['/data/public/research.json'];
+  await page.route('**/research.json', route => route.fulfill({ json: {
+    ...research, preview: { ...research.preview, leads: [] },
+  } }));
+  await page.goto('/');
+  await expect(page.getByText('发布文件读取失败')).toBeVisible();
+  await expect(page.locator('.research-list')).toHaveCount(0);
 });

@@ -779,3 +779,54 @@ def test_unknown_restrictions_are_not_evidence_that_all_cash_is_available(root):
     put(root, 'statement', s)
     assert boards(root) == ([], [])
     assert '受限资金待核' in str(get(root, 'graham')['rows'][0]['risks'])
+
+
+def test_web_receipt_covers_only_complete_public_files_and_previews_do_not_promote_leads(root, capsys):
+    from hashlib import sha256
+
+    prep(root)
+    receipt = root / 'public' / 'release.json'
+    assert run(root, '--check') == 0 and not receipt.exists()
+    assert boards(root) == ([], [])
+    research = get(root)
+    preview = research['preview']
+    assert preview['leads'] == get(root, 'ledger')['leads'][:3] and preview['leads']
+    for method in ('graham', 'buffett'):
+        board = get(root, method)
+        assert preview[method]['rows'] == board['rows'][:4] and preview[method]['rows']
+        assert preview[method]['complete_issuers'] == board['coverage']['complete_issuers']
+
+    files = [root / 'index.json', *root.glob('companies/*.json'), *root.glob('public/**/*.json')]
+    lines = [
+        f'{records.digest(path)}  {path.relative_to(root).as_posix()}\n'
+        for path in sorted(files) if path != receipt
+    ]
+    release = records.read(receipt)
+    assert release['as_of'] == research['as_of'] == DAY
+    assert release['status'] == research['status'] == 'READY'
+    assert release['snapshot'] == {
+        'version': 1, 'file_count': len(lines), 'sha256': sha256(''.join(lines).encode()).hexdigest(),
+    }
+    capsys.readouterr()
+    assert run(root, '--web-status') == 0
+    assert json.loads(capsys.readouterr().out) == release
+    receipt.unlink()
+    assert run(root, '--web-status') == 1
+    assert json.loads(capsys.readouterr().out)['status'] == 'FAILED' and not receipt.exists()
+
+
+def test_expired_prices_remain_suspended_in_a_complete_release(root, monkeypatch, capsys):
+    prep(root)
+    approve(root)
+    assert run(root) == 0
+    receipt = get(root, 'release')
+    monkeypatch.setattr(records, 'today', lambda: '2026-12-31')
+    capsys.readouterr()
+    assert run(root, '--web-status') == 0
+    diagnostic = json.loads(capsys.readouterr().out)
+    assert diagnostic['status'] == 'STALE' and diagnostic['error']
+    assert get(root, 'release') == receipt  # No relabelling the archived publication with today's date.
+    assert boards(root) == ([], [])
+    assert get(root, 'release')['status'] == 'STALE' and get(root, 'release')['error'] is None
+    assert not get(root)['preview']['graham']['rows']
+    assert get(root)['preview']['leads']

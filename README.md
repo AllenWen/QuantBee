@@ -2,11 +2,24 @@
 
 把**读过原件**、**出现财务线索**和**有独立复核的研究结论**分开记录。同一发行主体只读一次；同一公司的各上市证券，按各自价格、币种、汇率和交易状态分别判断。没有自动派活、评分、交易或收益承诺。
 
+## 只看网站（新检出）
+
+只需 Node.js 20.9+ 和 npm。保留仓库里的 `data/` 与 `web/` 相邻，**无需 Python、PDF 或重新发布研究**。
+
+```bash
+cd web
+npm ci
+npm run dev                    # http://localhost:3000/
+# 或：npm run build && npm run preview   # http://localhost:4173/
+```
+
+首页会显示实际阅读进度、深挖问题和因子数据。两张独立复核名单可以为空。跨 UTC 日仍可查阅原快照，页面会显示日期和回看提示，不会把过去的价格或名单当作当日结论。
+
 ## 从哪里看
 
 | 页面 | 公开文件（相对 `data/`） | 回答的问题 |
 | --- | --- | --- |
-| `/` | `public/research.json` | 经得起复核的哪一条论证在现价留出足够余地？哪些还值得等？ |
+| `/` | `public/research.json` | 经复核的哪一条论证在快照价格留出足够余地？哪些还值得等？另列台账和因子榜节选（`preview`），不计入名单。 |
 | `/company/?id=000019.SZ` | `companies/{ticker}.json` → `public/companies/{issuer_id}.json` 的 `dossier` | 谁付钱、为何不换、最可能看错什么、普通股东能得到什么？可展开原文、分项、假设、修订与独立复核。 |
 | `/graham/`、`/buffett/` | `public/graham.json`、`public/buffett.json` | 两张互不加权的财务线索榜。包括原值、口径、风险及每只未入榜证券的原因。 |
 | `/ledger/`（兼容 `/scans/`） | `public/ledger.json` | 哪些主体真正读过，哪家尚未核验；查看深挖线索、略过理由、待补原文和包内断点。 |
@@ -14,7 +27,7 @@
 
 **2026-12-23 的正式快照**：当前检出范围内 5,680 家主体、5,891 只证券，不等于实时全市场。首包 50 家（53 只证券）已读，22 条待深挖、28 条暂略过，下一包 `p-0002` 从 `000070-sz` 特发信息开始。26 家有 33 份合并年报摘录（含原报与重列）；格雷厄姆榜 9 只，均不低于 1 倍 NCAV；巴菲特榜尚无一家字段齐备。没有已独立复核的新路线估值，两张研究名单均为空。**空榜不是对全市场的判断。** 历史 17 轮扫描、13 个任务、10 份研究、9 份复核另存，不能充当新进度或新批准。
 
-## 安装、还原和发布
+## 研究维护者：安装、还原和正式发布
 
 Python 3.11+（POSIX），Node 20.9+。在仓库根目录运行：
 
@@ -24,7 +37,7 @@ python3 -m engine.records check
 python3 -m engine.archive inventory --gaps  # 输出 [] 才表示没有已引用原件缺口
 ```
 
-**Git 不携带 PDF。** 新检出缺少原件时，`check` 应失败，不能跳过校验、改摘要或拿旧成功快照顶替。`python3 -m engine.archive inventory` 离线反查报告、阅读、补录及事项引用，按摘要列出标题、原网址、引用路径与状态；不是把历史 `data/sources/manifest.json` 当成现存文件。授权归档方把原始字节按 `<SHA-256>.pdf` 放在独立目录，执行：
+**Git 不携带 PDF。** 新检出缺少原件时，研究侧 `check` 应失败，不能跳过校验、改摘要或拿前端构建成功顶替研究校验。`python3 -m engine.archive inventory` 离线反查报告、阅读、补录及事项引用，按摘要列出标题、原网址、引用路径与状态；不是把历史 `data/sources/manifest.json` 当成现存文件。授权归档方把原始字节按 `<SHA-256>.pdf` 放在独立目录，执行：
 
 ```bash
 python3 -m engine.archive restore /path/to/authorized-archive    # 可接多个本地目录
@@ -39,13 +52,15 @@ python3 -m engine.records plan --package p-0002
 python3 -m pytest -q
 cd web
 npm ci
-npm run typecheck && npm run build
+npm run test:snapshot && npm run typecheck && npm run build
 npx playwright install chromium --only-shell  # 首次准备浏览器时执行
 npx playwright test
 npm run preview                              # http://localhost:4173/
 ```
 
-`engine.publish` 是公开 JSON 的唯一写入者。`--check` 在内存预演，不表示磁盘已经同步。`--web-status` 逐字节比对同日快照；旧核验日为 `STALE`，文件损坏、输入被拒、缺原件或输出不同步为 `FAILED`。前端构建先清空副本，未核验时只导出阻断诊断，**构建成功不等于发布成功**。同日正式发布但行情整体过期时，保留台账，暂停定价。跨 UTC 日须重新校验、发布和构建。部署见 [web/README.md](web/README.md)。
+- `engine.publish` 是公开 JSON 的唯一写入者。`--check` 在内存预演。正式发布最后写入 `data/public/release.json`（发布时状态、日期、文件数及 SHA-256 总摘要）。将回执与同次发布的 `data/index.json`、`data/companies/`、`data/public/` 一起提交。禁止手改回执或发布文件。
+- `--web-status` 仅供研究侧重算核验：同日比对全部公开文件和回执。旧核验日为 `STALE` 并附诊断，缺原件、输入被拒、同日文件损坏或输出不同步为 `FAILED`。同日发布时行情本身已过期的快照也标 `STALE`，但无错误，定价保持暂停。
+- 前端只核对提交中公开文件与回执的一致性。缺文件或混版将导致构建失败。**完整性校验不等于重新核验研究输入，也不证明当前行情有效。** 如需新的判断日，由研究侧核验、正式发布，再构建部署。详见 [web/README.md](web/README.md)。
 
 ## 从名册到研究
 
