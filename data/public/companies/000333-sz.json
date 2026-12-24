@@ -464,7 +464,7 @@
           "discount_rate": 0.015033,
           "equity_value": 1176534151956.42,
           "intrinsic_value_per_share": 157.2461,
-          "margin_of_safety": 0.414294,
+          "margin_of_safety": 0.399413,
           "net_cash": 120000000000.0,
           "pv_cash_flows": 432652404962.99,
           "pv_terminal_value": 623881746993.43
@@ -472,18 +472,18 @@
         "currency": "CNY",
         "fx_rate": null,
         "market": "A_SHARE",
-        "price": 92.1,
+        "price": 94.44,
         "stress_5pct": {
           "conservative_dcf": 924035464350.8,
           "discount_rate": 0.05,
           "intrinsic_value_per_share": 123.4992,
-          "margin_of_safety": 0.254246
+          "margin_of_safety": 0.235299
         },
         "stress_8pct": {
           "conservative_dcf": 765690382472.81,
           "discount_rate": 0.08,
           "intrinsic_value_per_share": 102.336,
-          "margin_of_safety": 0.100023
+          "margin_of_safety": 0.077158
         },
         "ticker": "000333.SZ",
         "total_shares": 7482118810.0
@@ -494,7 +494,7 @@
           "discount_rate": 0.015033,
           "equity_value": 1176534151956.42,
           "intrinsic_value_per_share": 183.7893,
-          "margin_of_safety": 0.446105,
+          "margin_of_safety": 0.43087,
           "net_cash": 120000000000.0,
           "pv_cash_flows": 432652404962.99,
           "pv_terminal_value": 623881746993.43
@@ -502,18 +502,18 @@
         "currency": "HKD",
         "fx_rate": 1.1688,
         "market": "HK_CONNECT",
-        "price": 101.8,
+        "price": 104.6,
         "stress_5pct": {
           "conservative_dcf": 1080012650733.21,
           "discount_rate": 0.05,
           "intrinsic_value_per_share": 144.3458,
-          "margin_of_safety": 0.294749
+          "margin_of_safety": 0.275351
         },
         "stress_8pct": {
           "conservative_dcf": 894938919034.22,
           "discount_rate": 0.08,
           "intrinsic_value_per_share": 119.6104,
-          "margin_of_safety": 0.148903
+          "margin_of_safety": 0.125494
         },
         "ticker": "00300.HK",
         "total_shares": 7482118810.0
@@ -544,10 +544,39 @@
     "reason": null
   },
   "dossier": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "events": [],
     "history": [],
-    "reading": null,
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "家庭购买家电，楼宇客户则买暖通、电梯和控制系统。前一类要备货铺渠道，后一类常有安装与验收环节，回款时点不同。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，海外设 43 个主要制造基地。2025 年归母净利润增长 14.03%，经营现金净流入却降 11.84% 至约 533.46 亿元，第四季经营现金净流出约 37.20 亿元。",
+      "issuer_id": "000333-sz",
+      "package_id": "p-0002",
+      "parent_reading_id": null,
+      "pitfall": "不能把全年现金流高于归母净利直接说成收现改善，也不能只凭第四季流出就认定渠道积货。",
+      "read_on": "2026-12-24",
+      "reading_id": "rd-000333-sz-20261224",
+      "reason": "深挖：按家电与楼宇项目拆四季度存货、票据和供应商付款，跟踪期后回款及海外工厂新增资本回报。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-03-31",
+        "id": "000333-sz-first",
+        "issuer_id": "000333-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.2 智能家居与楼宇；p.3 海外制造布局；p.4–5 千元口径、年度及分季现金流",
+        "period_end": "2025-12-31",
+        "publisher": "美的集团股份有限公司",
+        "sha256": "ead2a179260377a5545989f8d02c001ca09e2b42e4027df8fb5e9ac8539f1a6b",
+        "title": "美的集团股份有限公司 2025年年度报告摘要",
+        "unit": "THOUSAND",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
     "securities": [
       {
         "factors": {
@@ -556,13 +585,12 @@
             "category": "INCONSISTENT",
             "issuer_id": "000333-sz",
             "name": "美的集团",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
               "缺带原件和附注定位的合并年报",
-              "发行主体总股本口径冲突",
-              "缺有效交易状态或复牌后报价"
+              "发行主体总股本口径冲突"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "000333.SZ"
           },
           "GRAHAM": {
@@ -570,27 +598,25 @@
             "category": "INCONSISTENT",
             "issuer_id": "000333-sz",
             "name": "美的集团",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
               "缺带原件和附注定位的合并年报",
-              "发行主体总股本口径冲突",
-              "缺有效交易状态或复牌后报价"
+              "发行主体总股本口径冲突"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "000333.SZ"
           }
         },
         "listing_shares": null,
         "market_issues": [
-          "发行主体总股本口径冲突",
-          "缺有效交易状态或复牌后报价"
+          "发行主体总股本口径冲突"
         ],
         "paused": [],
-        "research_state": "尚无路线研究",
+        "research_state": "待深挖",
         "routes": [],
         "ticker": "000333.SZ",
         "total_shares": null,
-        "trading_status": "UNKNOWN"
+        "trading_status": "TRADING"
       },
       {
         "factors": {
@@ -599,13 +625,12 @@
             "category": "INCONSISTENT",
             "issuer_id": "000333-sz",
             "name": "美的集团",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
               "缺带原件和附注定位的合并年报",
-              "发行主体总股本口径冲突",
-              "缺有效交易状态或复牌后报价"
+              "发行主体总股本口径冲突"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "00300.HK"
           },
           "GRAHAM": {
@@ -613,27 +638,25 @@
             "category": "INCONSISTENT",
             "issuer_id": "000333-sz",
             "name": "美的集团",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
               "缺带原件和附注定位的合并年报",
-              "发行主体总股本口径冲突",
-              "缺有效交易状态或复牌后报价"
+              "发行主体总股本口径冲突"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "00300.HK"
           }
         },
         "listing_shares": 650204000.0,
         "market_issues": [
-          "发行主体总股本口径冲突",
-          "缺有效交易状态或复牌后报价"
+          "发行主体总股本口径冲突"
         ],
         "paused": [],
-        "research_state": "尚无路线研究",
+        "research_state": "待深挖",
         "routes": [],
         "ticker": "00300.HK",
         "total_shares": null,
-        "trading_status": "UNKNOWN"
+        "trading_status": "TRADING"
       }
     ],
     "statements": []
@@ -718,7 +741,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "is_financial_or_reit": false,
   "issuer_id": "000333-sz",
   "kill_switch": "最强反证：B2B 业务毛利率仅 20.81% 显着低于智能家居（29.90%），若国内房地产拖累下内销家电出现行业性价格战且欧美关税冲击 1,959.5 亿元海外收入，集团综合利润率将面临下台阶压力；此外 465.8 亿元受限资产绑定的供应链票据模式在信用收紧期需防流动性摩擦。",
@@ -881,22 +904,22 @@
         "exchange": "SZSE",
         "fx_date": null,
         "fx_rate": null,
-        "implied_expectation_note": "000333.SZ 现价 92.1 CNY（2026-12-21），全公司市值 6,891.03 亿元（常态所有者收益隐含回报 5.9%），处于常态区间 6,380.00 亿元–7,700.00 亿元 内；价格要求维持常态表现，犯错空间有限。",
-        "implied_owner_earnings_yield": 0.059498,
+        "implied_expectation_note": "000333.SZ 现价 94.44 CNY（2026-12-24），全公司市值 7,066.11 亿元（常态所有者收益隐含回报 5.8%），处于常态区间 6,380.00 亿元–7,700.00 亿元 内；价格要求维持常态表现，犯错空间有限。",
+        "implied_owner_earnings_yield": 0.058023,
         "market": "A_SHARE",
         "normal_per_share": [
           85.27,
           102.91
         ],
-        "price": 92.1,
-        "price_date": "2026-12-21",
+        "price": 94.44,
+        "price_date": "2026-12-24",
         "strong_per_share": [
           109.33,
           128.31
         ],
         "ticker": "000333.SZ",
         "total_shares": 7482118810.0,
-        "valuation_market_cap": 689103142401.0,
+        "valuation_market_cap": 706611300416.4,
         "verdict": "FAIR_TIGHT",
         "weak_per_share": [
           65.49,
@@ -906,28 +929,28 @@
       {
         "currency": "HKD",
         "exchange": "HKEX",
-        "fx_date": "2026-12-18",
-        "fx_rate": 1.1688,
-        "implied_expectation_note": "00300.HK 现价 101.8 HKD（2026-12-21），全公司市值 6,516.77 亿元（常态所有者收益隐含回报 6.3%），处于常态区间 6,380.00 亿元–7,700.00 亿元 内；价格要求维持常态表现，犯错空间有限。",
-        "implied_owner_earnings_yield": 0.062915,
+        "fx_date": "2026-12-23",
+        "fx_rate": 1.1692,
+        "implied_expectation_note": "00300.HK 现价 104.6 HKD（2026-12-24），全公司市值 6,693.72 亿元（常态所有者收益隐含回报 6.1%），处于常态区间 6,380.00 亿元–7,700.00 亿元 内；价格要求维持常态表现，犯错空间有限。",
+        "implied_owner_earnings_yield": 0.061251,
         "market": "HK_CONNECT",
         "normal_per_share": [
-          99.66,
-          120.28
+          99.7,
+          120.32
         ],
-        "price": 101.8,
-        "price_date": "2026-12-21",
+        "price": 104.6,
+        "price_date": "2026-12-24",
         "strong_per_share": [
-          127.78,
-          149.96
+          127.83,
+          150.02
         ],
         "ticker": "00300.HK",
         "total_shares": 7482118810.0,
-        "valuation_market_cap": 761679694858.0,
+        "valuation_market_cap": 782629627526.0,
         "verdict": "FAIR_TIGHT",
         "weak_per_share": [
-          76.54,
-          84.04
+          76.57,
+          84.07
         ]
       }
     ],
@@ -952,9 +975,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 689103000000.0,
-      "price": 92.1,
-      "price_date": "2026-12-21",
+      "market_cap": 706611300416.4,
+      "price": 94.44,
+      "price_date": "2026-12-24",
       "price_source": "tencent_qt",
       "research": {
         "base_dcf": 630264144199.14,
@@ -965,7 +988,7 @@
         "formula": "qb-build-v1",
         "fx": null,
         "intrinsic_value_per_share": 76.3669,
-        "margin_of_safety": -0.20601970425204774,
+        "margin_of_safety": -0.2366612472265297,
         "method": "segmented_build",
         "net_cash": 0.0,
         "net_cash_policy": "EXCLUDE",
@@ -978,7 +1001,7 @@
         "status": "OK",
         "terminal_value": 770635561560.08,
         "total_shares": 7482118810.0,
-        "valuation_market_cap": 689103142401.0,
+        "valuation_market_cap": 706611300416.4,
         "yearly_schedule": [
           {
             "fcf": 41035244212.5,
@@ -1190,7 +1213,7 @@
         "discount_rate": 0.09,
         "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 66.7324,
-        "margin_of_safety": -0.380139,
+        "margin_of_safety": -0.415204,
         "method": "ocf_minus_capex",
         "net_cash": 85247150000.0,
         "normalization_basis": "wc_inflow_deducted",
@@ -1206,7 +1229,7 @@
         "reason": null,
         "status": "OK",
         "total_shares": 7482118810.0,
-        "valuation_market_cap": 689103142401.0,
+        "valuation_market_cap": 706611300416.4,
         "wc_delta": -4939296000.0,
         "wc_distortion": {
           "cashflow_profit_diverged": false,
@@ -1217,7 +1240,7 @@
           "wc_delta_to_ocf": 0.09259
         }
       },
-      "shares_outstanding": 7482117263.843649,
+      "shares_outstanding": 7482118810.0,
       "ticker": "000333.SZ"
     },
     {
@@ -1225,43 +1248,43 @@
       "exchange": "HKEX",
       "fx": {
         "from_currency": "CNY",
-        "fx_date": "2026-12-18",
-        "fx_rate": 1.1688,
+        "fx_date": "2026-12-23",
+        "fx_rate": 1.1692,
         "fx_source": "frankfurter.app (ECB)"
       },
       "market": "HK_CONNECT",
-      "market_cap": 66190767200.0,
-      "price": 101.8,
-      "price_date": "2026-12-21",
+      "market_cap": 68011338400.0,
+      "price": 104.6,
+      "price_date": "2026-12-24",
       "price_source": "tencent_qt",
       "research": {
-        "base_dcf": 736652731739.95,
-        "conservative_dcf": 667836313120.44,
+        "base_dcf": 736904837397.63,
+        "conservative_dcf": 668064867642.38,
         "currency": "HKD",
         "decision_as_of": "2026-12-21",
         "financial_currency": "CNY",
         "formula": "qb-build-v1",
         "fx": {
           "from_currency": "CNY",
-          "fx_date": "2026-12-18",
-          "fx_rate": 1.1688,
+          "fx_date": "2026-12-23",
+          "fx_rate": 1.1692,
           "fx_source": "frankfurter.app (ECB)"
         },
-        "intrinsic_value_per_share": 89.2576,
-        "margin_of_safety": -0.14051853709343898,
+        "intrinsic_value_per_share": 89.2882,
+        "margin_of_safety": -0.1714874788849805,
         "method": "segmented_build",
         "net_cash": 0.0,
         "net_cash_policy": "EXCLUDE",
         "owner_earnings": null,
         "period": "FY2025",
-        "pv_cash_flows": 356179357911.33,
-        "pv_terminal_value": 380473373828.63,
+        "pv_cash_flows": 356301253653.25,
+        "pv_terminal_value": 380603583744.38,
         "reason": null,
         "research_id": "midea-fy2025-moat-01",
         "status": "OK",
-        "terminal_value": 900718844351.42,
+        "terminal_value": 901027098576.05,
         "total_shares": 7482118810.0,
-        "valuation_market_cap": 761679694858.0,
+        "valuation_market_cap": 782629627526.0,
         "yearly_schedule": [
           {
             "fcf": 41035244212.5,
@@ -1466,14 +1489,14 @@
         ]
       },
       "screen": {
-        "base_dcf": 847331618498.0,
+        "base_dcf": 847621601940.33,
         "base_growth_rate": 0.03,
         "basis": "SCREEN",
-        "conservative_dcf": 583581690653.33,
+        "conservative_dcf": 583781410602.22,
         "discount_rate": 0.09,
         "formula": "qb-dcf-v2",
-        "intrinsic_value_per_share": 77.9968,
-        "margin_of_safety": -0.305181,
+        "intrinsic_value_per_share": 78.0235,
+        "margin_of_safety": -0.340621,
         "method": "ocf_minus_capex",
         "net_cash": 85247150000.0,
         "normalization_basis": "wc_inflow_deducted",
@@ -1489,7 +1512,7 @@
         "reason": null,
         "status": "OK",
         "total_shares": 7482118810.0,
-        "valuation_market_cap": 761679694858.0,
+        "valuation_market_cap": 782629627526.0,
         "wc_delta": -4939296000.0,
         "wc_distortion": {
           "cashflow_profit_diverged": false,

@@ -25,10 +25,39 @@
     "reason": null
   },
   "dossier": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "events": [],
     "history": [],
-    "reading": null,
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "自营柜台赚商品进销差，联营按约定分账，分租收租金。即便是自有商场也要花钱改造和招商。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，购物中心与超市自有物业建筑面积合计约 229.5 万平方米，经营方式包括联营和分租等。2025 年经营净流入约 12.33 亿元，归母净利约 1.80 亿元。",
+      "issuer_id": "000501-sz",
+      "package_id": "p-0003",
+      "parent_reading_id": null,
+      "pitfall": "先收顾客款、后付商户款会抬高一年的现金流。自有面积也不能全部按可出售的临街商铺估算。",
+      "read_on": "2026-12-24",
+      "reading_id": "rd-000501-sz-20261224",
+      "reason": "深挖：按商场核对产权、抵押和单位面积租金，再从收现中扣除商户待结款与必要改造费，看剩余现金。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-03-27",
+        "id": "000501-sz-first",
+        "issuer_id": "000501-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.2 商业零售模式和门店面积；p.4 年度会计数据",
+        "period_end": "2025-12-31",
+        "publisher": "武商集团股份有限公司",
+        "sha256": "a59c04922b03f5f26163bd490a02c235530bbcd1452831c158334a73030031b2",
+        "title": "武商集团股份有限公司 2025年年度报告摘要",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225037416.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
     "securities": [
       {
         "factors": {
@@ -37,12 +66,11 @@
             "category": "MISSING",
             "issuer_id": "000501-sz",
             "name": "武商集团",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
-              "缺带原件和附注定位的合并年报",
-              "缺有效交易状态或复牌后报价"
+              "缺带原件和附注定位的合并年报"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "000501.SZ"
           },
           "GRAHAM": {
@@ -50,25 +78,22 @@
             "category": "MISSING",
             "issuer_id": "000501-sz",
             "name": "武商集团",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
-              "缺带原件和附注定位的合并年报",
-              "缺有效交易状态或复牌后报价"
+              "缺带原件和附注定位的合并年报"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "000501.SZ"
           }
         },
         "listing_shares": null,
-        "market_issues": [
-          "缺有效交易状态或复牌后报价"
-        ],
+        "market_issues": [],
         "paused": [],
-        "research_state": "尚无路线研究",
+        "research_state": "待深挖",
         "routes": [],
         "ticker": "000501.SZ",
         "total_shares": 749904031,
-        "trading_status": "UNKNOWN"
+        "trading_status": "TRADING"
       }
     ],
     "statements": []
@@ -147,7 +172,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "is_financial_or_reit": false,
   "issuer_id": "000501-sz",
   "kill_switch": "",
@@ -280,12 +305,12 @@
         "implied_owner_earnings_yield": null,
         "market": "A_SHARE",
         "normal_per_share": null,
-        "price": 6.54,
-        "price_date": "2026-12-21",
+        "price": 6.37,
+        "price_date": "2026-12-24",
         "strong_per_share": null,
         "ticker": "000501.SZ",
         "total_shares": 749904031.0,
-        "valuation_market_cap": 4904372362.74,
+        "valuation_market_cap": 4776888677.47,
         "verdict": "UNRESEARCHED",
         "weak_per_share": null
       }
@@ -301,9 +326,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 4904000000.0,
-      "price": 6.54,
-      "price_date": "2026-12-21",
+      "market_cap": 4776888677.47,
+      "price": 6.37,
+      "price_date": "2026-12-24",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -322,7 +347,7 @@
         "reason": "THIN_CORE_MARGIN",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 749847094.8012233,
+      "shares_outstanding": 749904031.0,
       "ticker": "000501.SZ"
     }
   ]

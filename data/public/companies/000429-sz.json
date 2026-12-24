@@ -38,7 +38,7 @@
           "discount_rate": 0.015033,
           "equity_value": 23791541752.83,
           "intrinsic_value_per_share": 11.3791,
-          "margin_of_safety": -0.220659,
+          "margin_of_safety": -0.239114,
           "net_cash": -570000000.0,
           "pv_cash_flows": 13467243645.72,
           "pv_terminal_value": 10894298107.11
@@ -46,18 +46,18 @@
         "currency": "CNY",
         "fx_rate": null,
         "market": "A_SHARE",
-        "price": 13.89,
+        "price": 14.1,
         "stress_5pct": {
           "conservative_dcf": 18178258933.81,
           "discount_rate": 0.05,
           "intrinsic_value_per_share": 8.6944,
-          "margin_of_safety": -0.59758
+          "margin_of_safety": -0.621734
         },
         "stress_8pct": {
           "conservative_dcf": 14622165955.46,
           "discount_rate": 0.08,
           "intrinsic_value_per_share": 6.9936,
-          "margin_of_safety": -0.986102
+          "margin_of_safety": -1.016129
         },
         "ticker": "000429.SZ",
         "total_shares": 2090806126.0
@@ -88,10 +88,39 @@
     "reason": null
   },
   "dossier": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "events": [],
     "history": [],
-    "reading": null,
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "车主付过路费，车型和行驶里程决定单车收入。扣掉养护和扩建成本后，还要按路产权益算上市公司能分到多少。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年京珠广珠段车流减 5.25%、通行费减 11.50%，受新通道分流和改扩建施工影响；同期广惠高速车流和通行费分别增 3.11% 和 4.08%。",
+      "issuer_id": "000429-sz",
+      "package_id": "p-0003",
+      "parent_reading_id": null,
+      "pitfall": "广珠段收入降幅是流量降幅的两倍多，无法仅凭施工结束就假设收入全部恢复。",
+      "read_on": "2026-12-24",
+      "reading_id": "rd-000429-sz-20261224",
+      "reason": "深挖：按车型、里程比较施工前后两条路的单车收费，核清分流中不能回来的部分及剩余收费期限。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-03-14",
+        "id": "000429-sz-first",
+        "issuer_id": "000429-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.2 各路段车流量、通行费及变动原因",
+        "period_end": "2025-12-31",
+        "publisher": "广东省高速公路发展股份有限公司",
+        "sha256": "8eda781beb2f7f09bbe5ce212e6fd2bc75169546588d22edf006028615fa93ee",
+        "title": "广东省高速公路发展股份有限公司 2025年年度报告摘要",
+        "unit": "TEN_THOUSAND",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-14/1225008768.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
     "securities": [
       {
         "factors": {
@@ -100,12 +129,11 @@
             "category": "MISSING",
             "issuer_id": "000429-sz",
             "name": "粤高速Ａ",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
-              "缺带原件和附注定位的合并年报",
-              "缺有效交易状态或复牌后报价"
+              "缺带原件和附注定位的合并年报"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "000429.SZ"
           },
           "GRAHAM": {
@@ -113,25 +141,22 @@
             "category": "MISSING",
             "issuer_id": "000429-sz",
             "name": "粤高速Ａ",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
-              "缺带原件和附注定位的合并年报",
-              "缺有效交易状态或复牌后报价"
+              "缺带原件和附注定位的合并年报"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "000429.SZ"
           }
         },
         "listing_shares": null,
-        "market_issues": [
-          "缺有效交易状态或复牌后报价"
-        ],
+        "market_issues": [],
         "paused": [],
-        "research_state": "尚无路线研究",
+        "research_state": "待深挖",
         "routes": [],
         "ticker": "000429.SZ",
         "total_shares": 2090806126,
-        "trading_status": "UNKNOWN"
+        "trading_status": "TRADING"
       }
     ],
     "statements": []
@@ -210,7 +235,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "is_financial_or_reit": false,
   "issuer_id": "000429-sz",
   "kill_switch": "",
@@ -348,12 +373,12 @@
         "implied_owner_earnings_yield": null,
         "market": "A_SHARE",
         "normal_per_share": null,
-        "price": 13.89,
-        "price_date": "2026-12-21",
+        "price": 14.1,
+        "price_date": "2026-12-24",
         "strong_per_share": null,
         "ticker": "000429.SZ",
         "total_shares": 2090806126.0,
-        "valuation_market_cap": 29041297090.14,
+        "valuation_market_cap": 29480366376.6,
         "verdict": "UNRESEARCHED",
         "weak_per_share": null
       }
@@ -369,9 +394,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 29041000000.0,
-      "price": 13.89,
-      "price_date": "2026-12-21",
+      "market_cap": 29480366376.6,
+      "price": 14.1,
+      "price_date": "2026-12-24",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -382,7 +407,7 @@
         "discount_rate": 0.09,
         "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 9.2422,
-        "margin_of_safety": -0.502889,
+        "margin_of_safety": -0.525611,
         "method": "ocf_minus_capex",
         "net_cash": 6545379942.11,
         "normalization_basis": "wc_outflow_capped_at_net_income",
@@ -398,7 +423,7 @@
         "reason": null,
         "status": "OK",
         "total_shares": 2090806126.0,
-        "valuation_market_cap": 29041297090.14,
+        "valuation_market_cap": 29480366376.6,
         "wc_delta": 20730049.38,
         "wc_distortion": {
           "cashflow_profit_diverged": false,
@@ -409,7 +434,7 @@
           "wc_delta_to_ocf": 0.005824
         }
       },
-      "shares_outstanding": 2090784737.2210226,
+      "shares_outstanding": 2090806126.0,
       "ticker": "000429.SZ"
     }
   ]

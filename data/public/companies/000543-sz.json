@@ -25,10 +25,39 @@
     "reason": null
   },
   "dossier": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "events": [],
     "history": [],
-    "reading": null,
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "电厂用燃料换取上网电费，售电公司则在批发市场购电再卖给终端用户。发电和售电面临的价格风险方向不同。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，控股子公司含 12 家发电公司，控股机组多为燃煤机组；零售端代理用户参加市场交易。2025 年归母净利约 21.49 亿元，经营净流入约 53.90 亿元。",
+      "issuer_id": "000543-sz",
+      "package_id": "p-0003",
+      "parent_reading_id": null,
+      "pitfall": "零售电量不一定来自自家发电厂，不能重复计算同一度电的利润；现金流还要留出大修费用。",
+      "read_on": "2026-12-24",
+      "reading_id": "rd-000543-sz-20261224",
+      "reason": "深挖：核长协煤覆盖率及实际到厂价，匹配长协售电和现货敞口，扣除机组改造支出后再看年度可分配现金。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-04-24",
+        "id": "000543-sz-first",
+        "issuer_id": "000543-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.2 控股发电、代理售电模式及年度数据",
+        "period_end": "2025-12-31",
+        "publisher": "安徽省皖能股份有限公司",
+        "sha256": "1ebe008fcf4022d6ca1f212aec1f98be5353363157f2b29b8eb0ab685e9a5810",
+        "title": "安徽省皖能股份有限公司 2025年年度报告摘要",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225170330.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
     "securities": [
       {
         "factors": {
@@ -37,12 +66,11 @@
             "category": "MISSING",
             "issuer_id": "000543-sz",
             "name": "皖能电力",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
-              "缺带原件和附注定位的合并年报",
-              "缺有效交易状态或复牌后报价"
+              "缺带原件和附注定位的合并年报"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "000543.SZ"
           },
           "GRAHAM": {
@@ -50,25 +78,22 @@
             "category": "MISSING",
             "issuer_id": "000543-sz",
             "name": "皖能电力",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
-              "缺带原件和附注定位的合并年报",
-              "缺有效交易状态或复牌后报价"
+              "缺带原件和附注定位的合并年报"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "000543.SZ"
           }
         },
         "listing_shares": null,
-        "market_issues": [
-          "缺有效交易状态或复牌后报价"
-        ],
+        "market_issues": [],
         "paused": [],
-        "research_state": "尚无路线研究",
+        "research_state": "待深挖",
         "routes": [],
         "ticker": "000543.SZ",
         "total_shares": 2266863331,
-        "trading_status": "UNKNOWN"
+        "trading_status": "TRADING"
       }
     ],
     "statements": []
@@ -147,7 +172,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "is_financial_or_reit": false,
   "issuer_id": "000543-sz",
   "kill_switch": "",
@@ -273,12 +298,12 @@
         "implied_owner_earnings_yield": null,
         "market": "A_SHARE",
         "normal_per_share": null,
-        "price": 7.47,
-        "price_date": "2026-12-21",
+        "price": 7.33,
+        "price_date": "2026-12-24",
         "strong_per_share": null,
         "ticker": "000543.SZ",
         "total_shares": 2266863331.0,
-        "valuation_market_cap": 16933469082.57,
+        "valuation_market_cap": 16616108216.23,
         "verdict": "UNRESEARCHED",
         "weak_per_share": null
       }
@@ -294,9 +319,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 16933000000.0,
-      "price": 7.47,
-      "price_date": "2026-12-21",
+      "market_cap": 16616108216.23,
+      "price": 7.33,
+      "price_date": "2026-12-24",
       "price_source": "tencent_qt",
       "research": null,
       "screen": {
@@ -315,7 +340,7 @@
         "reason": "NON_POSITIVE_CUMULATIVE_FCF",
         "status": "SKIPPED_QUALITY_GATE"
       },
-      "shares_outstanding": 2266800535.4752345,
+      "shares_outstanding": 2266863331.0,
       "ticker": "000543.SZ"
     }
   ]

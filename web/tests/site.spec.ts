@@ -59,11 +59,26 @@ test('首页把两张研究名单与线索分开，旧扫描与案例不挪作�
 
   await page.goto('/cases/');
   await expect(page.getByRole('heading', { name: /人工定性「毛估估」研究案例/ })).toBeVisible();
-  await expect(page.getByText('长城汽车').first()).toBeVisible();
-  await expect(page.getByText('8.77').first()).toBeVisible();
-  await expect(page.getByText('10.25').first()).toBeVisible();
-  await expect(page.getByText('-38.82%').first()).toBeVisible();
-  await expect(page.getByText('+43.59%').first()).toBeVisible();
+  // 假设是历史的，折价随本次快照重新定价。按代码逐行核对，不能串用 A / H 报价。
+  const card = page.getByRole('article', { name: '长城汽车 深度案例' });
+  const car = index.companies.find(c => c.issuer_id === '601633-sh')!;
+  await expect(card.getByRole('row')).toHaveCount(3);
+  for (const [ticker, currency, unit] of [['601633.SH', 'CNY', '元'], ['02333.HK', 'HKD', '港元']]) {
+    const quote = car.securities.find(s => s.ticker === ticker)!;
+    const scenario = car.curated!.securities.find(s => s.ticker === ticker)!;
+    expect(quote.currency).toBe(currency);
+    expect(quote.price).toBeGreaterThan(0);
+    expect(scenario.price).toBe(quote.price);
+    const tier = scenario.cgb_1_5pct;
+    expect(tier.intrinsic_value_per_share).toBeGreaterThan(0);
+    const margin = 1 - quote.price! / tier.intrinsic_value_per_share!;
+    expect(tier.margin_of_safety).toBeCloseTo(margin, 5);
+    const format = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const cells = card.getByRole('row').filter({ hasText: ticker }).getByRole('cell');
+    await expect(cells.nth(1)).toHaveText(`${format(quote.price!)} ${unit}`);
+    const pct = `${tier.margin_of_safety! > 0 ? '+' : ''}${format(tier.margin_of_safety! * 100)}%`;
+    await expect(cells.nth(2)).toHaveText(`${format(tier.intrinsic_value_per_share!)} ${unit} (${pct})`);
+  }
 });
 
 test('数学初筛页(/screen/)按索引降序展示，并支持赛道、趋势与列表切换', async ({ page }) => {

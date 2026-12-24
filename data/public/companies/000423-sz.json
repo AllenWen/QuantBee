@@ -459,7 +459,7 @@
           "discount_rate": 0.015033,
           "equity_value": 51050378094.36,
           "intrinsic_value_per_share": 79.7878,
-          "margin_of_safety": 0.334485,
+          "margin_of_safety": 0.326087,
           "net_cash": 5267000000.0,
           "pv_cash_flows": 19758804854.68,
           "pv_terminal_value": 26024573239.68
@@ -467,18 +467,18 @@
         "currency": "CNY",
         "fx_rate": null,
         "market": "A_SHARE",
-        "price": 53.1,
+        "price": 53.77,
         "stress_5pct": {
           "conservative_dcf": 40204437288.43,
           "discount_rate": 0.05,
           "intrinsic_value_per_share": 62.8364,
-          "margin_of_safety": 0.154948
+          "margin_of_safety": 0.144286
         },
         "stress_8pct": {
           "conservative_dcf": 33390924745.83,
           "discount_rate": 0.08,
           "intrinsic_value_per_share": 52.1874,
-          "margin_of_safety": -0.017487
+          "margin_of_safety": -0.030325
         },
         "ticker": "000423.SZ",
         "total_shares": 639826824.0
@@ -509,10 +509,39 @@
     "reason": null
   },
   "dossier": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "events": [],
     "history": [],
-    "reading": null,
+    "reading": {
+      "agent": "corpus-agent",
+      "business": "把原料加工成阿胶及不同包装的消费品，按渠道供货收款。最终购买者愿意复购、渠道不靠打折清库，厂商才可能持续收到原价货款。",
+      "decision_as_of": "2026-12-23",
+      "fact": "公司称，2025 年推出渠道定制低糖阿胶糕等。经营现金净流入约 22.89 亿元，比合并调整前的上年数增长 5.45%，但比调整后的 28.51 亿元下降 19.70%。",
+      "issuer_id": "000423-sz",
+      "package_id": "p-0002",
+      "parent_reading_id": null,
+      "pitfall": "两列同比方向相反，选错比较基数就会误读收现。新口味铺货也可能只是经销商增加库存。",
+      "read_on": "2026-12-24",
+      "reading_id": "rd-000423-sz-20261224",
+      "reason": "深挖：用重列后的基数分开老品与定制新品，跟踪终端折扣、经销库存和预收变化，验证复购而不是压货。",
+      "roster_version": "66e5a3cfcf83134c9bba731aca7945aa5b5ebc9f3b80154b9f1d48ba5df04a75",
+      "source": {
+        "attribution": "COMPANY_CLAIM",
+        "currency": "CNY",
+        "disclosed_on": "2026-03-20",
+        "id": "000423-sz-first",
+        "issuer_id": "000423-sz",
+        "kind": "STATUTORY",
+        "locator": "PDF p.2 阿胶系列及渠道定制；p.3 同一控制下合并及经营现金流两套同比列",
+        "period_end": "2025-12-31",
+        "publisher": "东阿阿胶股份有限公司",
+        "sha256": "6accaff8bec3a58a7bbb1df3061de3b588166a2c63d11d4306c9927373c358f0",
+        "title": "东阿阿胶股份有限公司 2025年年度报告摘要",
+        "unit": "UNIT",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225019487.PDF"
+      },
+      "status": "DEEP_DIVE"
+    },
     "securities": [
       {
         "factors": {
@@ -521,12 +550,11 @@
             "category": "MISSING",
             "issuer_id": "000423-sz",
             "name": "东阿阿胶",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
-              "缺带原件和附注定位的合并年报",
-              "缺有效交易状态或复牌后报价"
+              "缺带原件和附注定位的合并年报"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "000423.SZ"
           },
           "GRAHAM": {
@@ -534,25 +562,22 @@
             "category": "MISSING",
             "issuer_id": "000423-sz",
             "name": "东阿阿胶",
-            "price_date": "2026-12-21",
+            "price_date": "2026-12-24",
             "reasons": [
-              "缺带原件和附注定位的合并年报",
-              "缺有效交易状态或复牌后报价"
+              "缺带原件和附注定位的合并年报"
             ],
-            "research_state": "尚无路线研究",
+            "research_state": "待深挖",
             "ticker": "000423.SZ"
           }
         },
         "listing_shares": null,
-        "market_issues": [
-          "缺有效交易状态或复牌后报价"
-        ],
+        "market_issues": [],
         "paused": [],
-        "research_state": "尚无路线研究",
+        "research_state": "待深挖",
         "routes": [],
         "ticker": "000423.SZ",
         "total_shares": 639826824,
-        "trading_status": "UNKNOWN"
+        "trading_status": "TRADING"
       }
     ],
     "statements": []
@@ -637,7 +662,7 @@
       "year": 2025
     }
   ],
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "is_financial_or_reit": false,
   "issuer_id": "000423-sz",
   "kill_switch": "最强反证：高达 21.44 亿元的销售费用（占营收 32.00%）和华南区域收入下滑 38.26%，表明「东阿阿胶」的高毛利并非零推广成本的绝对垄断，而需要持续高昂营销维持消费心智；同时重述后经营现金流同比下降 19.70%。",
@@ -792,22 +817,22 @@
         "exchange": "SZSE",
         "fx_date": null,
         "fx_rate": null,
-        "implied_expectation_note": "000423.SZ 现价 53.1 CNY（2026-12-21），全公司市值 339.75 亿元（常态所有者收益隐含回报 5.6%），处于常态区间 301.00 亿元–378.00 亿元 内；价格要求维持常态表现，犯错空间有限。",
-        "implied_owner_earnings_yield": 0.055924,
+        "implied_expectation_note": "000423.SZ 现价 53.77 CNY（2026-12-24），全公司市值 344.03 亿元（常态所有者收益隐含回报 5.5%），处于常态区间 301.00 亿元–378.00 亿元 内；价格要求维持常态表现，犯错空间有限。",
+        "implied_owner_earnings_yield": 0.055227,
         "market": "A_SHARE",
         "normal_per_share": [
           47.04,
           59.08
         ],
-        "price": 53.1,
-        "price_date": "2026-12-21",
+        "price": 53.77,
+        "price_date": "2026-12-24",
         "strong_per_share": [
           62.99,
           74.86
         ],
         "ticker": "000423.SZ",
         "total_shares": 639826824.0,
-        "valuation_market_cap": 33974804354.4,
+        "valuation_market_cap": 34403488326.48,
         "verdict": "FAIR_TIGHT",
         "weak_per_share": [
           34.07,
@@ -836,9 +861,9 @@
       "exchange": "SZSE",
       "fx": null,
       "market": "A_SHARE",
-      "market_cap": 33975000000.0,
-      "price": 53.1,
-      "price_date": "2026-12-21",
+      "market_cap": 34403488326.48,
+      "price": 53.77,
+      "price_date": "2026-12-24",
       "price_source": "tencent_qt",
       "research": {
         "base_dcf": 27074409533.76,
@@ -849,7 +874,7 @@
         "formula": "qb-build-v1",
         "fx": null,
         "intrinsic_value_per_share": 38.4167,
-        "margin_of_safety": -0.3822102655743682,
+        "margin_of_safety": -0.39965058342624826,
         "method": "segmented_build",
         "net_cash": 0.0,
         "net_cash_policy": "EXCLUDE",
@@ -862,7 +887,7 @@
         "status": "OK",
         "terminal_value": 34593321410.24,
         "total_shares": 639826824.0,
-        "valuation_market_cap": 33974804354.4,
+        "valuation_market_cap": 34403488326.48,
         "yearly_schedule": [
           {
             "fcf": 1626579992.93,
@@ -1074,7 +1099,7 @@
         "discount_rate": 0.09,
         "formula": "qb-dcf-v2",
         "intrinsic_value_per_share": 43.791,
-        "margin_of_safety": -0.212579,
+        "margin_of_safety": -0.227879,
         "method": "ocf_minus_capex",
         "net_cash": 5267456076.17,
         "normalization_basis": "wc_inflow_deducted",
@@ -1090,7 +1115,7 @@
         "reason": null,
         "status": "OK",
         "total_shares": 639826824.0,
-        "valuation_market_cap": 33974804354.4,
+        "valuation_market_cap": 34403488326.48,
         "wc_delta": -16891590.69,
         "wc_distortion": {
           "cashflow_profit_diverged": false,
@@ -1101,7 +1126,7 @@
           "wc_delta_to_ocf": 0.007379
         }
       },
-      "shares_outstanding": 639830508.4745762,
+      "shares_outstanding": 639826824.0,
       "ticker": "000423.SZ"
     }
   ]
